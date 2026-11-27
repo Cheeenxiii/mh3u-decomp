@@ -1,0 +1,27 @@
+#include "types.h"
+
+s32 func_0028da44();
+s32 func_0029ee84(s32, s32, s32);
+s32 func_005263c4(s32, s32);
+s32 func_00888ec8(s32);
+s32 func_0088fb28(s32, s32, s32);
+s32 func_00891890(s32);
+s32 func_0089247c(s32, s32, s32);
+extern s32 data_00beb6d0;
+extern s32 data_00c1bc58;
+extern s32 data_00c406a0;
+
+void func_0013ec3c(u8 *arg0) {
+    func_0028da44();
+    func_00888ec8(data_00beb6d0);
+    func_00891890(data_00beb6d0);
+    func_0089247c(data_00beb6d0, -1, 0);
+    func_0088fb28(data_00beb6d0, 0, 1);
+    func_0088fb28(data_00beb6d0, 9, 1);
+    func_005263c4(data_00c406a0, 0);
+    func_0029ee84(data_00c1bc58, 3, -1);
+    func_0029ee84(data_00c1bc58, 0x17, -1);
+    func_0029ee84(data_00c1bc58, 0x1B, -1);
+    func_0029ee84(data_00c1bc58, 0xC, -1);
+    (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
+}

@@ -1,0 +1,15 @@
+#include "types.h"
+
+s32 func_0094412c();
+
+void func_00943d80(s32 arg0) {
+    u32 var_r4;
+
+    var_r4 = 0;
+    do {
+        if ((*(s32 *)((u8 *)((arg0 + (var_r4 * 4))) + 0xC)) != 0) {
+            func_0094412c();
+        }
+        var_r4 += 1;
+    } while (var_r4 < 8U);
+}

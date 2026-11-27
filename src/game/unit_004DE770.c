@@ -1,0 +1,20 @@
+#include "types.h"
+
+s32 func_00105564();
+s32 func_003ae1e0(s32, s32, s32);
+s32 func_0087c540(s32, s32);
+s32 func_00977044(u8 *);
+
+void func_004de770(u8 *arg0) {
+    s32 temp_r5;
+    s32 temp_r5_2;
+    s32 temp_r5_3;
+
+    temp_r5 = func_0087c540(0x2E, 0xD0);
+    func_003ae1e0((*(s32 *)((u8 *)(arg0) + 0x4F8)), temp_r5, func_00105564());
+    temp_r5_2 = func_0087c540(0x2E, 0xD1);
+    func_003ae1e0((*(s32 *)((u8 *)(arg0) + 0x4FC)), temp_r5_2, func_00105564());
+    temp_r5_3 = func_0087c540(0x2E, 0xD2);
+    func_003ae1e0((*(s32 *)((u8 *)(arg0) + 0x500)), temp_r5_3, func_00105564());
+    func_00977044(arg0);
+}

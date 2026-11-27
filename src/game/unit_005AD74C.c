@@ -1,0 +1,11 @@
+#include "types.h"
+
+void func_005ad74c(u16 *arg0, s32 arg1) {
+    u32 var_r1;
+
+    var_r1 = arg1 + *arg0;
+    if (var_r1 >= 0x10000U) {
+        var_r1 = -1U;
+    }
+    *arg0 = (u16) var_r1;
+}

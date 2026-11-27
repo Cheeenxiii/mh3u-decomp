@@ -1,0 +1,15 @@
+#include "types.h"
+
+s32 func_00829620(u8 *, u8 *, s32);
+s32 func_008559a4(u8 *, s32);
+
+void func_007f25a4(u8 *arg0) {
+    u8 *temp_r0;
+
+    if (func_008559a4(arg0, 1) == 2) {
+        temp_r0 = (*(void **)((u8 *)(arg0) + 0x1A48));
+        if ((*(u8 *)((u8 *)(temp_r0) + 0xDC)) != 1) {
+            func_00829620(arg0, temp_r0 + 0x38, 0x64);
+        }
+    }
+}

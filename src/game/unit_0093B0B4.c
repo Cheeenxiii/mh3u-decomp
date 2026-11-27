@@ -1,0 +1,39 @@
+#include "types.h"
+
+s32 func_00167900(s32);
+s32 func_00257370(s32);
+s32 func_0028da44();
+s32 func_0029ee84(s32, s32, s32);
+s32 func_002e7c68(s32);
+s32 func_0031bf18(s32, s32, s32);
+s32 func_00885570(s32);
+s32 func_00889f7c(s32);
+s32 func_0088b988(s32);
+s32 func_0088d9f0(s32);
+s32 func_00891858(s32);
+s32 func_008918c8(s32);
+extern s32 data_00beb6d0;
+extern s32 data_00c179d0;
+extern s32 data_00c1bc58;
+extern s32 data_00c39f90;
+extern s32 data_00c3b9cc;
+extern s32 data_00ca8920;
+
+void func_0093b0b4(void) {
+    func_0028da44();
+    func_00167900(data_00ca8920);
+    func_00885570(data_00c39f90);
+    func_0031bf18(0xFF, 0xFF, 0);
+    func_00891858(data_00beb6d0);
+    func_008918c8(data_00beb6d0);
+    func_0088b988(data_00beb6d0);
+    func_0088d9f0(data_00beb6d0);
+    func_00889f7c(data_00beb6d0);
+    func_00257370(data_00c3b9cc);
+    func_0029ee84(data_00c1bc58, 8, -1);
+    func_0029ee84(data_00c1bc58, 0x19, -1);
+    func_0029ee84(data_00c1bc58, 0x1E, -1);
+    func_0029ee84(data_00c1bc58, 3, -1);
+    func_0029ee84(data_00c1bc58, 0x27, -1);
+    func_002e7c68(data_00c179d0);
+}

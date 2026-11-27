@@ -1,0 +1,8 @@
+#include "types.h"
+
+extern void func_0020668c(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
+
+void func_00a4031c(void *this, void *param_1, void *param_2, void *param_3)
+{
+    func_0020668c((char *)this + 8, param_1, 0, param_3, 0);
+}

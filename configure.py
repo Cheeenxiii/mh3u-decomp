@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+
+###
+# Generates build files for the project.
+# This file also includes the project configuration,
+# such as compiler flags and the object matching status.
+#
+# Usage:
+#   python3 configure.py
+#   ninja
+#
+# Append --help to see available options.
+###
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from tools.project import (
+    Matching,
+    NonMatching,
+    Object,
+    ProgressCategory,
+    ProjectConfig,
+    calculate_progress,
+    generate_build,
+    is_windows,
+)
+
+# Game versions
+DEFAULT_VERSION = 0
+VERSIONS = [
+    "usa",  # 0: Monster Hunter 3 Ultimate (USA), 00040000000AE400
+]
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "mode",
+    choices=["configure", "progress"],
+    default="configure",
+    help="script mode (default: configure)",
+    nargs="?",
+)
+parser.add_argument(
+    "-v",
+    "--version",
+    choices=VERSIONS,
+    type=str.lower,
+    default=VERSIONS[DEFAULT_VERSION],
+    help="version to build",
+)
+parser.add_argument(
+    "--build-dir",
+    metavar="DIR",
+    type=Path,
+    default=Path("build"),
+    help="base build directory (default: build)",
+)
+parser.add_argument(
+    "--compilers",
+    metavar="DIR",
+    type=Path,
+    required=True,
+    help="directory of armcc builds laid out like decomp.me (armcc_41_1049/bin/armcc.exe); "
+    "never downloaded",
+)
+if not is_windows():
+    parser.add_argument(
+        "--wrapper",
+        metavar="BINARY",
+        type=Path,
+        help="path to wibo or wine (optional, wibo is downloaded otherwise)",
+    )
+parser.add_argument(
+    "--objdiff",
+    metavar="BINARY",
+    type=Path,
+    help="path to objdiff-cli (optional, downloaded otherwise)",
+)
+parser.add_argument(
+    "--non-matching",
+    dest="non_matching",
+    action="store_true",
+    help="also link units that do not match yet (the result is not verified)",
+)
+parser.add_argument(
+    "--no-progress",
+    dest="progress",
+    action="store_false",
+    help="disable progress calculation",
+)
+args = parser.parse_args()
+
+config = ProjectConfig()
+config.version = str(args.version)
+
+# Apply arguments
+config.build_dir = args.build_dir
+config.compilers_path = args.compilers
+config.objdiff_path = args.objdiff
+config.non_matching = args.non_matching
+config.progress = args.progress
+if not is_windows():
+    config.wrapper = args.wrapper
+config.configure_args = sys.argv[1:]
+if "progress" in config.configure_args:
+    config.configure_args.remove("progress")
+
+# Used when not on PATH. The compiler is never downloaded.
+config.wibo_tag = "1.2.0"
+config.objdiff_tag = "v3.8.2"
+
+# RVCT 4.1 build 1049
+config.armcc_version = "4.1/b1049"
+config.scratch_compilers = {
+    "4.1/b1049": "armcc_41_1049",
+}
+EXPECTED_VSN = {"4.1/b1049": "Build 1049"}
+
+
+def check_compiler(ver: str) -> None:
+    exe = config.compilers_path / config.scratch_compilers[ver] / "bin" / "armcc.exe"
+    if not exe.is_file():
+        sys.exit(f"configure.py: {exe} not found")
+    wrapper = [] if is_windows() else [str(config.wrapper or shutil.which("wibo") or "wine")]
+    try:
+        out = subprocess.run([*wrapper, str(exe), "--vsn"], capture_output=True, text=True, timeout=60)
+        text = out.stdout + out.stderr
+    except OSError as e:
+        sys.exit(f"configure.py: cannot run {exe}: {e}")
+    if EXPECTED_VSN[ver] not in text:
+        sys.exit(f"configure.py: {exe} is not RVCT {ver} ({text.strip().splitlines()[:1]})")
+
+
+check_compiler(config.armcc_version)
+
+# Indexed by config/usa/units.tsv
+common = ["--cpu=MPCore", "--apcs=/interwork", "--split_sections"]
+FLAGSETS = [
+    [*common, "-O3", "-Otime", "--arm"],
+    [*common, "-O3", "-Ospace", "--arm"],
+    [*common, "-O2", "-Ospace", "--arm"],
+    [*common, "-O3", "-Otime", "--thumb"],
+    [*common, "-O3", "-Ospace", "--thumb"],
+]
+includes = ["-Iinclude", "-Isrc", "--diag_suppress=1295"]
+cflags_base = [*FLAGSETS[0], *includes]
+# Code that is equivalent to the original but does not compile to the same
+# instructions yet is wrapped in #ifdef NON_MATCHING
+if args.non_matching:
+    cflags_base.append("-DNON_MATCHING")
+config.cflags = cflags_base
+
+config.libs = [
+    {
+        "lib": "game",
+        "cflags": cflags_base,
+        "progress_category": "game",
+        "objects": [
+            Object(Matching, unit, cflags=[*FLAGSETS[int(flagset)], *includes])
+            for unit, flagset, _start, _end in (
+                line.rstrip("\n").split("\t")
+                for line in open(f"config/{config.version}/units.tsv")
+                if not line.startswith("#")
+            )
+        ],
+    },
+]
+
+# Optional extra categories for progress tracking
+# Categories for progress tracking. Code without a source file is attributed to
+# one of these by the regions in config/<version>/config.toml.
+config.progress_categories = [
+    ProgressCategory("game", "Game"),
+    ProgressCategory("sdk", "Runtime and SDK"),
+    ProgressCategory("nw", "NintendoWare"),
+    ProgressCategory("net", "Network libraries"),
+    ProgressCategory("lib", "Other libraries"),
+    ProgressCategory("unknown", "Unidentified"),
+]
+
+config.progress_image_title = None  # badges are drawn by tools/common/progress_badges.py
+
+if args.mode == "configure":
+    # Write build.ninja and objdiff.json
+    generate_build(config)
+elif args.mode == "progress":
+    # Print progress information
+    calculate_progress(config)
+else:
+    sys.exit("Unknown mode: " + args.mode)

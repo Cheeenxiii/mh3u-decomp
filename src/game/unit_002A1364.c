@@ -1,0 +1,14 @@
+#include "types.h"
+
+s32 func_002a1390();
+
+s32 func_002a1364(u8 *arg0, s8 arg1) {
+    s32 var_r0;
+
+    (*(s8 *)((u8 *)(arg0) + 0x264)) = arg1;
+    var_r0 = func_002a1390();
+    if (var_r0 != 0) {
+        var_r0 = 1;
+    }
+    return var_r0;
+}

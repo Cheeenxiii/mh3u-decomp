@@ -1,0 +1,19 @@
+#include "types.h"
+
+typedef struct Allocator Allocator;
+typedef struct AllocatorVtbl {
+    void *slots[11];
+    void (*free)(Allocator *self, void *p);
+} AllocatorVtbl;
+struct Allocator { AllocatorVtbl *vt; };
+
+extern void *func_00102cd0(void *self);
+extern Allocator *func_00105828(void *key);
+extern u8 data_00cbd3b8;
+
+void func_002a4f24(void *self)
+{
+    void *p = func_00102cd0(self);
+    Allocator *a = func_00105828(&data_00cbd3b8);
+    a->vt->free(a, p);
+}

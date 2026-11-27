@@ -1,0 +1,27 @@
+#include "types.h"
+
+u8 *func_003fe2a4(u8 *, u8 *);
+s32 func_004005b8();
+s32 func_0047826c(u8 *, u8 *);
+
+s32 func_00478204(u8 *arg0) {
+    s32 var_r0;
+    u8 *var_r4;
+
+    var_r0 = func_004005b8();
+    if (var_r0 != 0) {
+        var_r4 = (*(void **)((u8 *)(arg0) + 0xA8));
+        if (var_r4 != NULL) {
+            do {
+                if (func_0047826c(arg0, var_r4) != 0) {
+                    var_r4 = (*(void **)((u8 *)(var_r4) + 4));
+                } else {
+                    var_r4 = func_003fe2a4(arg0, var_r4);
+                }
+                (*(s16 *)((u8 *)(arg0) + 0xCA)) = (s16) (((u32) (*(u32 *)((u8 *)(arg0) + 0xC8)) >> 0x10) + 1);
+            } while (var_r4 != NULL);
+        }
+        var_r0 = 1;
+    }
+    return var_r0;
+}

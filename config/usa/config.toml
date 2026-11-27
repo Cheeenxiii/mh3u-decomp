@@ -1,0 +1,39 @@
+# Monster Hunter 3 Ultimate (USA)
+name = "mh3u"
+version = "usa"
+
+# Decompressed ExeFS .code (ctrtool --exefsdir=... --decompresscode)
+object = "orig/usa/code.bin"
+hash = "fa3c347c61a61ed85a163d24192e822d9e73948a"
+
+symbols = "config/usa/symbols.txt"
+splits = "config/usa/splits.txt"
+
+# Segment layout from the extended header (exheader.bin, SHA-1
+# ef702192890fbf155ff814c1809a498a927b5622).
+# The file offset of a section is its address minus the address of .text.
+# .bss follows the data segment directly: 0x00B84000 + 0x1351A8.
+
+[[sections]]
+name = ".text"
+type = "code"
+address = 0x00100000
+size = 0x9FF5D0
+
+[[sections]]
+name = ".rodata"
+type = "rodata"
+address = 0x00B00000
+size = 0x834F0
+
+[[sections]]
+name = ".data"
+type = "data"
+address = 0x00B84000
+size = 0x1351A8
+
+[[sections]]
+name = ".bss"
+type = "bss"
+address = 0x00CB91A8
+size = 0xE0A0C

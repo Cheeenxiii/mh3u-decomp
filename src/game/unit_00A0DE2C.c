@@ -1,0 +1,8 @@
+#include "types.h"
+
+extern void func_0020cb90(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
+
+void func_00a0de2c(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+{
+    func_0020cb90((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+}

@@ -1,0 +1,11 @@
+#include "types.h"
+
+s32 func_004e94e8();
+s32 func_00537d88(s32 *);
+
+void func_00538150(void) {
+    s32 sp0;
+
+    sp0 = func_004e94e8();
+    func_00537d88(&sp0);
+}

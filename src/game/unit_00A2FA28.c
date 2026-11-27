@@ -1,0 +1,11 @@
+#include "types.h"
+
+s32 func_00a2fa28(u8 *arg0) {
+    u8 temp_r0;
+
+    temp_r0 = (*(u8 *)((u8 *)(arg0) + 0x11));
+    if ((temp_r0 != 2) && (temp_r0 != 3)) {
+        return 0;
+    }
+    return 1;
+}

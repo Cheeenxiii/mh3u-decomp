@@ -1,0 +1,18 @@
+#include "types.h"
+
+typedef struct Obj Obj;
+typedef struct ObjVtbl {
+    void *slots[9];
+    void (*call)(Obj *self, void *a, void *b, u32 c);
+} ObjVtbl;
+struct Obj { ObjVtbl *vt; };
+typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
+
+extern Obj *func_00105828(void *key);
+extern Key data_00d46c28;
+
+void func_00386cb0(void *a, void *b)
+{
+    Obj *o = func_00105828(&data_00d46c28);
+    o->vt->call(o, a, b, data_00d46c28.value);
+}
