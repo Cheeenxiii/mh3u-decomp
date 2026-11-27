@@ -1,0 +1,164 @@
+"""Shared helpers for the matching tools: original code, symbols, compiling and comparing one
+function, adding units.
+
+A function matches when its compiled section has the original's bytes, except the words the
+compiler left to the linker (relocations: call offsets, literal pool addresses). The build then
+checks the whole image."""
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from ctr import elf  # noqa: E402
+from ctr.symbols import SymbolTable  # noqa: E402
+from flags import FLAGSETS, INCLUDES  # noqa: E402
+
+VERSION = "usa"
+CONFIG = ROOT / "config" / VERSION
+BASE = 0x00100000
+SECTIONS = [(".text", 0x00100000, 0x00B00000), (".rodata", 0x00B00000, 0x00B834F0),
+            (".data", 0x00B84000, 0x00CB91A8), (".bss", 0x00CB91A8, 0x00D99BB4)]
+ARMCC = ROOT / "build" / "compilers" / "armcc_41_1049" / "bin" / "armcc.exe"
+
+
+def code():
+    if not hasattr(code, "data"):
+        code.data = (ROOT / "orig" / VERSION / "code.bin").read_bytes()
+    return code.data
+
+
+def word(addr):
+    return struct.unpack_from("<I", code(), addr - BASE)[0]
+
+
+def symbols():
+    return SymbolTable.load(CONFIG / "symbols.txt")
+
+
+def section_of(addr):
+    return next((name for name, lo, hi in SECTIONS if lo <= addr < hi), None)
+
+
+def refs(addr, size):
+    """External references of an ARM function, in order: targets of b/bl outside it, then the
+    literal pool words it loads. Also returns the length of its code without the pool."""
+    calls, pool, pool_offs = [], [], []
+    end = size
+    off = 0
+    while off < end:
+        w = word(addr + off)
+        if (w >> 25) & 7 == 5 and w >> 28 != 0xF:
+            t = addr + off + 8 + ((((w & 0xFFFFFF) ^ 0x800000) - 0x800000) << 2)
+            if not addr <= t < addr + size:
+                calls.append(t)
+        elif (w & 0x0F7F0000) == 0x051F0000:
+            imm = w & 0xFFF
+            q = off + 8 + (imm if w & 0x00800000 else -imm)
+            pool_offs.append(q)
+            pool.append(word(addr + q))
+            if 0 <= q < end:
+                end = q
+        off += 4
+    return calls + pool, end
+
+
+def unit_name(addr):
+    return f"game/unit_{addr:08X}.c"
+
+
+def load_units():
+    units = {}
+    for line in open(CONFIG / "units.tsv"):
+        if not line.startswith("#"):
+            u, fi, start, end = line.rstrip("\n").split("\t")
+            units[u] = (int(fi), int(start, 16), int(end, 16))
+    return units
+
+
+def compile_c(text, flagset, workdir):
+    """Object file for this source, or (None, compiler messages)."""
+    src = Path(workdir) / "unit.c"
+    obj = src.with_suffix(".o")
+    src.write_text(text)
+    wrapper = [] if os.name == "nt" else [str(ROOT / "tools" / "wibo") if (ROOT / "tools" / "wibo").exists()
+                                         else shutil.which("wibo") or "wine"]
+    cmd = [*wrapper, str(ARMCC), *FLAGSETS[flagset], *INCLUDES, "-c", str(src), "-o", str(obj)]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=120)
+    return (obj if p.returncode == 0 and obj.exists() else None), (p.stdout + p.stderr).strip()
+
+
+def matches(obj, name, addr):
+    """Size of the function's section if it is the only thing the object places and its bytes are
+    the original's (relocated words aside), else None."""
+    f = elf.ElfFile.load(obj)
+    alloc = [s for s in f.sections if s.is_alloc and s.size]
+    if [s.name for s in alloc] != [f"i.{name}"]:
+        return None
+    sec = alloc[0]
+    data = bytearray(sec.data)
+    orig = bytearray(code()[addr - BASE:addr - BASE + len(data)])
+    if len(orig) != len(data):
+        return None
+    for r in sec.relocs:
+        if r.type == elf.R_ARM_ABS32:
+            data[r.offset:r.offset + 4] = orig[r.offset:r.offset + 4] = b"\0\0\0\0"
+        else:  # branch: keep the condition and opcode, drop the offset
+            data[r.offset:r.offset + 3] = orig[r.offset:r.offset + 3] = b"\0\0\0"
+    return len(data) if data == orig else None
+
+
+def try_source(text, name, addr, flagsets=(0,)):
+    """(flag set, size) of the first flag set the source matches with, or None."""
+    with tempfile.TemporaryDirectory() as wd:
+        for fi in flagsets:
+            obj, _ = compile_c(text, fi, wd)
+            size = obj and matches(obj, name, addr)
+            if size:
+                return fi, size
+    return None
+
+
+def add_units(new):
+    """new: {addr: (text, flagset, size)}. Writes the sources, units.tsv, splits.txt and the
+    symbols the sources use that symbols.txt lacks (<prefix>_<address> names)."""
+    units = load_units()
+    for addr, (text, fi, size) in new.items():
+        (ROOT / "src" / unit_name(addr)).write_text(text)
+        units[unit_name(addr)] = (fi, addr, addr + size)
+    order = sorted(units.items(), key=lambda kv: kv[1][1])
+    with open(CONFIG / "units.tsv", "w") as f:
+        f.write("# unit\tflags\tstart\tend\n")
+        for u, (fi, s, e) in order:
+            f.write(f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n")
+    head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
+    (CONFIG / "splits.txt").write_text("\n".join(
+        [head] + [f"{u}:\n\t.text       start:0x{s:08X} end:0x{e:08X}\n" for u, (fi, s, e) in order]))
+    sync_symbols({s: e for _, (fi, s, e) in units.items()})
+
+
+def sync_symbols(ends):
+    path = CONFIG / "symbols.txt"
+    lines = path.read_text().splitlines()
+    have = {l.split(" ")[0] for l in lines}
+    for f in (ROOT / "src" / "game").iterdir():
+        for n in set(re.findall(r"\b[A-Za-z]+_[0-9a-f]{8}\b", f.read_text())) - have:
+            addr = int(n[-8:], 16)
+            sec = section_of(addr)
+            if sec is None:
+                continue
+            typ = "object" if sec != ".text" else "function" if n.startswith("func_") else "label"
+            lines.append(f"{n} = {sec}:0x{addr:08X}; // type:{typ} scope:global")
+            have.add(n)
+    for i, l in enumerate(lines):  # a unit's function covers its section, literal pool included
+        m = re.search(r"\.text:0x(\w+); // type:function size:0x(\w+)", l)
+        if m and int(m[1], 16) in ends:
+            lines[i] = re.sub(r"size:0x\w+", f"size:0x{ends[int(m[1], 16)] - int(m[1], 16):X}", l)
+    lines.sort(key=lambda l: int(re.search(r":0x(\w+);", l)[1], 16))
+    path.write_text("\n".join(lines) + "\n")

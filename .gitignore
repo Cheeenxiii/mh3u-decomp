@@ -35,3 +35,6 @@ objdiff.json
 compile_commands.json
 ctx.*
 *.ctx
+
+# Links made by configure.py
+tools/wibo

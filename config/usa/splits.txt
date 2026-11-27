@@ -5089,6 +5089,9 @@ game/unit_00524E94.c:
 game/unit_00524EBC.c:
 	.text       start:0x00524EBC end:0x00524ED0
 
+game/unit_00524ED0.c:
+	.text       start:0x00524ED0 end:0x00524EE4
+
 game/unit_00525160.c:
 	.text       start:0x00525160 end:0x00525170
 
@@ -5163,6 +5166,9 @@ game/unit_00526118.c:
 
 game/unit_0052615C.c:
 	.text       start:0x0052615C end:0x00526170
+
+game/unit_00526170.c:
+	.text       start:0x00526170 end:0x00526184
 
 game/unit_005261E8.c:
 	.text       start:0x005261E8 end:0x00526268

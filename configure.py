@@ -18,6 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.flags import FLAGSETS, INCLUDES
 from tools.project import (
     Matching,
     NonMatching,
@@ -136,16 +137,27 @@ def check_compiler(ver: str) -> None:
 
 check_compiler(config.armcc_version)
 
-# Indexed by config/usa/units.tsv
-common = ["--cpu=MPCore", "--apcs=/interwork", "--split_sections"]
-FLAGSETS = [
-    [*common, "-O3", "-Otime", "--arm"],
-    [*common, "-O3", "-Ospace", "--arm"],
-    [*common, "-O2", "-Ospace", "--arm"],
-    [*common, "-O3", "-Otime", "--thumb"],
-    [*common, "-O3", "-Ospace", "--thumb"],
-]
-includes = ["-Iinclude", "-Isrc", "--diag_suppress=1295"]
+
+def link_tool(link: Path, target: Path) -> None:
+    """Links for tools/common, which finds its tools at fixed paths (gitignored)."""
+    if link.is_symlink() or link.exists():
+        if link.is_symlink() and link.resolve() != target.resolve():
+            link.unlink()
+        else:
+            return
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.symlink_to(target.resolve())
+
+
+link_tool(config.build_dir / "compilers", config.compilers_path)
+if not is_windows():
+    wibo = config.wrapper or shutil.which("wibo")
+    if wibo:
+        link_tool(Path("tools/wibo"), Path(wibo))
+if args.objdiff:
+    link_tool(config.build_dir / "tools" / "objdiff-cli", args.objdiff)
+
+includes = INCLUDES
 cflags_base = [*FLAGSETS[0], *includes]
 # Code that is equivalent to the original but does not compile to the same
 # instructions yet is wrapped in #ifdef NON_MATCHING

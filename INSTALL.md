@@ -27,3 +27,13 @@ ninja
 ```
 
 `<dir>` must contain `armcc_41_1049/bin/armcc.exe`.
+
+## Matching
+
+* `python tools/common/try_unit.py <function> <piece> <file.c>` compares a function with the original
+  (`<piece>` is its unit, or `auto/text_<64 KiB block>` if it has none yet).
+* `python tools/twins.py carry` copies matched functions to their identical twins.
+* `python tools/m2c.py --m2c <path to m2c.py>` keeps the [m2c](https://github.com/matt-kempster/m2c)
+  drafts that match as they are.
+
+Run `ninja` afterwards to check the result.

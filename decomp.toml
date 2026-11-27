@@ -1,0 +1,20 @@
+# Settings for tools/common (decomp-tools)
+
+title = "Monster Hunter 3 Ultimate"
+versions = ["usa"]
+
+[paths]
+objdiff_cli = "build/tools/objdiff-cli"
+progress_report = "build/{version}/report.json"
+
+# build/compilers links to the directory given to configure.py
+[compiler]
+path = "build/compilers/armcc_41_1049/bin/armcc.exe"
+flags = "--cpu=MPCore --apcs=/interwork --split_sections -O3 -Otime --arm"
+
+# A function not in a unit yet is in the automatic piece of its 64 KiB block,
+# e.g. auto/text_00250000
+[try]
+compile = "{cc} {flags} -Iinclude -Isrc --diag_suppress=1295 -c {src} -o {obj}"
+then = "{python} tools/ctr/prelink.py config/{version}/config.toml {obj} -o {obj}"
+target = "build/{version}/delink/{piece}.o"
