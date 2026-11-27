@@ -8,6 +8,8 @@ It builds the following file:
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
+This is a work in progress, still at an early stage.
+
 ![Progress](progress/usa/treemap.svg)
 
 The decompilation is AI-assisted.

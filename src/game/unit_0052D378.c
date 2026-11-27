@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 code_00528dc8(u8 *, s32);
+s32 func_00528dc8(u8 *, s32);
 s32 func_00528df0();
 s32 func_0058e194(s32);
 extern s32 data_00c3b978;
@@ -22,5 +22,5 @@ void func_0052d378(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 0x7C)) == 0) {
         (*(s32 *)((u8 *)(arg0) + 0x7C)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 0xD, 0);
     }
-    code_00528dc8(arg0, 0);
+    func_00528dc8(arg0, 0);
 }

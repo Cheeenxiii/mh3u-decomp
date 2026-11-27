@@ -2,14 +2,14 @@
 
 s32 func_0010ffb0(s32, s32 *);
 s32 func_00179ba0();
-extern s32 code_00179b04;
+extern s32 func_00179b04;
 
 void func_00aee1c4(u8 *arg0) {
     s32 temp_r0;
 
     temp_r0 = (*(s32 *)((u8 *)(arg0) + 0xC));
     if (temp_r0 != 0) {
-        func_0010ffb0(temp_r0, &code_00179b04);
+        func_0010ffb0(temp_r0, &func_00179b04);
         func_00179ba0();
         (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
     }

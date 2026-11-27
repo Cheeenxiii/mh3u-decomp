@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 code_00889f88(s32, s32, s32);
+s32 func_00889f88(s32, s32, s32);
 
 void func_0088e8d4(s32 arg0) {
-    code_00889f88(arg0, 0, 1);
+    func_00889f88(arg0, 0, 1);
 }

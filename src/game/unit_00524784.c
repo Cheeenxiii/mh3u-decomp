@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 code_00534524();
+s32 func_00534524();
 
 void func_00524784(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 0x34)) != 0) {
-        code_00534524();
+        func_00534524();
     }
 }

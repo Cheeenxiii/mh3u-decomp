@@ -1,11 +1,11 @@
 #include "types.h"
 
-s32 code_009398c0(u8 *);
+s32 func_009398c0(u8 *);
 s32 func_0010ffc4(u8 *, s32 *, s32, s32);
 s32 func_00320944(u8 *);
 s32 func_00320a60(u8 *, s32);
 s32 func_00320fd4(u8 *);
-extern s32 code_0032300c;
+extern s32 func_0032300c;
 extern s32 data_00b550ac;
 
 void func_00322a60(u8 *arg0) {
@@ -14,6 +14,6 @@ void func_00322a60(u8 *arg0) {
     func_00320944(arg0);
     func_00320fd4(arg0);
     (*(s8 *)((u8 *)(arg0) + 0x786C)) = 0;
-    func_0010ffc4(arg0 + 0x58, &code_0032300c, 0x140, 0x60);
-    code_009398c0(arg0);
+    func_0010ffc4(arg0 + 0x58, &func_0032300c, 0x140, 0x60);
+    func_009398c0(arg0);
 }

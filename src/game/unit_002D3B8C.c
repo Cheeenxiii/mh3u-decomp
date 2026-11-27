@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 code_002d3bb4(s32, s32, s32, s32);
+s32 func_002d3bb4(s32, s32, s32, s32);
 
 void func_002d3b8c(s32 arg0, s32 arg1) {
-    code_002d3bb4(arg1, 0x2E, 9, arg0);
+    func_002d3bb4(arg1, 0x2E, 9, arg0);
 }

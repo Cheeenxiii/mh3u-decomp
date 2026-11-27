@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 code_00264fc0(u8 *);
+s32 func_00264fc0(u8 *);
 s32 func_002645e4(u8 *, s32, s32, s32);
 s16 func_005ca110(s32);
 extern s32 data_00b01038;
@@ -17,7 +17,7 @@ void func_001d60c0(u8 *arg0) {
     if (temp_r0_2 != 0) {
         (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xA0))) + 4)) = 1;
         (*(s16 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xBC))) + 8)) = func_005ca110(data_00c406b0);
-        code_00264fc0(arg0);
+        func_00264fc0(arg0);
         return;
     }
     (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x40))(arg0);

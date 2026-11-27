@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 code_002e8d3c(s32, s32, s32, s32);
+s32 func_002e8d3c(s32, s32, s32, s32);
 s32 func_002e9dc0(s32);
 s32 func_0058e194(s32);
 s32 func_00a39894();
@@ -19,7 +19,7 @@ s32 func_002e7b74(s32 arg0, s32 arg1, s32 arg2) {
             if (var_r0_2 != 0) {
                 var_r0 = func_00a39894();
                 if (var_r0 != 0) {
-                    return code_002e8d3c(arg0, arg1, 0, arg2);
+                    return func_002e8d3c(arg0, arg1, 0, arg2);
                 }
                 /* Duplicate return node #7. Try simplifying control flow for better match */
                 return var_r0;
