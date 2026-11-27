@@ -223,6 +223,9 @@ game/unit_0014050C.c:
 game/unit_00140538.c:
 	.text       start:0x00140538 end:0x00140548
 
+game/unit_00140A0C.c:
+	.text       start:0x00140A0C end:0x00140A34
+
 game/unit_00140A58.c:
 	.text       start:0x00140A58 end:0x00140A80
 
@@ -261,6 +264,9 @@ game/unit_00148580.c:
 
 game/unit_00148678.c:
 	.text       start:0x00148678 end:0x001486B0
+
+game/unit_00148CC8.c:
+	.text       start:0x00148CC8 end:0x00148CEC
 
 game/unit_00149918.c:
 	.text       start:0x00149918 end:0x00149924
@@ -513,6 +519,9 @@ game/unit_00190914.c:
 
 game/unit_001910CC.c:
 	.text       start:0x001910CC end:0x001910F0
+
+game/unit_00192378.c:
+	.text       start:0x00192378 end:0x001923A4
 
 game/unit_001924E0.c:
 	.text       start:0x001924E0 end:0x001924F8
@@ -1069,6 +1078,9 @@ game/unit_0022A050.c:
 game/unit_0022A304.c:
 	.text       start:0x0022A304 end:0x0022A314
 
+game/unit_0022A61C.c:
+	.text       start:0x0022A61C end:0x0022A644
+
 game/unit_0022A660.c:
 	.text       start:0x0022A660 end:0x0022A67C
 
@@ -1137,6 +1149,9 @@ game/unit_002366F8.c:
 
 game/unit_00236708.c:
 	.text       start:0x00236708 end:0x00236730
+
+game/unit_00236738.c:
+	.text       start:0x00236738 end:0x00236768
 
 game/unit_00236768.c:
 	.text       start:0x00236768 end:0x00236790
@@ -1558,6 +1573,12 @@ game/unit_00290E68.c:
 game/unit_00290F94.c:
 	.text       start:0x00290F94 end:0x00290FEC
 
+game/unit_00292E68.c:
+	.text       start:0x00292E68 end:0x00292E8C
+
+game/unit_00292E8C.c:
+	.text       start:0x00292E8C end:0x00292EB0
+
 game/unit_00294454.c:
 	.text       start:0x00294454 end:0x0029448C
 
@@ -1569,6 +1590,9 @@ game/unit_0029605C.c:
 
 game/unit_00297CBC.c:
 	.text       start:0x00297CBC end:0x00297CE4
+
+game/unit_00297CE4.c:
+	.text       start:0x00297CE4 end:0x00297D0C
 
 game/unit_00298168.c:
 	.text       start:0x00298168 end:0x00298190
@@ -2203,6 +2227,9 @@ game/unit_002E1050.c:
 game/unit_002E19BC.c:
 	.text       start:0x002E19BC end:0x002E19FC
 
+game/unit_002E263C.c:
+	.text       start:0x002E263C end:0x002E2664
+
 game/unit_002E2694.c:
 	.text       start:0x002E2694 end:0x002E26B4
 
@@ -2527,6 +2554,9 @@ game/unit_00322B84.c:
 game/unit_00323814.c:
 	.text       start:0x00323814 end:0x0032382C
 
+game/unit_003240EC.c:
+	.text       start:0x003240EC end:0x00324114
+
 game/unit_00324784.c:
 	.text       start:0x00324784 end:0x00324804
 
@@ -2829,6 +2859,9 @@ game/unit_003A254C.c:
 
 game/unit_003A25F4.c:
 	.text       start:0x003A25F4 end:0x003A2620
+
+game/unit_003A27EC.c:
+	.text       start:0x003A27EC end:0x003A2810
 
 game/unit_003A2814.c:
 	.text       start:0x003A2814 end:0x003A282C
@@ -3285,6 +3318,12 @@ game/unit_003D4950.c:
 
 game/unit_003D4A2C.c:
 	.text       start:0x003D4A2C end:0x003D4A48
+
+game/unit_003D4A4C.c:
+	.text       start:0x003D4A4C end:0x003D4A78
+
+game/unit_003D79A4.c:
+	.text       start:0x003D79A4 end:0x003D79D0
 
 game/unit_003D79D0.c:
 	.text       start:0x003D79D0 end:0x003D79E4
@@ -3969,6 +4008,9 @@ game/unit_0043B4D4.c:
 
 game/unit_0043DCAC.c:
 	.text       start:0x0043DCAC end:0x0043DCD8
+
+game/unit_0043DFC8.c:
+	.text       start:0x0043DFC8 end:0x0043DFF0
 
 game/unit_0043E528.c:
 	.text       start:0x0043E528 end:0x0043E584
@@ -5458,6 +5500,9 @@ game/unit_0052795C.c:
 game/unit_00527988.c:
 	.text       start:0x00527988 end:0x005279B4
 
+game/unit_005279B4.c:
+	.text       start:0x005279B4 end:0x005279D8
+
 game/unit_005279D8.c:
 	.text       start:0x005279D8 end:0x005279E8
 
@@ -5983,6 +6028,9 @@ game/unit_0055A7F8.c:
 game/unit_0055A874.c:
 	.text       start:0x0055A874 end:0x0055A8A0
 
+game/unit_0055A8B0.c:
+	.text       start:0x0055A8B0 end:0x0055A8E0
+
 game/unit_0055AB48.c:
 	.text       start:0x0055AB48 end:0x0055AB7C
 
@@ -6370,6 +6418,9 @@ game/unit_0058F18C.c:
 game/unit_0058F198.c:
 	.text       start:0x0058F198 end:0x0058F1A4
 
+game/unit_0058F1A4.c:
+	.text       start:0x0058F1A4 end:0x0058F1CC
+
 game/unit_0058F1CC.c:
 	.text       start:0x0058F1CC end:0x0058F1D8
 
@@ -6667,6 +6718,9 @@ game/unit_005C0C6C.c:
 game/unit_005C0FF8.c:
 	.text       start:0x005C0FF8 end:0x005C1008
 
+game/unit_005C2CDC.c:
+	.text       start:0x005C2CDC end:0x005C2D00
+
 game/unit_005C34C0.c:
 	.text       start:0x005C34C0 end:0x005C34D0
 
@@ -6721,6 +6775,9 @@ game/unit_005E8274.c:
 game/unit_005EB128.c:
 	.text       start:0x005EB128 end:0x005EB144
 
+game/unit_005EBAB0.c:
+	.text       start:0x005EBAB0 end:0x005EBAD8
+
 game/unit_005EBAD8.c:
 	.text       start:0x005EBAD8 end:0x005EBAF0
 
@@ -6744,6 +6801,9 @@ game/unit_005F55F4.c:
 
 game/unit_005F5FD4.c:
 	.text       start:0x005F5FD4 end:0x005F5FE4
+
+game/unit_005F73E8.c:
+	.text       start:0x005F73E8 end:0x005F740C
 
 game/unit_005F8388.c:
 	.text       start:0x005F8388 end:0x005F83A0
@@ -6771,6 +6831,9 @@ game/unit_00605A34.c:
 
 game/unit_00606D5C.c:
 	.text       start:0x00606D5C end:0x00606DA0
+
+game/unit_00609518.c:
+	.text       start:0x00609518 end:0x0060953C
 
 game/unit_0060C148.c:
 	.text       start:0x0060C148 end:0x0060C158
@@ -6849,6 +6912,9 @@ game/unit_0062FB40.c:
 
 game/unit_0062FB90.c:
 	.text       start:0x0062FB90 end:0x0062FBE0
+
+game/unit_0062FC6C.c:
+	.text       start:0x0062FC6C end:0x0062FC90
 
 game/unit_0062FD9C.c:
 	.text       start:0x0062FD9C end:0x0062FDBC
@@ -7231,6 +7297,9 @@ game/unit_00776340.c:
 game/unit_0077D584.c:
 	.text       start:0x0077D584 end:0x0077D5BC
 
+game/unit_0077E8C4.c:
+	.text       start:0x0077E8C4 end:0x0077E8EC
+
 game/unit_0077F03C.c:
 	.text       start:0x0077F03C end:0x0077F054
 
@@ -7299,6 +7368,9 @@ game/unit_0079DC0C.c:
 
 game/unit_0079DC38.c:
 	.text       start:0x0079DC38 end:0x0079DC70
+
+game/unit_0079E5A8.c:
+	.text       start:0x0079E5A8 end:0x0079E5D0
 
 game/unit_0079E63C.c:
 	.text       start:0x0079E63C end:0x0079E654
@@ -7684,6 +7756,9 @@ game/unit_00853F30.c:
 game/unit_0085531C.c:
 	.text       start:0x0085531C end:0x00855338
 
+game/unit_0085597C.c:
+	.text       start:0x0085597C end:0x008559A4
+
 game/unit_00855A6C.c:
 	.text       start:0x00855A6C end:0x00855A84
 
@@ -7743,6 +7818,9 @@ game/unit_00864F78.c:
 
 game/unit_008650B8.c:
 	.text       start:0x008650B8 end:0x008650F0
+
+game/unit_00866034.c:
+	.text       start:0x00866034 end:0x00866058
 
 game/unit_008666CC.c:
 	.text       start:0x008666CC end:0x00866790
@@ -7984,6 +8062,9 @@ game/unit_008929B4.c:
 game/unit_00892B24.c:
 	.text       start:0x00892B24 end:0x00892B4C
 
+game/unit_00892E5C.c:
+	.text       start:0x00892E5C end:0x00892E84
+
 game/unit_00894B5C.c:
 	.text       start:0x00894B5C end:0x00894B7C
 
@@ -8110,6 +8191,9 @@ game/unit_008D60AC.c:
 game/unit_008E17E0.c:
 	.text       start:0x008E17E0 end:0x008E1890
 
+game/unit_008E7394.c:
+	.text       start:0x008E7394 end:0x008E73B4
+
 game/unit_008EB14C.c:
 	.text       start:0x008EB14C end:0x008EB16C
 
@@ -8200,6 +8284,9 @@ game/unit_00902B64.c:
 game/unit_00904040.c:
 	.text       start:0x00904040 end:0x00904050
 
+game/unit_00906314.c:
+	.text       start:0x00906314 end:0x0090633C
+
 game/unit_0090633C.c:
 	.text       start:0x0090633C end:0x0090634C
 
@@ -8286,6 +8373,12 @@ game/unit_00936CF4.c:
 
 game/unit_00936ED4.c:
 	.text       start:0x00936ED4 end:0x00936F24
+
+game/unit_00937028.c:
+	.text       start:0x00937028 end:0x00937048
+
+game/unit_0093755C.c:
+	.text       start:0x0093755C end:0x00937580
 
 game/unit_009377B8.c:
 	.text       start:0x009377B8 end:0x009377E4
@@ -8743,6 +8836,9 @@ game/unit_0098C5E4.c:
 game/unit_0098CACC.c:
 	.text       start:0x0098CACC end:0x0098CB04
 
+game/unit_0098D35C.c:
+	.text       start:0x0098D35C end:0x0098D37C
+
 game/unit_00990408.c:
 	.text       start:0x00990408 end:0x00990434
 
@@ -8788,6 +8884,9 @@ game/unit_00994EEC.c:
 game/unit_00995234.c:
 	.text       start:0x00995234 end:0x00995260
 
+game/unit_00995414.c:
+	.text       start:0x00995414 end:0x00995438
+
 game/unit_009967C4.c:
 	.text       start:0x009967C4 end:0x0099680C
 
@@ -8817,6 +8916,12 @@ game/unit_00998BC8.c:
 
 game/unit_00998DA4.c:
 	.text       start:0x00998DA4 end:0x00998DB4
+
+game/unit_00998F14.c:
+	.text       start:0x00998F14 end:0x00998F38
+
+game/unit_00999054.c:
+	.text       start:0x00999054 end:0x00999074
 
 game/unit_00999BD4.c:
 	.text       start:0x00999BD4 end:0x00999BEC
@@ -9313,6 +9418,9 @@ game/unit_00A0F33C.c:
 game/unit_00A0F9A0.c:
 	.text       start:0x00A0F9A0 end:0x00A0F9BC
 
+game/unit_00A0FA08.c:
+	.text       start:0x00A0FA08 end:0x00A0FA28
+
 game/unit_00A0FA4C.c:
 	.text       start:0x00A0FA4C end:0x00A0FA60
 
@@ -9447,6 +9555,9 @@ game/unit_00A349AC.c:
 
 game/unit_00A37548.c:
 	.text       start:0x00A37548 end:0x00A37558
+
+game/unit_00A37590.c:
+	.text       start:0x00A37590 end:0x00A375B4
 
 game/unit_00A37774.c:
 	.text       start:0x00A37774 end:0x00A37780
