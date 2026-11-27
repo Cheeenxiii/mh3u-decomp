@@ -7,6 +7,7 @@ Without addresses, tries every ARM function in the size range that is not a unit
 Needs capstone (pip install capstone) and a clone of https://github.com/matt-kempster/m2c.
 Run ninja afterwards: the build checks the image."""
 import argparse
+import json
 import re
 import struct
 import subprocess
@@ -120,6 +121,13 @@ def draft(addr, size, m2c, context):
 
 
 def one(job):
+    try:
+        return one_(job)
+    except Exception as e:  # one odd function must not stop the pass
+        return job[0], None
+
+
+def one_(job):
     addr, size, m2c, context = job
     if not hasattr(one, "syms"):
         one.syms = U.symbols()
@@ -166,10 +174,13 @@ def main():
     todo = [(s.address, U.refs(s.address, s.size)[1], args.m2c, context and str(context)) for s in todo]
     print(f"{len(todo)} functions to try")
     new = {}
-    with ProcessPoolExecutor(args.jobs) as ex:
+    log = U.ROOT / "build" / "m2c_found.jsonl"  # kept as they come, in case the pass is interrupted
+    with ProcessPoolExecutor(args.jobs) as ex, open(log, "a") as f:
         for addr, hit in ex.map(one, todo, chunksize=8):
             if hit:
                 new[addr] = hit
+                f.write(json.dumps({"addr": addr, "text": hit[0], "flags": hit[1], "size": hit[2]}) + "\n")
+                f.flush()
     U.add_units(new)
     print(f"{len(new)} new units")
 
