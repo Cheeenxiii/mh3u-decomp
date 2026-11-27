@@ -69,6 +69,16 @@ def refs(addr, size):
     return calls + pool, end
 
 
+def extent(addr, size):
+    """Length of a function with its literal pool (the listed sizes stop before the pool)."""
+    end = size
+    for off in range(0, refs(addr, size)[1], 4):
+        w = word(addr + off)
+        if (w & 0x0F7F0000) == 0x051F0000 and w & 0x00800000:
+            end = max(end, off + 8 + (w & 0xFFF) + 4)
+    return end
+
+
 def unit_name(addr):
     return f"game/unit_{addr:08X}.c"
 

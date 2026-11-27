@@ -17,6 +17,30 @@ from pathlib import Path
 
 import units as U
 
+BASE_TYPES = r"(?:void|u8|u16|u32|u64|s8|s16|s32|s64|f32|f64|char|int|unsigned|signed|short|long|float|double|const)"
+
+
+def prototypes():
+    """Prototypes of the functions defined in src/ whose types are all base types: m2c gets them
+    as context instead of guessing the callees' arguments and return values."""
+    protos = {}
+    for f in sorted((U.ROOT / "src").rglob("*.c")):
+        for m in re.finditer(r"^([A-Za-z_][\w \t*]*?)\b(\w+)\(([^)]*)\)\s*\{", f.read_text(), re.M):
+            ret, name, params = m[1].strip(), m[2], " ".join(m[3].split())
+            if ret.startswith("static") or not all(re.fullmatch(rf"({BASE_TYPES}\s*)+[\s*]*\w*", p.strip())
+                                                   for p in [ret + " x", *(params.split(",") if params else [])]):
+                continue
+            protos[name] = f"{ret} {name}({params or 'void'});"
+    return protos
+
+
+def declare(c, protos):
+    """Add the prototypes of the known functions the draft uses and does not declare."""
+    used = [n for n in protos if re.search(rf"\b{n}\b", c) and not re.search(rf"\b{n}\s*\([^;{{]*\)\s*[;{{]", c)]
+    head, _, body = c.partition("\n\n")
+    return head + "\n\n" + "".join(protos[n] + "\n" for n in used) + ("\n" if used else "") + body
+
+
 TYPES = {"M2C_UNK": "s32", "M2C_UNK8": "s8", "M2C_UNK16": "s16", "M2C_UNK32": "s32", "M2C_UNK64": "s64"}
 
 
@@ -84,20 +108,34 @@ def clean(c):
     return None if "M2C_" in c else '#include "types.h"\n\n' + c.lstrip("\n")
 
 
-def one(job):
-    addr, size, m2c = job
-    if not hasattr(one, "syms"):
-        one.syms = U.symbols()
+def draft(addr, size, m2c, context):
     with tempfile.TemporaryDirectory() as wd:
         s = Path(wd) / "f.s"
         s.write_text(asm(addr, size, one.syms))
-        p = subprocess.run([sys.executable, m2c, "-t", "arm", "--valid-syntax", str(s)],
-                           capture_output=True, text=True, timeout=60)
-    c = p.returncode == 0 and clean(p.stdout)
-    if not c:
-        return addr, None
-    hit = U.try_source(c, one.syms.first_at(addr).name, addr)
-    return addr, hit and (c, *hit)
+        cmd = [sys.executable, m2c, "-t", "arm", "--valid-syntax", str(s)]
+        if context:
+            cmd[3:3] = ["--context", context]
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    return p.returncode == 0 and clean(p.stdout)
+
+
+def one(job):
+    addr, size, m2c, context = job
+    if not hasattr(one, "syms"):
+        one.syms = U.symbols()
+        one.protos = prototypes() if context else {}
+    name = one.syms.first_at(addr).name
+    # with the prototypes first, then without (a context can make m2c fail)
+    for ctx in ([context] if context else []) + [None]:
+        c = draft(addr, size, m2c, ctx)
+        if not c:
+            continue
+        if ctx:
+            c = declare(c, {n: p for n, p in one.protos.items() if n != name})
+        hit = U.try_source(c, name, addr)
+        if hit:
+            return addr, (c, *hit)
+    return addr, None
 
 
 def main():
@@ -105,6 +143,7 @@ def main():
     ap.add_argument("--m2c", required=True, help="path to m2c.py")
     ap.add_argument("--min", default="0x8")
     ap.add_argument("--max", default="0x400")
+    ap.add_argument("--no-context", action="store_true", help="do not give m2c the prototypes of src/")
     ap.add_argument("-j", "--jobs", type=int, default=4)
     ap.add_argument("addrs", nargs="*")
     args = ap.parse_args()
@@ -117,7 +156,14 @@ def main():
             continue
         if want and s.address not in want or not want and not lo <= s.size <= hi:
             continue
-        todo.append((s.address, U.refs(s.address, s.size)[1], args.m2c))
+        todo.append(s)
+    context = None
+    if not args.no_context:
+        context = U.ROOT / "build" / "m2c_context.h"
+        protos = prototypes()
+        context.write_text((U.ROOT / "include" / "types.h").read_text() + "\n" + "\n".join(protos.values()) + "\n")
+        print(f"{len(protos)} prototypes given to m2c")
+    todo = [(s.address, U.refs(s.address, s.size)[1], args.m2c, context and str(context)) for s in todo]
     print(f"{len(todo)} functions to try")
     new = {}
     with ProcessPoolExecutor(args.jobs) as ex:
