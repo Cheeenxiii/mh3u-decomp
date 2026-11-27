@@ -2,7 +2,7 @@
 
 extern void *func_00105828(void *);
 
-void func_00134f14(void *this)
+void MtGeomAABB_dtor(void *this)
 {
     void *p;
     void **vtable;

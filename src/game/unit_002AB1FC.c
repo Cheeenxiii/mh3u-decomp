@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern void func_002aae5c(void *self);
-extern void func_00564f2c(void *self);
+extern void uGeometry2Collider_cNodeGeometryInfo_vf6(void *self);
 
-void func_002ab1fc(void *self)
+void uCameraLight_vf6(void *self)
 {
     func_002aae5c(self);
-    func_00564f2c(self);
+    uGeometry2Collider_cNodeGeometryInfo_vf6(self);
 }

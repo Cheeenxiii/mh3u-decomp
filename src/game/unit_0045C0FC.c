@@ -4,15 +4,15 @@ s32 func_0045b6f4(u8 *);
 s32 func_0045b998(u8 *, s32);
 s32 func_00526104(s32, s32, s32);
 s32 func_005281e0(s32, s32);
-s32 func_005368ec();
-s32 func_005371f8(u8 *);
+s32 uID_vf53();
+s32 uID_vf55(u8 *);
 extern s32 data_00c406a0;
 
-void func_0045c0fc(u8 *arg0) {
+void uIDLobbyGuildCardEdit_vf53(u8 *arg0) {
     s32 var_r1;
 
-    func_005368ec();
-    func_005371f8(arg0);
+    uID_vf53();
+    uID_vf55(arg0);
     if ((*(s32 *)((u8 *)(arg0) + 0x238)) != 1) {
         var_r1 = 0;
     } else {

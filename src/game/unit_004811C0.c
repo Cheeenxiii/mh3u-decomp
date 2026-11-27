@@ -1,11 +1,11 @@
 #include "types.h"
 
-s32 func_004139f8();
+s32 cParticleGenerator_vf8();
 
-void func_004811c0(u8 *arg0) {
+void cParticleGeneratorCustom_vf8(u8 *arg0) {
     u8 *temp_r0;
 
-    func_004139f8();
+    cParticleGenerator_vf8();
     (*(s8 *)((u8 *)(arg0) + 0x42)) = 0x2F;
     temp_r0 = (*(void **)((u8 *)(arg0) + 0x30));
     (*(s8 *)((u8 *)(arg0) + 0x18C)) = (s8) (*(s32 *)((u8 *)(temp_r0) + 0x40));

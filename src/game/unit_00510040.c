@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_00414904(void *self);
+extern void *cParticleGenerator_dtor_00414904(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00d93cd8;
+extern u8 cParticleGeneratorLitePolyline_DTI;
 
-void func_00510040(void *self)
+void cParticleGeneratorLitePolyline_dtor(void *self)
 {
-    void *p = func_00414904(self);
-    Allocator *a = func_00105828(&data_00d93cd8);
+    void *p = cParticleGenerator_dtor_00414904(self);
+    Allocator *a = func_00105828(&cParticleGeneratorLitePolyline_DTI);
     a->vt->free(a, p);
 }

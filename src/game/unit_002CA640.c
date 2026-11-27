@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_0022d3f8(void *self);
+extern void *MtNetObject_dtor_0022d3f8(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00d93420;
+extern u8 MtNetUniqueId_DTI;
 
-void func_002ca640(void *self)
+void MtNetUniqueId_dtor(void *self)
 {
-    void *p = func_0022d3f8(self);
-    Allocator *a = func_00105828(&data_00d93420);
+    void *p = MtNetObject_dtor_0022d3f8(self);
+    Allocator *a = func_00105828(&MtNetUniqueId_DTI);
     a->vt->free(a, p);
 }

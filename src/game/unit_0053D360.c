@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 data_00b71e88;
+extern u32 nYuv_RgbBuffer_vftable;
 extern void func_0053d170(void *p);
 
-void *func_0053d360(void *this)
+void *nYuv_RgbBuffer_vf0(void *this)
 {
-    *(u32 *)this = (u32)&data_00b71e88;
+    *(u32 *)this = (u32)&nYuv_RgbBuffer_vftable;
     func_0053d170(this);
     return this;
 }

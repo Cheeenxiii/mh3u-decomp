@@ -2,29 +2,29 @@
 
 void **func_00105828(s32 *);
 s32 func_0010ffc4(u8 *, s32 *, s32, s32);
-s32 func_0032bf20(u8 *);
-s32 func_0097e108(u8 *);
-extern s32 data_00b4fa40;
-extern s32 data_00b552b0;
-extern s32 data_00d8af4c;
-extern s32 data_00d8af6c;
-extern s32 func_0032b9e0;
+s32 rCameraListXml_vf15(u8 *);
+s32 cResource_dtor_0097e108(u8 *);
+extern s32 rCameraList_vftable;
+extern s32 rCameraListXml_vftable;
+extern s32 rCameraList_DTI;
+extern s32 rCameraListXml_DTI;
+extern s32 rCameraListXml_CameraInfo_vf0;
 
-void func_0032c0e8(u8 *arg0) {
+void rCameraListXml_vf1(u8 *arg0) {
     s32 temp_r4;
     s32 temp_r5;
     void **temp_r0;
     void **temp_r0_2;
 
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b552b0;
-    func_0032bf20(arg0);
-    func_0010ffc4(arg0 + 0x64, &func_0032b9e0, 0x1C, 0x100);
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b4fa40;
+    (*(s32 **)((u8 *)(arg0) + 0)) = &rCameraListXml_vftable;
+    rCameraListXml_vf15(arg0);
+    func_0010ffc4(arg0 + 0x64, &rCameraListXml_CameraInfo_vf0, 0x1C, 0x100);
+    (*(s32 **)((u8 *)(arg0) + 0)) = &rCameraList_vftable;
     temp_r5 = (*(s32 *)((u8 *)(arg0) + 0x60));
-    temp_r0 = func_00105828(&data_00d8af4c);
+    temp_r0 = func_00105828(&rCameraList_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r5);
     (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
-    temp_r4 = func_0097e108(arg0);
-    temp_r0_2 = func_00105828(&data_00d8af6c);
+    temp_r4 = cResource_dtor_0097e108(arg0);
+    temp_r0_2 = func_00105828(&rCameraListXml_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, temp_r4);
 }

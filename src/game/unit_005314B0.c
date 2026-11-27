@@ -1,14 +1,14 @@
 #include "types.h"
 
 u8 *func_00529398();
-extern s32 data_00b71a10;
+extern s32 sID_IDCommon_vftable;
 
 void func_005314b0(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00529398();
     (*(s32 *)((u8 *)(temp_r0) + 0x54)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b71a10;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &sID_IDCommon_vftable;
     (*(s32 *)((u8 *)(temp_r0) + 0x84)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0x88)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0x8C)) = 0;

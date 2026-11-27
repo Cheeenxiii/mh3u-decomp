@@ -1,12 +1,12 @@
 #include "types.h"
 
 u8 *func_00389498();
-extern s32 data_00b615fc;
+extern s32 uIDPanelButtonTradeType_vftable;
 
 void func_0047fb3c(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00389498();
     (*(s32 *)((u8 *)(temp_r0) + 0x324)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b615fc;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDPanelButtonTradeType_vftable;
 }

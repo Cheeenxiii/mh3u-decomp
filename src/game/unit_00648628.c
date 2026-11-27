@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 data_00b640a4;
-extern u32 data_00cbff68;
+extern u32 sStage_vftable;
+extern u32 sStage_DTI;
 extern void *func_00105828(u32 *p);
 extern void func_00647be8(void *self);
-extern void *func_00102cd0(void *self);
+extern void *sAppSystemBase_dtor(void *self);
 
-void func_00648628(void *self)
+void sStage_dtor(void *self)
 {
     void *res;
     void **obj;
 
-    *(u32 *)self = (u32)&data_00b640a4;
+    *(u32 *)self = (u32)&sStage_vftable;
     func_00647be8(self);
-    res = func_00102cd0(self);
-    obj = (void **)func_00105828(&data_00cbff68);
+    res = sAppSystemBase_dtor(self);
+    obj = (void **)func_00105828(&sStage_DTI);
     (*(void (**)(void *, void *))(*(u32 *)obj + 0x2c))(obj, res);
 }

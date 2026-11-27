@@ -2,7 +2,7 @@
 
 extern u8 *data_00c406a0;
 
-s32 func_0097700c(u8 *arg0) {
+s32 uIDPanel_vf67(u8 *arg0) {
     if ((*(void **)((u8 *)(data_00c406a0) + 0x370)) == NULL) {
         (*(void **)((u8 *)(data_00c406a0) + 0x370)) = arg0;
     }

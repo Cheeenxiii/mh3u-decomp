@@ -9,10 +9,10 @@ struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
 
 extern Obj *func_00105828(void *key);
-extern Key data_00d93b98;
+extern Key cParticleGeneratorLensFlare_DTI;
 
 void func_0049eebc(void *a, void *b)
 {
-    Obj *o = func_00105828(&data_00d93b98);
-    o->vt->call(o, a, b, data_00d93b98.value);
+    Obj *o = func_00105828(&cParticleGeneratorLensFlare_DTI);
+    o->vt->call(o, a, b, cParticleGeneratorLensFlare_DTI.value);
 }

@@ -16,7 +16,7 @@ struct rGeometry2_cGeometry {
 
 extern void func_0015670c(struct rGeometry2_cGeometry *self);
 
-void func_0015a01c(struct rGeometry2_cGeometry *self)
+void rGeometry2_cGeometry_vf8(struct rGeometry2_cGeometry *self)
 {
     void (**vt)(struct rGeometry2_cGeometry *);
     if (self->Active == 0)

@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 data_00b71608;
+extern s32 cMenuPage_vftable;
 
 void func_0051f11c(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b71608;
+    (*(s32 **)((u8 *)(arg0) + 0)) = &cMenuPage_vftable;
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;

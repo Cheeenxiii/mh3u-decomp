@@ -9,10 +9,10 @@ struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
 
 extern Obj *func_00105828(void *key);
-extern Key data_00d93360;
+extern Key MtGeomLineSegment_DTI;
 
 void func_003e44ac(void *a, void *b)
 {
-    Obj *o = func_00105828(&data_00d93360);
-    o->vt->call(o, a, b, data_00d93360.value);
+    Obj *o = func_00105828(&MtGeomLineSegment_DTI);
+    o->vt->call(o, a, b, MtGeomLineSegment_DTI.value);
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_00b6bf68;
+extern u32 sCollision_cSbcMoveResetReserveInfoAll_vftable;
 
 void func_00180d04(u32 *p)
 {
-    *p = (u32)&data_00b6bf68;
+    *p = (u32)&sCollision_cSbcMoveResetReserveInfoAll_vftable;
 }

@@ -2,7 +2,7 @@
 
 s32 func_00107e88(s32, s32);
 
-void func_0022ccbc(u8 *arg0) {
+void MtGeomRayY_vf63(u8 *arg0) {
     s32 temp_r2;
 
     temp_r2 = (*(s32 *)((u8 *)(arg0) + 0x24));

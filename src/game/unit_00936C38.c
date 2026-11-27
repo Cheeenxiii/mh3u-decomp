@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 func_00197058(u8 *, s32);
+s32 uBaseModel_vf22(u8 *, s32);
 
-void func_00936c38(u8 *arg0, s32 arg1) {
+void uPopSub_vf22(u8 *arg0, s32 arg1) {
     s32 temp_r1;
     s32 var_r4;
     u8 *temp_r0;
@@ -42,5 +42,5 @@ void func_00936c38(u8 *arg0, s32 arg1) {
             var_r4 += 1;
         } while (var_r4 < 3);
     }
-    func_00197058(arg0, arg1);
+    uBaseModel_vf22(arg0, arg1);
 }

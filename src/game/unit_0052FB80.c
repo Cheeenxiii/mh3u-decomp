@@ -1,14 +1,14 @@
 #include "types.h"
 
 u8 *func_00529398();
-extern s32 data_00b71978;
+extern s32 sID_IDLobby_vftable;
 
 void func_0052fb80(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00529398();
     (*(s32 *)((u8 *)(temp_r0) + 0xA8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b71978;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &sID_IDLobby_vftable;
     (*(s32 *)((u8 *)(temp_r0) + 0xAC)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0xB0)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0x54)) = 0;

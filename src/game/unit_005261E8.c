@@ -2,7 +2,7 @@
 
 s32 func_00521124(s32, s32);
 
-void func_005261e8(s32 arg0) {
+void sID_vf24(s32 arg0) {
     func_00521124(arg0, 4);
     func_00521124(arg0, 5);
     func_00521124(arg0, 2);

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_004ed88c();
+s32 svcSendSyncRequest_65();
 s32 func_004ed90c();
 s32 func_005044f8();
 extern s32 data_00cb8f88;
@@ -10,6 +10,6 @@ void func_00504fac(void) {
         return;
     }
     func_005044f8();
-    func_004ed88c();
+    svcSendSyncRequest_65();
     func_004ed90c();
 }

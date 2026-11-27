@@ -2,9 +2,9 @@
 
 void **func_00105828(s32 *);
 s32 func_00a44024();
-extern s32 data_00cb9d50;
+extern s32 rAppResource_DTI;
 
-void func_0097f1ac(u8 *arg0) {
+void rEnemyCmd_vf15(u8 *arg0) {
     s32 temp_r4;
     s32 var_r4;
     void **temp_r0;
@@ -21,7 +21,7 @@ void func_0097f1ac(u8 *arg0) {
     } while (var_r4 < 0xD);
     temp_r4 = (*(s32 *)((u8 *)(arg0) + 0x60));
     if (temp_r4 != 0) {
-        temp_r0 = func_00105828(&data_00cb9d50);
+        temp_r0 = func_00105828(&rAppResource_DTI);
         (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
         (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
     }

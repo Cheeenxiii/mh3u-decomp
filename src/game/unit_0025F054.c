@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0025f054(u8 *arg0, s32 arg1, s32 arg2) {
+void uConstraint_cConstraint_vf6(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *var_r4;
 
     var_r4 = (*(void **)((u8 *)(arg0) + 4));

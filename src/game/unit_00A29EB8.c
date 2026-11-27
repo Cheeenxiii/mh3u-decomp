@@ -2,7 +2,7 @@
 
 s32 func_0013fc70();
 
-s32 func_00a29eb8(u8 *arg0) {
+s32 cGUIObjChildAnimationRoot_vf16(u8 *arg0) {
     s32 var_r0;
 
     var_r0 = (*(s32 *)((u8 *)(arg0) + 0xDC));

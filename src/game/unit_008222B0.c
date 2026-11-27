@@ -2,7 +2,7 @@
 
 s32 func_0097e030();
 
-void func_008222b0(u8 *arg0) {
+void uEm075_vf46(u8 *arg0) {
     u32 var_r4;
     u8 *temp_r0;
 

@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_00196fd0(u8 *);
+s32 uBaseModel_vf9(u8 *);
 s32 func_009bcfd8(u8 *, u8 *, s32);
 
-void func_0054c4bc(u8 *arg0) {
+void uPop_vf9(u8 *arg0) {
     s32 temp_r1;
     u8 *temp_r0;
     u8 *temp_r0_2;
@@ -19,6 +19,6 @@ void func_0054c4bc(u8 *arg0) {
                 func_009bcfd8(temp_r0_2, arg0, 0);
             }
         }
-        func_00196fd0(arg0);
+        uBaseModel_vf9(arg0);
     }
 }

@@ -2,7 +2,7 @@
 
 u8 *func_0056500c();
 s32 func_0063be20(s32, u8 *);
-extern s32 data_00b68428;
+extern s32 uMultiFilter_vftable;
 extern s32 data_00ca8984;
 
 u8 *func_008a2fbc(void) {
@@ -10,7 +10,7 @@ u8 *func_008a2fbc(void) {
 
     temp_r0 = func_0056500c();
     (*(s32 *)((u8 *)(temp_r0) + 8)) = 1;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b68428;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uMultiFilter_vftable;
     (*(s16 *)((u8 *)(temp_r0) + 0x32)) = 5;
     (*(s32 *)((u8 *)(temp_r0) + 0x34)) = 1;
     (*(s8 *)((u8 *)(temp_r0) + 0x30)) = 0;

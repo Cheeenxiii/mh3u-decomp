@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_005368ec(void *self);
-extern void func_005371f8(void *self);
+extern void uID_vf53(void *self);
+extern void uID_vf55(void *self);
 
-void func_0042fd4c(void *self)
+void uIDLobbyGuildCardBG_vf58(void *self)
 {
-    func_005368ec(self);
-    func_005371f8(self);
+    uID_vf53(self);
+    uID_vf55(self);
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_0019abac(s32);
+s32 uCharacter_vf9(s32);
 
 void func_002d4b98(u8 *arg0) {
     if ((*(u8 *)((u8 *)((*(void **)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0xD5C))) + 1)) != 0) {
-        func_0019abac((*(s32 *)((u8 *)(arg0) + 8)));
+        uCharacter_vf9((*(s32 *)((u8 *)(arg0) + 8)));
     }
 }

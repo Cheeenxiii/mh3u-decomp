@@ -7,7 +7,7 @@ typedef struct {
 
 extern void func_00203b0c(f32 *a, f32 *b, void *c, f32 *d, void *e);
 
-void func_00a1dd0c(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf43(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
 {
     func_00203b0c(this->mLineSegment, param_1, 0, param_3, 0);
 }

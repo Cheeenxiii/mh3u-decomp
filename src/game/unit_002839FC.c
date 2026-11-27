@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_002839fc(u8 *arg0, s32 arg1, s32 arg2) {
+void MtFileStream_vf13(u8 *arg0, s32 arg1, s32 arg2) {
     void **temp_r0;
 
     if (((*(void ***)((u8 *)(arg0) + 4)) != NULL) && ((*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x18))(arg0) != 0)) {

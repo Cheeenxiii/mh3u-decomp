@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_001f7e10(u8 *);
+s32 MtCtrAllocator_vf0(u8 *);
 s32 func_0093914c(u16);
-extern s32 data_00b60b20;
+extern s32 MtCtrPhysicalAllocator_vftable;
 
-void func_0046c4c4(u8 *arg0) {
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b60b20;
+void MtCtrPhysicalAllocator_vf0(u8 *arg0) {
+    (*(s32 **)((u8 *)(arg0) + 0)) = &MtCtrPhysicalAllocator_vftable;
     if ((*(s32 *)((u8 *)(arg0) + 0x4C)) != 0) {
         func_0093914c((*(u16 *)((u8 *)(arg0) + 0x34)));
     }
-    func_001f7e10(arg0);
+    MtCtrAllocator_vf0(arg0);
 }

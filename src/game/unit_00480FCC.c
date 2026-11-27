@@ -3,7 +3,7 @@
 s32 func_00405c24(u8 *, s32);
 s32 func_0089ff0c(void **, s32);
 
-s32 func_00480fcc(u8 *arg0) {
+s32 cParticleGeneratorCustom_vf15(u8 *arg0) {
     s32 var_r0;
     void **temp_r0;
 

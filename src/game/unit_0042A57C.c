@@ -5,7 +5,7 @@ s32 func_00527000(s32);
 s32 func_00a2c0ac(s32, s32);
 extern s32 data_00c406a0;
 
-void func_0042a57c(u8 *arg0) {
+void uIDCommonCustomRoot_vf59(u8 *arg0) {
     s32 temp_r1_2;
     s32 temp_r1_4;
     u8 *temp_r1;

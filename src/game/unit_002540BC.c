@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 data_00b4fad4;
-extern u32 data_00d9867c;
+extern u32 rConvexHull_vftable;
+extern u32 rConvexHull_DTI;
 extern void *func_00105828(u32 *p);
-extern void func_00253fc4(void *self);
-extern void *func_0097e108(void *self);
+extern void rConvexHull_vf15(void *self);
+extern void *cResource_dtor_0097e108(void *self);
 
-void func_002540bc(void *self)
+void rConvexHull_dtor(void *self)
 {
     void *res;
     void **obj;
 
-    *(u32 *)self = (u32)&data_00b4fad4;
-    func_00253fc4(self);
-    res = func_0097e108(self);
-    obj = (void **)func_00105828(&data_00d9867c);
+    *(u32 *)self = (u32)&rConvexHull_vftable;
+    rConvexHull_vf15(self);
+    res = cResource_dtor_0097e108(self);
+    obj = (void **)func_00105828(&rConvexHull_DTI);
     (*(void (**)(void *, void *))(*(u32 *)obj + 0x2c))(obj, res);
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 
-s32 func_0099e154();
+s32 uCnsGroup_vf9();
 
-void func_002f4ec8(u8 *arg0) {
+void uCnsTinyChain_vf9(u8 *arg0) {
     s32 temp_r0_2;
     u8 *temp_r0;
 
-    func_0099e154();
+    uCnsGroup_vf9();
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xAC));
     if (temp_r0 != NULL) {
         temp_r0_2 = (*(s32 *)((u8 *)(temp_r0) + 4)) & 7;

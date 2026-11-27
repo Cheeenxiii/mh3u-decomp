@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0028da44();
+s32 aAppAreaBase_vf9();
 s32 func_0029ee84(s32, s32, s32);
 s32 func_002e7c68(s32);
 s32 func_00617188(s32);
@@ -13,8 +13,8 @@ extern s32 data_00c1bc58;
 extern s32 data_00c39f90;
 extern s32 data_00c406c0;
 
-void func_0028f8b4(void) {
-    func_0028da44();
+void aHarborGuild_vf9(void) {
+    aAppAreaBase_vf9();
     func_00885570(data_00c39f90);
     func_00617188(data_00c406c0);
     func_0088e8d4(data_00beb6d0);

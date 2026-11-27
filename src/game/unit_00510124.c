@@ -5,7 +5,7 @@ s32 func_00409658(u8 *, u8 *);
 s32 func_005124a8(u8 *, u8 *);
 s32 func_005126c4(u8 *, u8 *);
 
-void func_00510124(u8 *arg0) {
+void cParticleGeneratorPolygonStrip_vf19(u8 *arg0) {
     u8 *var_r4;
 
     (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x40))(arg0);

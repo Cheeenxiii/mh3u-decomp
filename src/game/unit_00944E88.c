@@ -1,11 +1,11 @@
 #include "types.h"
 
 void **func_00105828(s32 *);
-extern s32 data_00d946f8;
+extern s32 nNetwork_ScoreOptionPtr_DTI;
 
-void func_00944e88(s32 arg0) {
+void nNetwork_ScoreOptionPtr_dtor(s32 arg0) {
     void **temp_r0;
 
-    temp_r0 = func_00105828(&data_00d946f8);
+    temp_r0 = func_00105828(&nNetwork_ScoreOptionPtr_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

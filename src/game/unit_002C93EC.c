@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00104af4(s32, s32);
+s32 svcSetThreadPriority(s32, s32);
 s32 func_00104b24(s32);
 u8 *func_0022d354();
 s32 func_002c8e88();
@@ -20,7 +20,7 @@ u8 *func_002c93ec(void) {
         var_r0 = func_002c8e88();
     }
     (*(s32 *)((u8 *)(temp_r0) + 0x24)) = var_r0;
-    func_00104af4(var_r0, 0xF);
+    svcSetThreadPriority(var_r0, 0xF);
     func_00104b24((*(s32 *)((u8 *)(temp_r0) + 0x24)));
     return temp_r0;
 }

@@ -2,7 +2,7 @@
 
 s32 func_003e522c(s32, s32);
 
-void func_0019f51c(u8 *arg0, s32 arg1, s32 arg2) {
+void uDrawIDGUI_vf62(u8 *arg0, s32 arg1, s32 arg2) {
     void **temp_r0;
     void **temp_r0_2;
 

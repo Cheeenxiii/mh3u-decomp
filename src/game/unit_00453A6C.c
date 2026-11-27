@@ -9,10 +9,10 @@ struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
 
 extern Obj *func_00105828(void *key);
-extern Key data_00d46d08;
+extern Key uIDLobbyShoQueOrder6_DTI;
 
 void func_00453a6c(void *a, void *b)
 {
-    Obj *o = func_00105828(&data_00d46d08);
-    o->vt->call(o, a, b, data_00d46d08.value);
+    Obj *o = func_00105828(&uIDLobbyShoQueOrder6_DTI);
+    o->vt->call(o, a, b, uIDLobbyShoQueOrder6_DTI.value);
 }

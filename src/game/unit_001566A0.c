@@ -19,7 +19,7 @@ struct rGeometry2_cGeometry {
 extern void func_0014c384(struct rGeometry2_cGeometry *self);
 extern void *func_003ac43c(u32 param);
 
-void func_001566a0(struct rGeometry2_cGeometry *self, u32 param)
+void rGeometry2_cGeometry_vf16(struct rGeometry2_cGeometry *self, u32 param)
 {
     void **vtable;
     void (*fn)(struct rGeometry2_cGeometry *);

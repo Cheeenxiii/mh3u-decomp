@@ -11,7 +11,7 @@ typedef struct aStaffroll {
 
 extern u32 func_00000043(void *p);
 
-u32 func_00564f94(aStaffroll *this)
+u32 uGeometry2Collider_cNodeGeometryInfo_vf14(aStaffroll *this)
 {
     u32 (*fp)(void *);
     u32 r;

@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_00102cd0(void *self);
+extern void *sAppSystemBase_dtor(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00cbf790;
+extern u8 sLight_DTI;
 
-void func_005ca614(void *self)
+void sLight_dtor(void *self)
 {
-    void *p = func_00102cd0(self);
-    Allocator *a = func_00105828(&data_00cbf790);
+    void *p = sAppSystemBase_dtor(self);
+    Allocator *a = func_00105828(&sLight_DTI);
     a->vt->free(a, p);
 }

@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_0093ab3c(void);
+extern void MtThread_vf0(void);
 extern void func_0093abac(void);
 
 void func_00962014(void)
 {
-    func_0093ab3c();
+    MtThread_vf0();
     func_0093abac();
 }

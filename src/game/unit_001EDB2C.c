@@ -5,7 +5,7 @@ s32 func_0097e030(s32);
 extern s32 data_00b00f48;
 extern s32 data_00ca8920;
 
-void func_001edb2c(void **arg0) {
+void uEffect063_vf6(void **arg0) {
     s32 temp_r0;
     u8 *temp_r0_2;
 

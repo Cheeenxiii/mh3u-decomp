@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 data_00b63c6c;
-extern u32 data_00cb9d30;
+extern u32 rAinpc_vftable;
+extern u32 rAinpc_DTI;
 extern void *func_00105828(u32 *p);
-extern void func_005b3630(void *self);
-extern void *func_0097e108(void *self);
+extern void rAinpc_vf15(void *self);
+extern void *cResource_dtor_0097e108(void *self);
 
-void func_005b3698(void *self)
+void rAinpc_dtor(void *self)
 {
     void *res;
     void **obj;
 
-    *(u32 *)self = (u32)&data_00b63c6c;
-    func_005b3630(self);
-    res = func_0097e108(self);
-    obj = (void **)func_00105828(&data_00cb9d30);
+    *(u32 *)self = (u32)&rAinpc_vftable;
+    rAinpc_vf15(self);
+    res = cResource_dtor_0097e108(self);
+    obj = (void **)func_00105828(&rAinpc_DTI);
     (*(void (**)(void *, void *))(*(u32 *)obj + 0x2c))(obj, res);
 }

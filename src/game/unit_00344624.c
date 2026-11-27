@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 func_00536d7c(void **);
+s32 uID_vf54(void **);
 
-void func_00344624(void **arg0) {
+void uIDCockpitMain_vf54(void **arg0) {
     (*(s32 (**)(void **, s32))((u8 *)(*arg0) + 0x70))(arg0, 0);
-    func_00536d7c(arg0);
+    uID_vf54(arg0);
 }

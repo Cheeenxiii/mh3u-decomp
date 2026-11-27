@@ -2,7 +2,7 @@
 
 s32 func_00167900(s32);
 s32 func_00257370(s32);
-s32 func_0028da44();
+s32 aAppAreaBase_vf9();
 s32 func_0029ee84(s32, s32, s32);
 s32 func_002e7c68(s32);
 s32 func_0031bf18(s32, s32, s32);
@@ -19,8 +19,8 @@ extern s32 data_00c39f90;
 extern s32 data_00c3b9cc;
 extern s32 data_00ca8920;
 
-void func_0093b0b4(void) {
-    func_0028da44();
+void aVillage_vf9(void) {
+    aAppAreaBase_vf9();
     func_00167900(data_00ca8920);
     func_00885570(data_00c39f90);
     func_0031bf18(0xFF, 0xFF, 0);

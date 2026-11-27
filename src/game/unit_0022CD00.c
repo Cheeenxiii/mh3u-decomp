@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_0022d3f8(void);
+extern void MtNetObject_dtor_0022d3f8(void);
 extern void func_0022d420(void);
 
-void func_0022cd00(void)
+void MtHeapArray_vf9(void)
 {
-    func_0022d3f8();
+    MtNetObject_dtor_0022d3f8();
     func_0022d420();
 }

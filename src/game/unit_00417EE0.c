@@ -1,14 +1,14 @@
 #include "types.h"
 
 u8 *func_001f36f0();
-extern s32 data_00b5c2b0;
+extern s32 uIDCockpitGunLance_vftable;
 
 void func_00417ee0(void) {
     u8 *temp_r0;
 
     temp_r0 = func_001f36f0();
     (*(s32 *)((u8 *)(temp_r0) + 0x1F8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b5c2b0;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDCockpitGunLance_vftable;
     (*(s32 *)((u8 *)(temp_r0) + 0x1FC)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0x200)) = 0;
     (*(s32 *)((u8 *)(temp_r0) + 0x204)) = 0;

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern int func_002d54b8(int param_1, int param_2);
+extern int cParticleNode_vf6(int param_1, int param_2);
 
-int func_00457150(int param_1, int param_2)
+int cParticleNodeInfinite_vf6(int param_1, int param_2)
 {
-    return func_002d54b8(param_1, param_2) != 0;
+    return cParticleNode_vf6(param_1, param_2) != 0;
 }

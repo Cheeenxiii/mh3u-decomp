@@ -1,14 +1,14 @@
 #include "types.h"
 
 u8 *func_003fe2a4(u8 *, u8 *);
-s32 func_004005b8();
+s32 cParticleGenerator_vf24();
 s32 func_0047826c(u8 *, u8 *);
 
-s32 func_00478204(u8 *arg0) {
+s32 cParticleGeneratorLight_vf24(u8 *arg0) {
     s32 var_r0;
     u8 *var_r4;
 
-    var_r0 = func_004005b8();
+    var_r0 = cParticleGenerator_vf24();
     if (var_r0 != 0) {
         var_r4 = (*(void **)((u8 *)(arg0) + 0xA8));
         if (var_r4 != NULL) {

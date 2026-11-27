@@ -5,7 +5,7 @@ s32 func_008858f8(s32);
 s32 func_00885920(s32);
 extern s32 data_00c39f90;
 
-s32 func_007839f8(s32 arg0, u8 *arg1) {
+s32 uEm027_vf39(s32 arg0, u8 *arg1) {
     s32 var_r6;
     u16 temp_r0;
 

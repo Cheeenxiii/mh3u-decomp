@@ -11,7 +11,7 @@ typedef struct aStaffroll {
 
 extern u32 func_00000043(void *p);
 
-u32 func_00261dd4(aStaffroll *this)
+u32 uDynamicSbc_vf14(aStaffroll *this)
 {
     u32 (*fp)(void *);
     u32 r;

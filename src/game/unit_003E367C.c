@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_005ad324(s32, s32);
-s32 func_0085c6a0();
+s32 cSwing_vf4(s32, s32);
+s32 uModel_vf4();
 
-void func_003e367c(s32 arg0, s32 arg1) {
-    func_0085c6a0();
-    func_005ad324(arg0 + 0xC60, arg1);
+void uSwingJointModel_vf4(s32 arg0, s32 arg1) {
+    uModel_vf4();
+    cSwing_vf4(arg0 + 0xC60, arg1);
 }

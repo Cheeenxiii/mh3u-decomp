@@ -2,7 +2,7 @@
 
 s32 func_0089f3b8(u8 *, s32);
 
-void func_008a20c8(u8 *arg0) {
+void uEffect_vf28(u8 *arg0) {
     u8 *var_r4;
 
     if (((*(s32 *)((u8 *)(arg0) + 0x204)) & 0xF) == 1) {

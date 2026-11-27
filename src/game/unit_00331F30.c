@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_00331f5c(void *self);
+extern void *sLtGpuParticle_dtor_00331f5c(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00d8b890;
+extern u8 sLtGpuParticle_DTI;
 
-void func_00331f30(void *self)
+void sLtGpuParticle_dtor(void *self)
 {
-    void *p = func_00331f5c(self);
-    Allocator *a = func_00105828(&data_00d8b890);
+    void *p = sLtGpuParticle_dtor_00331f5c(self);
+    Allocator *a = func_00105828(&sLtGpuParticle_DTI);
     a->vt->free(a, p);
 }

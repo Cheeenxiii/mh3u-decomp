@@ -2,7 +2,7 @@
 
 s32 func_00143a1c(u8 *);
 
-s32 func_00147540(u8 *arg0) {
+s32 nCollision_cGeometryJoint_vf8(u8 *arg0) {
     s32 temp_r0;
     s32 var_r0;
     s32 var_r1;

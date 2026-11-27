@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_00537c1c(void *self);
+extern void *nCec_MessageBox_vf0(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00d60840;
+extern u8 nCec_MessageBox_DTI;
 
-void func_00537bf0(void *self)
+void nCec_MessageBox_vf1(void *self)
 {
-    void *p = func_00537c1c(self);
-    Allocator *a = func_00105828(&data_00d60840);
+    void *p = nCec_MessageBox_vf0(self);
+    Allocator *a = func_00105828(&nCec_MessageBox_DTI);
     a->vt->free(a, p);
 }

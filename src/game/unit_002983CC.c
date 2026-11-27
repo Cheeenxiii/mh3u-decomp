@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 data_00b514ac;
+extern s32 cPrimTagList_vftable;
 
 void func_002983cc(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x64)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b514ac;
+    (*(s32 **)((u8 *)(arg0) + 0)) = &cPrimTagList_vftable;
     (*(s32 *)((u8 *)(arg0) + 0x68)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x6C)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x70)) = 0;

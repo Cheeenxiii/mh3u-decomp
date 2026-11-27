@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 data_00b71e54;
+extern s32 nYuv_EncodeParam_vftable;
 
 void func_0053d084(s32 **arg0) {
-    *arg0 = &data_00b71e54;
+    *arg0 = &nYuv_EncodeParam_vftable;
 }

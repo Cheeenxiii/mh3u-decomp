@@ -1,9 +1,9 @@
 #include "types.h"
 
 s32 func_00535ba4(s32, s32, s32);
-s32 func_0097709c(s32);
+s32 uIDPanelButton_vf54(s32);
 
-void func_00455c14(s32 arg0) {
+void uIDPanelButtonCamera_vf54(s32 arg0) {
     u32 var_r4;
 
     var_r4 = 0;
@@ -11,5 +11,5 @@ void func_00455c14(s32 arg0) {
         func_00535ba4(arg0, (*(s32 *)((u8 *)((arg0 + (var_r4 * 4))) + 0x340)), 0);
         var_r4 += 1;
     } while (var_r4 < 2U);
-    func_0097709c(arg0);
+    uIDPanelButton_vf54(arg0);
 }

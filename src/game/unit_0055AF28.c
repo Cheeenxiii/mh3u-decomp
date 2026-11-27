@@ -11,7 +11,7 @@ typedef struct aStaffroll {
 
 extern u32 func_00000043(void *p);
 
-u32 func_0055af28(aStaffroll *this)
+u32 cArea_vf11(aStaffroll *this)
 {
     u32 (*fp)(void *);
     u32 r;

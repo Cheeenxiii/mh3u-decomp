@@ -1,11 +1,11 @@
 #include "types.h"
 
 void **func_00105828(s32 *);
-extern s32 data_00d89f08;
+extern s32 cStateMachineBase_StateBase_DTI;
 
-void func_003e96d4(s32 arg0) {
+void cStateMachineBase_StateBase_dtor(s32 arg0) {
     void **temp_r0;
 
-    temp_r0 = func_00105828(&data_00d89f08);
+    temp_r0 = func_00105828(&cStateMachineBase_StateBase_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

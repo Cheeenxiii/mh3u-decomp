@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 data_00b55264;
+extern s32 cPrimTexHandle_vftable;
 
 void func_0032ada8(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b55264;
+    (*(s32 **)((u8 *)(arg0) + 0)) = &cPrimTexHandle_vftable;
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;

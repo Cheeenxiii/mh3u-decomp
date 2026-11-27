@@ -2,12 +2,12 @@
 
 s32 func_003ceb20(u8 *);
 s32 func_003cedbc(u8 *);
-s32 func_0085ecc8();
+s32 uEffect061_vf20();
 
-void func_003cf08c(u8 *arg0) {
+void uGameEffectModel_vf20(u8 *arg0) {
     u8 temp_r0;
 
-    func_0085ecc8();
+    uEffect061_vf20();
     temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xD5C));
     switch (temp_r0) {
     case 2:

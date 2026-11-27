@@ -2,7 +2,7 @@
 
 extern u32 *func_00105828(u32 *p);
 
-void func_001404b8(void *this, u32 param_1)
+void cGUIObject_vf19(void *this, u32 param_1)
 {
     u32 *piVar1;
     void (*fn)(u32 *, u32);

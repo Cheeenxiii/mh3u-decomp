@@ -1,11 +1,11 @@
 #include "types.h"
 
 void **func_00105828(s32 *);
-extern s32 data_00d51b70;
+extern s32 uEm007_Em007JointCallback_DTI;
 
-void func_006cb3f0(s32 arg0) {
+void uEm007_Em007JointCallback_dtor(s32 arg0) {
     void **temp_r0;
 
-    temp_r0 = func_00105828(&data_00d51b70);
+    temp_r0 = func_00105828(&uEm007_Em007JointCallback_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

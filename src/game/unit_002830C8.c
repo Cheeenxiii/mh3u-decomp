@@ -3,7 +3,7 @@
 extern s32 data_00b50a10;
 extern s32 data_00d69b08;
 
-u8 *func_002830c8(u8 *arg0) {
+u8 *uSysIDLobby_vf20(u8 *arg0) {
     void **temp_r0;
 
     (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b50a10;

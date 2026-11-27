@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_0022ccbc(u8 *);
+s32 MtGeomRayY_vf63(u8 *);
 
 void func_002860a0(u8 *arg0) {
     if (arg0 == NULL) {
         return;
     }
     (*(s8 *)((u8 *)(arg0) + 0)) = 0;
-    func_0022ccbc(arg0 + 4);
+    MtGeomRayY_vf63(arg0 + 4);
     (*(s32 *)((u8 *)(arg0) + 0x74)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x78)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x7C)) = 0;

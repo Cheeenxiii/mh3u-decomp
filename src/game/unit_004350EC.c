@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 func_00976dec(void **);
+s32 uIDPanel_vf70(void **);
 
-void func_004350ec(void **arg0) {
+void uIDPanelButtonMulti_vf70(void **arg0) {
     (*(s32 (**)(void **))((u8 *)(*arg0) + 0x148))(arg0);
-    func_00976dec(arg0);
+    uIDPanel_vf70(arg0);
 }

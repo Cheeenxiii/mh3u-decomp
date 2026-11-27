@@ -2,7 +2,7 @@
 
 s32 func_0082f718();
 
-void func_006aa9ec(u8 *arg0) {
+void uEm004_vf69(u8 *arg0) {
     u8 *temp_r0;
 
     if (func_0082f718() == 0x70) {

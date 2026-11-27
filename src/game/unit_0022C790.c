@@ -1,11 +1,11 @@
 #include "types.h"
 
 void **func_00105828(s32 *);
-extern s32 data_00d984dc;
+extern s32 MtGeomAABB4_DTI;
 
-void func_0022c790(s32 arg0) {
+void MtGeomAABB4_dtor(s32 arg0) {
     void **temp_r0;
 
-    temp_r0 = func_00105828(&data_00d984dc);
+    temp_r0 = func_00105828(&MtGeomAABB4_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

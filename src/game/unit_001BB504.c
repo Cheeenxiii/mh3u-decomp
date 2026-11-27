@@ -6,7 +6,7 @@ s32 func_001ba2b4(u8 *);
 s32 func_001ba874(u8 *);
 s32 func_001bacd0(u8 *);
 
-void func_001bb504(u8 *arg0) {
+void uEffect018_vf10(u8 *arg0) {
     s32 temp_r0_2;
     s32 temp_r0_3;
     s32 temp_r1_2;

@@ -6,7 +6,7 @@ s32 func_00a345ec(s32);
 extern s32 data_00c3b9cc;
 extern s32 data_00c42554;
 
-void func_002a8514(u8 *arg0) {
+void uAppColorFog_vf9(u8 *arg0) {
     s32 var_r0;
 
     if ((func_00a345ec(data_00c42554) != 0) && (func_0025684c(data_00c3b9cc) != 0)) {

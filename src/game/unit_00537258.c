@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00537258(u8 *arg0) {
+void uID_vf56(u8 *arg0) {
     s32 temp_r1;
 
     temp_r1 = (*(s32 *)((u8 *)(arg0) + 4));

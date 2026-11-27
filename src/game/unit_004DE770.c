@@ -3,9 +3,9 @@
 s32 func_00105564();
 s32 func_003ae1e0(s32, s32, s32);
 s32 func_0087c540(s32, s32);
-s32 func_00977044(u8 *);
+s32 uIDPanelButton_vf53(u8 *);
 
-void func_004de770(u8 *arg0) {
+void uIDPanelButtonMultiFisheryTab_vf53(u8 *arg0) {
     s32 temp_r5;
     s32 temp_r5_2;
     s32 temp_r5_3;
@@ -16,5 +16,5 @@ void func_004de770(u8 *arg0) {
     func_003ae1e0((*(s32 *)((u8 *)(arg0) + 0x4FC)), temp_r5_2, func_00105564());
     temp_r5_3 = func_0087c540(0x2E, 0xD2);
     func_003ae1e0((*(s32 *)((u8 *)(arg0) + 0x500)), temp_r5_3, func_00105564());
-    func_00977044(arg0);
+    uIDPanelButton_vf53(arg0);
 }

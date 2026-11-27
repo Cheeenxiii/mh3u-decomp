@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_003fdbd4(void *self);
+extern void cParticleGenerator_vf19(void *self);
 extern void func_00411c18(void *self);
 
-void func_004d3390(void *self)
+void cParticleGeneratorLightShaft_vf19(void *self)
 {
-    func_003fdbd4(self);
+    cParticleGenerator_vf19(self);
     func_00411c18(self);
 }

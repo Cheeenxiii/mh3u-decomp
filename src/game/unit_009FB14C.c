@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0085ecc8(void *a1);
+extern void uEffect061_vf20(void *a1);
 extern void func_009fa3b0(void *a1);
 extern void func_009fa64c(void *a1);
 extern void func_009fae08(void *a1);
@@ -10,12 +10,12 @@ struct UnknownStruct {
     u8 field_d5c;
 };
 
-void func_009fb14c(void *a1)
+void uStageSet_vf20(void *a1)
 {
     struct UnknownStruct *p = (struct UnknownStruct *)a1;
     u8 v0;
 
-    func_0085ecc8(a1);
+    uEffect061_vf20(a1);
     v0 = p->field_d5c;
 
     if (v0 == 0)

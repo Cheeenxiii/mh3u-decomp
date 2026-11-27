@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00941664(s32 arg0, u8 *arg1) {
+void nNetwork_nSharedMemory_Object_vf17(s32 arg0, u8 *arg1) {
     s32 var_r4;
     void **temp_r0;
 

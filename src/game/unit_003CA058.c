@@ -7,13 +7,13 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 
-extern void *func_0044d944(void *self);
+extern void *rAIConditionTreeNode_dtor_0044d944(void *self);
 extern Allocator *func_00105828(void *key);
-extern u8 data_00d94878;
+extern u8 rAIConditionTree_ConstS64Node_DTI;
 
-void func_003ca058(void *self)
+void rAIConditionTree_ConstS64Node_dtor(void *self)
 {
-    void *p = func_0044d944(self);
-    Allocator *a = func_00105828(&data_00d94878);
+    void *p = rAIConditionTreeNode_dtor_0044d944(self);
+    Allocator *a = func_00105828(&rAIConditionTree_ConstS64Node_DTI);
     a->vt->free(a, p);
 }

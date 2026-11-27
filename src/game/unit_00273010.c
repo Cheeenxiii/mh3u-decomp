@@ -11,7 +11,7 @@ typedef struct {
 
 extern f32 func_00a45ab4(f32 x);
 
-void func_00273010(uHazeFilter *this)
+void uHazeFilter_vf9(uHazeFilter *this)
 {
     f32 x;
     f32 y;

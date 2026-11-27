@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern void func_0037611c(void *self);
-extern void func_00536d7c(void *self);
+extern void uID_vf54(void *self);
 
-void func_0037b5dc(void *self)
+void uIDCommonPauch_vf54(void *self)
 {
     func_0037611c(self);
-    func_00536d7c(self);
+    uID_vf54(self);
 }

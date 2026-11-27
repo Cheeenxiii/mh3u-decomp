@@ -2,7 +2,7 @@
 
 s32 func_0094412c();
 
-void func_00943d80(s32 arg0) {
+void nNetwork_ProtocolHybrid_vf6(s32 arg0) {
     u32 var_r4;
 
     var_r4 = 0;

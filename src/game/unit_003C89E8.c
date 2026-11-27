@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_003c89e8(u8 *arg0) {
+void cParticleManager_vf12(u8 *arg0) {
     u8 *temp_r1;
 
     temp_r1 = (*(void **)((u8 *)(arg0) + 4));

@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern u32 data_00b55090;
-extern void func_002368e0(void);
+extern void cBlendState_vf8(void);
 
-void func_0031fdf0(void *this)
+void cAIUserProcess_vf33(void *this)
 {
     *(u32 *)this = (u32)&data_00b55090;
-    func_002368e0();
+    cBlendState_vf8();
 }

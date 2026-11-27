@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 data_00b5e990;
+extern u32 cEffectUnitGenerator_vftable;
 extern void *func_004147bc(void *);
 
 void *func_0043e588(void *param_1)
 {
     u32 *p = (u32 *)func_004147bc(param_1);
-    *p = (u32)&data_00b5e990;
+    *p = (u32)&cEffectUnitGenerator_vftable;
     return p;
 }

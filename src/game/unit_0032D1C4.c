@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0032d1c4(u8 *arg0, s32 *arg1, s32 *arg2) {
+s32 rLtSoundSource_vf29(u8 *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r7;
 
     if (arg1 != NULL) {

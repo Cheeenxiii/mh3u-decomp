@@ -3,7 +3,7 @@
 s32 func_00198f94(s32, s32, s32);
 s32 func_00199048(s32, s32, s32);
 
-void func_00797a30(s32 arg0) {
+void uEm033_vf55(s32 arg0) {
     s32 temp_r4;
 
     temp_r4 = arg0 + 0x1000 + 0xE70;

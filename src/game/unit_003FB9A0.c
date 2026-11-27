@@ -4,7 +4,7 @@ s32 func_0010c118(s32);
 s32 func_0010c74c();
 s32 func_0010c7d8(u8 *);
 
-s32 func_003fb9a0(u8 *arg0, s32 arg1, s32 arg2) {
+s32 MtDefaultAllocator_vf10(u8 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r0;
     s32 temp_r6;
 
