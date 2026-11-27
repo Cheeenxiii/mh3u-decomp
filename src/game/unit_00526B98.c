@@ -1,0 +1,41 @@
+#include "types.h"
+
+s32 func_00521124(s32, s32);
+u8 *func_005b99f4(s32, s32);
+s32 func_00630ecc(s32);
+extern s32 data_00c1bc30;
+extern s32 data_00c409d0;
+
+void sID_vf29(s32 arg0) {
+    s32 temp_r1;
+    s32 var_r4;
+    s32 var_r5;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+
+    var_r5 = 0x6C;
+    do {
+        var_r4 = 0;
+loop_2:
+        temp_r0 = func_005b99f4(data_00c1bc30, var_r4);
+        if (temp_r0 != NULL) {
+            temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 4)) & 7;
+            if ((temp_r1 != 2) && (temp_r1 != 1)) {
+
+            } else {
+                temp_r0_2 = (*(void **)((u8 *)(temp_r0) + 0xD5C));
+                if ((temp_r0_2 != NULL) && (((*(u8 *)((u8 *)(temp_r0_2) + 0x62C)) + 0x6C) == var_r5)) {
+                    func_00521124(arg0, var_r5);
+                }
+            }
+        }
+        var_r4 += 1;
+        if (var_r4 < 2) {
+            goto loop_2;
+        }
+        var_r5 += 1;
+    } while (var_r5 < 0x88);
+    if (func_00630ecc(data_00c409d0) != 0) {
+        func_00521124(arg0, 0x87);
+    }
+}

@@ -9,7 +9,6 @@ typedef struct aStaffroll {
     s32 mAreaPt;
 } aStaffroll;
 
-extern u32 func_00000043(void *p);
 
 u32 cArea_vf11(aStaffroll *this)
 {

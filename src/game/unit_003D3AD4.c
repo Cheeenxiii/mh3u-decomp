@@ -5,7 +5,6 @@ struct uIDLobbyMyhMyset {
     void *field_0x1e8;
 };
 
-extern void func_00000044(void *self, s32 a, s32 b);
 
 void uIDLobbyMyhMyset_vf58(struct uIDLobbyMyhMyset *this)
 {
