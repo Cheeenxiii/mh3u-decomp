@@ -1,0 +1,14 @@
+#include "types.h"
+
+void **func_0052fe7c(s32, u32, s32, s32);
+extern s32 data_00c406a0;
+
+void uIDPanelScrollTradePlace_vf57(u8 *arg0) {
+    s32 var_r4;
+
+    *(s32 *)(arg0 + 0x354) = (s32)func_0052fe7c(data_00c406a0, 6, 0x34, 0);
+    for (var_r4 = 0; var_r4 < 3; var_r4++) {
+        *(s32 *)(arg0 + 0x358 + var_r4 * 4) = (s32)func_0052fe7c(data_00c406a0, 6, 0x69, 0);
+    }
+    *(s32 *)(arg0 + 0x364) = (s32)func_0052fe7c(data_00c406a0, 6, 0x61, 0);
+}

@@ -1,0 +1,37 @@
+#include "types.h"
+
+s32 func_0051efb8(u8 *, s32);
+
+void func_0051e51c(s32 arg0, u8 *arg1) {
+    u8 *temp_r0;
+    u8 *var_r1;
+    u8 *var_r1_2;
+    u8 *var_r1_3;
+    u8 *var_r1_4;
+
+    temp_r0 = (u8 *)arg0 + 0xCC;
+    if (arg1 != NULL) {
+        *(u8 **)(temp_r0 + 8) = arg1;
+        var_r1 = *(u8 **)(arg1 + 0xF4);
+        if (var_r1 != NULL) {
+            var_r1 = *(u8 **)(var_r1 + 0x14);
+        }
+        *(u8 **)(temp_r0 + 0x24) = var_r1;
+        var_r1_2 = *(u8 **)(*(u8 **)(temp_r0 + 8) + 0xF4);
+        if (var_r1_2 != NULL) {
+            var_r1_2 = *(u8 **)(var_r1_2 + 0x18);
+        }
+        *(u8 **)(temp_r0 + 0x28) = var_r1_2;
+        var_r1_3 = *(u8 **)(*(u8 **)(temp_r0 + 8) + 0xF4);
+        if (var_r1_3 != NULL) {
+            var_r1_3 = *(u8 **)(var_r1_3 + 0xC);
+        }
+        *(u8 **)(temp_r0 + 0x2C) = var_r1_3;
+        var_r1_4 = *(u8 **)(*(u8 **)(temp_r0 + 8) + 0xF4);
+        if (var_r1_4 != NULL) {
+            var_r1_4 = *(u8 **)(var_r1_4 + 0x10);
+        }
+        *(u8 **)(temp_r0 + 0x30) = var_r1_4;
+        func_0051efb8(temp_r0, 0);
+    }
+}
