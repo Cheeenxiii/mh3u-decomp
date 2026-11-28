@@ -1,19 +1,26 @@
-#include "types.h"
-
-typedef struct A A;
-typedef struct VT { void *p[0x3d]; void *(*ff4)(A *, s32); } VT;
-struct A { VT *vt; };
-extern void func_00292e44(void *o, f32 v);
-extern void func_00292e68(void *o, f32 v);
-
-void uDrawIDGUI_vf71(A *self, s32 a, f32 v)
+typedef int s32;
+typedef unsigned int u32;
+typedef struct DTI { void *vt; s32 id; s32 pad[2]; struct DTI *parent; } DTI;
+typedef struct Obj Obj;
+typedef struct { void *f[5]; DTI *(*getDTI)(Obj *); } VT;
+struct Obj { VT *vt; char pad[0x64]; u32 f68; char pad2[0x84 - 0x6c]; Obj *parent; char pad3[0x9c - 0x88]; u32 f9c; };
+extern DTI cGUIObjRoot_DTI;
+void uDrawIDGUI_setVisible(Obj *self, u32 v)
 {
-    void *o = self->vt->ff4(self, a);
-    if (o) func_00292e44(o, v);
-}
-
-void uDrawIDGUI_vf73(A *self, s32 a, f32 v)
-{
-    void *o = self->vt->ff4(self, a);
-    if (o) func_00292e68(o, v);
+    Obj *o;
+    DTI *d;
+    if ((self->f68 & 1) != v) {
+    if (v) self->f68 |= 1; else self->f68 &= ~1;
+    o = self;
+    do {
+        d = o->vt->getDTI(o);
+        if (d->id == cGUIObjRoot_DTI.id) goto found;
+        for (d = d->parent; d; d = d->parent)
+            if (d->id == cGUIObjRoot_DTI.id) goto found;
+        o = o->parent;
+    } while (o);
+    return;
+found:
+    if (o) o->f9c |= 1;
+    }
 }

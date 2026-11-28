@@ -1,19 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-void **MtDTI_allocator(s32 *);
-extern s32 data_00b6e84c;
-extern s32 data_00d932b8;
-
-void MtCollisionUtil_MtList_dtor(u8 *arg0) {
-    void **temp_r0;
-    void **temp_r0_2;
-
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b6e84c;
-    if (((*(u8 *)((u8 *)(arg0) + 0xC)) != 0) && (temp_r0 = (*(void ***)((u8 *)(arg0) + 4)), (temp_r0 != NULL))) {
-        (*(s32 (**)(void **))((u8 *)(*temp_r0) + 4))(*temp_r0);
-        (*(void ***)((u8 *)(arg0) + 4)) = NULL;
-    }
-    temp_r0_2 = MtDTI_allocator(&data_00d932b8);
-    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, arg0);
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct P P;
+struct P { void (**vt)(P *); };
+typedef struct { void *vt; P *p; int f8; unsigned char ad; } Obj;
+extern char data_00b6e84c[];
+extern char MtCollisionUtil_MtList_DTI[];
+static __inline void rel(Obj *self) { P *p = self->p; if (p) { p->vt[1](p); self->p = 0; } }
+static __inline Obj *dtor(Obj *self) { unsigned char ad = self->ad; self->vt = data_00b6e84c; if (ad) rel(self); return self; }
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(MtCollisionUtil_MtList_DTI); a->vt->free(a, p); }
+void MtCollisionUtil_MtList_dtor(Obj *self)
+{
+    del(dtor(self));
 }

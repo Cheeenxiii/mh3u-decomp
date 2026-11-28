@@ -1,0 +1,11 @@
+typedef float f32;
+typedef unsigned short u16;
+extern f32 fdiv(f32, f32);
+u16 calcAngle_00584cd8(f32 *a, f32 *b)
+{
+    f32 ax = a[0];
+    f32 az = a[2];
+    f32 bx = b[0];
+    f32 bz = b[2];
+    return (u16)(int)(fdiv(bx - ax, bz - az) * 65536.0f * 0.15915494f + 0.5f);
+}

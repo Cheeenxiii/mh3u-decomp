@@ -1,0 +1,34 @@
+#include "types.h"
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI nDraw_IndexBuffer_DTI;
+static void *opnew(u32 size, u32 align)
+{
+    Allocator *a = MtDTI_allocator(&nDraw_IndexBuffer_DTI);
+    return a->vt->alloc(a, size, align, nDraw_IndexBuffer_DTI.tag);
+}
+typedef struct Obj { void *vt; } Obj;
+extern void *nDraw_IndexBuffer_vftable;
+extern Obj *func_00574320(Obj *self, s32 a, s32 b);
+extern void openStream(Obj *self, s32 a);
+static __inline Obj *ctor(Obj *self)
+{
+    s32 z; s32 a, b;
+    Obj *p;
+    a = 0; b = 1; z = a;
+    p = func_00574320(self, a, b);
+    p->vt = &nDraw_IndexBuffer_vftable;
+    openStream(p, z);
+    return p;
+}
+Obj *nDraw_IndexBuffer_createInstance(void)
+{
+    Obj *m = opnew(0x30, 0x10);
+    Obj *p = m;
+    if (m) p = ctor(m);
+    return p;
+}

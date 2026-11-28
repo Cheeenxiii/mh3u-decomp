@@ -1,22 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-extern u8 *data_00c40728;
-
-void func_00527a08(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *temp_r3;
-    u8 *var_r0;
-
-    temp_r3 = data_00c40728 + 0x14;
-    if ((temp_r3 != NULL) && ((*(u8 *)((u8 *)(temp_r3) + 0x18)) == 0)) {
-        (*(s32 *)((u8 *)(temp_r3) + 0x2C4)) = arg1;
-        (*(s8 *)((u8 *)(temp_r3) + 0x1E)) = 0x21;
-        var_r0 = (*(u8 **)((u8 *)(arg0) + 0x28));
-        if (var_r0 != NULL) {
-            var_r0 = (*(u8 **)((u8 *)(var_r0) + 0x58));
-        }
-        if (var_r0 != NULL) {
-            (*(s32 *)((u8 *)(var_r0) + 0x15C)) = arg2;
-        }
+typedef unsigned char u8;
+typedef struct { char pad[0x18]; u8 busy; char pad2[5]; u8 cmd; char pad3[0x2a5]; int arg; } Sub;
+typedef struct { char pad[0x15c]; int v; } O;
+typedef struct { char pad[0x58]; O *o; } R;
+typedef struct { char pad[0x28]; R *r; } S;
+extern char *data_00c40728;
+static __inline O *geto(S *self) { return self->r ? self->r->o : 0; }
+static __inline void req(Sub *s, int c, int a) { s->arg = a; s->cmd = c; }
+void func_00527a08(S *self, int a, int b)
+{
+    Sub *s = (Sub *)(data_00c40728 + 0x14);
+    if (s && !s->busy) {
+        O *o;
+        req(s, 0x21, a);
+        o = geto(self);
+        if (o) o->v = b;
     }
 }
