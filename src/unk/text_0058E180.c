@@ -16,3 +16,9 @@ u8 func_0058e194(u8 *arg0) {
     }
     return var_r0;
 }
+
+u16 func_0058e1a4(void *self, u32 n)
+{
+    if (n == 0) n = 1;
+    { u32 x = n * 0xb0; return (u16)x - (u16)((x / 0xff53) * 0xff53); }
+}

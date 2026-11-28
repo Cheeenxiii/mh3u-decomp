@@ -2,6 +2,8 @@
 
 typedef struct S { u8 pad[0xc64]; f32 fc64; f32 fc68; } S;
 /* name: isSomeState */
+extern void addForce(void *self, f32 v);
+extern s32 isGaugeFull(void *self, f32 v);
 
 void func_00839dfc(S *self)
 {
@@ -45,4 +47,10 @@ s32 func_00839e24(s32 arg0) {
     default:
         return 0;
     }
+}
+
+s32 func_00839ea0(void *self, f32 a, f32 b)
+{
+    addForce(self, b);
+    return isGaugeFull(self, a);
 }
