@@ -23146,8 +23146,24 @@ nonmatching/getItem_00ab1038.c:
 unk/text_00AB1914.c:
 	.text       start:0x00AB1914 end:0x00AB1970
 
-nonmatching/func_00ab4a20.c:
-	.text       start:0x00AB4A20 end:0x00AB4A4C
+zlib/trees.c:
+	.text       start:0x00AB2980 end:0x00AB3638
+	.text       start:0x00AC2774 end:0x00AC2DEC
+	.rodata     start:0x00B484B4 end:0x00B48EE4
+	.data       start:0x00CB8FDC end:0x00CB9018
+	.text       start:0x00AB1A30 end:0x00AB27A8
+
+zlib/adler32.c:
+	.text       start:0x00AB27A8 end:0x00AB2980
+
+zlib/crc32.c:
+	.rodata     start:0x00B463B8 end:0x00B483B8
+	.text       start:0x00AB3638 end:0x00AB40C8
+
+zlib/deflate.c:
+	.text       start:0x00AB60C4 end:0x00AB63F4
+	.rodata     start:0x00B3DFE4 end:0x00B3E05C
+	.text       start:0x00AB40C8 end:0x00AB5CB4
 
 unk/text_00AB6404.c:
 	.text       start:0x00AB6404 end:0x00AB6450
@@ -23167,8 +23183,17 @@ nonmatching/func_00ab8304.c:
 unk/text_00AB8860.c:
 	.text       start:0x00AB8860 end:0x00AB8878
 
-nonmatching/stopCallback.c:
-	.text       start:0x00ABDF40 end:0x00ABDF8C
+zlib/inflate.c:
+	.text       start:0x00AC5E10 end:0x00AC5F38
+	.rodata     start:0x00B3E05C end:0x00B3E902
+	.text       start:0x00ABC8A0 end:0x00ABE0E0
+
+zlib/inffast.c:
+	.text       start:0x00ABE0E0 end:0x00ABE5A0
+
+zlib/inftrees.c:
+	.rodata     start:0x00B483B8 end:0x00B484B4
+	.text       start:0x00ABE5A0 end:0x00ABEB30
 
 nonmatching/func_00abec80.c:
 	.text       start:0x00ABEC80 end:0x00ABECC8

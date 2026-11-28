@@ -113,10 +113,37 @@ def load_units():
     return units
 
 
+def load_extra_ranges():
+    """Further ranges of units of units.tsv, from config/<version>/extra_ranges.tsv (unit, section, start,
+    end): a source file whose code is not contiguous in the image (armlink orders code by section name),
+    and the data of a whole-file unit. {unit: [(section, start, end)]}."""
+    out = {}
+    path = CONFIG / "extra_ranges.tsv"
+    if path.exists():
+        for line in open(path):
+            if line.strip() and not line.startswith("#"):
+                u, sec, start, end = line.rstrip("\n").split("\t")
+                out.setdefault(u, []).append((sec, int(start, 16), int(end, 16)))
+    return out
+
+
+def extra_text_spans():
+    """(start, end, unit) of the extra .text ranges."""
+    return sorted((s, e, u) for u, rows in load_extra_ranges().items() for sec, s, e in rows if sec == ".text")
+
+
+def split_block(unit, start, end, extra):
+    """splits.txt entry of a unit: its extra ranges, then the range of units.tsv."""
+    rows = [f"\t{sec:<11} start:0x{s:08X} end:0x{e:08X}\n" for sec, s, e in extra.get(unit, [])]
+    return f"{unit}:\n" + "".join(rows) + f"\t.text       start:0x{start:08X} end:0x{end:08X}\n"
+
+
 def matched():
     """Addresses of every symbol inside a unit (a unit can hold several functions)."""
     syms, out = symbols(), set()
     for _, s, e in load_units().values():
+        out.update(x.address for x in syms.in_range(s, e))
+    for s, e, _ in extra_text_spans():
         out.update(x.address for x in syms.in_range(s, e))
     return out
 
@@ -188,7 +215,8 @@ def write_tables(units, nonmatching=None):
     """units.tsv, nonmatching.tsv (units overlapping a matching one are dropped, file removed) and
     splits.txt with both."""
     nm = load_nonmatching() if nonmatching is None else nonmatching
-    spans = sorted((s, e) for _, s, e in units.values())
+    extra = load_extra_ranges()
+    spans = sorted([(s, e) for _, s, e in units.values()] + [(s, e) for s, e, _ in extra_text_spans()])
     starts = [s for s, _ in spans]
 
     def overlaps(s, e):
@@ -204,7 +232,7 @@ def write_tables(units, nonmatching=None):
     order = sorted({**units, **nm}.items(), key=lambda kv: kv[1][1])
     head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
     _write(CONFIG / "splits.txt", "\n".join(
-        [head] + [f"{u}:\n\t.text       start:0x{s:08X} end:0x{e:08X}\n" for u, (fi, s, e) in order]))
+        [head] + [split_block(u, s, e, extra) for u, (fi, s, e) in order]))
     # sizes come from matching units only: a non-matching unit's end is a copy of the symbol's size at the
     # time it was added, and writing it back undid later size fixes of symbols.txt
     sync_symbols({s: e for fi, s, e in units.values()}, units)
@@ -215,7 +243,7 @@ def add_units(new):
     symbols the sources use that symbols.txt lacks (<prefix>_<address> names). A non-matching
     unit replaced by a matching one is removed."""
     units = load_units()
-    spans = sorted((s, e, u) for u, (_, s, e) in units.items())
+    spans = sorted([(s, e, u) for u, (_, s, e) in units.items()] + extra_text_spans())
     for addr, (text, fi, size) in sorted(new.items()):
         k = bisect.bisect_right(spans, (addr, 1 << 40, ""))
         clash = [u for s, e, u in spans[max(0, k - 1):k + 1] if s < addr + size and addr < e and u != unit_name(addr)]

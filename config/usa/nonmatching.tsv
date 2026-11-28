@@ -2777,10 +2777,8 @@ nonmatching/func_00ab0660.c	0	0x00AB0660	0x00AB06A8
 nonmatching/func_00ab0758.c	0	0x00AB0758	0x00AB07C8
 nonmatching/func_00ab0890.c	0	0x00AB0890	0x00AB08D0
 nonmatching/getItem_00ab1038.c	0	0x00AB1038	0x00AB1068
-nonmatching/func_00ab4a20.c	0	0x00AB4A20	0x00AB4A4C
 nonmatching/func_00ab7648.c	0	0x00AB7648	0x00AB7780
 nonmatching/func_00ab8304.c	0	0x00AB8304	0x00AB8358
-nonmatching/stopCallback.c	0	0x00ABDF40	0x00ABDF8C
 nonmatching/func_00abec80.c	0	0x00ABEC80	0x00ABECC8
 nonmatching/func_00abefe8.c	0	0x00ABEFE8	0x00ABF038
 nonmatching/func_00abf0c8.c	0	0x00ABF0C8	0x00ABF12C

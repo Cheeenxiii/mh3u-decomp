@@ -1,0 +1,11 @@
+# unit	section	start	end   (further ranges of units of units.tsv)
+zlib/trees.c	.text	0x00AB2980	0x00AB3638
+zlib/trees.c	.text	0x00AC2774	0x00AC2DEC
+zlib/trees.c	.rodata	0x00B484B4	0x00B48EE4
+zlib/trees.c	.data	0x00CB8FDC	0x00CB9018
+zlib/crc32.c	.rodata	0x00B463B8	0x00B483B8
+zlib/deflate.c	.text	0x00AB60C4	0x00AB63F4
+zlib/deflate.c	.rodata	0x00B3DFE4	0x00B3E05C
+zlib/inflate.c	.text	0x00AC5E10	0x00AC5F38
+zlib/inflate.c	.rodata	0x00B3E05C	0x00B3E902
+zlib/inftrees.c	.rodata	0x00B483B8	0x00B484B4

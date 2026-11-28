@@ -117,8 +117,9 @@ config.objdiff_tag = "v3.8.2"
 config.armcc_version = "4.1/b1049"
 config.scratch_compilers = {
     "4.1/b1049": "armcc_41_1049",
+    "4.1/b791": "armcc_41_791",
 }
-EXPECTED_VSN = {"4.1/b1049": "Build 1049"}
+EXPECTED_VSN = {"4.1/b1049": "Build 1049", "4.1/b791": "Build 791"}
 
 
 def check_compiler(ver: str) -> None:
@@ -136,6 +137,19 @@ def check_compiler(ver: str) -> None:
 
 
 check_compiler(config.armcc_version)
+
+# Third-party libraries are built from their own sources, with the compiler build they were
+# built with (by the directory of the unit under src/)
+LIB_COMPILERS = {"zlib/": "4.1/b791"}
+for _ver in sorted(set(LIB_COMPILERS.values())):
+    check_compiler(_ver)
+
+
+def unit_options(unit: str) -> dict:
+    for prefix, ver in LIB_COMPILERS.items():
+        if unit.startswith(prefix):
+            return {"armcc_version": ver}
+    return {}
 
 
 def link_tool(link: Path, target: Path) -> None:
@@ -171,7 +185,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, unit, cflags=[*FLAGSETS[int(flagset)], *includes])
+            Object(Matching, unit, cflags=[*FLAGSETS[int(flagset)], *includes], **unit_options(unit))
             for unit, flagset, _start, _end in (
                 line.rstrip("\n").split("\t")
                 for line in open(f"config/{config.version}/units.tsv")
