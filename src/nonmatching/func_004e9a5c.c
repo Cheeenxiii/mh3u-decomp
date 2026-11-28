@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern s32 func_001061d4(void *p, s32 a, s32 b);
-extern void func_00106220(void);
+extern void sendServiceRequest(void);
 
 s64 func_004e9a5c(void)
 {
@@ -11,6 +11,6 @@ s64 func_004e9a5c(void)
     buf[0] = 0;
     buf[1] = 0;
     if (func_001061d4(buf, 8, 0x90000) < 0)
-        func_00106220();
+        sendServiceRequest();
     return *(s64 *)buf;
 }

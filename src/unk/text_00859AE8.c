@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00859ae8(u32 *p, u32 r1)
+void updateStateFlags_00859ae8(u32 *p, u32 r1)
 {
     u32 v = p[0xc];
     if ((v & 0x3800) == 0)

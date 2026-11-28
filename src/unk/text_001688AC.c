@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_001688ac(u8 *arg0, u8 *arg1) {
+void copyFrom_001688ac(u8 *arg0, u8 *arg1) {
     (*(s32 *)((u8 *)(arg0) + 4)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
     (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(arg1) + 8));
     (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg1) + 0xC));

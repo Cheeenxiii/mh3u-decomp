@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_003194b8(s32, u8 *);
+s32 copy_003194b8(s32, u8 *);
 
 void func_009fdff8(s32 arg0, u8 *arg1) {
     s32 (*var_r3)(s32, s32 *, s32);
@@ -27,5 +27,5 @@ void func_009fdff8(s32 arg0, u8 *arg1) {
         var_r3(arg0, 0, 0);
         return;
     }
-    func_003194b8(arg0, (u8 *)var_r3 + ((*(s32 *)((u8 *)(arg1) + 0x2C)) * 0x60));
+    copy_003194b8(arg0, (u8 *)var_r3 + ((*(s32 *)((u8 *)(arg1) + 0x2C)) * 0x60));
 }

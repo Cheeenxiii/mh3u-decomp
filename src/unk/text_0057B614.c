@@ -5,7 +5,7 @@ extern u8 *data_00c3b978;
 extern s32 data_00c40738;
 extern s32 data_00c43360;
 
-u8 *func_0057b614(u8 *arg0, s32 arg1) {
+u8 *isFlagSet_0057b614(u8 *arg0, s32 arg1) {
     s32 temp_r5;
     s32 var_r0;
     u8 temp_r0;

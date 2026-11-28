@@ -4,7 +4,7 @@ s32 func_00953360(s32, s32, s32);
 s32 func_0097dff4(s32);
 s32 func_0097e030();
 
-void func_002a97d8(u8 *arg0, s32 arg1) {
+void setModel_002a97d8(u8 *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x6C));

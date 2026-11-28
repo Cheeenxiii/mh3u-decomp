@@ -8,12 +8,12 @@ typedef struct AllocatorVtbl {
 struct Allocator { AllocatorVtbl *vt; };
 
 extern void *rTexLayout_LayoutData_dtor_0015e2e4(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 rTexLayout_LayoutData_DTI;
 
 void rTexLayout_LayoutData_dtor(void *self)
 {
     void *p = rTexLayout_LayoutData_dtor_0015e2e4(self);
-    Allocator *a = func_00105828(&rTexLayout_LayoutData_DTI);
+    Allocator *a = MtDTI_allocator(&rTexLayout_LayoutData_DTI);
     a->vt->free(a, p);
 }

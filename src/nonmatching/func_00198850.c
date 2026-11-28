@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **func_00194c68();
-s32 *func_00871740(s32 *);
+s32 *setColorFromFloat(s32 *);
 
 s32 func_00198850(u8 *arg0, u32 arg1, s32 *arg2) {
     s32 sp0;
@@ -20,7 +20,7 @@ s32 func_00198850(u8 *arg0, u32 arg1, s32 *arg2) {
             sp10[1] = sp0;
             sp10[2] = sp0;
             sp10[3] = sp0;
-            *arg2 = *func_00871740(&sp20);
+            *arg2 = *setColorFromFloat(&sp20);
             return 1;
         }
     }

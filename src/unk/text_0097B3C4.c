@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void func_0097afc8(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_0097b1b0(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void convertUtf16ToUtf8(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void convertUtf8ToUtf16_0097b1b0(u32 a, u32 b, u32 c, u32 d, u32 e);
 
-s32 func_0097b3c4(u32 arg0) {
+s32 calcSizeClass(u32 arg0) {
     s32 var_r0;
 
     var_r0 = 0;
@@ -26,10 +26,10 @@ s32 func_0097b3c4(u32 arg0) {
 
 void func_0097b424(u32 a, u32 b, u32 c, u32 d, u32 e)
 {
-    func_0097afc8(a, b, c, d, e);
+    convertUtf16ToUtf8(a, b, c, d, e);
 }
 
 void func_0097b438(u32 a, u32 b, u32 c, u32 d, u32 e)
 {
-    func_0097b1b0(a, b, c, d, e);
+    convertUtf8ToUtf16_0097b1b0(a, b, c, d, e);
 }

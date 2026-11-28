@@ -10,7 +10,7 @@ extern unk_struct *D_00000000;
 extern void *func_001c0700(u32 size, u32 align);
 extern void *func_001c0688(void);
 extern void func_001bbcdc(void *p, void *a, void *b, void *c, u32 d, f32 e);
-extern void func_005a16fc(void *p, u32 a, void *b);
+extern void insertNode_005a16fc(void *p, u32 a, void *b);
 
 void func_0016744c(void *r0, unk_struct *r1, void *r2, void *r3, u32 r4, f32 s16)
 {
@@ -32,7 +32,7 @@ void func_0016744c(void *r0, unk_struct *r1, void *r2, void *r3, u32 r4, f32 s16
             } else {
                 r6 = func_001c0688();
                 func_001bbcdc(r6, r1, r2, r3, r4, s16);
-                func_005a16fc(D_00000000, 0xd, r6);
+                insertNode_005a16fc(D_00000000, 0xd, r6);
             }
         }
     }

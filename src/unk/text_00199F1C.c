@@ -2,7 +2,7 @@
 
 u8 *func_00194c68(u8 *, u32);
 
-u32 func_00199f1c(u8 *arg0, s32 arg1) {
+u32 findItemIndexByType(u8 *arg0, s32 arg1) {
     u32 temp_r5;
     u32 var_r0;
     u32 var_r4;

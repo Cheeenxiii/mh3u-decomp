@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_00858ce4();
+u8 *initParam();
 extern s32 data_00b65784;
 
 void func_0075b74c(void) {
@@ -8,7 +8,7 @@ void func_0075b74c(void) {
     s32 *temp_r1;
     s32 zero;
 
-    temp_r0 = func_00858ce4();
+    temp_r0 = initParam();
     temp_r1 = (s32 *)(temp_r0 + 0x1C00);
     zero = 0;
     *(s32 **)temp_r0 = &data_00b65784;

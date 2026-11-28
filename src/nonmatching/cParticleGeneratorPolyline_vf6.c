@@ -3,7 +3,7 @@
 
 s32 cParticleGenerator_vf6();
 s32 func_00406a58(u8 *, u32, u8, u32);
-s32 func_0040a0d4(u8 *, s32, s32);
+s32 cParticleGeneratorSizeBillboard_initSize(u8 *, s32, s32);
 
 void cParticleGeneratorPolyline_vf6(u8 *arg0) {
     s32 temp_r0;
@@ -17,6 +17,6 @@ void cParticleGeneratorPolyline_vf6(u8 *arg0) {
         if (((u32) (*(u32 *)((u8 *)(temp_r4) + 0x1AC)) >> 0x10) != 0) {
             var_r2 += 0x20;
         }
-        func_0040a0d4(arg0, 0xC8, var_r2);
+        cParticleGeneratorSizeBillboard_initSize(arg0, 0xC8, var_r2);
     }
 }

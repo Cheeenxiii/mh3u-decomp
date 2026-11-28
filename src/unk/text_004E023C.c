@@ -2,7 +2,7 @@
 
 extern void func_00105998(void *);
 
-void *func_004e023c(void *r0)
+void *releaseTexture(void *r0)
 {
     u32 *r4;
     void *r5;

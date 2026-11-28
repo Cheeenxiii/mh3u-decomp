@@ -2,7 +2,7 @@
 
 s32 func_001056f0(s32, s32);
 
-u8 *func_00a13dbc(u8 *arg0, s32 arg1, s32 arg2) {
+u8 *findNodeByType(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *var_r4;
 
     var_r4 = (*(void **)((u8 *)(arg0) + 4));
@@ -21,7 +21,7 @@ loop_1:
     return NULL;
 }
 
-u8 *func_00a13e18(u8 *arg0, s32 arg1) {
+u8 *findNode_00a13e18(u8 *arg0, s32 arg1) {
     u8 *var_r4;
 
     var_r4 = (*(void **)((u8 *)(arg0) + 4));

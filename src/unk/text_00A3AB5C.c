@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00a3ab5c(s32 arg0) {
+s32 calcNumUsedEntries(s32 arg0) {
     u32 var_r1;
     u32 var_r3;
 

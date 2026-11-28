@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 data_00b75a74;
 extern s32 data_00d94398;
 
@@ -21,6 +21,6 @@ void nNetwork_ProtocolUnrel_vf1(s32 **arg0) {
         }
         var_r4 += 1;
     } while (var_r4 < 8U);
-    temp_r0_2 = func_00105828(&data_00d94398);
+    temp_r0_2 = MtDTI_allocator(&data_00d94398);
     (*(s32 (**)(void **, s32 **))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, arg0);
 }

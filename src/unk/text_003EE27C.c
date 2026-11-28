@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 func_00140a0c(s32, s32, s32);
+s32 uIDCockpitItem_setId(s32, s32, s32);
 
 void func_003ee27c(u8 *arg0) {
-    func_00140a0c((*(s32 *)((u8 *)(arg0) + 0x1EC)), 0x28, 0);
+    uIDCockpitItem_setId((*(s32 *)((u8 *)(arg0) + 0x1EC)), 0x28, 0);
 }

@@ -9,7 +9,7 @@ typedef signed int s32;
 typedef signed long long s64;
 typedef float f32;
 typedef double f64;
-s32 func_00292c4c(s32, s32);
+s32 setPositionIfChanged(s32, s32);
 void func_0019f164(void **arg0, s32 arg2, s32 arg3)
 {
   u8 *new_var;
@@ -23,6 +23,6 @@ void func_0019f164(void **arg0, s32 arg2, s32 arg3)
   new_var2 = temp_r4;
   if (temp_r0 != 0)
   {
-    func_00292c4c(temp_r0, temp_r4);
+    setPositionIfChanged(temp_r0, temp_r4);
   }
 }

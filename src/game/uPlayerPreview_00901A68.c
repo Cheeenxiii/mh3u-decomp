@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_00895594(s32, u8 *);
-s32 func_008edc80(u8 *, s32, s32);
+s32 uPlayerTest_isType(u8 *, s32, s32);
 extern s32 data_00c40738;
 
 s32 func_00901a68(u8 *arg0, s32 arg1) {
@@ -11,5 +11,5 @@ s32 func_00901a68(u8 *arg0, s32 arg1) {
     if ((*(u8 *)((u8 *)(temp_r0) + 2)) != 6) {
         return 0;
     }
-    return func_008edc80(arg0, func_00895594(data_00c40738, temp_r0 + 0x3B0), arg1);
+    return uPlayerTest_isType(arg0, func_00895594(data_00c40738, temp_r0 + 0x3B0), arg1);
 }

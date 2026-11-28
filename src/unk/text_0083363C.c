@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0083a2cc(s32);
+s32 uEm004_updateTargetPlayer(s32);
 s32 *func_00a33b50(s32, u8, u8);
 extern s32 data_00c1bff8;
 
@@ -23,5 +23,5 @@ void func_0083363c(s32 arg0) {
         temp_r1 = temp_r1 | 8;
         *(s32 *)(temp_r0 + 0x8C) = temp_r1;
     }
-    func_0083a2cc(arg0);
+    uEm004_updateTargetPlayer(arg0);
 }

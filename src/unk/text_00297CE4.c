@@ -10,7 +10,7 @@ typedef struct {
     Inner *p;
 } Outer;
 
-void func_00297ce4(Outer *o)
+void clearFlags_00297ce4(Outer *o)
 {
     Inner *p;
     u32 v;

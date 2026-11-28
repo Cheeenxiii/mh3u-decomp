@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0050e8a8(void);
-s32 func_0050eea8(s32, s32, u32);
+s32 setThreadPriority_0050eea8(s32, s32, u32);
 extern s32 data_00cb62e8;
 
 s32 func_0050e9f4(s32 arg0, s32 arg1, u32 arg2) {
@@ -22,7 +22,7 @@ block:
         if (arg2 > 0x64U) {
             return 0xE0E0C7E9;
         }
-        return func_0050eea8(arg0, arg1, arg2);
+        return setThreadPriority_0050eea8(arg0, arg1, arg2);
     }
     return var_r0;
 }

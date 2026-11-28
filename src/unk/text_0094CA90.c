@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0094ca90(s32 arg0, s32 arg1) {
+void updateActiveSlots(s32 arg0, s32 arg1) {
     u32 var_r4;
     u8 *temp_r0;
 

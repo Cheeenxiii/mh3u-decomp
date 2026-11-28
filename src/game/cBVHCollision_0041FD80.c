@@ -4,7 +4,7 @@ s32 cBVHCollision_vf38(u8 *);
 s32 func_009398c0();
 void func_0097e030(s32 arg0);
 
-void func_0041fd80(u8 *arg0, s32 arg1) {
+void cBVHCollision_reset(u8 *arg0, s32 arg1) {
     u8 *p;
     p = arg0;
     *(s32 *)p = arg1;

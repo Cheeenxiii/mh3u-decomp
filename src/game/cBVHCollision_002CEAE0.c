@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_0096229c(s32, s32);
+s32 removeItem_0096229c(s32, s32);
 s32 func_009659b0(s32, s32, s32);
 s32 func_00969204(s32, s32);
 s32 func_0096ae60(s32, s32, s32);
 s32 func_0097e030();
 extern s32 data_00ca894c;
 
-void func_002ceae0(u8 *arg0) {
+void cBVHCollision_releaseCollision(u8 *arg0) {
     s32 temp_r1;
 
     if ((*(s32 *)((u8 *)(arg0) + 0x18)) != 0) {
@@ -26,7 +26,7 @@ void func_002ceae0(u8 *arg0) {
             break;
         case 1:
             func_009659b0(data_00ca894c, (*(s32 *)((u8 *)(arg0) + 0x20)), 0);
-            func_0096229c(data_00ca894c, (*(s32 *)((u8 *)(arg0) + 0x18)));
+            removeItem_0096229c(data_00ca894c, (*(s32 *)((u8 *)(arg0) + 0x18)));
             if ((*(s32 *)((u8 *)(arg0) + 0x18)) != 0) {
                 /* Duplicate return node #6. Try simplifying control flow for better match */
                 func_0097e030();

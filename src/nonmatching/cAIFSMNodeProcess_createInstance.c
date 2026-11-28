@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 func_003e4690(s32, s32);
 extern s32 data_00d8adec;
 
@@ -9,7 +9,7 @@ void cAIFSMNodeProcess_createInstance(void) {
     s32 temp_r0_2;
     void **temp_r0;
 
-    temp_r0 = func_00105828(&data_00d8adec);
+    temp_r0 = MtDTI_allocator(&data_00d8adec);
     temp_r0_2 = (*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x28, 0x10, (*(s32 *)((u8 *)(&data_00d8adec) + 0x1C)));
     if (temp_r0_2 != 0) {
         func_003e4690(temp_r0_2, 0);

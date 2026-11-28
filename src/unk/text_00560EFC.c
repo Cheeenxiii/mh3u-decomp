@@ -3,7 +3,7 @@
 s32 func_0056cf08(s32, s32, s32, s32);
 s32 func_0056d048(s32, s32);
 
-s32 func_00560efc(u8 *arg0, s32 arg1) {
+s32 updateBuffer(u8 *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r5;

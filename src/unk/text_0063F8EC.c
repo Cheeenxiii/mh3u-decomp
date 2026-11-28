@@ -5,7 +5,7 @@ s32 func_009eba10();
 extern s32 sShell_vftable;
 extern u8 *data_00c42538;
 
-u8 *func_0063f8ec(void) {
+u8 *createSingleton(void) {
     u8 *temp_r0;
 
     temp_r0 = func_0032e374();

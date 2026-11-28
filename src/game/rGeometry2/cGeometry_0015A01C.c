@@ -14,14 +14,14 @@ struct rGeometry2_cGeometry {
     void (*vf38)(struct rGeometry2_cGeometry *); /* +0x38 */
 };
 
-extern void func_0015670c(struct rGeometry2_cGeometry *self);
+extern void rGeometry2_cGeometry_updateGeometryAABB(struct rGeometry2_cGeometry *self);
 
 void rGeometry2_cGeometry_vf8(struct rGeometry2_cGeometry *self)
 {
     void (**vt)(struct rGeometry2_cGeometry *);
     if (self->Active == 0)
         return;
-    func_0015670c(self);
+    rGeometry2_cGeometry_updateGeometryAABB(self);
     vt = *(void (***)(struct rGeometry2_cGeometry *))self;
     vt[0x38 / 4](self);
 }

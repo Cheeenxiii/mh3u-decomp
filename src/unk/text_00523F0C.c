@@ -7,13 +7,13 @@ typedef struct ObjVtbl {
 } ObjVtbl;
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key sID_IDDLContents_DTI;
 s32 func_0053064c();
 
 void func_00523f0c(void *a, void *b)
 {
-    Obj *o = func_00105828(&sID_IDDLContents_DTI);
+    Obj *o = MtDTI_allocator(&sID_IDDLContents_DTI);
     o->vt->call(o, a, b, sID_IDDLContents_DTI.value);
 }
 

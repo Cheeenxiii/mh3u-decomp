@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern u32 func_0014054c(void);
+extern u32 initDefault(void);
 
 typedef struct {
     u32 unk0;
@@ -22,7 +22,7 @@ void func_0097d844(void)
     UnkStruct *p;
     u32 v;
 
-    p = (UnkStruct *)func_0014054c();
+    p = (UnkStruct *)initDefault();
     p->unk0 = 0xE1A00000;
     p->unk98 = 0.0f;
     p->unk9c = 0.0f;

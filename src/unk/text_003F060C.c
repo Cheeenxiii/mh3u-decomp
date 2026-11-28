@@ -8,11 +8,11 @@ typedef struct ObjVtbl {
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
 
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key uIDLobbyShoTrade1_DTI;
 
 void func_003f060c(void *a, void *b)
 {
-    Obj *o = func_00105828(&uIDLobbyShoTrade1_DTI);
+    Obj *o = MtDTI_allocator(&uIDLobbyShoTrade1_DTI);
     o->vt->call(o, a, b, uIDLobbyShoTrade1_DTI.value);
 }

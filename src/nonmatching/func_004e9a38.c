@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern void func_004e9a94(void *p);
-extern void func_00106220(void);
+extern void sendServiceRequest(void);
 
 void func_004e9a38(void)
 {
@@ -11,6 +11,6 @@ void func_004e9a38(void)
     func_004e9a94(buf);
     if ((buf[0] >> 31) != 0)
     {
-        func_00106220();
+        sendServiceRequest();
     }
 }

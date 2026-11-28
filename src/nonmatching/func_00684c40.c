@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void func_00685964(void *);
+extern void calcRotationMatrix_00685964(void *);
 
 void func_00684c40(void *arg)
 {
@@ -21,5 +21,5 @@ void func_00684c40(void *arg)
     *(volatile u32 *)(buf + 8) = v2;
     *(volatile f32 *)(buf + 12) = f;
 
-    func_00685964(buf);
+    calcRotationMatrix_00685964(buf);
 }

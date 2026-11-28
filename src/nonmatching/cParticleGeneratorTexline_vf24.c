@@ -2,9 +2,9 @@
 #include "types.h"
 
 s32 cParticleGenerator_vf24();
-u8 *func_003fe2a4(u8 *, u8 *);
-s32 func_00409cdc(u8 *);
-s32 func_0048fc00(u8 *, u8 *);
+u8 *removeListNode(u8 *, u8 *);
+s32 forEachItem(u8 *);
+s32 cParticleGeneratorTexline_updateUV(u8 *, u8 *);
 
 s32 cParticleGeneratorTexline_vf24(u8 *arg0) {
     s32 var_r0;
@@ -18,10 +18,10 @@ s32 cParticleGeneratorTexline_vf24(u8 *arg0) {
         var_r4 = (*(void **)((u8 *)(arg0) + 0xA8));
         if (var_r4 != NULL) {
             do {
-                if (func_0048fc00(arg0, var_r4) != 0) {
+                if (cParticleGeneratorTexline_updateUV(arg0, var_r4) != 0) {
                     var_r4 = (*(void **)((u8 *)(var_r4) + 4));
                 } else {
-                    var_r4 = func_003fe2a4(arg0, var_r4);
+                    var_r4 = removeListNode(arg0, var_r4);
                 }
                 (*(s16 *)((u8 *)(arg0) + 0xCA)) = (s16) (((u32) (*(u32 *)((u8 *)(arg0) + 0xC8)) >> 0x10) + 1);
             } while (var_r4 != NULL);
@@ -35,7 +35,7 @@ s32 cParticleGeneratorTexline_vf24(u8 *arg0) {
             } while (var_r4_2 != NULL);
         }
         if (((*(s32 *)((u8 *)(arg0) + 0xC4)) != 0) && ((*(void **)((u8 *)(arg0) + 0xA8)) != NULL)) {
-            func_00409cdc(arg0);
+            forEachItem(arg0);
         }
         var_r0 = 1;
     }

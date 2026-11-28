@@ -3,7 +3,7 @@
 s32 svcCreateAddressArbiter(s32 *);
 extern s32 data_00c9f344;
 
-s32 func_00102118(void) {
+s32 createAddressArbiter(void) {
     s32 sp0;
     s32 var_r0;
 

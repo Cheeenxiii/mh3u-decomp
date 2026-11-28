@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_0022d080();
-s32 func_0022d104(s32);
+s32 release_0022d104(s32);
 u8 *func_0022d354();
 extern s32 data_00b60b5c;
 
@@ -21,11 +21,11 @@ loop_1:
             goto loop_1;
         }
     }
-    func_0022d104(arg0);
+    release_0022d104(arg0);
     return var_r5;
 }
 
-void func_0046ca74(void) {
+void init_0046ca74(void) {
     u8 *temp_r0;
 
     temp_r0 = func_0022d354();

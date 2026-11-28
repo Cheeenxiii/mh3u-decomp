@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0022d080(u8 *);
-s32 func_0022d104(u8 *);
+s32 release_0022d104(u8 *);
 s32 func_0046ca2c(u8 *);
 
 void func_0093954c(u8 *arg0) {
@@ -20,7 +20,7 @@ void func_0093954c(u8 *arg0) {
         if (temp_r0 != NULL) {
             (*(s32 (**)())((u8 *)(*temp_r0) + 0xC))();
         }
-        func_0022d104(arg0);
+        release_0022d104(arg0);
         (*(s32 *)((u8 *)(arg0) + 0x7C)) = 3;
     }
 }

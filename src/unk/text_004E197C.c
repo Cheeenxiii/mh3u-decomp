@@ -2,7 +2,7 @@
 
 void svcSendSyncRequest_53(void *a0, u32 a1, u32 a2, u32 a3);
 
-void func_004e197c(u32 *a0, u32 a1)
+void sendServiceRequest_004e197c(u32 *a0, u32 a1)
 {
     u32 r4;
     u32 r5;

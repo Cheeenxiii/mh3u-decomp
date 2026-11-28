@@ -34,5 +34,5 @@ void func_00162f18(s32 a0, s32 a1, s32 a2, s32 a3, f32 f0, f32 f1)
         func_001c059c(r5, r6, r7, r4, s17, s16, s16);
     }
 
-    func_005a16fc(D_00000000_2, 0xD, r5, 0, 0);
+    insertNode_005a16fc(D_00000000_2, 0xD, r5, 0, 0);
 }

@@ -1,7 +1,7 @@
 /* name: releaseObject */
 #include "types.h"
 
-s32 func_00105564(s32);
+s32 strlen(s32);
 s32 func_00274f2c(s32, s32, s32);
 s32 func_00323098(void **, s32, s32);
 
@@ -14,7 +14,7 @@ void func_002753b0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             (*(s32 (**)(void **))((u8 *)(*temp_r4) + 0x5C))(temp_r4);
             goto after;
         }
-        func_00323098(temp_r4, arg4, func_00105564(arg4));
+        func_00323098(temp_r4, arg4, strlen(arg4));
     }
 after:
     if (arg2 != -1) {

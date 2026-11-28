@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern void func_001098f4(void);
-extern void func_00107960(void);
+extern void mul64(void);
 
 extern u32 lbl_0010A0B0;
 extern u32 lbl_0010A0B4;
@@ -15,7 +15,7 @@ void func_001064a4(u32 *out)
     u32 hi;
 
     func_001098f4();
-    func_00107960();
+    mul64();
     a = lbl_0010A0B0;
     b = lbl_0010A0B4;
     lo = out[0] + a;

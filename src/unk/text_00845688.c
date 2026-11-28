@@ -3,7 +3,7 @@
 s32 func_005bfce8(s32, u8 *, s32);
 extern s32 data_00c1bff8;
 
-void func_00845688(s32 arg0, s32 arg1) {
+void setFlags_00845688(s32 arg0, s32 arg1) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)((arg0 + 0x1800)) + 0x248));

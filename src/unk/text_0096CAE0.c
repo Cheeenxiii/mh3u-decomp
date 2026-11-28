@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_0010b740(s32);
-s32 func_004e4f9c(u8 *);
+s32 lock_0010b740(s32);
+s32 signal(u8 *);
 
-void func_0096cae0(u8 *arg0, s32 arg1) {
+void setTarget_0096cae0(u8 *arg0, s32 arg1) {
     s32 temp_r6;
     u8 *temp_r5;
 
@@ -15,9 +15,9 @@ void func_0096cae0(u8 *arg0, s32 arg1) {
         if (temp_r2 != 0) {
             temp_r5 = (*(u8 **)((u8 *)(arg0) + 0x1C));
             temp_r6 = (*(s32 *)((u8 *)(arg0) + 0x18));
-            func_0010b740((s32)(temp_r5 + 4));
+            lock_0010b740((s32)(temp_r5 + 4));
             (*(s32 (**)(u8 *, s32))((u8 *)(*(void **)temp_r5) + 0x14))(temp_r5, temp_r6);
-            func_004e4f9c(temp_r5 + 4);
+            signal(temp_r5 + 4);
             (*(s8 *)((u8 *)(arg0) + 0x10)) = 0;
         }
     }

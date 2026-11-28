@@ -2,7 +2,7 @@
 /* name: createInstance */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 void *func_0032e374(void *);
 extern s32 data_00b69b80;
 extern u8 *data_00c42f28;
@@ -14,7 +14,7 @@ void sTutorial_createInstance(void) {
     s32 *dti;
 
     dti = &sTutorial_DTI;
-    temp_r0 = func_00105828(dti);
+    temp_r0 = MtDTI_allocator(dti);
     if ((*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x2C, 0x10, (*(s32 *)((u8 *)(dti) + 0x1C))) != 0) {
         temp_r0_2 = func_0032e374(temp_r0);
         (*(s32 **)((u8 *)(temp_r0_2) + 0)) = &data_00b69b80;

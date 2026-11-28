@@ -20,8 +20,8 @@ typedef struct {
     f32 f27c;
 } Big;
 
-extern void func_002368d0(u32 *p);
-extern void *func_00107720(void *p, u32 a, u32 b);
+extern void initVtable(u32 *p);
+extern void *forEach(void *p, u32 a, u32 b);
 
 void func_002d44d8(void)
 {
@@ -29,16 +29,16 @@ void func_002d44d8(void)
     Big *b;
     f32 v;
 
-    func_002368d0((u32 *)&h);
+    initVtable((u32 *)&h);
     h->vtable = (void *)0x00220020;
-    b = func_00107720(h, 0x220, 0x20);
+    b = forEach(h, 0x220, 0x20);
     b = (Big *)((u8 *)b + 0x4400 + 8);
     v = 0.0f;
     b->f1c = v;
     b->f2c = v;
     b->f3c = v;
     b = (Big *)((u8 *)b + 0x40);
-    b = func_00107720(b, 0x38, 8);
+    b = forEach(b, 0x38, 8);
     b = (Big *)((u8 *)b - 0x4400 - 0x58);
     b->f27c = v;
     ((void (*)(void *))h->vtable)(b);

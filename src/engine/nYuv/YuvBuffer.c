@@ -1,13 +1,13 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 nYuv_YuvBuffer_DTI;
 
-void func_0053d3c4(u8 *arg0) {
+void nYuv_YuvBuffer_release(u8 *arg0) {
     void **temp_r0;
 
     if ((*(s32 *)((u8 *)(arg0) + 4)) != 0) {
-        temp_r0 = func_00105828(&nYuv_YuvBuffer_DTI);
+        temp_r0 = MtDTI_allocator(&nYuv_YuvBuffer_DTI);
         (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, (*(s32 *)((u8 *)(arg0) + 4)));
         (*(s32 *)((u8 *)(arg0) + 4)) = 0;
     }

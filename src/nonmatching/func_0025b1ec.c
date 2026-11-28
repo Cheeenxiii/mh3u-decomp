@@ -20,5 +20,5 @@ void func_0025b1ec(void)
         return;
     }
     r1 = (u32)((u8 *)0 + 0x170);
-    func_0025d080();
+    setTargetPosition();
 }

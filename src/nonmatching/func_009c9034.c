@@ -7,5 +7,5 @@ void func_009c9034(void)
 
     temp[0] = *(f32 *)((u8 *)&temp[2] + 0);
     temp[1] = *(f32 *)((u8 *)&temp[2] + 4);
-    func_009d1714(temp);
+    setupActionState(temp);
 }

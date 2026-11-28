@@ -1,12 +1,12 @@
 #include "types.h"
 
 s32 func_00528dc8(u8 *, s32);
-s32 func_00528df0(u8 *);
+s32 sID_IDStaffroll_start(u8 *);
 
 void func_0052dad0(u8 *arg0, s32 arg1) {
     s32 var_r5;
 
-    func_00528df0(arg0);
+    sID_IDStaffroll_start(arg0);
     var_r5 = arg1;
     if (arg1 == 0) {
         var_r5 = 0x10;

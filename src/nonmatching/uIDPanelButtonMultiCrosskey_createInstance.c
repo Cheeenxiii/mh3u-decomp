@@ -1,9 +1,9 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 **func_004355cc();
-u8 *func_0051d24c(s32 **);
+u8 *init_0051d24c(s32 **);
 extern s32 data_00b6278c;
 extern s32 uIDPanelButtonMultiCrosskey_DTI;
 
@@ -17,12 +17,12 @@ u8 *uIDPanelButtonMultiCrosskey_createInstance(void) {
     s32 temp_r5;
 
     temp_r5 = 0x528;
-    temp_r0 = func_00105828(&uIDPanelButtonMultiCrosskey_DTI);
+    temp_r0 = MtDTI_allocator(&uIDPanelButtonMultiCrosskey_DTI);
     var_r0 = (*(u8 *(**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, temp_r5, 0x10, (*(s32 *)((u8 *)(&uIDPanelButtonMultiCrosskey_DTI) + 0x1C)));
     if (var_r0 != NULL) {
         temp_r0_2 = func_004355cc();
         *temp_r0_2++ = &data_00b6278c;
-        temp_r0_3 = func_0051d24c(temp_r0_2);
+        temp_r0_3 = init_0051d24c(temp_r0_2);
         temp_r4 = (temp_r0_3 - 0x400) - 0xD8;
         (*(void **)((u8 *)(temp_r0_3) + 4)) = temp_r4;
         (*(s32 *)((u8 *)(temp_r4) + 0x4E0)) = (s32) ((*(s32 *)((u8 *)(temp_r4) + 0x4E0)) | 0x20);

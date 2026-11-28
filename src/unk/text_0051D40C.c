@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0051d40c(void *p)
+void activate(void *p)
 {
     u8 *q;
     u32 v;

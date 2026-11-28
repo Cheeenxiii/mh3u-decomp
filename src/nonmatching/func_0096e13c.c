@@ -12,8 +12,8 @@ typedef struct {
     f32 unk34;
 } S;
 
-extern void func_0010b740(void *);
-extern void func_004e4f9c(void *);
+extern void lock_0010b740(void *);
+extern void signal(void *);
 
 void func_0096e13c(S *s, f32 f)
 {
@@ -24,9 +24,9 @@ void func_0096e13c(S *s, f32 f)
     if (t != 0) {
         void *r5 = s->unk1c;
         void *r6 = s->unk18;
-        func_0010b740((u8 *)r5 + 4);
+        lock_0010b740((u8 *)r5 + 4);
         (*(void (**)(void *, void *))(*(u32 *)r5 + 0x14))(r5, r6);
-        func_004e4f9c((u8 *)r5 + 4);
+        signal((u8 *)r5 + 4);
         s->unk10 = 0;
     }
 }

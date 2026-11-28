@@ -1,7 +1,7 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
-s32 func_0053d170(s32 **);
+void **MtDTI_allocator(s32 *);
+s32 nYuv_RgbBuffer_release(s32 **);
 extern s32 nYuv_RgbBuffer_vftable;
 extern s32 nYuv_RgbBuffer_DTI;
 
@@ -9,7 +9,7 @@ void nYuv_RgbBuffer_vf1(s32 **arg0) {
     void **temp_r0;
 
     *arg0 = &nYuv_RgbBuffer_vftable;
-    func_0053d170(arg0);
-    temp_r0 = func_00105828(&nYuv_RgbBuffer_DTI);
+    nYuv_RgbBuffer_release(arg0);
+    temp_r0 = MtDTI_allocator(&nYuv_RgbBuffer_DTI);
     (*(s32 (**)(void **, s32 **))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

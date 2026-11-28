@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0031ae70(s32, u8 *, s32);
+s32 transformPosition(s32, u8 *, s32);
 
 void func_003feacc(u8 *arg0) {
     s32 temp_r3;
@@ -17,6 +17,6 @@ void func_003feacc(u8 *arg0) {
         } else {
             var_r1 = NULL;
         }
-        func_0031ae70(temp_r3, var_r1, (*(s32 *)((u8 *)(arg0) + 0x14)));
+        transformPosition(temp_r3, var_r1, (*(s32 *)((u8 *)(arg0) + 0x14)));
     }
 }

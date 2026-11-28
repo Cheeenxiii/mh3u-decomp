@@ -3,7 +3,7 @@
 u8 *func_00529398();
 extern s32 sID_IDResident_vftable;
 
-void func_00520c1c(void) {
+void init_00520c1c(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00529398();

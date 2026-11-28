@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00607900(u8 *arg0, u8 *arg1) {
+void setId(u8 *arg0, u8 *arg1) {
     u8 *p;
     if (arg1 == NULL) {
         p = arg0 + 0x4C00;

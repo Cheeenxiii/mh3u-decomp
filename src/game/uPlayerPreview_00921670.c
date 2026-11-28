@@ -3,7 +3,7 @@
 s32 func_005a24d8(s32, u8 *, s32, u32, s32);
 extern s32 data_00c43a88;
 
-void func_00921670(u8 *arg0) {
+void uPlayerPreview_setPartsVisible(u8 *arg0) {
     u32 var_r4;
     u32 var_r4_2;
 

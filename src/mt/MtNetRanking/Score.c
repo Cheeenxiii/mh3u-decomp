@@ -8,12 +8,12 @@ typedef struct AllocatorVtbl {
 struct Allocator { AllocatorVtbl *vt; };
 
 extern void *MtNetRanking_Score_dtor_00285870(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 MtNetRanking_Score_DTI;
 
 void MtNetRanking_Score_dtor(void *self)
 {
     void *p = MtNetRanking_Score_dtor_00285870(self);
-    Allocator *a = func_00105828(&MtNetRanking_Score_DTI);
+    Allocator *a = MtDTI_allocator(&MtNetRanking_Score_DTI);
     a->vt->free(a, p);
 }

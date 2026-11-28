@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 uBaseEffect_vf32();
-s32 func_0089f3b8(u8 *, s32);
+s32 uEffect_createUnit(u8 *, s32);
 
 void uEffect_vf32(u8 *arg0) {
     u32 tmp;
@@ -18,7 +18,7 @@ void uEffect_vf28(u8 *arg0) {
     u8 *var_r4;
 
     if (((*(s32 *)((u8 *)(arg0) + 0x204)) & 0xF) == 1) {
-        func_0089f3b8(arg0, 1);
+        uEffect_createUnit(arg0, 1);
     }
     var_r4 = (*(void **)((u8 *)(arg0) + 0x1F0));
     if (var_r4 != NULL) {

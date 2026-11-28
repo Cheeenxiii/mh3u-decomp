@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00a2fa28(u8 *arg0) {
+s32 nDraw_Texture_isLoaded(u8 *arg0) {
     u8 temp_r0;
 
     temp_r0 = (*(u8 *)((u8 *)(arg0) + 0x11));

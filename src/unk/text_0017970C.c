@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0017970c(u8 *arg0, u32 arg1, u32 arg2, s8 arg3) {
+void setItemFlag(u8 *arg0, u32 arg1, u32 arg2, s8 arg3) {
     s32 var_hi;
     s32 var_hi_2;
     u32 temp_r0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00584cd8(s32);
+s32 calcAngle_00584cd8(s32);
 
 s32 func_009b4c84(u8 *arg0) {
     u8 *temp_r0;
@@ -13,5 +13,5 @@ s32 func_009b4c84(u8 *arg0) {
 }
 
 s32 func_009b4ca8(u8 *arg0) {
-    return func_00584cd8((*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0x18) - (*(s32 *)((u8 *)((*(void **)((u8 *)((arg0 + 0xC00)) + 0x15C))) + 0x3C));
+    return calcAngle_00584cd8((*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0x18) - (*(s32 *)((u8 *)((*(void **)((u8 *)((arg0 + 0xC00)) + 0x15C))) + 0x3C));
 }

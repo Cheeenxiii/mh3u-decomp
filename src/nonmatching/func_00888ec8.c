@@ -2,11 +2,11 @@
 #include "types.h"
 
 s32 cAIUserProcess_vf37(s32);
-s32 func_00872e5c();
-s32 func_00872edc(s32);
+s32 lock_00872e5c();
+s32 release_00872edc(s32);
 
 void func_00888ec8(s32 arg0) {
-    func_00872e5c();
+    lock_00872e5c();
     cAIUserProcess_vf37(arg0 + 0x7C00 + 0x28);
-    func_00872edc(arg0);
+    release_00872edc(arg0);
 }

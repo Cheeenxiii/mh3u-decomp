@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-u8 *func_002d24e4(s32);
+u8 *clearEntry(s32);
 extern s32 data_00beb6b0;
 
 void func_002cecd4(u8 *arg0, s32 arg1) {
@@ -12,7 +12,7 @@ void func_002cecd4(u8 *arg0, s32 arg1) {
     if (arg0 == NULL) {
         return;
     }
-    temp_r0 = func_002d24e4(data_00beb6b0);
+    temp_r0 = clearEntry(data_00beb6b0);
     if (temp_r0 != NULL) {
         temp_r1 = arg0 + 0xD60;
         temp_r2 = temp_r0 + 4;

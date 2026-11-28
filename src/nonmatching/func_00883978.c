@@ -3,7 +3,7 @@
 
 void func_00883978(void *self, f32 x)
 {
-    func_00872e5c();
+    lock_00872e5c();
     *(f32 *)((u8 *)self + 0x28) = x;
-    func_00872edc(self);
+    release_00872edc(self);
 }

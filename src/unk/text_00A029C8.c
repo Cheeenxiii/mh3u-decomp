@@ -1,11 +1,11 @@
 #include "types.h"
 
-u8 *func_00a01850();
+u8 *getEntry_00a01850();
 
 u8 *func_00a029c8(void) {
     u8 *var_r0;
 
-    var_r0 = func_00a01850();
+    var_r0 = getEntry_00a01850();
     if (var_r0 != NULL) {
         var_r0 = (*(void **)((u8 *)(var_r0) + 0x30));
     }
@@ -15,7 +15,7 @@ u8 *func_00a029c8(void) {
 u8 *func_00a029dc(void) {
     u8 *var_r0;
 
-    var_r0 = func_00a01850();
+    var_r0 = getEntry_00a01850();
     if (var_r0 != NULL) {
         var_r0 = (*(void **)((u8 *)(var_r0) + 0x38));
     }

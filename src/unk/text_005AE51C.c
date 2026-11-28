@@ -7,7 +7,7 @@ void func_005ae51c(s32 arg0, s32 arg1, s32 arg2) {
     func_005aeb3c(arg0, arg1, 0xA4, arg2 + 0x10);
 }
 
-s32 func_005ae528(u32 arg0) {
+s32 getMessage(u32 arg0) {
     s32 var_r2;
 
     var_r2 = 0;

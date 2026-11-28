@@ -16,7 +16,7 @@ struct rGeometry2_cGeometry {
     void *mpAddonObject;    /* +0x38 */
 };
 
-extern void func_0014c384(struct rGeometry2_cGeometry *self);
+extern void rGeometry2_cGeometry_releaseGeometry(struct rGeometry2_cGeometry *self);
 extern void *func_003ac43c(u32 param);
 
 void rGeometry2_cGeometry_vf16(struct rGeometry2_cGeometry *self, u32 param)
@@ -30,7 +30,7 @@ void rGeometry2_cGeometry_vf16(struct rGeometry2_cGeometry *self, u32 param)
             return;
         }
     }
-    func_0014c384(self);
+    rGeometry2_cGeometry_releaseGeometry(self);
     self->field8 = func_003ac43c(param);
     self->LocalAllocate = 1;
     vtable = *(void ***)self;

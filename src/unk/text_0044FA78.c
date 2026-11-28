@@ -2,7 +2,7 @@
 
 s32 func_00387f90(void **, s32);
 
-void func_0044fa78(u8 *arg0) {
+void release_0044fa78(u8 *arg0) {
     s32 var_r4;
     void **temp_r0;
     void **temp_r0_2;

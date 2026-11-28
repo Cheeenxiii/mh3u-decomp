@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0022d080();
-s32 func_0022d104(s32);
+s32 release_0022d104(s32);
 extern s32 data_00ca85d8;
 
 void func_0097c370(s32 arg0, s32 arg1) {
@@ -15,5 +15,5 @@ void func_0097c370(s32 arg0, s32 arg1) {
     if (data_00ca85d8 == 0) {
         data_00ca85d8 = a1;
     }
-    func_0022d104(a0);
+    release_0022d104(a0);
 }

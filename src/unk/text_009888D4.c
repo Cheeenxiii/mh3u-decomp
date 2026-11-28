@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_009888d4(u8 *arg0, u8 *arg1) {
+void insertNode_009888d4(u8 *arg0, u8 *arg1) {
     u8 *temp_r2;
 
     arg0 += 0x14;
@@ -12,7 +12,7 @@ void func_009888d4(u8 *arg0, u8 *arg1) {
     }
 }
 
-void func_00988900(s32 arg0, u8 *arg1) {
+void addNode_00988900(s32 arg0, u8 *arg1) {
     u8 *temp_r0;
     u8 *temp_r2;
 

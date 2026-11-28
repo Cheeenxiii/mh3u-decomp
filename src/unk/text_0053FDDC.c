@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0053fddc(u8 *arg0, u32 arg1) {
+s32 getElement_0053fddc(u8 *arg0, u32 arg1) {
     if ((u32) (*(u32 *)((u8 *)(arg0) + 0x9C)) <= arg1) {
         return 0;
     }

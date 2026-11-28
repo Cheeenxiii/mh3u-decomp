@@ -3,7 +3,7 @@
 #include "types.h"
 
 void func_0086e750(u8 *);
-void func_009888d4(u8 *, u8 *);
+void insertNode_009888d4(u8 *, u8 *);
 s32 func_009eea90(u8 *);
 s32 func_009eeb18(u8 *);
 s32 uShell_vf9();
@@ -25,5 +25,5 @@ void uShell028_vf9(u8 *arg0) {
     } else if (temp_r0 == 3) {
         func_009eea90(arg0);
     }
-    func_009888d4((u8 *)data_00c404a0, *(u8 **)(arg0 + 0x30) + 0xA8);
+    insertNode_009888d4((u8 *)data_00c404a0, *(u8 **)(arg0 + 0x30) + 0xA8);
 }

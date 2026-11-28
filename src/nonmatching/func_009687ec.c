@@ -7,7 +7,7 @@ typedef struct {
     u32 field;
 } S;
 
-extern void *func_00471250(u32);
+extern void *getItemById(u32);
 
 void func_009687ec(S *s, u32 a, u32 b)
 {
@@ -16,7 +16,7 @@ void func_009687ec(S *s, u32 a, u32 b)
     u8 *q;
 
     if (s->field != 0) {
-        p = func_00471250(s->field);
+        p = getItemById(s->field);
         if (p != 0) {
             v = p[2];
             q = (u8 *)s + (v * 16 - v) * -8 + 4;

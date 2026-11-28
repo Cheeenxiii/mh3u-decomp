@@ -19,13 +19,13 @@ void func_00839280(f32 *out, u32 a1, u32 a2, u32 a3)
 
     if (a3 == 0) {
         v = a1 & 0xf000;
-        func_00586294(a2, v, f);
+        calcAddVector_00586294(a2, v, f);
         return;
     }
 
     if (a3 == 1) {
         v = a1 & 0xf000;
-        func_00586230(a2, v, f);
+        calcAddVector(a2, v, f);
         return;
     }
 }

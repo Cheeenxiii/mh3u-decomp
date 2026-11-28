@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_00166578(u8 *arg0, s32 arg1) {
+u8 *findNodeById(u8 *arg0, s32 arg1) {
     u8 *var_r0;
 
     if ((arg1 != -1) && (var_r0 = (*(void **)((u8 *)(arg0) + 0x3E0)), (var_r0 != NULL))) {

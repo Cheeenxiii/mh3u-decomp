@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0052dbfc(void);
+extern void releaseObjects_0052dbfc(void);
 s32 func_00530e40();
 
 void func_00526fc4(void *a1)
@@ -8,7 +8,7 @@ void func_00526fc4(void *a1)
     void **v1;
     v1 = *(void **)((u8 *)a1 + 0x3C);
     if (v1 != 0)
-        func_0052dbfc();
+        releaseObjects_0052dbfc();
 }
 
 void func_00526fd8(void *arg0) {

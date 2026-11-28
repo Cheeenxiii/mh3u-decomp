@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 func_0097e030(s32);
 s32 uCharacter_dtor_0019b6fc(u8 *);
 extern s32 cLobbyNpcBase_DTI;
@@ -21,6 +21,6 @@ void cLobbyNpcBase_dtor(u8 *arg0) {
         (*(s32 **)arg0) = &data_00b531bc;
     }
     temp_r4 = uCharacter_dtor_0019b6fc(arg0 + 0x10) - 0x10;
-    temp_r0 = func_00105828(&cLobbyNpcBase_DTI);
+    temp_r0 = MtDTI_allocator(&cLobbyNpcBase_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }

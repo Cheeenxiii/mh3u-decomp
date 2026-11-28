@@ -3,7 +3,7 @@
 
 extern u32 func_001f43dc(f32);
 extern void func_001f55e8(void *, s32);
-extern void *func_001f52fc(void *, s32);
+extern void *uStageScheduler_getUnitParam(void *, s32);
 
 void func_003a26f8(void *arg0)
 {
@@ -20,7 +20,7 @@ void func_003a26f8(void *arg0)
     i = 0;
     for (;;)
     {
-        r0 = func_001f52fc(arg0, i);
+        r0 = uStageScheduler_getUnitParam(arg0, i);
         if (r0 == 0)
         {
             return;

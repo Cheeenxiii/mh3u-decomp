@@ -2,7 +2,7 @@
 
 extern s32 data_00c43360;
 
-void func_003d79a4(u8 *arg0) {
+void uIDMakeCharacter_initUID(u8 *arg0) {
     s32 *p;
     s32 zero;
 

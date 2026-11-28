@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_00507400(s32, s8 *);
+s32 sendCommand(s32, s8 *);
 s32 func_005086cc();
 extern u8 *data_00cb90e0;
 
@@ -31,5 +31,5 @@ void func_005080a0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     spC = arg3;
     sp14 = arg4 | (arg5 << 0x10);
     sp18 = arg6;
-    func_00507400(func_005086cc() + 0x58, &sp4);
+    sendCommand(func_005086cc() + 0x58, &sp4);
 }

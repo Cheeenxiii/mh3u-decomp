@@ -38,7 +38,7 @@ void func_009b563c(NpcOuter *self, s32 arg)
     diff = inner->unkE8 - inner->unk3c;
     inner->unk78 = (u16)diff;
     vec = self->unkDbc;
-    inner->unkA0 = (s32)func_0010ce18((s16)diff, arg);
+    inner->unkA0 = (s32)divide((s16)diff, arg);
     vec->unk94 = (f32)arg;
     vec->unk98 = (f32)arg;
     inner->unkF9 = 1;

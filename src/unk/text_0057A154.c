@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0010d928(u8 *, s32, s32);
+s32 compareAndSwap(u8 *, s32, s32);
 s32 func_0098cd54(s32, u8 *);
 extern s32 data_00ca8804;
 extern s32 data_00ca8944;
@@ -11,7 +11,7 @@ void func_0057a154(u8 *arg0) {
 
     var_r4 = (*(s32 *)((u8 *)(arg0) + 8));
 loop_1:
-    temp_r0 = func_0010d928(arg0 + 8, var_r4, var_r4 - 1);
+    temp_r0 = compareAndSwap(arg0 + 8, var_r4, var_r4 - 1);
     if (temp_r0 != var_r4) {
         var_r4 = temp_r0;
         goto loop_1;

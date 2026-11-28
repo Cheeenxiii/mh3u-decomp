@@ -12,7 +12,7 @@ void func_0045ff48(Struct *arg0)
 {
     u8 sp[0x68];
     if (arg0->unk32c != 0) {
-        func_0010560c(sp + 4, 0x30);
+        rGUI_zeroMemory(sp + 4, 0x30);
         arg0->unk1e8 = 0;
     }
 }

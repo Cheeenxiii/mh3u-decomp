@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_0054c9d4(s32 arg0, s32 arg1) {
+u8 *getItemData(s32 arg0, s32 arg1) {
     u8 *var_r0;
 
     if (arg1 >= 0x100) {

@@ -1,11 +1,11 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 nCec_MessageID_DTI;
 
 void nCec_MessageID_vf1(s32 arg0) {
     void **temp_r0;
 
-    temp_r0 = func_00105828(&nCec_MessageID_DTI);
+    temp_r0 = MtDTI_allocator(&nCec_MessageID_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

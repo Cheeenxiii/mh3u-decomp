@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0022d080();
-s32 func_0022d104(u8 *);
+s32 release_0022d104(u8 *);
 
 void func_0028496c(u8 *arg0, s32 arg1) {
     u8 *p;
@@ -12,5 +12,5 @@ void func_0028496c(u8 *arg0, s32 arg1) {
     p = arg0;
     func_0022d080();
     (*(s32 *)((u8 *)(p) + 0x74)) = v;
-    func_0022d104(p);
+    release_0022d104(p);
 }

@@ -3,7 +3,7 @@
 
 extern void *func_000858ce4(void);
 extern void *func_0005aef80(void *);
-extern void *func_0010560c(void *, s32, s32);
+extern void *rGUI_zeroMemory(void *, s32, s32);
 
 void func_007a4968(void)
 {
@@ -27,6 +27,6 @@ void func_007a4968(void)
     r4 = (char *)r4 - 0xed0;
     r1 = (void *)0x70;
     r0 = (char *)r0 - 0x60;
-    func_0010560c(r0, (s32)r1, 0);
+    rGUI_zeroMemory(r0, (s32)r1, 0);
     r0 = r4;
 }

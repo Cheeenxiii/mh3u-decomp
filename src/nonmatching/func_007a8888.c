@@ -22,7 +22,7 @@ typedef struct {
 } RevData;
 
 extern f32 func_00a46ad4(f32);
-extern f32 func_00a45708(f32);
+extern f32 uCnsIK_calcSin(f32);
 
 void func_007a8888(void *self, RevData *arg)
 {
@@ -30,7 +30,7 @@ void func_007a8888(void *self, RevData *arg)
     f32 b;
 
     a = func_00a46ad4(*(f32 *)self);
-    b = func_00a45708(a);
+    b = uCnsIK_calcSin(a);
     arg->f18 = a;
     arg->f14 = b;
     arg->f0 = 1.0f;

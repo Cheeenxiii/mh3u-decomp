@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00998f14(u8 *arg0) {
+s32 testAndSetFlag(u8 *arg0) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0x14));

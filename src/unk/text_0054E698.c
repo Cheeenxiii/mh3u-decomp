@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0010560c(u8 *, s32);
+s32 rGUI_zeroMemory(u8 *, s32);
 
 void func_0054e698(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *p;
@@ -13,6 +13,6 @@ void func_0054e698(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x30) = 0;
     *(s32 *)(arg0 + 0x34) = arg1;
     *(s32 *)(arg0 + 0x38) = arg2;
-    func_0010560c(arg0 + 0x3C, 0x5C6);
+    rGUI_zeroMemory(arg0 + 0x3C, 0x5C6);
     *(u8 *)(arg0 + 0x602) = 0;
 }

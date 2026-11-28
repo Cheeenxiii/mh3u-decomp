@@ -32,7 +32,7 @@ u32 func_008f341c(u32 r0, u32 r1)
     r6 = r0;
     if (*p != r0) {
         do {
-            if (func_00a39d10(r0, r1) == r0) {
+            if (uPlayerTest_getActionNoFromId(r0, r1) == r0) {
                 break;
             }
             p++;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_00148cc8(u8 *arg0, u32 arg1) {
+u8 *getItem(u8 *arg0, u32 arg1) {
     u8 *var_r0;
     u32 var_r2;
 

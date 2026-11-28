@@ -2,7 +2,7 @@
 
 extern u8 *data_00c1bcb0;
 
-void func_008e17e0(u8 *arg0) {
+void setButtonFlags_008e17e0(u8 *arg0) {
     s32 temp_r1;
     u8 *temp_r0;
     u8 *temp_r2;

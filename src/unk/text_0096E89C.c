@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 func_0096e834(u8 *);
+s32 reset_0096e834(u8 *);
 
-u8 *func_0096e89c(u8 *arg0) {
+u8 *init_0096e89c(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;
@@ -16,6 +16,6 @@ u8 *func_0096e89c(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x34)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x38)) = 0;
-    func_0096e834(arg0);
+    reset_0096e834(arg0);
     return arg0;
 }

@@ -2,7 +2,7 @@
 /* name: createInstance */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 void func_0051f11c(u8 *);
 void *func_00974308(void *);
 extern s32 data_00b560a0;
@@ -13,7 +13,7 @@ void uIDLobbyMyhBox_createInstance(void) {
     u8 *temp_r0_2;
     u8 *temp_r0_3;
 
-    temp_r0 = func_00105828(&uIDLobbyMyhBox_DTI);
+    temp_r0 = MtDTI_allocator(&uIDLobbyMyhBox_DTI);
     if ((*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x250, 0x10, (*(s32 *)((u8 *)(&uIDLobbyMyhBox_DTI) + 0x1C))) != 0) {
         temp_r0_2 = func_00974308(temp_r0);
         *(s32 *)temp_r0_2 = (s32)&data_00b560a0;

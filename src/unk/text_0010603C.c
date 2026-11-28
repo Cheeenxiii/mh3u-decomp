@@ -2,7 +2,7 @@
 
 s32 svcSendSyncRequest_140(s32 *);
 
-s32 func_0010603c(void) {
+s32 sendSyncRequest_0010603c(void) {
     s32 sp0;
 
     sp0 = 0;

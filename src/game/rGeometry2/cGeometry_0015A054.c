@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 nCollision_cGeometry_dtor_0014cd1c(u8 *);
 extern s32 data_00b6b76c;
 extern s32 data_00d986dc;
@@ -23,6 +23,6 @@ void rGeometry2_cGeometry_dtor(u8 *arg0) {
         (*(void ***)((u8 *)(arg0) + 0x38)) = NULL;
     }
     temp_r4 = nCollision_cGeometry_dtor_0014cd1c(arg0);
-    temp_r0_3 = func_00105828(&data_00d986dc);
+    temp_r0_3 = MtDTI_allocator(&data_00d986dc);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0_3) + 0x2C))(temp_r0_3, temp_r4);
 }

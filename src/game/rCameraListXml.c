@@ -1,7 +1,7 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
-s32 func_0010ffc4(u8 *, s32 *, s32, s32);
+void **MtDTI_allocator(s32 *);
+s32 forEachReverse(u8 *, s32 *, s32, s32);
 s32 rCameraListXml_vf15(u8 *);
 s32 cResource_dtor_0097e108(u8 *);
 extern s32 rCameraList_vftable;
@@ -18,13 +18,13 @@ void rCameraListXml_vf1(u8 *arg0) {
 
     (*(s32 **)((u8 *)(arg0) + 0)) = &rCameraListXml_vftable;
     rCameraListXml_vf15(arg0);
-    func_0010ffc4(arg0 + 0x64, &rCameraListXml_CameraInfo_vf0, 0x1C, 0x100);
+    forEachReverse(arg0 + 0x64, &rCameraListXml_CameraInfo_vf0, 0x1C, 0x100);
     (*(s32 **)((u8 *)(arg0) + 0)) = &rCameraList_vftable;
     temp_r5 = (*(s32 *)((u8 *)(arg0) + 0x60));
-    temp_r0 = func_00105828(&rCameraList_DTI);
+    temp_r0 = MtDTI_allocator(&rCameraList_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r5);
     (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
     temp_r4 = cResource_dtor_0097e108(arg0);
-    temp_r0_2 = func_00105828(&rCameraListXml_DTI);
+    temp_r0_2 = MtDTI_allocator(&rCameraListXml_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, temp_r4);
 }

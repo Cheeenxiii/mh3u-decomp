@@ -3,7 +3,7 @@
 s32 func_003d7224(s32, s32, s32);
 extern s32 data_00c43360;
 
-void func_003d5db4(s32 arg0) {
+void uIDMakeCharacter_updateCharacterFlags(s32 arg0) {
     s32 var_r4;
     s32 temp_r6;
     s32 *temp_r0;

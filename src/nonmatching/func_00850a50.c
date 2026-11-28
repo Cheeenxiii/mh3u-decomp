@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void func_0082cee4(void *, void *);
+extern void addVelocityToPosition_0082cee4(void *, void *);
 
 void func_00850a50(void *arg0)
 {
@@ -11,7 +11,7 @@ void func_00850a50(void *arg0)
     f32 s1;
 
     r4 = (u8 *)arg0 + 0x1A48;
-    func_0082cee4(arg0, (u8 *)*(u32 *)r4 + 0x80);
+    addVelocityToPosition_0082cee4(arg0, (u8 *)*(u32 *)r4 + 0x80);
     s0 = *(f32 *)(*(u32 *)r4 + 0x264);
     r1 = 0xC1200000;
     if (*(u32 *)&s0 > r1) {

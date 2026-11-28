@@ -23,7 +23,7 @@ s32 func_0086ec28(u8 *arg0)
     if (!(r1 & 2)) {
         return 0;
     }
-    if (func_00642a80() == 0) {
+    if (isFlagSet_00642a80() == 0) {
         return 0;
     }
     return 1;

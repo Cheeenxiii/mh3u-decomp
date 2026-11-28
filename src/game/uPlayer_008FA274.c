@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_008a60b0(u8 *, s32);
-s32 func_008f2bf0(u8 *, s32, s32);
+s32 isFlagSet_008f2bf0(u8 *, s32, s32);
 s32 func_00a39894(u8 *);
 
 void func_008fa274(u8 *arg0) {
@@ -21,7 +21,7 @@ s32 func_008fa284(u8 *arg0, s32 arg1) {
     if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0xDF0)) != 0) {
         var_r4 = 0;
     }
-    if ((func_008f2bf0(arg0, 0x37, -1) | arg1) == 0) {
+    if ((isFlagSet_008f2bf0(arg0, 0x37, -1) | arg1) == 0) {
         var_r4 = 0;
     }
     return var_r4;

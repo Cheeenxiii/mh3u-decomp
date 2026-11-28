@@ -13,8 +13,8 @@ typedef struct {
 
 extern void func_00528b78();
 extern void func_0097e030();
-extern void func_005292c8();
-extern void func_005a16fc();
+extern void sID_IDStaffroll_addNode();
+extern void insertNode_005a16fc();
 
 void func_00520b30(UnkStruct *r0, UnkStruct *r1, s32 r2, s32 r3, s32 r5, s32 sb, s32 r8)
 {
@@ -53,9 +53,9 @@ void func_00520b30(UnkStruct *r0, UnkStruct *r1, s32 r2, s32 r3, s32 r5, s32 sb,
     r4->unk178 = sb;
     r4->unk17c = r8;
 
-    func_005292c8(sl, r4);
+    sID_IDStaffroll_addNode(sl, r4);
 
 block:
-    func_005a16fc(0, 0x12, r4, r6, r7);
+    insertNode_005a16fc(0, 0x12, r4, r6, r7);
     r4->unk70();
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_002d9650(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
+s32 setEntry_002d9650(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
     s32 temp_ip;
 
     if (((*(s32 *)((u8 *)(arg0) + 0x940)) == 0) && ((*(s32 *)((u8 *)(arg0) + 0x954)) == 0) && ((*(s32 *)((u8 *)(arg0) + 0x958)) == 0)) {

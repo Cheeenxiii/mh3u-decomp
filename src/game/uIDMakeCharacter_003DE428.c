@@ -2,7 +2,7 @@
 
 s32 func_003d4988();
 
-void func_003de428(u8 *arg0) {
+void uIDMakeCharacter_initCharacter_003de428(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x5BC)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x5AC)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x5A8)) = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_0066d9e8(s32 arg0, s32 arg1) {
+u32 findIndexById(s32 arg0, s32 arg1) {
     u32 var_ip;
     u32 var_r0;
 

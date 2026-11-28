@@ -17,7 +17,7 @@ void func_009880c4(u8 *arg0, s32 arg1) {
     }
 }
 
-void func_00988118(u8 *arg0, s32 arg1) {
+void addItemValue(u8 *arg0, s32 arg1) {
     u8 *var_r4;
 
     var_r4 = (*(void **)((u8 *)(arg0) + 0x24));

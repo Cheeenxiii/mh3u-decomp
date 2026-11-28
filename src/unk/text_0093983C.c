@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_0093983c(void **arg0, u8 *arg1) {
+void **findNodeById_0093983c(void **arg0, u8 *arg1) {
     s32 temp_r1;
     u8 *temp_r0;
     u8 *var_r0;

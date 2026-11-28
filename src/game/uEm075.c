@@ -10,7 +10,7 @@ typedef struct {
     UnkStruct *unk248;
 } UnkStruct2;
 
-void func_00819e10(void *arg0, s32 arg1, f32 arg2)
+void uEm075_setFullPowerFlag(void *arg0, s32 arg1, f32 arg2)
 {
     UnkStruct2 *temp_r2;
     UnkStruct *temp_r1;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00a44180(s32 arg0) {
+void clear_00a44180(s32 arg0) {
     s32 var_r0;
 
     var_r0 = arg0;
@@ -16,7 +16,7 @@ void func_00a44180(s32 arg0) {
     (*(s16 *)((u8 *)(var_r0) + 4)) = 0;
 }
 
-void func_00a441a4(u8 *arg0) {
+void clear_00a441a4(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
     (*(s16 *)((u8 *)(arg0) + 8)) = 0;
@@ -33,7 +33,7 @@ void func_00a441cc(u8 *arg0) {
     (*(s8 *)((u8 *)(arg0) + 4)) = 0;
 }
 
-void func_00a441dc(u8 *arg0) {
+void reset_00a441dc(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0)) = 0;
     (*(s16 *)((u8 *)(arg0) + 4)) = 0;
 }

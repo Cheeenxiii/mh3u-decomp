@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0085ed50(u8 *arg0, s32 arg1) {
+void setTimer(u8 *arg0, s32 arg1) {
     s32 var_r2;
 
     if ((s32) (*(s32 *)((u8 *)(arg0) + 0xC38)) >= 0) {

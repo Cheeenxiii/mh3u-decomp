@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_0052fe7c(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+void **getItem_0052fe7c(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     void **temp_r0;
 
     if (arg1 < 0xDU) {

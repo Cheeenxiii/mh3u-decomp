@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_001353e4(u8 *arg0, void **arg1) {
+void readBlock(u8 *arg0, void **arg1) {
     s32 temp_r1;
     u32 temp_r2;
 

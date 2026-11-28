@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_005203bc(s32 arg0, s32 *arg1, u8 *arg2) {
+void countNodes_005203bc(s32 arg0, s32 *arg1, u8 *arg2) {
     u8 *temp_r4;
     s32 temp_r6;
 
@@ -10,7 +10,7 @@ void func_005203bc(s32 arg0, s32 *arg1, u8 *arg2) {
         if (!(*(s32 *)(temp_r4 + 0x18) & 0x20000000)) {
             *arg1 += 1;
         }
-        func_005203bc(temp_r6, arg1, temp_r4);
+        countNodes_005203bc(temp_r6, arg1, temp_r4);
         temp_r4 = *(void **)(temp_r4 + 8);
     }
 }

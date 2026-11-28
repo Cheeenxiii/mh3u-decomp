@@ -16,7 +16,7 @@ u16 func_005d52ec(void *a0, s32 a1)
 
     if (a1 == 0) {
         for (;;) {
-            if (func_005e0214(a0, (u16)r4)) {
+            if (isValidItemId(a0, (u16)r4)) {
                 return (u16)r4;
             }
             r4--;
@@ -26,7 +26,7 @@ u16 func_005d52ec(void *a0, s32 a1)
         }
     } else {
         for (;;) {
-            if (func_005e0214(a0, (u16)r4)) {
+            if (isValidItemId(a0, (u16)r4)) {
                 return (u16)r4;
             }
             r4--;

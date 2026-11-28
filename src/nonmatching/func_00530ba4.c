@@ -18,7 +18,7 @@ void func_00530ba4(S *s, s32 a, s32 b, s32 c, f32 d, f32 e)
     if (p != 0) {
         (*(void (**)(void *))((u8 *)p + 0xd4))(p);
         *(s32 *)((u8 *)s->unk84 + 0x480) = 0x100;
-        func_003683e0(s->unk84, 1);
+        uIDCommonPauch_setFlag(s->unk84, 1);
         func_00366c08(s->unk84, a, b, c, x, y);
     }
 }

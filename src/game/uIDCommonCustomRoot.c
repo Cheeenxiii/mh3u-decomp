@@ -2,7 +2,7 @@
 
 s32 func_0052571c(s32);
 s32 func_00527000(s32);
-s32 func_00a2c0ac(s32, s32);
+s32 isItemId(s32, s32);
 extern s32 data_00c406a0;
 
 void uIDCommonCustomRoot_vf59(u8 *arg0) {
@@ -25,7 +25,7 @@ void uIDCommonCustomRoot_vf59(u8 *arg0) {
             (*(void **)((u8 *)(arg0) + 0x20C)) = NULL;
         }
     }
-    if (func_00a2c0ac(data_00c406a0 + 0x300, 6) != 0) {
+    if (isItemId(data_00c406a0 + 0x300, 6) != 0) {
         func_00527000(data_00c406a0);
         func_0052571c(data_00c406a0);
     }

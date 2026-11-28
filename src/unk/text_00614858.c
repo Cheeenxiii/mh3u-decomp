@@ -2,7 +2,7 @@
 
 s32 func_00611ebc(s32, u8 *, s16);
 
-void func_00614858(s32 arg0) {
+void decrementCounter(s32 arg0) {
     u8 *temp_r4;
     s16 temp_r0;
 

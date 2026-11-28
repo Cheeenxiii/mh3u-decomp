@@ -2,8 +2,8 @@
 #include "types.h"
 
 extern u32 func_0010c118(u32 size);
-extern void func_0010560c(void *ptr);
-extern void func_001112d4(void *arg0, void *arg1, void *arg2);
+extern void rGUI_zeroMemory(void *ptr);
+extern void parseOpenMode(void *arg0, void *arg1, void *arg2);
 
 void func_001113bc(void *r0, void *r1)
 {
@@ -25,10 +25,10 @@ void func_001113bc(void *r0, void *r1)
             r0v = r4[0x13];
             r0v = (r0v | ((u32)r5 & ~1)) | 1;
             r4[0x13] = r0v;
-            func_0010560c(r5);
-            func_001112d4(r0, r1, r5);
+            rGUI_zeroMemory(r5);
+            parseOpenMode(r0, r1, r5);
             return;
         }
     }
-    func_001112d4(r0, r1, r4);
+    parseOpenMode(r0, r1, r4);
 }

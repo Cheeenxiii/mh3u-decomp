@@ -8,12 +8,12 @@ typedef struct AllocatorVtbl {
 struct Allocator { AllocatorVtbl *vt; };
 
 extern void *cParticleGenerator_dtor_00414904(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 cParticleGeneratorSizeBillboard_DTI;
 
 void cParticleGeneratorSizeBillboard_dtor(void *self)
 {
     void *p = cParticleGenerator_dtor_00414904(self);
-    Allocator *a = func_00105828(&cParticleGeneratorSizeBillboard_DTI);
+    Allocator *a = MtDTI_allocator(&cParticleGeneratorSizeBillboard_DTI);
     a->vt->free(a, p);
 }

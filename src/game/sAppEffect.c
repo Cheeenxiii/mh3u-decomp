@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00165e24(s32 arg0) {
+void sAppEffect_releaseEffects(s32 arg0) {
     s32 i;
     u8 *p;
     s32 v;

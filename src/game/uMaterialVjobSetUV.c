@@ -9,7 +9,7 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 extern void *uMaterialControl_dtor_003e2e8c(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 uMaterialVjobSetUV_DTI;
 
 void uMaterialVjobSetUV_vf18(u8 *arg0) {
@@ -21,6 +21,6 @@ void uMaterialVjobSetUV_vf18(u8 *arg0) {
 void uMaterialVjobSetUV_dtor(void *self)
 {
     void *p = uMaterialControl_dtor_003e2e8c(self);
-    Allocator *a = func_00105828(&uMaterialVjobSetUV_DTI);
+    Allocator *a = MtDTI_allocator(&uMaterialVjobSetUV_DTI);
     a->vt->free(a, p);
 }

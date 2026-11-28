@@ -8,13 +8,13 @@ typedef struct {
     s32 unk1e8;
 } unkStruct;
 
-extern void func_0054937c(f32);
+extern void updateState_0054937c(f32);
 extern void func_00a2dd50(u8 *arg0);
 extern s32 func_003e522c(u8 *arg0, s32 arg1);
 
 void uIDResultCommon_vf58(unkStruct *r4)
 {
-    func_0054937c(0.0f);
+    updateState_0054937c(0.0f);
     if (r4->unk17c == 3) {
         func_00a2dd50((u8 *)r4);
         r4->unk1e8 = func_003e522c((u8 *)r4, 0xab);

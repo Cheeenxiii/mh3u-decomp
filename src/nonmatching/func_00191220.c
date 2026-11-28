@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_00190bdc(s32);
-s32 func_00191170(s32);
+s32 countActiveSlots(s32);
 s32 func_00191f5c(s32, s32);
 s32 func_0062f688(s32);
 s32 func_00641bb8(s32);
@@ -21,6 +21,6 @@ void func_00191220(s32 arg0) {
     if (func_0062f688(data_00c409d0) != 0) {
         (*(s8 *)((u8 *)(temp_r4) + 0xEA)) = 0;
     }
-    func_00191170(arg0);
+    countActiveSlots(arg0);
     func_00191f5c(arg0, 1);
 }

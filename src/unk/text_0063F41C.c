@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_0063f41c(s32 arg0, s32 arg1, s32 arg2) {
+u8 *findEntry_0063f41c(s32 arg0, s32 arg1, s32 arg2) {
     u8 var_r3;
     u8 *var_r0;
 

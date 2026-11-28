@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00643ec8(s32 arg0, s32 arg1, s32 arg2) {
+s32 isFlagSet_00643ec8(s32 arg0, s32 arg1, s32 arg2) {
     u8 *ptr;
     s32 var_r0;
     u32 one;

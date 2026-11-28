@@ -1,10 +1,10 @@
 #include "types.h"
 
-s32 func_0088ea4c();
+s32 updateScale();
 s32 func_0088ec9c(s32, s32, s32, s32);
 
 s32 func_00891d2c(void) {
-    func_0088ea4c();
+    updateScale();
     return 1;
 }
 

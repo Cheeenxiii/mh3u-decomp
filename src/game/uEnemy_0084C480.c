@@ -2,7 +2,7 @@
 
 u8 *func_0084d3d0();
 
-s32 func_0084c480(s32 arg1, s32 arg2) {
+s32 uEnemy_getTargetIndex(s32 arg1, s32 arg2) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(func_0084d3d0()) + 0xC));

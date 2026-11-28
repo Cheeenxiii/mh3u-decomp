@@ -3,7 +3,7 @@
 u8 *func_00974308();
 extern s32 uIDLobbyShoCha2_vftable;
 
-void func_003c11f4(void) {
+void init_003c11f4(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00974308();

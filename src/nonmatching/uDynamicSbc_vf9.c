@@ -2,7 +2,7 @@
 /* name: updatePartsActive */
 #include "types.h"
 
-s32 func_00261d14();
+s32 releaseAll_00261d14();
 
 void uDynamicSbc_vf9(u8 *arg0) {
     u32 i;
@@ -21,6 +21,6 @@ void uDynamicSbc_vf9(u8 *arg0) {
     }
     if (*(u8 **)(arg0 + 0x30) != NULL && (u32)((*(s32 *)(*(u8 **)(arg0 + 0x30) + 4)) & 7) >= 3U) {
         *(void **)(arg0 + 0x30) = NULL;
-        func_00261d14();
+        releaseAll_00261d14();
     }
 }

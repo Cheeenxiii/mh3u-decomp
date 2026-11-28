@@ -3,7 +3,7 @@
 s32 MtGeomRayY_vf63(u8 *);
 s32 func_0046c4f8(s32, s32, s32, s32, s32);
 
-void func_002860a0(u8 *arg0) {
+void clear_002860a0(u8 *arg0) {
     if (arg0 == NULL) {
         return;
     }

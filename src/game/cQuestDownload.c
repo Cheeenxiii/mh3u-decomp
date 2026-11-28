@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 func_002c9ba0(void **, void **);
 extern s32 cQuestDownload_DTI;
 extern s32 cQuestDownload_vftable;
@@ -28,6 +28,6 @@ void cQuestDownload_dtor(u8 *arg0) {
     }
     (*(void ***)((u8 *)(arg0) + 0xC)) = NULL;
     (*(void ***)((u8 *)(arg0) + 0x10)) = NULL;
-    temp_r0_4 = func_00105828(&cQuestDownload_DTI);
+    temp_r0_4 = MtDTI_allocator(&cQuestDownload_DTI);
     (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0_4) + 0x2C))(temp_r0_4, arg0);
 }

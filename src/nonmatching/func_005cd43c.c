@@ -12,7 +12,7 @@ extern u8 *data_00c406a0;
 
 void func_005cd43c(void) {
     u8 *p;
-    func_005ec99c();
+    resetGame();
     p = data_00c406a0;
     func_005247c0(p);
     func_005247ac(p);

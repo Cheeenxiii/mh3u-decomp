@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_009b895c(u8 *arg0, s8 arg1) {
+void setFlag_009b895c(u8 *arg0, s8 arg1) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));

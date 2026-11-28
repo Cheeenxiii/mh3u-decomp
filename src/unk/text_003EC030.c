@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_003ec030(u8 *arg0, s8 arg1) {
+void setVisible_003ec030(u8 *arg0, s8 arg1) {
     s32 (*var_r1)(u8 *);
     u8 *temp_r0;
 

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00a3a9c0(u8 *arg0, s32 arg1, s32 arg2) {
+s32 uPlayer_isJointNoEqual(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));

@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_001db8e0(u8 *);
-s32 func_001dc310(u8 *);
+s32 updateFlight(u8 *);
 s32 func_001dc57c(u8 *);
 s32 uEffectCore_vf9();
 extern u8 data_00c4ba80[];
@@ -19,7 +19,7 @@ void uEffect042_vf9(u8 *arg0) {
         func_001db8e0(arg0);
         return;
     case 1:
-        func_001dc310(arg0);
+        updateFlight(arg0);
         return;
     }
 }

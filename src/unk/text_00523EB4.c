@@ -3,7 +3,7 @@
 u8 *func_00529398();
 extern s32 sID_IDDLContents_vftable;
 
-void func_00523eb4(void) {
+void init_00523eb4(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00529398();

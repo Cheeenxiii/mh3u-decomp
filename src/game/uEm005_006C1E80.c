@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 func_0097e030(s32);
 s32 uEnemy_dtor_00858fe8(s32 **);
 extern s32 data_00b64674;
@@ -23,6 +23,6 @@ void uEm005_dtor(s32 **arg0) {
         var_r4 += 1;
     } while (var_r4 < 0x24U);
     temp_r4 = uEnemy_dtor_00858fe8(arg0);
-    temp_r0 = func_00105828(&uEm005_DTI);
+    temp_r0 = MtDTI_allocator(&uEm005_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }

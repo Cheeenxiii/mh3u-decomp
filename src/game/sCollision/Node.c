@@ -8,12 +8,12 @@ typedef struct AllocatorVtbl {
 struct Allocator { AllocatorVtbl *vt; };
 
 extern void *nCollision_cCollisionNodeObject_dtor_0014a390(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 sCollision_Node_DTI;
 
 void sCollision_Node_dtor_0018b388(void *self)
 {
     void *p = nCollision_cCollisionNodeObject_dtor_0014a390(self);
-    Allocator *a = func_00105828(&sCollision_Node_DTI);
+    Allocator *a = MtDTI_allocator(&sCollision_Node_DTI);
     a->vt->free(a, p);
 }

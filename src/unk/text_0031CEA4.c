@@ -1,18 +1,18 @@
 #include "types.h"
 
-s32 func_0088a05c(s32, s32, s32);
+s32 setQuestState(s32, s32, s32);
 extern s32 data_00beb6d0;
 
-void func_0031cea4(s32 arg0) {
+void playSe_0031cea4(s32 arg0) {
     switch (arg0) {
     case 7:
-        func_0088a05c(data_00beb6d0, 1, 0x34);
+        setQuestState(data_00beb6d0, 1, 0x34);
         return;
     case 4:
-        func_0088a05c(data_00beb6d0, 1, 0x32);
+        setQuestState(data_00beb6d0, 1, 0x32);
         return;
     case 6:
-        func_0088a05c(data_00beb6d0, 1, 0x33);
+        setQuestState(data_00beb6d0, 1, 0x33);
         return;
     }
 }

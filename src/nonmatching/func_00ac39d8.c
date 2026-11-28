@@ -21,7 +21,7 @@ typedef struct {
 } unk_struct;
 
 extern void *func_00ac3a90;
-extern s32 func_0010560c(void *p, s32 a);
+extern s32 rGUI_zeroMemory(void *p, s32 a);
 extern f32 func_00ac39d8_f32;
 
 void func_00ac39d8(void *arg0)
@@ -37,7 +37,7 @@ void func_00ac39d8(void *arg0)
     if (p == 0) {
         return;
     }
-    func_0010560c(p, 0x1CC);
+    rGUI_zeroMemory(p, 0x1CC);
     p->unk0 = 0x2600;
     p->unk4 = 0x2600;
     p->unk8 = 0x01010101;

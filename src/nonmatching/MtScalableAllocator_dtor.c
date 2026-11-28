@@ -2,8 +2,8 @@
 #include "types.h"
 
 s32 MtCtrAllocator_vf0(u8 *);
-void **func_00105828(s32 *);
-s32 func_0010ffc4(u8 *, s32 *, s32, s32);
+void **MtDTI_allocator(s32 *);
+s32 forEachReverse(u8 *, s32 *, s32, s32);
 s32 func_0093914c(u16);
 extern s32 MtScalableAllocator_DTI;
 extern s32 data_00b5cba8;
@@ -19,8 +19,8 @@ void MtScalableAllocator_dtor(u8 *arg0) {
         (*(s32 *)((u8 *)(arg0) + 0x4C)) = 0;
     }
     (*(s32 *)((u8 *)(arg0) + 0x440)) = -1;
-    func_0010ffc4(arg0 + 0x74, &func_0041e0d4, 0x78, 8);
+    forEachReverse(arg0 + 0x74, &func_0041e0d4, 0x78, 8);
     temp_r4 = MtCtrAllocator_vf0(arg0);
-    temp_r0 = func_00105828(&MtScalableAllocator_DTI);
+    temp_r0 = MtDTI_allocator(&MtScalableAllocator_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }

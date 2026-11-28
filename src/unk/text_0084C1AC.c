@@ -1,9 +1,9 @@
 #include "types.h"
 
-s32 func_008539ac(s32, s32);
+s32 resetState_008539ac(s32, s32);
 
 void func_0084c1ac(s32 arg0) {
-    func_008539ac(arg0, 1);
+    resetState_008539ac(arg0, 1);
 }
 
 u8 func_0084c1b4(s32 arg0) {

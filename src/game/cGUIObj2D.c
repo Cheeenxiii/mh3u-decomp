@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 cGUIObj2D_DTI;
 extern s32 cGUIObject_vftable;
 
@@ -20,6 +20,6 @@ void cGUIObj2D_dtor(u8 *arg0) {
             var_r0 = temp_r4;
         } while (var_r0 != NULL);
     }
-    temp_r0 = func_00105828(&cGUIObj2D_DTI);
+    temp_r0 = MtDTI_allocator(&cGUIObj2D_DTI);
     (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

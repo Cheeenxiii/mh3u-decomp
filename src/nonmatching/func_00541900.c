@@ -9,7 +9,7 @@ typedef struct {
 } Struct;
 
 extern void *func_0053cedc(u32 size, u32 align);
-extern void func_0053ce0c(void *ptr);
+extern void init_0053ce0c(void *ptr);
 
 void func_00541900(Struct *s, s32 flag)
 {
@@ -19,7 +19,7 @@ void func_00541900(Struct *s, s32 flag)
         if (p == 0) {
             p = func_0053cedc(0xb0, 0x10);
             if (p != 0) {
-                func_0053ce0c(p);
+                init_0053ce0c(p);
             }
             s->unk218 = p;
         }

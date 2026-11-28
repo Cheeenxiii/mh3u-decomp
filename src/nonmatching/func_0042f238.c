@@ -2,7 +2,7 @@
 /* name: updateSomething */
 #include "types.h"
 
-s32 func_00140a0c(u8 *, s32, s32);
+s32 uIDCockpitItem_setId(u8 *, s32, s32);
 
 void func_0042f238(s32 arg0) {
     s32 var_r4;
@@ -21,7 +21,7 @@ void func_0042f238(s32 arg0) {
                 if ((*(u8 *)(temp_r0_2 + 0x254)) != 0) {
                     (*(u8 *)(temp_r0_2 + 0x254)) = 0U;
                 } else {
-                    func_00140a0c((*(void **)(temp_r5 + 0x24C)), 0, 0);
+                    uIDCockpitItem_setId((*(void **)(temp_r5 + 0x24C)), 0, 0);
                 }
             }
         }

@@ -2,7 +2,7 @@
 
 s32 func_00521124(s32, s32);
 
-void func_00525964(s32 arg0) {
+void sID_registerIds(s32 arg0) {
     s32 var_r4;
 
     func_00521124(arg0, 8);

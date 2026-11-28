@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void func_00199480(f32);
+extern void uPlayer_updateMotionSpeed(f32);
 
 void func_0083cbfc(f32 x)
 {
@@ -14,5 +14,5 @@ void func_0083cbfc(f32 x)
     obj = (u8 *)(*ptr + 0x800);
     *(f32 *)(obj + 0x24) = x;
     obj = (u8 *)(*ptr + 0x800);
-    func_00199480(*(f32 *)(obj + 0x14) * x);
+    uPlayer_updateMotionSpeed(*(f32 *)(obj + 0x14) * x);
 }

@@ -3,7 +3,7 @@
 u8 *func_009a6318();
 extern s32 uIDCommonInfoDialog_vftable;
 
-void func_0042c6cc(void) {
+void init_0042c6cc(void) {
     u8 *temp_r0;
 
     temp_r0 = func_009a6318();

@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_0010560c(s32, s32);
+s32 rGUI_zeroMemory(s32, s32);
 s32 func_0099d290(s32, s32);
 
 void func_005f9ecc(s32 arg1, s32 arg2) {
@@ -20,7 +20,7 @@ void func_005f9ecc(s32 arg1, s32 arg2) {
     sl = (s32 *)0xfee5fcc;
     r8 = (s32 *)(*sb + 0x5c00 + 0x23c);
 
-    func_0010560c(r7 + 0x68, 0x80);
+    rGUI_zeroMemory(r7 + 0x68, 0x80);
 
     if (r4 == -1 || *(u16 *)(r7 + 0x56) != 0x160) {
         r5 = 0;

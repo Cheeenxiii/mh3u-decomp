@@ -8,12 +8,12 @@ typedef struct AllocatorVtbl {
 struct Allocator { AllocatorVtbl *vt; };
 
 extern void *uIDLobbyPost_dtor_002b55a4(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 uIDLobbyPost_DTI;
 
 void uIDLobbyPost_dtor(void *self)
 {
     void *p = uIDLobbyPost_dtor_002b55a4(self);
-    Allocator *a = func_00105828(&uIDLobbyPost_DTI);
+    Allocator *a = MtDTI_allocator(&uIDLobbyPost_DTI);
     a->vt->free(a, p);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00140a0c(s32, s32, s32);
+s32 uIDCockpitItem_setId(s32, s32, s32);
 s32 uIDPanelButton_vf53();
 
 void uIDPanelButtonMultiCanteen_vf53(u8 *arg0) {
@@ -9,6 +9,6 @@ void uIDPanelButtonMultiCanteen_vf53(u8 *arg0) {
     uIDPanelButton_vf53();
     temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x52C));
     if (temp_r0 != 0) {
-        func_00140a0c(temp_r0, 0x64, 0);
+        uIDCockpitItem_setId(temp_r0, 0x64, 0);
     }
 }

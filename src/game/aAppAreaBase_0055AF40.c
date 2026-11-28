@@ -2,7 +2,7 @@
 
 extern s32 data_00ca8910;
 
-s32 func_0055af40(u8 *arg0) {
+s32 aAppAreaBase_getAreaParam(u8 *arg0) {
     s32 var_r0;
 
     var_r0 = (*(s32 *)((u8 *)(arg0) + 0x18));

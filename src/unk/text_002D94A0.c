@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_002d94a0(u8 *arg0, u32 arg1) {
+s32 getItem_002d94a0(u8 *arg0, u32 arg1) {
     s32 temp_r0;
 
     temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x8C8));

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00675954(void *arg0, s32 arg1, s32 arg2) {
+s32 uAinpc_isSameState(void *arg0, s32 arg1, s32 arg2) {
     void *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));

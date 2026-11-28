@@ -2,7 +2,7 @@
 /* name: playSoundGroup */
 #include "types.h"
 
-s32 func_0010ad38(s32, s32, s32);
+s32 memcpy(s32, s32, s32);
 
 void func_0057a8f8(u8 *arg0, s32 arg1) {
     s32 *ptr;
@@ -19,12 +19,12 @@ void func_0057a8f8(u8 *arg0, s32 arg1) {
             do {
                 ptr = *(s32 **)(arg0 + 0x28);
                 temp_r7 = (var_r4 * 0xC) + 8;
-                func_0010ad38(*(ptr + ((var_r4 * 0xC) + 4)), var_r6, *(ptr + temp_r7));
+                memcpy(*(ptr + ((var_r4 * 0xC) + 4)), var_r6, *(ptr + temp_r7));
                 var_r4 += 1;
                 var_r6 += *(ptr + temp_r7);
             } while ((u32) * (u32 *)(arg0 + 0x2C) > var_r4);
         }
         return;
     }
-    func_0010ad38(*(s32 *)(arg0 + 0x20), arg1, *(s32 *)(arg0 + 0x24));
+    memcpy(*(s32 *)(arg0 + 0x20), arg1, *(s32 *)(arg0 + 0x24));
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_008eb14c(u8 *arg0) {
+s32 uPlayerPreview_isMotionEnd(u8 *arg0) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));

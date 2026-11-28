@@ -3,7 +3,7 @@
 u8 *func_00974308();
 extern s32 uIDLobbyExchangeRoot_vftable;
 
-void func_00450058(void) {
+void init_00450058(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00974308();

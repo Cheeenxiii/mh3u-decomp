@@ -3,7 +3,7 @@
 s32 func_0086e80c(u8 *, s32, s32);
 s32 func_0086ea0c(u8 *, u8 *, s32);
 
-void func_009f2570(u8 *arg0, u8 *arg1, s8 arg2, s8 arg3, s32 argA) {
+void startGame(u8 *arg0, u8 *arg1, s8 arg2, s8 arg3, s32 argA) {
     if (arg1 == NULL) {
         return;
     }

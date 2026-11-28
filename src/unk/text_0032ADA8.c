@@ -2,7 +2,7 @@
 
 extern s32 cPrimTexHandle_vftable;
 
-void func_0032ada8(u8 *arg0) {
+void init_0032ada8(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;
     (*(s32 **)((u8 *)(arg0) + 0)) = &cPrimTexHandle_vftable;
     (*(s32 *)((u8 *)(arg0) + 8)) = 0;

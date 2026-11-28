@@ -8,8 +8,8 @@ extern s32 func_0082d430(void *, void *);
 extern void func_0082fe88(void *, s32);
 extern void func_008526e8(void *);
 extern void func_00833d88(void *);
-extern void func_0082d278(void *, void *, s32, s32, s32);
-extern void func_0082a06c(void *, s32, s32);
+extern void uEm066_applyDamage(void *, void *, s32, s32, s32);
+extern void setState_0082a06c(void *, s32, s32);
 
 void func_007e1ba4(void *arg0, s32 arg1)
 {
@@ -29,7 +29,7 @@ void func_007e1ba4(void *arg0, s32 arg1)
         func_0082fe88(arg0, 4);
         func_008526e8(arg0);
         func_00833d88(arg0);
-        func_0082d278(arg0, (void *)0x7e1c5c, 0, 0, 0);
+        uEm066_applyDamage(arg0, (void *)0x7e1c5c, 0, 0, 0);
         return;
     }
     if (p[5] == 1) {
@@ -38,10 +38,10 @@ void func_007e1ba4(void *arg0, s32 arg1)
             func_008526e8(arg0);
             func_00833d88(arg0);
             if (arg1 != 0) {
-                func_0082a06c(arg0, 0xd, 7);
+                setState_0082a06c(arg0, 0xd, 7);
                 return;
             }
-            func_0082a06c(arg0, 0xd, 3);
+            setState_0082a06c(arg0, 0xd, 3);
         }
     }
 }

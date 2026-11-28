@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00535d70(u8 *, u8 *, s32);
+s32 setFlags_00535d70(u8 *, u8 *, s32);
 
 void func_003ebd6c(u8 *arg0) {
     u8 *temp_r0;
@@ -9,5 +9,5 @@ void func_003ebd6c(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 4)) = (s32) ((*(s32 *)((u8 *)(arg0) + 4)) | 0x4000);
     temp_r0 = (*(void **)((u8 *)(arg0) + 0x1E8));
     (*(s32 *)((u8 *)(temp_r0) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 0x70)) | 2);
-    func_00535d70(arg0, (*(void **)((u8 *)(arg0) + 0x1E8)), 1);
+    setFlags_00535d70(arg0, (*(void **)((u8 *)(arg0) + 0x1E8)), 1);
 }

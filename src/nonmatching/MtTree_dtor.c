@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 data_00b63b70;
 extern s32 data_00d60b40;
 
@@ -21,6 +21,6 @@ void MtTree_dtor(u8 *arg0) {
             *(void ***)(arg0 + 4) = NULL;
         }
     }
-    temp_r0_2 = func_00105828(&data_00d60b40);
+    temp_r0_2 = MtDTI_allocator(&data_00d60b40);
     (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, arg0);
 }

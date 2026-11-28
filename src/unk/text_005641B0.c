@@ -2,7 +2,7 @@
 
 s32 func_0024c130(s32);
 
-void func_005641b0(u8 *arg0) {
+void resetState_005641b0(u8 *arg0) {
     func_0024c130((*(s32 *)((u8 *)(arg0) + 8)));
     (*(s32 *)((u8 *)(arg0) + 0x74)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x78)) = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00947e68(u8 *arg0, s32 arg1) {
+s32 advanceOffset(u8 *arg0, s32 arg1) {
     u32 temp_r1;
     u32 temp_r2;
 

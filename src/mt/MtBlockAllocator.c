@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00107e88(s32, u32);
+s32 clearMemory(s32, u32);
 s32 func_0010c74c();
 s32 func_0010c7d8(u8 *);
 
@@ -24,7 +24,7 @@ s32 MtBlockAllocator_vf8(u8 *arg0, u32 arg1) {
     }
     func_0010c7d8(arg0);
     if (((*(u16 *)((u8 *)(arg0) + 0x36)) & 0x80) && (var_r5 != 0)) {
-        func_00107e88(var_r5, arg1);
+        clearMemory(var_r5, arg1);
     }
     return var_r5;
 }

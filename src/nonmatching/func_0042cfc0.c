@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0046a204();
-s32 func_0049af48();
+s32 updateMenuCursor();
 
 void func_0042cfc0(u8 *arg0, u8 *arg1) {
     u8 temp_r2;
@@ -12,7 +12,7 @@ void func_0042cfc0(u8 *arg0, u8 *arg1) {
         switch (temp_r2) {
         case 1:
             if ((*(s32 *)((u8 *)(arg0) + 0x1EC)) != 0) {
-                func_0049af48();
+                updateMenuCursor();
                 return;
             }
             break;

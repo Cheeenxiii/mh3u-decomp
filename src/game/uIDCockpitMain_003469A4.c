@@ -3,7 +3,7 @@
 s32 func_002f6560(void **, s32);
 s32 func_003e66dc(u8 *, s32);
 
-void func_003469a4(u8 *arg0) {
+void uIDCockpitMain_setupCockpitParts(u8 *arg0) {
     void **temp_r0;
 
     (*(s32 *)((u8 *)(arg0) + 0x210)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x210)) | 1);

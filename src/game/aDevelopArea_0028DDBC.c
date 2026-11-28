@@ -14,7 +14,7 @@ typedef struct AllocatorVtbl {
 } AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
 extern void *aAppAreaBase_dtor_0055b000(void *self);
-extern Allocator *func_00105828(void *key);
+extern Allocator *MtDTI_allocator(void *key);
 extern u8 aDevelopArea_DTI;
 
 void aDevelopArea_vf9(void) {
@@ -31,6 +31,6 @@ void aDevelopArea_vf9(void) {
 void aDevelopArea_dtor(void *self)
 {
     void *p = aAppAreaBase_dtor_0055b000(self);
-    Allocator *a = func_00105828(&aDevelopArea_DTI);
+    Allocator *a = MtDTI_allocator(&aDevelopArea_DTI);
     a->vt->free(a, p);
 }

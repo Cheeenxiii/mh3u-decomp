@@ -12,10 +12,10 @@ typedef signed long long s64;
 typedef float f32;
 typedef double f64;
 s32 func_0018f638();
-s32 func_0018f800(u8 *);
+s32 clearItems(u8 *);
 s32 func_004856fc(s32);
 
-void func_0018fce0(u8 *arg0) {
+void clearEntries_0018fce0(u8 *arg0) {
     s32 temp_r5;
     u32 var_r4;
 
@@ -37,7 +37,7 @@ void func_0018fd24(u8 *arg0)
   u32 var_r4;
   s32 *temp_r5;
   func_0018f638();
-  func_0018f800(arg0);
+  clearItems(arg0);
   temp_r6 = *((u32 *) (arg0 + 0x1C));
   var_r4 = 0;
   if (temp_r6 > (new_var = 0U))

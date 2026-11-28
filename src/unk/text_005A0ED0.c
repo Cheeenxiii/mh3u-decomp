@@ -1,10 +1,10 @@
 #include "types.h"
 
-s32 func_005a0818(s32, u8 *);
-s32 func_00872e5c();
-s32 func_00872edc(s32);
+s32 sUnit_removeObserver(s32, u8 *);
+s32 lock_00872e5c();
+s32 release_00872edc(s32);
 
-s32 func_005a0ed0(s32 arg0, u8 *arg1) {
+s32 removeNode_005a0ed0(s32 arg0, u8 *arg1) {
     u32 temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r1;
@@ -12,10 +12,10 @@ s32 func_005a0ed0(s32 arg0, u8 *arg1) {
     if (arg1 == NULL) {
         return 0;
     }
-    func_00872e5c();
+    lock_00872e5c();
     temp_r0 = (*(s32 *)((u8 *)(arg1) + 4)) << 0x16;
     if ((temp_r0 >> 0x19) == 0x7F) {
-        func_00872edc(arg0);
+        release_00872edc(arg0);
         return 0;
     }
     temp_r1 = (*(void **)((u8 *)(arg1) + 0x10));
@@ -33,7 +33,7 @@ s32 func_005a0ed0(s32 arg0, u8 *arg1) {
     (*(void **)((u8 *)(arg1) + 0xC)) = NULL;
     (*(void **)((u8 *)(arg1) + 0x10)) = NULL;
     (*(s32 *)((u8 *)(arg1) + 4)) = (s32) ((*(s32 *)((u8 *)(arg1) + 4)) | 0x3F8);
-    func_005a0818(arg0, arg1);
-    func_00872edc(arg0);
+    sUnit_removeObserver(arg0, arg1);
+    release_00872edc(arg0);
     return 1;
 }

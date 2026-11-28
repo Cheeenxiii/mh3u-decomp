@@ -7,23 +7,23 @@ typedef struct ObjVtbl {
 } ObjVtbl;
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key sID_IDGalleryMenu_DTI;
-extern void func_0052d31c(void *p);
+extern void setVisible_0052d31c(void *p);
 extern void func_00530678(void *p);
 extern void func_0052d354(void *p);
 extern void func_005311d0(void);
 
 void func_00524e04(void *a, void *b)
 {
-    Obj *o = func_00105828(&sID_IDGalleryMenu_DTI);
+    Obj *o = MtDTI_allocator(&sID_IDGalleryMenu_DTI);
     o->vt->call(o, a, b, sID_IDGalleryMenu_DTI.value);
 }
 
 void func_00524e3c(u8 *param_1)
 {
     if (*(u32 *)(param_1 + 0x3c) != 0)
-        func_0052d31c(*(void **)(param_1 + 0x3c));
+        setVisible_0052d31c(*(void **)(param_1 + 0x3c));
     if (*(u32 *)(param_1 + 0x2c) != 0)
         func_00530678(*(void **)(param_1 + 0x2c));
 }

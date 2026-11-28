@@ -14,7 +14,7 @@ void func_002e7650(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x20)) | 8);
 }
 
-s8 func_002e7660(void) {
+s8 clearFlag_002e7660(void) {
     s8 temp_r0;
     u8 *temp_r1;
 

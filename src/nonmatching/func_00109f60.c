@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_00106fe0();
-s32 func_001096cc();
+s32 reportError();
 u32 svcWaitSynchronizationN(s32 *, s32 *, s32, s32, s32, s32);
 extern s32 data_00ca8cb0;
 
@@ -15,7 +15,7 @@ void func_00109f60(void) {
     sp10 = data_00ca8cb0;
     spC = sp14;
     if ((svcWaitSynchronizationN(&spC, &sp10, 1, 0, sp14, sp14) >> 0x1F) != 0) {
-        func_001096cc();
+        reportError();
     }
     func_00106fe0();
 }

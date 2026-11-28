@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00a339cc(u8 *arg0, s32 arg1) {
+s32 getElement_00a339cc(u8 *arg0, s32 arg1) {
     s32 var_r0;
     s32 temp_r1;
 

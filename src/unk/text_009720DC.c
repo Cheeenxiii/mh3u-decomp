@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern u32 data_00c9f39c;
-extern void func_0053fc54(u32 x);
+extern void sCec_release(u32 x);
 
 void func_009720dc(void)
 {
-    func_0053fc54(data_00c9f39c);
+    sCec_release(data_00c9f39c);
 }

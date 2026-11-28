@@ -2,7 +2,7 @@
 
 s32 MtArray_dtor_0087169c(u8 *);
 
-s32 func_00297670(s32 *arg0, s32 arg1) {
+s32 dtor_00297670(s32 *arg0, s32 arg1) {
     u8 *p;
     *arg0 = arg1;
     p = (u8 *)arg0 + 0x78;

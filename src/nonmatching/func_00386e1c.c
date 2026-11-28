@@ -22,8 +22,8 @@ void func_00386e1c(Struct_00386e1c *r4, s32 r5)
 
     func_00535fa8(r4, 0x21, 0);
     func_00535fa8(r4, 0x20, 0);
-    r6 = func_00a2dd74(r4, 0xf);
-    r7 = func_00a2dd74(r4, 0xe);
+    r6 = findEntryIndex_00a2dd74(r4, 0xf);
+    r7 = findEntryIndex_00a2dd74(r4, 0xe);
 
     s0 = r4->unk1f0 - r4->unk14;
     s1 = r4->unk1f4 - r4->unk14;
@@ -32,21 +32,21 @@ void func_00386e1c(Struct_00386e1c *r4, s32 r5)
 
     t = lbl_00386f24;
     if (!(s0 > t)) {
-        func_00140a0c((u8 *)r6, 0, 0);
+        uIDCockpitItem_setId((u8 *)r6, 0, 0);
         r4->unk1f0 = t;
     }
 
     if (!(r4->unk1f4 > t)) {
-        func_00140a0c((u8 *)r7, 0, 0);
+        uIDCockpitItem_setId((u8 *)r7, 0, 0);
         r4->unk1f4 = t;
     }
 
     if (r5 == 1) {
-        func_00140a0c((u8 *)r6, 1, 1);
+        uIDCockpitItem_setId((u8 *)r6, 1, 1);
         r4->unk1f0 = t;
         r4->unk1f4 = lbl_00386f28;
     } else if (r5 == 2) {
-        func_00140a0c((u8 *)r7, 1, 1);
+        uIDCockpitItem_setId((u8 *)r7, 1, 1);
         r4->unk1f0 = lbl_00386f28;
         r4->unk1f4 = t;
     }

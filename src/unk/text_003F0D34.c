@@ -3,7 +3,7 @@
 u8 *func_00974308();
 extern s32 data_00b5b0c8;
 
-void func_003f0d34(void) {
+void init_003f0d34(void) {
     s32 i;
     u8 *temp_r0;
 

@@ -2,7 +2,7 @@
 /* name: createInstance */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 void *func_0032e374(void *);
 s32 **func_0087f248(s32 **);
 extern s32 data_00b67e98;
@@ -15,7 +15,7 @@ void sAppPad_createInstance(void) {
     u8 *temp_r0_3;
     u8 *temp_r4;
 
-    temp_r0 = func_00105828(&sAppPad_DTI);
+    temp_r0 = MtDTI_allocator(&sAppPad_DTI);
     if ((*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x168, 0x10, (*(s32 *)((u8 *)(&sAppPad_DTI) + 0x1C))) != 0) {
         temp_r0_2 = func_0032e374(temp_r0);
         *(void **)temp_r0_2 = &data_00b67e98;

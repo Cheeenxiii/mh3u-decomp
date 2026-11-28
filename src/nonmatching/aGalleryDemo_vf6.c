@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 aAppAreaBase_vf6(s32);
-s32 func_0028e144(s32);
+s32 aAppAreaBase_updateArea(s32);
 s32 func_0058f470(s32, s32, s32);
 extern s32 data_00c3b978;
 
@@ -11,5 +11,5 @@ void aGalleryDemo_vf6(s32 arg0) {
     if (aAppAreaBase_vf6(arg0) == 0) {
         return;
     }
-    func_0028e144(arg0);
+    aAppAreaBase_updateArea(arg0);
 }

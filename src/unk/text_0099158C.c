@@ -4,7 +4,7 @@ u8 *func_0032e374();
 extern s32 sQuestNpc_vftable;
 extern u8 *data_00c41b18;
 
-void func_0099158c(void) {
+void createInstance_0099158c(void) {
     u8 *temp_r0;
 
     temp_r0 = func_0032e374();

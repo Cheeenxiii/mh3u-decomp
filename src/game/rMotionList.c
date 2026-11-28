@@ -1,6 +1,6 @@
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 rMotionList_DTI;
 
 void rMotionList_vf15(u8 *arg0) {
@@ -8,7 +8,7 @@ void rMotionList_vf15(u8 *arg0) {
     void **temp_r0;
 
     temp_r5 = (*(s32 *)((u8 *)(arg0) + 0x60));
-    temp_r0 = func_00105828(&rMotionList_DTI);
+    temp_r0 = MtDTI_allocator(&rMotionList_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r5);
     (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
 }

@@ -8,11 +8,11 @@ typedef struct ObjVtbl {
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
 
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key cParticleGeneratorHit_DTI;
 
 void func_0045702c(void *a, void *b)
 {
-    Obj *o = func_00105828(&cParticleGeneratorHit_DTI);
+    Obj *o = MtDTI_allocator(&cParticleGeneratorHit_DTI);
     o->vt->call(o, a, b, cParticleGeneratorHit_DTI.value);
 }

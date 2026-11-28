@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_00508164(s32 *);
+s32 resetState_00508164(s32 *);
 
 typedef struct {
     s32 unk0;
@@ -22,7 +22,7 @@ void func_0050939c(u8 *arg0, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s
         return;
     }
     local = arg4;
-    func_00508164(&arg4);
+    resetState_00508164(&arg4);
     p = (S *)arg0;
     p->unk0 = arg4;
     p->unk4 = arg5;

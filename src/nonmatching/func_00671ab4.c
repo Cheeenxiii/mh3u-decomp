@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_005b99f4(s32, s32);
-s32 func_00671b14(s32, s32);
+s32 resetCameraOffset(s32, s32);
 
 s32 func_00671ab4(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_r0;
@@ -13,7 +13,7 @@ s32 func_00671ab4(s32 arg0, s32 arg1, s32 arg2) {
         do {
             var_r0 = func_005b99f4(arg0, var_r4);
             if (var_r0 != 0) {
-                var_r0 = func_00671b14(var_r0, arg1);
+                var_r0 = resetCameraOffset(var_r0, arg1);
             }
             var_r4 += 1;
         } while ((u32) var_r4 < 2U);
@@ -21,7 +21,7 @@ s32 func_00671ab4(s32 arg0, s32 arg1, s32 arg2) {
     }
     var_r0 = func_005b99f4(arg0, arg2);
     if (var_r0 != 0) {
-        var_r0 = func_00671b14(var_r0, arg1);
+        var_r0 = resetCameraOffset(var_r0, arg1);
     }
     return var_r0;
 }

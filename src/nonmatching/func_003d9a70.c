@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_003dc854(u8 *);
+s32 uIDMakeCharacter_makeCharacter_003dc854(u8 *);
 s32 func_00888db4(s32 *, s32, s32, s32, s32, s32);
 extern s32 data_00beb6d0;
 
@@ -30,5 +30,5 @@ block_8:
 block_5:
         (*(s32 *)((u8 *)(arg0) + 0x5D4)) = var_r0;
     }
-    func_003dc854(arg0);
+    uIDMakeCharacter_makeCharacter_003dc854(arg0);
 }

@@ -2,7 +2,7 @@
 
 extern u32 uEm010_vftable;
 extern u32 uEm010_DTI;
-extern void *func_00105828(u32 *p);
+extern void *MtDTI_allocator(u32 *p);
 extern void uEm010_vf46(void *self);
 extern void *uEnemy_dtor_00858fe8(void *self);
 
@@ -14,6 +14,6 @@ void uEm010_dtor(void *self)
     *(u32 *)self = (u32)&uEm010_vftable;
     uEm010_vf46(self);
     res = uEnemy_dtor_00858fe8(self);
-    obj = (void **)func_00105828(&uEm010_DTI);
+    obj = (void **)MtDTI_allocator(&uEm010_DTI);
     (*(void (**)(void *, void *))(*(u32 *)obj + 0x2c))(obj, res);
 }

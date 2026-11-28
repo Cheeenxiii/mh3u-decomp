@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0045b6f4(u8 *);
+s32 uIDLobbyGuildCardEdit_draw(u8 *);
 s32 func_0045b998(u8 *, s32);
 s32 func_00526104(s32, s32, s32);
 s32 func_005281e0(s32, s32);
@@ -19,7 +19,7 @@ void uIDLobbyGuildCardEdit_vf53(u8 *arg0) {
         var_r1 = 1;
     }
     func_0045b998(arg0, var_r1);
-    func_0045b6f4(arg0);
+    uIDLobbyGuildCardEdit_draw(arg0);
     func_005281e0(data_00c406a0, 0);
     func_00526104(data_00c406a0, -1, 1);
 }

@@ -3,7 +3,7 @@
 extern void func_0052e4a8(void *p);
 extern void func_00530678(void *p);
 extern void func_0052e4dc(void);
-extern void func_0052e510(void);
+extern void loadResources_0052e510(void);
 
 void func_00527c3c(u8 *param_1)
 {
@@ -26,5 +26,5 @@ void func_00527c7c(void *a1)
     void **v1;
     v1 = *(void **)((u8 *)a1 + 0x3C);
     if (v1 != 0)
-        func_0052e510();
+        loadResources_0052e510();
 }

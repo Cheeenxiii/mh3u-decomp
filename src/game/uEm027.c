@@ -3,7 +3,7 @@
 s32 func_008559a4(u8 *, s32);
 s32 func_00332d8c(u8 *, s32, s32);
 s32 func_008858f8(s32);
-s32 func_00885920(s32);
+s32 getItemId_00885920(s32);
 extern s32 data_00c39f90;
 
 void uEm027_vf51(u8 *arg0, u8 *arg1, u8 *arg2) {
@@ -37,7 +37,7 @@ s32 uEm027_vf39(s32 arg0, u8 *arg1) {
         temp_r0 = (*(u16 *)((u8 *)(arg1) + 0xA));
         if ((temp_r0 != 0x75) && (temp_r0 != 0x7D)) {
 
-        } else if ((func_008858f8(data_00c39f90) == 0) && (((func_00885920(data_00c39f90) - 0x200) - 0xA7) == 0)) {
+        } else if ((func_008858f8(data_00c39f90) == 0) && (((getItemId_00885920(data_00c39f90) - 0x200) - 0xA7) == 0)) {
             var_r6 = func_00332d8c(arg1, arg0, 0xFF);
         }
     }

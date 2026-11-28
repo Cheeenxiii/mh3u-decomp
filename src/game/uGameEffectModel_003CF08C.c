@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 func_003ceb20(u8 *);
-s32 func_003cedbc(u8 *);
+s32 updateRotationMatrix_003ceb20(u8 *);
+s32 mulMatrix_003cedbc(u8 *);
 s32 uEffect061_vf20();
 
 void uGameEffectModel_vf20(u8 *arg0) {
@@ -11,10 +11,10 @@ void uGameEffectModel_vf20(u8 *arg0) {
     temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xD5C));
     switch (temp_r0) {
     case 2:
-        func_003ceb20(arg0);
+        updateRotationMatrix_003ceb20(arg0);
         return;
     case 1:
-        func_003cedbc(arg0);
+        mulMatrix_003cedbc(arg0);
         return;
     case 0:
         return;

@@ -7,17 +7,17 @@ typedef struct ObjVtbl {
 } ObjVtbl;
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key nDraw_DMABuffer_DTI;
 extern s32 data_00cb9954;
 
 void func_0057aac8(void *a, void *b)
 {
-    Obj *o = func_00105828(&nDraw_DMABuffer_DTI);
+    Obj *o = MtDTI_allocator(&nDraw_DMABuffer_DTI);
     o->vt->call(o, a, b, nDraw_DMABuffer_DTI.value);
 }
 
-s32 func_0057ab00(u32 arg0, s32 arg1) {
+s32 getFlag(u32 arg0, s32 arg1) {
     u32 var_r0;
 
     var_r0 = arg0;

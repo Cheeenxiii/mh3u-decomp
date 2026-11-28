@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern int func_00422c28(void *a, void *b, int c, int d);
-extern void *func_004245b0(void *a, int b);
+extern void *createNode_004245b0(void *a, int b);
 
 /* name: updateSomething */
 void func_00422508(void *r4, float s0)
@@ -20,7 +20,7 @@ void func_00422508(void *r4, float s0)
         p = *(void **)((char *)r4 + 4);
         r0 = *(int *)p;
         r0 = (r0 & 0xff);
-        p = func_004245b0(r4, r0);
+        p = createNode_004245b0(r4, r0);
         if (p != 0) {
             void *q = *(void **)((char *)r4 + 4);
             *(int *)((char *)p + 0x14) = *(int *)((char *)q + 0x14);

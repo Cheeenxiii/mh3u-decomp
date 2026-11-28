@@ -5,9 +5,9 @@ extern void *g_0063c8e8;
 extern void *g_0063c930;
 
 extern void *func_009c06c4(void *, int);
-extern void *func_009c0640(void);
+extern void *init_009c0640(void);
 extern void func_009bf520(void *, void *, void *, void *, float);
-extern void func_005a16fc(void *, int, void *, long long);
+extern void insertNode_005a16fc(void *, int, void *, long long);
 
 void func_0063c87c(int a, void *b, void *c, void *d, float e)
 {
@@ -18,8 +18,8 @@ void func_0063c87c(int a, void *b, void *c, void *d, float e)
     if (p == 0) {
         q = 0;
     } else {
-        q = func_009c0640();
+        q = init_009c0640();
         func_009bf520(q, b, c, d, e);
-        func_005a16fc(g_0063c930, 0xb, q, 0LL);
+        insertNode_005a16fc(g_0063c930, 0xb, q, 0LL);
     }
 }

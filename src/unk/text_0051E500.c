@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0051efb8(u8 *, s32);
+s32 updateColors(u8 *, s32);
 
 s32 func_0051e500(s32 arg0, s32 arg1) {
     switch (arg1) {
@@ -13,7 +13,7 @@ s32 func_0051e500(s32 arg0, s32 arg1) {
     }
 }
 
-void func_0051e51c(s32 arg0, u8 *arg1) {
+void setTarget_0051e51c(s32 arg0, u8 *arg1) {
     u8 *temp_r0;
     u8 *var_r1;
     u8 *var_r1_2;
@@ -43,6 +43,6 @@ void func_0051e51c(s32 arg0, u8 *arg1) {
             var_r1_4 = *(u8 **)(var_r1_4 + 0x10);
         }
         *(u8 **)(temp_r0 + 0x30) = var_r1_4;
-        func_0051efb8(temp_r0, 0);
+        updateColors(temp_r0, 0);
     }
 }

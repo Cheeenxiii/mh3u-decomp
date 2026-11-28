@@ -2,7 +2,7 @@
 
 extern u8 *data_00ca891c;
 
-void func_0018bd4c(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void setupSlotData(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *temp_r0;
     u8 *temp_r1;
     u8 *temp_r2;

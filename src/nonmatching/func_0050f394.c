@@ -2,8 +2,8 @@
 /* name: updateTransform */
 #include "types.h"
 
-extern void func_0013ca30(void *dst, void *src, void *src2);
-extern void func_00319e20(void *dst, void *src);
+extern void init_0013ca30(void *dst, void *src, void *src2);
+extern void insertNode_00319e20(void *dst, void *src);
 
 typedef struct {
     u8 pad0[0x10];
@@ -33,6 +33,6 @@ void func_0050f394(Data *self, void *arg)
     buf[0] = self->field78[0];
     buf[1] = self->field78[1];
 
-    func_0013ca30(buf, (u8 *)buf + 0x14, (u8 *)buf + 0x8);
-    func_00319e20(arg, buf);
+    init_0013ca30(buf, (u8 *)buf + 0x14, (u8 *)buf + 0x8);
+    insertNode_00319e20(arg, buf);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_009412dc(s32 arg0, s32 arg1) {
+void clearSlot(s32 arg0, s32 arg1) {
     s32 var_r2;
 
     var_r2 = 0;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_008b075c(u8 *, s32);
-s32 func_00a3a0c4(u8 *, s32);
+s32 uPlayer_isFlagSet_00a3a0c4(u8 *, s32);
 
 u8 func_008edbdc(u8 *arg0) {
     u8 temp_r0_2;
@@ -25,7 +25,7 @@ u8 func_008edbdc(u8 *arg0) {
     if ((func_008b075c(arg0, 0x18) != 0) && (var_r4 == 0)) {
         var_r4 = 2;
     }
-    if ((func_00a3a0c4(arg0, 1) != 0) && (var_r4 == 0) && ((u32) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0xD64)) >= 2U)) {
+    if ((uPlayer_isFlagSet_00a3a0c4(arg0, 1) != 0) && (var_r4 == 0) && ((u32) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0xD64)) >= 2U)) {
         var_r4 = 2;
     }
     return var_r4;

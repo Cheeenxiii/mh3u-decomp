@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00ac26d0(u8 *arg0) {
+void clear_00ac26d0(u8 *arg0) {
     if (arg0 != NULL) {
         (*(s32 *)((u8 *)(arg0) + 0)) = 0;
         (*(s32 *)((u8 *)(arg0) + 4)) = 0;

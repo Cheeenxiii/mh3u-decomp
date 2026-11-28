@@ -13,7 +13,7 @@ typedef struct {
 extern u32 data_0058e5c0[];
 extern u32 data_0058e5e0;
 
-void func_004f07fc(S *s, u32 *p);
+void copyFrom_004f07fc(S *s, u32 *p);
 
 void func_004f42b0(S *s, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5)
 {
@@ -31,5 +31,5 @@ void func_004f42b0(S *s, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5)
     buf[1] = p[0];
     buf[2] = p[1];
     p += 8;
-    func_004f07fc(s, buf);
+    copyFrom_004f07fc(s, buf);
 }

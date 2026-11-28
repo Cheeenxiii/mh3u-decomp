@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0085ed50(u8 *, s32);
+s32 setTimer(u8 *, s32);
 
 void func_00988eec(u8 *arg0) {
     (*(s8 *)((u8 *)(arg0) + 0x75)) = 0;
@@ -28,7 +28,7 @@ void func_00988ef8(s32 arg0, s32 arg1) {
                     } else {
                         var_r1 = 0;
                     }
-                    func_0085ed50(temp_r0, var_r1);
+                    setTimer(temp_r0, var_r1);
                 }
             }
         }

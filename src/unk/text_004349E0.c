@@ -3,8 +3,8 @@
 s32 func_003e522c(s32, s32);
 s32 func_00535ef8(u8 *, s32, s32);
 s32 func_00535fa8(u8 *, s32, s32);
-s32 func_00a2dd74(u8 *, s32);
-s32 func_00a2df8c(u8 *, s32);
+s32 findEntryIndex_00a2dd74(u8 *, s32);
+s32 findItemById_00a2df8c(u8 *, s32);
 
 void func_004349e0(u8 *arg0) {
     s32 var_r0;
@@ -57,12 +57,12 @@ void func_004349e0(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x190)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x33C));
     (*(s32 *)((u8 *)(arg0) + 0x290)) = func_00535ef8(arg0, 0x18, 3);
     func_00535fa8(arg0, 0x18, 0);
-    (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x98))(arg0, func_00a2df8c(arg0, 0x17), 1);
-    (*(s32 *)((u8 *)(arg0) + 0x364)) = func_00a2dd74(arg0, 9);
-    (*(s32 *)((u8 *)(arg0) + 0x2B8)) = func_00a2df8c(arg0, 0x19);
-    (*(s32 *)((u8 *)(arg0) + 0x2BC)) = func_00a2df8c(arg0, 0x15);
-    (*(s32 *)((u8 *)(arg0) + 0x2C0)) = func_00a2df8c(arg0, 0x16);
-    (*(s32 *)((u8 *)(arg0) + 0x2C4)) = func_00a2df8c(arg0, 0x17);
+    (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x98))(arg0, findItemById_00a2df8c(arg0, 0x17), 1);
+    (*(s32 *)((u8 *)(arg0) + 0x364)) = findEntryIndex_00a2dd74(arg0, 9);
+    (*(s32 *)((u8 *)(arg0) + 0x2B8)) = findItemById_00a2df8c(arg0, 0x19);
+    (*(s32 *)((u8 *)(arg0) + 0x2BC)) = findItemById_00a2df8c(arg0, 0x15);
+    (*(s32 *)((u8 *)(arg0) + 0x2C0)) = findItemById_00a2df8c(arg0, 0x16);
+    (*(s32 *)((u8 *)(arg0) + 0x2C4)) = findItemById_00a2df8c(arg0, 0x17);
     (*(s32 *)((u8 *)(arg0) + 0x284)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x284)) | 0x4000);
     var_r0_2 = (*(void **)((u8 *)(arg0) + 0xF8));
     if (var_r0_2 != NULL) {

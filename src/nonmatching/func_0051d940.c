@@ -3,8 +3,8 @@
 
 extern void* func_0057ab4c(void*);
 extern u32 func_0057abe8(u8);
-extern void func_0051d6e8(void*, u8, u32, u8);
-extern void func_003257a0(void*, void*);
+extern void uDrawIDGUI_drawGlyph(void*, u8, u32, u8);
+extern void uDrawIDGUI_setColor(void*, void*);
 
 /* updateDrawID */
 void func_0051d940(void* this, void* a1, void* a2)
@@ -19,10 +19,10 @@ void func_0051d940(void* this, void* a1, void* a2)
         r2 = func_0057abe8(((u8*)r4)[5]);
         f2 = ((u8*)r4)[2];
         f4 = ((u8*)r4)[4];
-        func_0051d6e8(this, f4, r2, f2);
+        uDrawIDGUI_drawGlyph(this, f4, r2, f2);
         if (a1 != 0) {
             if (((u8*)r4)[2] & 4) {
-                func_003257a0(a1, buf);
+                uDrawIDGUI_setColor(a1, buf);
             }
         }
     }

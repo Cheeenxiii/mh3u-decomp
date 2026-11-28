@@ -6,7 +6,7 @@ void func_0052e5f0(u8 *arg0) {
     }
 }
 
-void func_0052e624(u8 *arg0) {
+void createResources(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 0x9C)) == 0) {
         (*(s32 *)((u8 *)(arg0) + 0x9C)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 0xF, 1);
     }

@@ -2,7 +2,7 @@
 
 extern u8 *data_00c3b978;
 
-void func_006355f8(s32 arg0, s32 arg1, s32 arg2) {
+void setFlagBit_006355f8(s32 arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0;
     s32 temp_r1;
     u32 temp_r3;

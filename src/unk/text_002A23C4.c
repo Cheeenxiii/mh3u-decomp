@@ -2,7 +2,7 @@
 
 extern s32 func_002a1390(void *arg0, u32 arg1);
 
-s32 func_002a23c4(void *arg0, u8 arg1)
+s32 setCancelFlag(void *arg0, u8 arg1)
 {
     u32 r2;
 

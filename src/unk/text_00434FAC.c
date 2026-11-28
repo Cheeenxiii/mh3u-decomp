@@ -1,13 +1,13 @@
 #include "types.h"
 
-u8 *func_00389498();
+u8 *initState_00389498();
 extern s32 data_00b5e284;
 
-void func_00434fac(void) {
+void init_00434fac(void) {
     u8 *temp_r0;
     s32 *p;
 
-    temp_r0 = func_00389498();
+    temp_r0 = initState_00389498();
     p = (s32 *)(temp_r0 + 0x27B);
     *(s8 *)p = 8;
     *(s32 *)(temp_r0 + 0x33C) = 0;

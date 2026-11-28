@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 s32 sAppSystemBase_dtor(u8 *);
 extern s32 data_00b63900;
 extern s32 data_00d69b08;
@@ -17,6 +17,6 @@ void sGame_dtor(u8 *arg0) {
         (*(s32 *)((u8 *)(arg0) + 0x394)) = 0;
     }
     temp_r4 = sAppSystemBase_dtor(arg0);
-    temp_r0 = func_00105828(&sGame_DTI);
+    temp_r0 = MtDTI_allocator(&sGame_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }

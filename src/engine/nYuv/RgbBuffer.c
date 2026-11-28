@@ -2,7 +2,7 @@
 
 s32 func_0057a154();
 
-void func_0053d170(u8 *arg0) {
+void nYuv_RgbBuffer_release(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 4)) != 0) {
         func_0057a154();
         (*(s32 *)((u8 *)(arg0) + 4)) = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_003c3aec(s32, s32);
+s32 updatePartsState(s32, s32);
 s32 func_00480088(u8 *, s32);
 
 void func_002bd714(u8 *arg0) {
@@ -12,7 +12,7 @@ void func_002bd714(u8 *arg0) {
     do {
         temp_r0 = (*(s32 *)((u8 *)((arg0 + (var_r4 * 4))) + 0x170DC));
         if (temp_r0 != 0) {
-            func_003c3aec(temp_r0, (*(s32 *)((u8 *)(arg0) + 0x294)));
+            updatePartsState(temp_r0, (*(s32 *)((u8 *)(arg0) + 0x294)));
         }
         var_r4 += 1;
     } while (var_r4 < 2);

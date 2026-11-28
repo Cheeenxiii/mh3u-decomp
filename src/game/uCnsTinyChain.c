@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_002f4a94(s32, void **);
+s32 setConstraint(s32, void **);
 extern s32 rCnsTinyChain_DTI;
 
 void uCnsTinyChain_vf26(s32 arg0, void **arg1) {
@@ -25,8 +25,8 @@ void uCnsTinyChain_vf26(s32 arg0, void **arg1) {
         var_r0 = (*(void **)((u8 *)(var_r0) + 0x10));
     } while (var_r0 != NULL);
 fail:
-    func_002f4a94(arg0, NULL);
+    setConstraint(arg0, NULL);
     return;
 ok:
-    func_002f4a94(arg0, arg1);
+    setConstraint(arg0, arg1);
 }

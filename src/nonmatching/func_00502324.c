@@ -5,7 +5,7 @@ extern s32 D_00000000;
 extern s32 D_00000004;
 extern s32 D_00000008;
 
-extern s32 func_00105564(s32);
+extern s32 strlen(s32);
 extern s32 func_00109be8(s32 *, s32, s32, s32);
 
 void func_00502324(s32 *arg0, s32 arg1)
@@ -15,7 +15,7 @@ void func_00502324(s32 *arg0, s32 arg1)
     s32 r1;
 
     sp = 0;
-    r0 = func_00105564(arg1);
+    r0 = strlen(arg1);
     r1 = D_00000000;
     if (r1 <= 0)
     {

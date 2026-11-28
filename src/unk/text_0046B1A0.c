@@ -1,12 +1,12 @@
 #include "types.h"
 
-u8 *func_003a2560();
+u8 *initDefaultValues_003a2560();
 extern s32 uIDPanelScrollTradeIO_vftable;
 
-void func_0046b1a0(void) {
+void init_0046b1a0(void) {
     u8 *temp_r0;
 
-    temp_r0 = func_003a2560();
+    temp_r0 = initDefaultValues_003a2560();
     (*(s32 *)((u8 *)(temp_r0) + 0x354)) = 0;
     (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDPanelScrollTradeIO_vftable;
     (*(s32 *)((u8 *)(temp_r0) + 0x35C)) = 0;

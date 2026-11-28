@@ -7,15 +7,15 @@ typedef struct ObjVtbl {
 } ObjVtbl;
 struct Obj { ObjVtbl *vt; };
 typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *func_00105828(void *key);
+extern Obj *MtDTI_allocator(void *key);
 extern Key MtMemoryStream_DTI;
 
 void func_003199dc(void *a, void *b)
 {
-    Obj *o = func_00105828(&MtMemoryStream_DTI);
+    Obj *o = MtDTI_allocator(&MtMemoryStream_DTI);
     o->vt->call(o, a, b, MtMemoryStream_DTI.value);
 }
 
-s32 func_00319a14(u32 arg0) {
+s32 swap16_00319a14(u32 arg0) {
     return (0xFF00 & (arg0 << 8)) | (arg0 >> 8);
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 
-u8 *func_00537520();
+u8 *init_00537520();
 extern s32 uIDArena_vftable;
 
-void func_00974018(void) {
+void init_00974018(void) {
     u8 *temp_r0;
 
-    temp_r0 = func_00537520();
+    temp_r0 = init_00537520();
     (*(s32 *)((u8 *)(temp_r0) + 0x1EC)) = 0;
     (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDArena_vftable;
     (*(s32 *)((u8 *)(temp_r0) + 0x1F0)) = 0;

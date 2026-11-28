@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_0037cc3c(u8 *, s32);
+s32 resetState(u8 *, s32);
 
 void func_0037baf4(u8 *arg0) {
     s32 temp_r2;
@@ -13,6 +13,6 @@ void func_0037baf4(u8 *arg0) {
             (*(void **)((u8 *)(arg0) + 0x480)) = NULL;
             return;
         }
-        func_0037cc3c(temp_r0, 0);
+        resetState(temp_r0, 0);
     }
 }

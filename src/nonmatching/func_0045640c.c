@@ -23,5 +23,5 @@ void func_0045640c(Obj *obj, s32 idx)
     arr[1] = (f32)b;
     arr[2] = (f32)(a + 0x16);
     arr[3] = (f32)(b + 0x16);
-    func_003257a0(obj->field328, arr);
+    uDrawIDGUI_setColor(obj->field328, arr);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 func_00947e3c(u8 *arg0) {
+u8 readByte_00947e3c(u8 *arg0) {
     u32 temp_r1;
     u32 temp_r2;
 

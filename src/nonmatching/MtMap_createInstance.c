@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void **func_00105828(s32 *);
+void **MtDTI_allocator(s32 *);
 extern s32 MtMap_DTI;
 extern s32 data_00b636bc;
 
@@ -13,7 +13,7 @@ void MtMap_createInstance(void) {
     u8 *temp_r0_2;
     u8 *temp_r4;
 
-    temp_r0 = func_00105828(&MtMap_DTI);
+    temp_r0 = MtDTI_allocator(&MtMap_DTI);
     temp_r0_2 = (*(u8 *(**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x80C, 0x10, (*(s32 *)((u8 *)(&MtMap_DTI) + 0x1C)));
     if (temp_r0_2 != NULL) {
         var_r3 = 0;

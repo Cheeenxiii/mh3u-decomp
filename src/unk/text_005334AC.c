@@ -10,7 +10,7 @@ void func_005334ac(void *p)
         func_005312d8();
 }
 
-void func_005334c0(void *p)
+void isActive(void *p)
 {
     void **pp = (void **)p;
     if (pp[11] != 0)

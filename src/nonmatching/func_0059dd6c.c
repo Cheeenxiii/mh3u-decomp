@@ -8,7 +8,7 @@ typedef struct {
 
 extern u32 *func_0059dd6c_0;
 extern u32 *func_0059dd6c_1;
-extern void func_005e5df0(u32 *, u32 *, u32 *, u32 *);
+extern void calcTextWidth_005e5df0(u32 *, u32 *, u32 *, u32 *);
 extern void func_005278f4(u32, u32 *, u32 *, u32);
 
 void func_0059dd6c(u32 r0, u32 r1, S *r2)
@@ -24,7 +24,7 @@ void func_0059dd6c(u32 r0, u32 r1, S *r2)
         tmp = 0;
     } else {
         sp14 = (u32)&sp14;
-        func_005e5df0(func_0059dd6c_0, &sp8, &sp10, &sp14);
+        calcTextWidth_005e5df0(func_0059dd6c_0, &sp8, &sp10, &sp14);
         tmp = sp10 + sp14;
         sp8 = tmp;
     }

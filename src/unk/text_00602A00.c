@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00602a00(s32 arg0) {
+void resetState_00602a00(s32 arg0) {
     u8 *temp_r0;
 
     temp_r0 = (u8 *)(arg0 + 0x8C00 + 0x1FC);

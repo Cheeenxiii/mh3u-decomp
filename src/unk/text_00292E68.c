@@ -11,7 +11,7 @@ void func_00292e68(void *arg0, f32 arg1)
     }
 }
 
-void func_00292e8c(void *arg0, f32 arg1)
+void setFloatValue(void *arg0, f32 arg1)
 {
     if (*(f32 *)((u8 *)arg0 + 0xb0) != arg1)
     {

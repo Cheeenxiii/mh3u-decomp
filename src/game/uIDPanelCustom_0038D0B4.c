@@ -1,6 +1,6 @@
 #include "types.h"
 
-u8 *func_0038d0b4(u8 *arg0, s32 arg1) {
+u8 *uIDPanelCustom_findPanelById(u8 *arg0, s32 arg1) {
     s32 var_r2;
     u8 *temp_r3;
     u8 *var_r0;

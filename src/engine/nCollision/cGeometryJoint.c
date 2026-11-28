@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00143a1c(u8 *);
+s32 nCollision_cGeometryJoint_updateGeometryAABB(u8 *);
 
 s32 nCollision_cGeometryJoint_vf8(u8 *arg0) {
     s32 temp_r0;
@@ -19,7 +19,7 @@ s32 nCollision_cGeometryJoint_vf8(u8 *arg0) {
     }
     temp_r0 = var_r0 | var_r1;
     if (temp_r0 == 0) {
-        func_00143a1c(arg0);
+        nCollision_cGeometryJoint_updateGeometryAABB(arg0);
         return (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x38))(arg0);
     }
     return temp_r0;

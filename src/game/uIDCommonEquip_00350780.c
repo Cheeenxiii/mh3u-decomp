@@ -1,10 +1,10 @@
 #include "types.h"
 
-s32 func_0034ce28();
-s32 func_00363e90(void **);
+s32 uIDCommonEquip_createEquipParts();
+s32 uIDCommonEquip_clearEquip(void **);
 
 void uIDCommonEquip_vf58(void **arg0) {
-    func_0034ce28();
-    func_00363e90(arg0);
+    uIDCommonEquip_createEquipParts();
+    uIDCommonEquip_clearEquip(arg0);
     (*(s32 (**)(void **))((u8 *)(*arg0) + 0xD8))(arg0);
 }

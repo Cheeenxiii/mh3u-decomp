@@ -2,7 +2,7 @@
 
 void func_0097e030(s32 arg0);
 
-void func_0096229c(s32 arg0, s32 arg1) {
+void removeItem_0096229c(s32 arg0, s32 arg1) {
     s32 temp_r0;
     u8 *temp_r4;
 

@@ -3,7 +3,7 @@
 u8 *func_001f36f0();
 extern s32 uIDCockpitGunLance_vftable;
 
-void func_00417ee0(void) {
+void init_00417ee0(void) {
     u8 *temp_r0;
 
     temp_r0 = func_001f36f0();

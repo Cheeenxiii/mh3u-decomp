@@ -7,10 +7,10 @@ void func_0099680c(s32 r0, s32 r1, s32 r2, u8 *r5)
 
     if (r2 == 0)
         return;
-    func_009952cc(r0, r1, sp);
+    sSaveData_checkSavePath(r0, r1, sp);
     if (r0 == 0)
         return;
-    func_00994d90(r5);
+    sSaveData_initSaveData_00994d90(r5);
     *r5 = 0;
     r0 = -12;
     (void)r0;

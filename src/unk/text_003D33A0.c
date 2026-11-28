@@ -3,7 +3,7 @@
 u8 *func_00974308();
 extern s32 uIDLobbyKakoRoot_vftable;
 
-void func_003d33a0(void) {
+void init_003d33a0(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00974308();

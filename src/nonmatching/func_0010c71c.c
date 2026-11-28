@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_0010d414();
+s32 shiftRight64();
 s32 func_0010d4f0(s32, s32, s32);
 
 void func_0010c71c(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -20,6 +20,6 @@ void func_0010c71c(u8 *arg0, u8 *arg1, s32 arg2) {
     temp_r2 = *(s32 *)(arg0 + 8);
     if (!(temp_r0 & 0x40000000) && !(temp_r3 & 0x40000000)) {
         func_0010d4f0(temp_r0, temp_r1, temp_r2);
-        func_0010d414();
+        shiftRight64();
     }
 }

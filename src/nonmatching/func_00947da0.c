@@ -10,9 +10,9 @@ void func_00947da0(void)
     p = (u8 *)0;
     *(u32 *)p = 0;
     p += 0x10;
-    func_002ca600();
+    initBuffer_002ca600();
     p -= 0x10;
-    func_002860a0(p - 4);
+    clear_002860a0(p - 4);
     m1 = -1;
     z = 0;
     *(s32 *)(p + 0xa4) = m1;

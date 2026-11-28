@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern void uEffect061_vf20(void *a1);
-extern void func_009fa3b0(void *a1);
-extern void func_009fa64c(void *a1);
-extern void func_009fae08(void *a1);
+extern void updateRotationMatrix_009fa3b0(void *a1);
+extern void mulMatrix_009fa64c(void *a1);
+extern void updateRotationMatrix_009fae08(void *a1);
 
 struct UnknownStruct {
     u8 pad[0xd5c];
@@ -22,17 +22,17 @@ void uStageSet_vf20(void *a1)
         return;
 
     if (v0 == 1) {
-        func_009fa64c(a1);
+        mulMatrix_009fa64c(a1);
         return;
     }
 
     if (v0 == 2) {
-        func_009fa3b0(a1);
+        updateRotationMatrix_009fa3b0(a1);
         return;
     }
 
     if (v0 == 3) {
-        func_009fae08(a1);
+        updateRotationMatrix_009fae08(a1);
         return;
     }
 }

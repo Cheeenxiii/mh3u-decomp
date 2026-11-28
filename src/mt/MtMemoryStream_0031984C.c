@@ -7,7 +7,7 @@ typedef struct {
     u32 size;
 } MtMemoryStream;
 
-void func_0010ad38(void *dst, void *src, u32 len);
+void memcpy(void *dst, void *src, u32 len);
 
 u32 MtMemoryStream_vf14(MtMemoryStream *self, void *dst, u32 len)
 {
@@ -24,7 +24,7 @@ u32 MtMemoryStream_vf14(MtMemoryStream *self, void *dst, u32 len)
     if (pos + len > size) {
         len = size - pos;
     }
-    func_0010ad38(dst, self->data + pos, len);
+    memcpy(dst, self->data + pos, len);
     self->pos = self->pos + len;
     return len;
 }

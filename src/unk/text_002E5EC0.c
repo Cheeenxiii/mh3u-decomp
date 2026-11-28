@@ -5,7 +5,7 @@ u8 *func_0032e374();
 extern s32 sHunterSearch_vftable;
 extern u8 *data_00c179c0;
 
-u8 *func_002e5ec0(void) {
+u8 *createInstance_002e5ec0(void) {
     u8 *temp_r0;
 
     temp_r0 = func_0032e374();

@@ -3,7 +3,7 @@
 u8 *func_00974308();
 extern s32 uIDLobbyGuildCard_vftable;
 
-void func_003ec164(void) {
+void init_003ec164(void) {
     u8 *temp_r0;
 
     temp_r0 = func_00974308();

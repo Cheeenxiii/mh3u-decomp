@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00140a0c(u8 *arg0, s32 arg1, s32 arg2) {
+void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
     s32 *temp_r2;
 

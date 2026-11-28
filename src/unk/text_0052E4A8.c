@@ -12,7 +12,7 @@ void func_0052e4dc(u8 *arg0) {
     }
 }
 
-void func_0052e510(u8 *arg0) {
+void loadResources_0052e510(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 0x124)) == 0) {
         (*(s32 *)((u8 *)(arg0) + 0x124)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 0xA, 5);
     }
@@ -21,7 +21,7 @@ void func_0052e510(u8 *arg0) {
     }
 }
 
-void func_0052e56c(u8 *arg0) {
+void loadResources_0052e56c(u8 *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + 0x110)) == 0) {
         (*(s32 *)((u8 *)(arg0) + 0x110)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 0x4C, 0);
     }

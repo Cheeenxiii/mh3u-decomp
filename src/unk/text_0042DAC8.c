@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_003ee1d8(s32, s32);
+s32 setSelectedItem(s32, s32);
 extern s32 data_00c43360;
 
 void func_0042dac8(u8 *arg0) {
@@ -17,8 +17,8 @@ loop_1:
         if (var_r1 < 3) {
             goto loop_1;
         }
-        func_003ee1d8(*(s32 *)(arg0 + 0x200), 1);
+        setSelectedItem(*(s32 *)(arg0 + 0x200), 1);
         return;
     }
-    func_003ee1d8(*(s32 *)(arg0 + 0x200), 0);
+    setSelectedItem(*(s32 *)(arg0 + 0x200), 0);
 }

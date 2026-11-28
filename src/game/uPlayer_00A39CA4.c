@@ -1,18 +1,18 @@
 #include "types.h"
 
-s32 func_00a39de0(s32, s32);
+s32 uPlayerTest_getJointIndex(s32, s32);
 
 s32 func_00a39ca4(s32 arg0) {
     s32 var_r4;
 
     var_r4 = 0;
-    if (func_00a39de0(arg0, 0x424) > 0) {
+    if (uPlayerTest_getJointIndex(arg0, 0x424) > 0) {
         var_r4 = 1;
     }
     return var_r4;
 }
 
-s32 func_00a39cc8(u8 *arg0, s32 arg1) {
+s32 uPlayer_isValidJointNo(u8 *arg0, s32 arg1) {
     u8 *temp_r0;
 
     temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));

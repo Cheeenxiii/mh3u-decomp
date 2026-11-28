@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00a2aa84(u8 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+s32 findItemParams(u8 *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     s32 var_ip;
     s8 temp_r4;
     u8 *temp_r0;

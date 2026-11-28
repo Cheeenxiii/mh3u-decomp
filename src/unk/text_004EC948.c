@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_004ec948(u8 *arg0) {
+void clampValues_004ec948(u8 *arg0) {
     if ((s32) (*(s16 *)((u8 *)(arg0) + 0)) < 0x28) {
         (*(s16 *)((u8 *)(arg0) + 0)) = 0x28;
     }

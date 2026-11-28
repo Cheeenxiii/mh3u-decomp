@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0052d31c(u8 *arg0) {
+void setVisible_0052d31c(u8 *arg0) {
     void **temp_r0;
     void **temp_r0_2;
 

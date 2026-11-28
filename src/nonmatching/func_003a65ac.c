@@ -8,9 +8,9 @@ typedef struct {
     f32 val;
 } Unk;
 
-extern f32 func_0010b740(f32);
+extern f32 lock_0010b740(f32);
 extern f32 func_00a46360(f32);
-extern void func_004e4f9c(void *);
+extern void signal(void *);
 
 void func_003a65ac(u8 *r0, s32 r1, f32 s0)
 {
@@ -19,7 +19,7 @@ void func_003a65ac(u8 *r0, s32 r1, f32 s0)
     f32 t;
 
     r6 = r0 + 0x400;
-    func_0010b740(s0);
+    lock_0010b740(s0);
     if (*(u32 *)0 == 0)
     {
         t = s0 * *(f32 *)0;
@@ -32,5 +32,5 @@ void func_003a65ac(u8 *r0, s32 r1, f32 s0)
     p = (Unk *)(r0 + ((r1 * 7) << 4));
     p->val = t;
     p->flags |= 0x80000000;
-    func_004e4f9c(r6 - 0x44);
+    signal(r6 - 0x44);
 }

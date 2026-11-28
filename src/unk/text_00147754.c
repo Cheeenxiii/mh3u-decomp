@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_00147754(u8 *arg0, u32 arg1) {
+void setFlag_00147754(u8 *arg0, u32 arg1) {
     s32 var_r2;
 
     var_r2 = 1;

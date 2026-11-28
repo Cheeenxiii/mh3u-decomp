@@ -3,7 +3,7 @@
 s32 func_00a33b50(s32, u8, u8);
 extern s32 data_00c1bff8;
 
-void func_00a37590(s32 arg0) {
+void uEm046_getEmType(s32 arg0) {
     u8 *temp_r0;
     u8 temp_r1;
     u8 temp_r2;
