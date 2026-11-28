@@ -145,7 +145,22 @@ for _ver in sorted(set(LIB_COMPILERS.values())):
     check_compiler(_ver)
 
 
+# one unit built with another armcc 4.1 build than 1049 (found by tools/match.py --build all): `unit<TAB>build`
+UNIT_COMPILERS = {}
+if Path(f"config/{config.version}/unit_compilers.tsv").exists():
+    for _l in open(f"config/{config.version}/unit_compilers.tsv"):
+        if _l.strip() and not _l.startswith("#"):
+            _u, _b = _l.split()[:2]
+            UNIT_COMPILERS[_u] = f"4.1/b{_b}"
+for _ver in sorted(set(UNIT_COMPILERS.values()) - set(LIB_COMPILERS.values())):
+    config.scratch_compilers.setdefault(_ver, "armcc_41_" + _ver.split("/b")[1])
+    EXPECTED_VSN.setdefault(_ver, "Build " + _ver.split("/b")[1])
+    check_compiler(_ver)
+
+
 def unit_options(unit: str) -> dict:
+    if unit in UNIT_COMPILERS:
+        return {"armcc_version": UNIT_COMPILERS[unit]}
     for prefix, ver in LIB_COMPILERS.items():
         if unit.startswith(prefix):
             return {"armcc_version": ver}

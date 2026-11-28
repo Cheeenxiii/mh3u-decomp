@@ -27,6 +27,18 @@ BASE = 0x00100000
 SECTIONS = [(".text", 0x00100000, 0x00B00000), (".rodata", 0x00B00000, 0x00B834F0),
             (".data", 0x00B84000, 0x00CB91A8), (".bss", 0x00CB91A8, 0x00D99BB4)]
 ARMCC = ROOT / "build" / "compilers" / "armcc_41_1049" / "bin" / "armcc.exe"
+DEFAULT_BUILD = "1049"
+# armcc 4.1 builds worth trying when a function will not match with the default one (zlib was built with b791)
+OTHER_BUILDS = ("791", "713", "844", "894", "921", "561", "1440", "1454")
+
+
+def armcc(build=DEFAULT_BUILD):
+    """armcc.exe of one RVCT 4.1 build: build/compilers (configure.py's link), else ~/toolchains."""
+    for base in (ROOT / "build" / "compilers", Path.home() / "toolchains"):
+        exe = base / f"armcc_41_{build}" / "bin" / "armcc.exe"
+        if exe.exists():
+            return exe
+    raise FileNotFoundError(f"armcc 4.1 b{build} not found")
 
 
 def code():
@@ -148,14 +160,14 @@ def matched():
     return out
 
 
-def compile_c(text, flagset, workdir):
+def compile_c(text, flagset, workdir, build=DEFAULT_BUILD):
     """Object file for this source, or (None, compiler messages)."""
     src = Path(workdir) / "unit.c"
     obj = src.with_suffix(".o")
     src.write_text(text)
     wrapper = [] if os.name == "nt" else [str(ROOT / "tools" / "wibo") if (ROOT / "tools" / "wibo").exists()
                                          else shutil.which("wibo") or "wine"]
-    cmd = [*wrapper, str(ARMCC), *FLAGSETS[flagset], *INCLUDES, "-c", str(src), "-o", str(obj)]
+    cmd = [*wrapper, str(ARMCC if build == DEFAULT_BUILD else armcc(build)), *FLAGSETS[flagset], *INCLUDES, "-c", str(src), "-o", str(obj)]
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=120)
     return (obj if p.returncode == 0 and obj.exists() else None), (p.stdout + p.stderr).strip()
 
@@ -180,14 +192,17 @@ def matches(obj, name, addr):
     return len(data) if data == orig else None
 
 
-def try_source(text, name, addr, flagsets=(0,)):
-    """(flag set, size) of the first flag set the source matches with, or None."""
+def try_source(text, name, addr, flagsets=(0,), builds=(DEFAULT_BUILD,)):
+    """(flag set, size) of the first flag set the source matches with, or None. With other `builds`, the
+    first (build, flag set) pair that matches; a build other than the default is returned as a third item,
+    (flag set, size, build): the unit then needs a line in config/<version>/unit_compilers.tsv."""
     with tempfile.TemporaryDirectory() as wd:
-        for fi in flagsets:
-            obj, _ = compile_c(text, fi, wd)
-            size = obj and matches(obj, name, addr)
-            if size:
-                return fi, size
+        for b in builds:
+            for fi in flagsets:
+                obj, _ = compile_c(text, fi, wd, b)
+                size = obj and matches(obj, name, addr)
+                if size:
+                    return (fi, size) if b == DEFAULT_BUILD else (fi, size, b)
     return None
 
 

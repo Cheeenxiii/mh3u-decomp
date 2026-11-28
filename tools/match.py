@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Compile a C file and compare one function with the original code.
 
-  python tools/match.py <function> <file.c> [--flags N]   verdict for one function
+  python tools/match.py <function> <file.c> [--flags N] [--build B|all]   verdict for one function
   python tools/match.py show <function>                   the original disassembly
 
 Verdicts: EXACT (bytes and relocation targets identical), SIZE (other length), DIFF (same length,
 some instructions differ), CCERR (does not compile), NOFUNC (the file does not define it). Without
 --flags every flag set of tools/flags.py is tried and the best result is printed; the diff shows the
 original on the left and the compiled code on the right, calls and globals by name, '*' on the
-differing lines."""
+differing lines. --build picks another armcc 4.1 build (default 1049; `all` tries 1049 then the others of
+units.OTHER_BUILDS): some code was built with another one (zlib: b791). A match with another build needs a line
+`<unit>\t<build>` in config/usa/unit_compilers.tsv."""
 import argparse
 import sys
 import tempfile
@@ -33,14 +35,14 @@ def lines(data, addr, names):
     return out
 
 
-def compare(text, name, fi, syms):
+def compare(text, name, fi, syms, build=U.DEFAULT_BUILD):
     """(verdict, differing lines, report)."""
     s = next((x for x in syms if x.name == name), None)
     if s is None:
         return "NOFUNC", 0, f"unknown function {name} (not in config/usa/symbols.txt)"
     addr = s.address
     with tempfile.TemporaryDirectory() as wd:
-        obj, msg = U.compile_c(text, fi, wd)
+        obj, msg = U.compile_c(text, fi, wd, build)
         if not obj:
             err = [l for l in msg.splitlines() if "rror" in l][:8]
             return "CCERR", 0, "\n".join(err or msg.splitlines()[-8:])
@@ -89,6 +91,7 @@ def main():
     ap.add_argument("function")
     ap.add_argument("file", nargs="?")
     ap.add_argument("--flags", type=int)
+    ap.add_argument("--build", default=U.DEFAULT_BUILD, help="armcc 4.1 build number, or 'all'")
     a = ap.parse_args()
     syms = U.symbols()
     if a.function == "show":
@@ -100,15 +103,19 @@ def main():
         return
     text = open(a.file).read()
     best = None
-    for fi in ([a.flags] if a.flags is not None else range(len(FLAGSETS))):
-        v, bad, rep = compare(text, a.function, fi, syms)
-        key = (v != "EXACT", v == "CCERR", v == "SIZE", bad)
-        if best is None or key < best[0]:
-            best = (key, v, bad, rep, fi)
-        if v == "EXACT" or v in ("CCERR", "NOFUNC"):
+    builds = [U.DEFAULT_BUILD, *U.OTHER_BUILDS] if a.build == "all" else [a.build]
+    for b in builds:
+        for fi in ([a.flags] if a.flags is not None else range(len(FLAGSETS))):
+            v, bad, rep = compare(text, a.function, fi, syms, b)
+            key = (v != "EXACT", v == "CCERR", v == "SIZE", bad)
+            if best is None or key < best[0]:
+                best = (key, v, bad, rep, fi, b)
+            if v == "EXACT" or v in ("CCERR", "NOFUNC"):
+                break
+        if best[1] in ("EXACT", "NOFUNC"):
             break
-    _, v, bad, rep, fi = best
-    print(f"{v} (flag set {fi}, {bad} differing lines)\n{rep}")
+    _, v, bad, rep, fi, b = best
+    print(f"{v} (flag set {fi}{'' if b == U.DEFAULT_BUILD else ', armcc build ' + b}, {bad} differing lines)\n{rep}")
     sys.exit(0 if v == "EXACT" else 1)
 
 
