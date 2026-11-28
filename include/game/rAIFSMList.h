@@ -1,0 +1,14 @@
+#ifndef MH3U_GAME_RAIFSMLIST_H
+#define MH3U_GAME_RAIFSMLIST_H
+
+#include "game/cResource.h"
+
+/* rAIFSMList: 0x68 bytes, parent cResource. Named fields come from the MT reflection data;
+   the others are not known yet. */
+typedef struct rAIFSMList {
+    cResource base; /* 0x000 */
+    u8 unk_060[0x8];
+} rAIFSMList;
+typedef char rAIFSMList_size_check[sizeof(rAIFSMList) == 0x68 ? 1 : -1];
+
+#endif
