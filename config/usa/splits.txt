@@ -6925,6 +6925,9 @@ game/unit_005C3484.c:
 game/unit_005C34C0.c:
 	.text       start:0x005C34C0 end:0x005C34D0
 
+game/unit_005C551C.c:
+	.text       start:0x005C551C end:0x005C5568
+
 game/unit_005C8E88.c:
 	.text       start:0x005C8E88 end:0x005C8EC0
 
@@ -7065,6 +7068,9 @@ game/unit_00613AE0.c:
 
 game/unit_006142D4.c:
 	.text       start:0x006142D4 end:0x006142E4
+
+game/unit_00614858.c:
+	.text       start:0x00614858 end:0x006148A4
 
 game/unit_006171D8.c:
 	.text       start:0x006171D8 end:0x00617254
