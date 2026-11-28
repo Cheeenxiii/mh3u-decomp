@@ -10,6 +10,9 @@ It builds the following file:
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
+Functions in `src/nonmatching/` are equivalent but do not compile to the same instructions yet. They
+are built and compared (the fuzzy score) but not linked; `code.bin` uses the original code for them.
+
 This is a work in progress, still at an early stage.
 
 Progress is tracked on [ByteMatch](https://bytematch.dev/Cheeenxiii/mh3u-decomp). The fuzzy figure also counts the best unfinished

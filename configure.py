@@ -177,6 +177,16 @@ config.libs = [
                 for line in open(f"config/{config.version}/units.tsv")
                 if not line.startswith("#")
             )
+        ]
+        # equivalent code not byte-identical yet: compiled and diffed (fuzzy), not linked
+        + [
+            Object(NonMatching, unit, cflags=[*FLAGSETS[int(flagset)], *includes])
+            for unit, flagset, _start, _end in (
+                line.rstrip("\n").split("\t")[:4]
+                for line in (open(f"config/{config.version}/nonmatching.tsv")
+                             if Path(f"config/{config.version}/nonmatching.tsv").exists() else [])
+                if not line.startswith("#")
+            )
         ],
     },
 ]

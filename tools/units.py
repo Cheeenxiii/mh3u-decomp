@@ -4,6 +4,7 @@ function, adding units.
 A function matches when its compiled section has the original's bytes, except the words the
 compiler left to the linker (relocations: call offsets, literal pool addresses). The build then
 checks the whole image."""
+import bisect
 import os
 import re
 import shutil
@@ -143,22 +144,68 @@ def try_source(text, name, addr, flagsets=(0,)):
     return None
 
 
+def load_nonmatching():
+    """Units whose code is equivalent but not byte-identical yet: compiled and diffed (fuzzy score),
+    not linked (configure.py marks them NonMatching). config/<version>/nonmatching.tsv."""
+    units = {}
+    if (CONFIG / "nonmatching.tsv").exists():
+        for line in open(CONFIG / "nonmatching.tsv"):
+            if not line.startswith("#"):
+                u, fi, start, end = line.rstrip("\n").split("\t")[:4]
+                units[u] = (int(fi), int(start, 16), int(end, 16))
+    return units
+
+
+def write_tables(units, nonmatching=None):
+    """units.tsv, nonmatching.tsv (units overlapping a matching one are dropped, file removed) and
+    splits.txt with both."""
+    nm = load_nonmatching() if nonmatching is None else nonmatching
+    spans = sorted((s, e) for _, s, e in units.values())
+    starts = [s for s, _ in spans]
+
+    def overlaps(s, e):
+        k = bisect.bisect_right(starts, s)
+        return any(s < e2 and s2 < e for s2, e2 in spans[max(0, k - 1):k + 1]) or \
+            any(s < e2 and s2 < e for s2, e2 in spans[k:k + 2])
+    for u in [u for u, (fi, s, e) in nm.items() if overlaps(s, e)]:
+        (ROOT / "src" / u).unlink(missing_ok=True)
+        del nm[u]
+    for name, table in (("units.tsv", units), ("nonmatching.tsv", nm)):
+        with open(CONFIG / name, "w") as f:
+            f.write("# unit\tflags\tstart\tend\n")
+            for u, (fi, s, e) in sorted(table.items(), key=lambda kv: kv[1][1]):
+                f.write(f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n")
+    order = sorted({**units, **nm}.items(), key=lambda kv: kv[1][1])
+    head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
+    (CONFIG / "splits.txt").write_text("\n".join(
+        [head] + [f"{u}:\n\t.text       start:0x{s:08X} end:0x{e:08X}\n" for u, (fi, s, e) in order]))
+    sync_symbols({s: e for _, (fi, s, e) in order})
+
+
 def add_units(new):
     """new: {addr: (text, flagset, size)}. Writes the sources, units.tsv, splits.txt and the
-    symbols the sources use that symbols.txt lacks (<prefix>_<address> names)."""
+    symbols the sources use that symbols.txt lacks (<prefix>_<address> names). A non-matching
+    unit replaced by a matching one is removed."""
     units = load_units()
     for addr, (text, fi, size) in new.items():
         (ROOT / "src" / unit_name(addr)).write_text(text)
         units[unit_name(addr)] = (fi, addr, addr + size)
-    order = sorted(units.items(), key=lambda kv: kv[1][1])
-    with open(CONFIG / "units.tsv", "w") as f:
-        f.write("# unit\tflags\tstart\tend\n")
-        for u, (fi, s, e) in order:
-            f.write(f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n")
-    head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
-    (CONFIG / "splits.txt").write_text("\n".join(
-        [head] + [f"{u}:\n\t.text       start:0x{s:08X} end:0x{e:08X}\n" for u, (fi, s, e) in order]))
-    sync_symbols({s: e for _, (fi, s, e) in units.items()})
+    write_tables(units)
+
+
+def add_nonmatching(new):
+    """new: {addr: (text, flagset, size)} for functions not matched yet: src/nonmatching/<name>.c."""
+    units, nm = load_units(), load_nonmatching()
+    covered = matched()
+    syms = symbols()
+    for addr, (text, fi, size) in new.items():
+        if addr in covered:
+            continue
+        u = f"nonmatching/{syms.first_at(addr).name}.c"
+        (ROOT / "src" / u).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / "src" / u).write_text(text)
+        nm[u] = (fi, addr, addr + size)
+    write_tables(units, nm)
 
 
 def sync_symbols(ends):
@@ -166,6 +213,8 @@ def sync_symbols(ends):
     lines = path.read_text().splitlines()
     have = {l.split(" ")[0] for l in lines}
     for f in (ROOT / "src").rglob("*.c"):
+        if f.parts[len(ROOT.parts) + 1] == "nonmatching":
+            continue  # not linked: its guessed references must not reach symbols.txt
         for n in set(re.findall(r"\b[A-Za-z]+_[0-9a-f]{8}\b", f.read_text())) - have:
             addr = int(n[-8:], 16)
             sec = section_of(addr)
@@ -174,9 +223,13 @@ def sync_symbols(ends):
             typ = "object" if sec != ".text" else "function" if n.startswith("func_") else "label"
             lines.append(f"{n} = {sec}:0x{addr:08X}; // type:{typ} scope:global")
             have.add(n)
-    for i, l in enumerate(lines):  # a unit's function covers its section, literal pool included
-        m = re.search(r"\.text:0x(\w+); // type:function size:0x(\w+)", l)
+    starts = sorted(int(m[1], 16) for l in lines if (m := re.search(r"\.text:0x(\w+); // type:function", l)))
+    for i, l in enumerate(lines):  # a unit's function covers its section, literal pool included,
+        m = re.search(r"\.text:0x(\w+); // type:function size:0x(\w+)", l)  # up to the next function
         if m and int(m[1], 16) in ends:
-            lines[i] = re.sub(r"size:0x\w+", f"size:0x{ends[int(m[1], 16)] - int(m[1], 16):X}", l)
+            a = int(m[1], 16)
+            k = bisect.bisect_right(starts, a)
+            end = min(ends[a], starts[k]) if k < len(starts) else ends[a]
+            lines[i] = re.sub(r"size:0x\w+", f"size:0x{end - a:X}", l)
     lines.sort(key=lambda l: int(re.search(r":0x(\w+);", l)[1], 16))
     path.write_text("\n".join(lines) + "\n")
