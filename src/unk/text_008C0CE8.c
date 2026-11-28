@@ -1,0 +1,39 @@
+#include "types.h"
+typedef struct E { u8 d[0x10]; } E;
+typedef struct P { u8 pad[7]; u8 step; u8 pad2[0xbb1 - 8]; u8 fbb1; } P;
+typedef struct S { u8 pad[0xd5c]; P *p; } S;
+extern E data_00c7755c[];
+extern u8 data_00c7812c[];
+extern s32 func_008fb45c(S *self);
+extern void func_008cd8c0(S *self, s32 a, s32 b, s32 c);
+extern void func_008fa314(S *self, s32 a, s32 b, s32 c);
+extern void uPlayer_addMorphWeight(S *self, s32 a);
+extern void func_008f9574(S *self, s32 a);
+extern void uPlayerPreview_onMessage_008fe674(S *self, s32 a, E *e, void *t);
+extern void func_008d4ba0(S *self, f32 f);
+static __inline void setf(P **pp, u8 v) { (*pp)->fbb1 = v; }
+void func_008c0ce8(S *self, s32 i)
+{
+    switch (self->p->step) {
+    case 0:
+        self->p->step = 1;
+        func_008fa314(self, 0, 1, 0);
+        setf(&self->p, 1);
+        uPlayer_addMorphWeight(self, -4);
+        func_008f9574(self, 0x46);
+        uPlayerPreview_onMessage_008fe674(self, 0, &data_00c7755c[i], data_00c7812c);
+        break;
+    case 1:
+        if (func_008fb45c(self)) {
+            self->p->step++;
+            uPlayerPreview_onMessage_008fe674(self, 1, &data_00c7755c[i], data_00c7812c);
+        }
+        break;
+    case 2:
+        if (func_008fb45c(self))
+            func_008cd8c0(self, 0, 4, 0);
+        else
+            func_008d4ba0(self, -1.0f);
+        break;
+    }
+}
