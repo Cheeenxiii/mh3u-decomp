@@ -31,3 +31,9 @@ void func_00259f90(void)
 void func_00259fd4(void)
 {
 }
+
+void func_00259fd8(void)
+{
+    u8 *o = data_00c179f8->f60;
+    if (o) func_003e90dc(o + 4, 7, 0.0f);
+}

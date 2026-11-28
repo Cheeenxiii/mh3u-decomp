@@ -1,19 +1,11 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 findEntryIndex_00a2dd74();
 
-extern void *cGUIInstAnimation_dtor_003e5b64(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 cGUIInstAnimVariable_DTI;
-
-void cGUIInstAnimVariable_dtor(void *self)
-{
-    void *p = cGUIInstAnimation_dtor_003e5b64(self);
-    Allocator *a = MtDTI_allocator(&cGUIInstAnimVariable_DTI);
-    a->vt->free(a, p);
+void cGUIInstAnimVariable_vf22(u8 *arg0, s32 arg1) {
+    (*(s32 *)((u8 *)(arg0) + 0x100)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0xFC)) = arg1;
+    if ((*(s32 *)((u8 *)(arg0) + 0x60)) != 0) {
+        (*(s32 *)((u8 *)(arg0) + 0x100)) = findEntryIndex_00a2dd74();
+    }
 }

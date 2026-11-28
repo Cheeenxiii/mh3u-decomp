@@ -1,31 +1,17 @@
-#include "types.h"
-typedef struct AllocatorVtbl AllocatorVtbl;
-typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
-typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-extern Allocator *MtDTI_allocator(void *key);
-extern MtDTI rAIConditionTree_DTI;
-static void *opnew(u32 size, u32 align)
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { void *vt; } Obj;
+extern char data_00b58cb4[];
+extern char rAIConditionTree_DTI[];
+extern void cResource_releaseChildren(Obj *self);
+extern Obj *cResource_dtor_0097e108(Obj *self);
+static __inline Obj *d1(Obj *self) { self->vt = data_00b58cb4; return self; }
+static __inline Obj *dtor(Obj *self) { cResource_releaseChildren(d1(self)); return cResource_dtor_0097e108(self); }
+static __inline void del(Obj *p) { Alloc *a = MtDTI_allocator(rAIConditionTree_DTI); a->vt->free(a, p); }
+
+void cResource_destroy_003cad8c(Obj *self)
 {
-    Allocator *a = MtDTI_allocator(&rAIConditionTree_DTI);
-    return a->vt->alloc(a, size, align, rAIConditionTree_DTI.tag);
-}
-typedef struct Obj { void *vt; u32 pad[18]; u32 f4c; u32 pad2[4]; u32 f60; u32 f64; } Obj;
-extern void *data_00b58cb4;
-extern Obj *init_0097e064(Obj *self);
-static __inline Obj *ctor(Obj *self)
-{
-    self = init_0097e064(self);
-    self->f60 = 0;
-    self->f4c = 0x12;
-    self->vt = &data_00b58cb4;
-    self->f64 = 0;
-    return self;
-}
-Obj *rAIConditionTree_createInstance(void)
-{
-    Obj *p = opnew(0x68, 0x10);
-    if (p) return ctor(p);
-    return p;
+    del(dtor(self));
 }

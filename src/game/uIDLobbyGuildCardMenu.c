@@ -1,12 +1,9 @@
 #include "types.h"
 
-s32 uIDLobbyGuildCardMenu_initGuildCardItems(u8 *);
-s32 func_00594110(s32);
-extern s32 data_00c40728;
+s32 uIDLobbyGuildCardMenu_releaseMenuObjects();
+s32 findItemById_00a2df8c(void **, s32);
 
-void func_0045f4c4(u8 *arg0) {
-    func_00594110(data_00c40728);
-    uIDLobbyGuildCardMenu_initGuildCardItems(arg0);
-    (*(s8 *)((u8 *)(arg0) + 0x240)) = 1;
-    (*(s8 *)((u8 *)(arg0) + 0x241)) = 0;
+void func_0045e9d8(void **arg0) {
+    uIDLobbyGuildCardMenu_releaseMenuObjects();
+    (*(s32 (**)(void **, s32, s32))((u8 *)(*arg0) + 0x98))(arg0, findItemById_00a2df8c(arg0, 0x19), 1);
 }
