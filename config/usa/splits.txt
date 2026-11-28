@@ -550,6 +550,9 @@ game/unit_0018F2D4.c:
 game/unit_0018FCE0.c:
 	.text       start:0x0018FCE0 end:0x0018FD24
 
+game/unit_0018FD24.c:
+	.text       start:0x0018FD24 end:0x0018FD70
+
 game/unit_0018FE54.c:
 	.text       start:0x0018FE54 end:0x0018FE80
 
@@ -1318,6 +1321,9 @@ game/unit_002565A8.c:
 game/unit_00256A5C.c:
 	.text       start:0x00256A5C end:0x00256A6C
 
+game/unit_00256DAC.c:
+	.text       start:0x00256DAC end:0x00256DE4
+
 game/unit_00257370.c:
 	.text       start:0x00257370 end:0x00257394
 
@@ -1500,6 +1506,9 @@ game/unit_00282A3C.c:
 
 game/unit_00282A80.c:
 	.text       start:0x00282A80 end:0x00282AB8
+
+game/unit_00283010.c:
+	.text       start:0x00283010 end:0x00283068
 
 game/unit_002830C8.c:
 	.text       start:0x002830C8 end:0x00283120
@@ -1767,6 +1776,9 @@ game/unit_002A3A54.c:
 
 game/unit_002A43D8.c:
 	.text       start:0x002A43D8 end:0x002A4410
+
+game/unit_002A4410.c:
+	.text       start:0x002A4410 end:0x002A4448
 
 game/unit_002A4A64.c:
 	.text       start:0x002A4A64 end:0x002A4AA8
@@ -3946,6 +3958,9 @@ game/unit_0041D1A4.c:
 game/unit_0041D1CC.c:
 	.text       start:0x0041D1CC end:0x0041D1F8
 
+game/unit_0041D210.c:
+	.text       start:0x0041D210 end:0x0041D25C
+
 game/unit_0041D34C.c:
 	.text       start:0x0041D34C end:0x0041D384
 
@@ -4831,6 +4846,9 @@ game/unit_004DC848.c:
 game/unit_004DC8B8.c:
 	.text       start:0x004DC8B8 end:0x004DC8F0
 
+game/unit_004DCC30.c:
+	.text       start:0x004DCC30 end:0x004DCC7C
+
 game/unit_004DCC7C.c:
 	.text       start:0x004DCC7C end:0x004DCCC8
 
@@ -5116,6 +5134,9 @@ game/unit_004FEA8C.c:
 game/unit_004FF4A0.c:
 	.text       start:0x004FF4A0 end:0x004FF4B0
 
+game/unit_004FF970.c:
+	.text       start:0x004FF970 end:0x004FF9C0
+
 game/unit_004FFD24.c:
 	.text       start:0x004FFD24 end:0x004FFD6C
 
@@ -5133,6 +5154,9 @@ game/unit_00500670.c:
 
 game/unit_00500948.c:
 	.text       start:0x00500948 end:0x005009A4
+
+game/unit_005009A4.c:
+	.text       start:0x005009A4 end:0x005009F4
 
 game/unit_0050332C.c:
 	.text       start:0x0050332C end:0x00503344
@@ -5313,6 +5337,9 @@ game/unit_0051F11C.c:
 
 game/unit_0051F16C.c:
 	.text       start:0x0051F16C end:0x0051F194
+
+game/unit_005203BC.c:
+	.text       start:0x005203BC end:0x0052040C
 
 game/unit_005208FC.c:
 	.text       start:0x005208FC end:0x00520910
@@ -6220,6 +6247,9 @@ game/unit_00547EC0.c:
 game/unit_00547EEC.c:
 	.text       start:0x00547EEC end:0x00547F24
 
+game/unit_00547FD0.c:
+	.text       start:0x00547FD0 end:0x00548020
+
 game/unit_0054876C.c:
 	.text       start:0x0054876C end:0x0054878C
 
@@ -7039,6 +7069,9 @@ game/unit_005D3428.c:
 game/unit_005D3C78.c:
 	.text       start:0x005D3C78 end:0x005D3CA0
 
+game/unit_005D65CC.c:
+	.text       start:0x005D65CC end:0x005D6600
+
 game/unit_005D6C40.c:
 	.text       start:0x005D6C40 end:0x005D6C5C
 
@@ -7125,6 +7158,9 @@ game/unit_00603C18.c:
 
 game/unit_00605A34.c:
 	.text       start:0x00605A34 end:0x00605A8C
+
+game/unit_00606D28.c:
+	.text       start:0x00606D28 end:0x00606D5C
 
 game/unit_00606D5C.c:
 	.text       start:0x00606D5C end:0x00606DA0
@@ -7771,6 +7807,9 @@ game/unit_007C2DC8.c:
 game/unit_007CEE78.c:
 	.text       start:0x007CEE78 end:0x007CEEB0
 
+game/unit_007DCC68.c:
+	.text       start:0x007DCC68 end:0x007DCC98
+
 game/unit_007DD240.c:
 	.text       start:0x007DD240 end:0x007DD278
 
@@ -7974,6 +8013,9 @@ game/unit_00836B38.c:
 
 game/unit_00836B60.c:
 	.text       start:0x00836B60 end:0x00836B98
+
+game/unit_00836B98.c:
+	.text       start:0x00836B98 end:0x00836BE4
 
 game/unit_00838C28.c:
 	.text       start:0x00838C28 end:0x00838C48
@@ -8229,6 +8271,9 @@ game/unit_00864F78.c:
 
 game/unit_008650B8.c:
 	.text       start:0x008650B8 end:0x008650F0
+
+game/unit_008650F0.c:
+	.text       start:0x008650F0 end:0x00865120
 
 game/unit_00866034.c:
 	.text       start:0x00866034 end:0x00866058
@@ -9060,6 +9105,9 @@ game/unit_00961684.c:
 
 game/unit_00962014.c:
 	.text       start:0x00962014 end:0x00962024
+
+game/unit_0096229C.c:
+	.text       start:0x0096229C end:0x009622CC
 
 game/unit_00963400.c:
 	.text       start:0x00963400 end:0x00963420
