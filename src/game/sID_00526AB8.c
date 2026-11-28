@@ -5,6 +5,10 @@ u8 *func_005b99f4(s32, s32);
 s32 func_00630ecc(s32);
 extern s32 data_00c1bc30;
 extern s32 data_00c409d0;
+typedef struct Obj Obj;
+struct ObjVt { void *f[8]; void (*f20)(Obj *self, u64 v, s32 n); };
+struct Obj { struct ObjVt *vt; };
+extern Obj *sID_createObject(void *self, s32 n);
 
 void sID_vf31(s32 arg0) {
     func_00521124(arg0, 0x1A);
@@ -59,4 +63,18 @@ loop_2:
     if (func_00630ecc(data_00c409d0) != 0) {
         func_00521124(arg0, 0x87);
     }
+}
+
+void sID_vf22(void *self, u32 a1, u64 v)
+{
+    Obj *o = sID_createObject(self, 12);
+    if (o)
+        o->vt->f20(o, v, 12);
+}
+
+void sID_vf18(void *self, u32 a1, u64 v)
+{
+    Obj *o = sID_createObject(self, 3);
+    if (o)
+        o->vt->f20(o, v, 3);
 }

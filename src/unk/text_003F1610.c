@@ -1,31 +1,30 @@
 #include "types.h"
-
-u8 *func_00974308();
-extern s32 uIDLobbyShoTrade3_vftable;
-
-void init_003f1610(void) {
-    u8 *temp_r0;
-
-    temp_r0 = func_00974308();
-    (*(s32 *)((u8 *)(temp_r0) + 0x1E8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDLobbyShoTrade3_vftable;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1FC)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1EC)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x200)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1F0)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x204)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1F4)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x208)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1F8)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x20C)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x214)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x218)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x21C)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x220)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x224)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x228)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x22C)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x230)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x210)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x234)) = 0;
+extern u8 uIDLobbyShoTrade3_vftable[];
+extern s32 *func_00974308(void *self);
+void *init_003f1610(void *p)
+{
+    s32 *self = func_00974308(p);
+    s32 i;
+    self[0x1e8/4] = 0;
+    self[0] = (s32)uIDLobbyShoTrade3_vftable;
+    self[0x1fc/4] = 0;
+    self[0x1ec/4] = 0;
+    self[0x200/4] = 0;
+    self[0x1f0/4] = 0;
+    self[0x204/4] = 0;
+    self[0x1f4/4] = 0;
+    self[0x208/4] = 0;
+    self[0x1f8/4] = 0;
+    self[0x20c/4] = 0;
+    self[0x214/4] = 0;
+    self[0x218/4] = 0;
+    self[0x21c/4] = 0;
+    self[0x220/4] = 0;
+    self[0x224/4] = 0;
+    self[0x228/4] = 0;
+    self[0x22c/4] = 0;
+    self[0x230/4] = 0;
+    self[0x210/4] = 0;
+    self[0x234/4] = 0;
+    return self;
 }

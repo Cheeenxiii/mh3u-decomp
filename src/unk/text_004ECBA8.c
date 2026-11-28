@@ -1,5 +1,8 @@
 #include "types.h"
+typedef struct Obj { u8 pad[0x49]; u8 fa4; } Obj;
 
-void func_004ecba8(u8 *arg0) {
-    (*(s8 *)((u8 *)(arg0) + 0x49)) = 0;
+
+void func_004ecba8(Obj *self)
+{
+    self->fa4 = 0;
 }

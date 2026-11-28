@@ -1,10 +1,9 @@
 #include "types.h"
-
-s32 func_00a44074(u8 *);
-s32 func_00abf674(s32);
-
-void func_004df71c(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0)) = arg1;
-    func_00abf674((*(s32 *)((u8 *)(arg0) + 4)));
-    func_00a44074(arg0);
+extern void func_00abf674(s32 h);
+extern void func_00a44074(void *self);
+void func_004df71c(s32 *self, s32 a)
+{
+    self[0] = a;
+    func_00abf674(self[1]);
+    func_00a44074(self);
 }

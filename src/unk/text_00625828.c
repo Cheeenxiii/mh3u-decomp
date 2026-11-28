@@ -1,5 +1,7 @@
 #include "types.h"
-
-s32 func_00625828(s32 arg0) {
-    return arg0 + 0x400 + 0x258;
+typedef struct Sub { s32 x; } Sub;
+typedef struct S { u8 pad[0x658]; Sub sub; } S;
+Sub *func_00625828(S *self)
+{
+    return &self->sub;
 }

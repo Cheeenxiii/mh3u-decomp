@@ -1,24 +1,25 @@
 #include "types.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    f32 mLineSegment[4];
-} MtGeomLineSegment;
-extern void calcDistance_00204dcc(f32 *a, f32 *b, void *c, f32 *d, void *e);
-extern void calcRayIntersection_002051a0(f32 *a, f32 *b, void *c, f32 *d, void *e);
-extern void checkSphereHit_002058d8(f32 *a, f32 *b, void *c, f32 *d, void *e);
+extern void calcDistance_00204dcc(void *line, void *a, void *b, void *c, void *d);
+extern void calcInverseMatrix_00208ba4(void *line, void *a, void *b, void *c, void *d);
+extern void calcSphereIntersection(void *line, void *a, void *b, void *c, void *d);
+extern void intersectRayPlane_00209720(void *line, void *a, void *b, void *c, void *d);
+extern void calcSphereHitPos(void *line, void *a, void *b, void *c, void *d);
+extern void intersectsSphere(void *line, void *a, void *b, void *c, void *d);
+extern void calcRayIntersection_002051a0(void *line, void *a, void *b, void *c, void *d);
+extern void checkSphereHit_002058d8(void *line, void *a, void *b, void *c, void *d);
 
-void MtGeomLineSegment_vf40(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf40(u8 *self, void *a, void *b, void *c)
 {
-    calcDistance_00204dcc(this->mLineSegment, param_1, 0, param_3, 0);
+    calcDistance_00204dcc(self + 16, a, 0, c, 0);
 }
 
-void MtGeomLineSegment_vf41(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf41(u8 *self, void *a, void *b, void *c)
 {
-    calcRayIntersection_002051a0(this->mLineSegment, param_1, 0, param_3, 0);
+    calcRayIntersection_002051a0(self + 16, a, 0, c, 0);
 }
 
-void MtGeomLineSegment_vf45(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf45(u8 *self, void *a, void *b, void *c)
 {
-    checkSphereHit_002058d8(this->mLineSegment, param_1, 0, param_3, 0);
+    checkSphereHit_002058d8(self + 16, a, 0, c, 0);
 }

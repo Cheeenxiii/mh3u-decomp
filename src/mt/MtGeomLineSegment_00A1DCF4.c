@@ -1,24 +1,25 @@
 #include "types.h"
 
-typedef struct {
-    u8 pad0[0x10];
-    f32 mLineSegment[4];
-} MtGeomLineSegment;
-extern void calcRayTriangleIntersection(f32 *a, f32 *b, void *c, f32 *d, void *e);
-extern void calcInverseMatrix(f32 *a, f32 *b, void *c, f32 *d, void *e);
-extern void isPointInBox(f32 *a, f32 *b, void *c, f32 *d, void *e);
+extern void calcRayTriangleIntersection(void *line, void *a, void *b, void *c, void *d);
+extern void calcInverseMatrix_00208ba4(void *line, void *a, void *b, void *c, void *d);
+extern void calcSphereIntersection(void *line, void *a, void *b, void *c, void *d);
+extern void intersectRayPlane_00209720(void *line, void *a, void *b, void *c, void *d);
+extern void calcSphereHitPos(void *line, void *a, void *b, void *c, void *d);
+extern void intersectsSphere(void *line, void *a, void *b, void *c, void *d);
+extern void calcInverseMatrix(void *line, void *a, void *b, void *c, void *d);
+extern void isPointInBox(void *line, void *a, void *b, void *c, void *d);
 
-void MtGeomLineSegment_vf46(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf46(u8 *self, void *a, void *b, void *c)
 {
-    calcRayTriangleIntersection(this->mLineSegment, param_1, 0, param_3, 0);
+    calcRayTriangleIntersection(self + 16, a, 0, c, 0);
 }
 
-void MtGeomLineSegment_vf43(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf43(u8 *self, void *a, void *b, void *c)
 {
-    calcInverseMatrix(this->mLineSegment, param_1, 0, param_3, 0);
+    calcInverseMatrix(self + 16, a, 0, c, 0);
 }
 
-void MtGeomLineSegment_vf42(MtGeomLineSegment *this, f32 *param_1, u32 param_2, f32 *param_3)
+void MtGeomLineSegment_vf42(u8 *self, void *a, void *b, void *c)
 {
-    isPointInBox(this->mLineSegment, param_1, 0, param_3, 0);
+    isPointInBox(self + 16, a, 0, c, 0);
 }

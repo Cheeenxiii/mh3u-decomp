@@ -1,8 +1,11 @@
 #include "types.h"
+typedef struct Obj { void *vt; s32 f4; } Obj;
+extern void *uCnsGroup_cNode_vftable;
 
-extern s32 uCnsGroup_cNode_vftable;
 
-void func_0099e254(u8 *arg0) {
-    (*(s32 **)((u8 *)(arg0) + 0)) = &uCnsGroup_cNode_vftable;
-    (*(s32 *)((u8 *)(arg0) + 4)) = 0xFF;
+Obj *func_0099e254(Obj *self)
+{
+    self->vt = &uCnsGroup_cNode_vftable;
+    self->f4 = 255;
+    return self;
 }

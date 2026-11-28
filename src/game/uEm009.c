@@ -1,28 +1,17 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-s32 func_0097e030(s32);
-s32 uEnemy_dtor_00858fe8(s32 **);
-extern s32 data_00b64bb4;
-extern s32 uEm009_DTI;
+s32 uEnemy_vf44();
+typedef struct Info { u8 b0, b1, b2, b3; } Info;
+typedef struct Obj { u8 pad[0x1a48]; Info *info; } Obj;
+extern s32 uEnemy_vf79(Obj *self, s32 n);
 
-void uEm009_dtor(s32 **arg0) {
-    s32 temp_r4;
-    u32 var_r4;
-    void **temp_r0;
-    u8 *temp_r5;
 
-    var_r4 = 0;
-    *arg0 = &data_00b64bb4;
-    do {
-        temp_r5 = (u8 *)arg0 + (var_r4 * 4) + 0x1C00 + 0x2B8;
-        if (*(s32 *)temp_r5 != 0) {
-            func_0097e030(*(s32 *)temp_r5);
-            *(s32 *)temp_r5 = 0;
-        }
-        var_r4 += 1;
-    } while (var_r4 < 0x40U);
-    temp_r4 = uEnemy_dtor_00858fe8(arg0);
-    temp_r0 = MtDTI_allocator(&uEm009_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
+
+s32 uEm009_vf79(Obj *self, s32 n)
+{
+    s32 r = uEnemy_vf79(self, n);
+    if (n != 0x40) {
+        if (n == 0x41 && self->info->b3 == 0x37) r = 1;
+    } else if (self->info->b3 == 9) r = 1;
+    return r;
 }

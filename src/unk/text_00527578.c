@@ -1,18 +1,10 @@
 #include "types.h"
+typedef struct Obj { u8 pad[0x2c]; void *f3f4; } Obj;
+extern void func_00530e68(void *p);
 
-s32 func_00530e68();
-extern void releaseAll_0052ddf0(void);
 
-void isEnabled(u8 *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x2C)) != 0) {
-        func_00530e68();
-    }
-}
-
-void func_0052758c(void *a1)
+void isEnabled(Obj *self)
 {
-    void **v1;
-    v1 = *(void **)((u8 *)a1 + 0x3C);
-    if (v1 != 0)
-        releaseAll_0052ddf0();
+    if (self->f3f4)
+        func_00530e68(self->f3f4);
 }

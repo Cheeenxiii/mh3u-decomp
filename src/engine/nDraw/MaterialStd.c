@@ -1,25 +1,19 @@
 #include "types.h"
-typedef struct AllocatorVtbl AllocatorVtbl;
+
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+typedef struct AllocatorVtbl {
+    void *slots[11];
+    void (*free)(Allocator *self, void *p);
+} AllocatorVtbl;
 struct Allocator { AllocatorVtbl *vt; };
-typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-typedef struct Obj { void *vt; } Obj;
+
+extern void *nDraw_Material_dtor_00579e04(void *self);
 extern Allocator *MtDTI_allocator(void *key);
-extern MtDTI nDraw_MaterialStd_DTI;
-static void *opnew(u32 size, u32 align)
+extern u8 nDraw_MaterialStd_DTI;
+
+void nDraw_MaterialStd_dtor(void *self)
 {
+    void *p = nDraw_Material_dtor_00579e04(self);
     Allocator *a = MtDTI_allocator(&nDraw_MaterialStd_DTI);
-    return a->vt->alloc(a, size, align, nDraw_MaterialStd_DTI.tag);
-}
-extern Obj *initMenuState(void *self, u32 hash);
-extern void *data_00b72748;
-void *nDraw_MaterialStd_createInstance(void)
-{
-    Obj *p = opnew(0x108, 0x10);
-    if (p) {
-        p = initMenuState(p, 0x25fcf2c5);
-        p->vt = &data_00b72748;
-    }
-    return p;
+    a->vt->free(a, p);
 }

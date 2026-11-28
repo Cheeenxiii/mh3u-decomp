@@ -1,10 +1,10 @@
 #include "types.h"
-
-void func_0052d4b4(u8 *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x68)) == 0) {
-        (*(s32 *)((u8 *)(arg0) + 0x68)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 7, 0);
-    }
-    if ((*(s32 *)((u8 *)(arg0) + 0x9C)) == 0) {
-        (*(s32 *)((u8 *)(arg0) + 0x9C)) = (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x28))(arg0, 0xF, 1);
-    }
+typedef struct VT { u8 pad[0x28]; s32 (*f28)(void *self, s32 a, s32 b); } VT;
+typedef struct S { VT *vt; u8 pad[0x64]; s32 f68; u8 pad6c[0x30]; s32 f9c; } S;
+void func_0052d4b4(S *self)
+{
+    if (self->f68 == 0)
+        self->f68 = self->vt->f28(self, 7, 0);
+    if (self->f9c == 0)
+        self->f9c = self->vt->f28(self, 0xf, 1);
 }

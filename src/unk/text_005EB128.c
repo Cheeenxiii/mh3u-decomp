@@ -1,13 +1,8 @@
 #include "types.h"
-
-extern u8 *data_00c179d0;
-
-u8 func_005eb128(void) {
-    u8 var_r0;
-
-    var_r0 = (*(u8 *)((u8 *)(data_00c179d0) + 0x88A));
-    if (var_r0 != 0) {
-        var_r0 = 1;
-    }
-    return var_r0;
+typedef struct G { u8 pad[0x88a]; u8 b; } G;
+extern G *data_00c179d0;
+s32 func_005eb128(void)
+{
+    if (data_00c179d0->b) return 1;
+    return 0;
 }

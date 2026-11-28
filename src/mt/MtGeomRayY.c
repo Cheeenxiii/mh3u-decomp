@@ -1,6 +1,11 @@
 #include "types.h"
-extern void calcPlane(void *line, void *a, void *b, void *c, void *d);
-void MtGeomRayY_vf44(u8 *self, void *a, void *b, void *c)
-{
-    calcPlane(self + 8, a, 0, c, 0);
+
+void **MtDTI_allocator(s32 *);
+extern s32 MtGeomRayY_DTI;
+
+void MtGeomRayY_dtor(s32 arg0) {
+    void **temp_r0;
+
+    temp_r0 = MtDTI_allocator(&MtGeomRayY_DTI);
+    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

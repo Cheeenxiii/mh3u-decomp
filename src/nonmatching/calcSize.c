@@ -1,0 +1,33 @@
+/* Not matching yet: equivalent code, a few instructions differ. */
+/* name: calcSize */
+#include "types.h"
+
+s32 calcSize(u32 arg1) {
+    s32 var_r0;
+
+    if (arg1 >= 0xCU) {
+        return 0;
+    }
+    switch (arg1) {
+    case 0:
+    case 1:
+    case 2:
+        var_r0 = 0x8A00;
+        break;
+    case 3:
+        var_r0 = 0x3000;
+        break;
+    case 4:
+    case 5:
+    case 6:
+        var_r0 = 0x58000;
+        break;
+    case 7:
+        var_r0 = 0x30000;
+        break;
+    default:
+        var_r0 = 0x29000;
+        break;
+    }
+    return ((u32) (var_r0 + 0x100 + 0xFF) >> 9) << 9;
+}

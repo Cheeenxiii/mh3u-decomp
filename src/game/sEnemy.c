@@ -1,8 +1,6 @@
 #include "types.h"
-
-extern void sAppSystemBase_vf4();
-
-void func_005be984(void)
+extern u8 data_00b055a2[];
+u8 func_005bd8cc(s32 unused, s32 i)
 {
-    sAppSystemBase_vf4();
+    return data_00b055a2[i];
 }

@@ -1,19 +1,16 @@
 #include "types.h"
-
-s32 func_0029fbd8(u8 *);
-s32 func_002a1760(u8 *);
-s32 updateState_002a17f4(u8 *);
-
-s32 func_002a01a0(u8 *arg0) {
-    s32 temp_r0;
-
-    if ((*(s32 *)((u8 *)(arg0) + 0x2C)) == 0xC) {
-        func_0029fbd8(arg0);
+typedef struct { u8 pad[0x28]; u32 flags; s32 state; } T;
+extern void func_0029fbd8(T *);
+extern s32 updateState_002a17f4(T *);
+extern void func_002a1760(T *);
+s32 func_002a01a0(T *self)
+{
+    s32 r;
+    if (self->state == 0xc) func_0029fbd8(self);
+    r = updateState_002a17f4(self);
+    if (r) {
+        self->flags |= 0x10000;
+        func_002a1760(self);
     }
-    temp_r0 = updateState_002a17f4(arg0);
-    if (temp_r0 != 0) {
-        (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x28)) | 0x10000);
-        func_002a1760(arg0);
-    }
-    return temp_r0;
+    return r;
 }

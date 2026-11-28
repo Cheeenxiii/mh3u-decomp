@@ -1,22 +1,21 @@
 #include "types.h"
 
-extern u32 findEntryIndex_00a2dd74(u32 param_1, u32 param_2);
-extern void uIDCockpitItem_setId(u32 param_1, u32 param_2, u32 param_3);
-u8 *init_00537520();
-extern s32 uIDOptMenuGameSet_vftable;
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uIDLobbyShoNew_DTI;
+extern void *findEntryIndex_00a2dd74(void *self, s32 a);
+extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
 
-void func_003f680c(u32 param_1)
+
+
+void func_003f680c(void *self)
 {
-    u32 iVar1;
-
-    iVar1 = findEntryIndex_00a2dd74(param_1, 9);
-    uIDCockpitItem_setId(iVar1, 2, 0);
-}
-
-void func_003f6828(void) {
-    u8 *temp_r0;
-
-    temp_r0 = init_00537520();
-    (*(s32 *)((u8 *)(temp_r0) + 0x1E8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDOptMenuGameSet_vftable;
+    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 9), 2, 0);
 }

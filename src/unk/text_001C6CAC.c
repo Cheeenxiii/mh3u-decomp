@@ -1,10 +1,11 @@
 #include "types.h"
-
-s32 func_002647ec(u8 *, s32, s32);
-
-void func_001c6cac(u8 *arg0) {
-    *(*(s32 **)((u8 *)(arg0) + 0x210)) = 4;
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xA0))) + 0x5C)) = 0;
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xA0))) + 0xC)) = 0x1B;
-    func_002647ec(arg0, 8, 0);
+typedef struct { s32 w[0x18]; } S;
+typedef struct { u8 pad[0xa0]; s32 *a0; u8 pad2[0x210-0xa4]; s32 *p210; } T;
+extern void func_002647ec(T *, s32, s32);
+void func_001c6cac(T *self)
+{
+    *self->p210 = 4;
+    self->a0[0x17] = 0;
+    self->a0[3] = 0x1b;
+    func_002647ec(self, 8, 0);
 }

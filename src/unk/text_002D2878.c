@@ -1,7 +1,8 @@
 #include "types.h"
+extern void func_002d2174(s32 a, s32 b, void *c, s32 d);
 
-s32 func_002d2174(s32, s32, s32, s32);
 
-void func_002d2878(s32 arg0) {
-    func_002d2174(0x35, 0x99, arg0, 0);
+void func_002d2878(void *p)
+{
+    func_002d2174(0x35, 0x99, p, 0);
 }

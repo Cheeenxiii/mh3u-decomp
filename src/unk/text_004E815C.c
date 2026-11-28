@@ -1,9 +1,11 @@
 #include "types.h"
 
+
+
 s32 func_004e815c(u8 *arg0) {
     s32 var_r0;
 
-    var_r0 = (*(s32 *)((u8 *)(arg0) + 4));
+    var_r0 = (*(s32 *)((u8 *)(arg0) + 0x4));
     if (var_r0 != 0) {
         var_r0 = 1;
     }

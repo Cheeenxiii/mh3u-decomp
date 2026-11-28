@@ -1,34 +1,26 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: createEffect */
 #include "types.h"
 
-extern void *func_001c32e8(u32, u32);
-extern void init_001c3288(void *);
-extern void startAction(void *, void *, void *, u32);
-extern void insertNode_005a16fc(void *, u32, void *, u64);
+extern u8 *DAT_001621a4;
+extern u32 *DAT_001621a8;
+extern void *func_001c32e8(u32 size, u32 align);
+extern void *init_001c3288(void *p);
+extern void startAction(void *p, u32 a1, u32 a2, u32 a3);
+extern void insertNode_005a16fc(u32 a0, u32 a1, void *p, u32 a3, u32 a4, u32 a5);
 
-extern u8 *g_00162120_a;
-extern u8 *g_00162120_b;
-
-void func_00162120(void *a, void *b, u32 c, u32 d)
+void func_00162120(u32 param_1, u32 param_2, u32 param_3, u32 param_4)
 {
-    u8 *g = g_00162120_a;
-    u8 val = g[0xee];
-    u32 r4 = d;
-    void *r6 = b;
-    void *r7 = (void *)c;
-    if (val == r4) {
-        void *r5;
-        void *p = func_001c32e8(0xc0, 0x10);
+    void *p;
+
+    if (*(u8 *)(*DAT_001621a4 + 0xee) == param_4) {
+        p = func_001c32e8(0xc0, 0x10);
         if (p == 0) {
-            r5 = 0;
+            p = 0;
         } else {
-            init_001c3288(p);
-            r5 = p;
-            startAction(r5, r6, r7, r4);
+            p = init_001c3288(p);
         }
-        {
-            u64 zero = 0;
-            insertNode_005a16fc(g_00162120_b, 0xd, r5, zero);
-        }
+        startAction(p, param_2, param_3, param_4);
+        insertNode_005a16fc(*DAT_001621a8, 0xd, p, param_4, 0, 0);
     }
 }

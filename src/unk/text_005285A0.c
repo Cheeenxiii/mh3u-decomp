@@ -1,10 +1,10 @@
 #include "types.h"
+typedef struct Obj { u8 pad[0x2c]; void *f3f4; } Obj;
+extern void func_00531148(void *p);
 
-extern void func_00531148(void);
 
-void func_005285a0(void *p)
+void func_005285a0(Obj *self)
 {
-    void **pp = (void **)p;
-    if (pp[11] != 0)
-        func_00531148();
+    if (self->f3f4)
+        func_00531148(self->f3f4);
 }

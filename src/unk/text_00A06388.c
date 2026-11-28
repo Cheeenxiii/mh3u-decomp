@@ -1,5 +1,7 @@
 #include "types.h"
 
+
+
 s32 func_00a06388(u8 *arg0) {
     s32 var_r0;
 

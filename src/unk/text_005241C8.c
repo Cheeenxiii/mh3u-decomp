@@ -1,18 +1,17 @@
 #include "types.h"
 
-extern void func_0052d258(void);
-s32 func_0052d28c();
+typedef struct Obj { u8 pad[0x3c]; void *f3f4; } Obj;
+extern void func_0052d258(void *p);
+extern void func_0052d28c(void *p);
 
-void func_005241c8(void *a1)
+void func_005241c8(Obj *self)
 {
-    void **v1;
-    v1 = *(void **)((u8 *)a1 + 0x3C);
-    if (v1 != 0)
-        func_0052d258();
+    if (self->f3f4)
+        func_0052d258(self->f3f4);
 }
 
-void func_005241dc(u8 *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x3C)) != 0) {
-        func_0052d28c();
-    }
+void func_005241dc(Obj *self)
+{
+    if (self->f3f4)
+        func_0052d28c(self->f3f4);
 }

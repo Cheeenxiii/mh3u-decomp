@@ -1,7 +1,8 @@
 #include "types.h"
+extern void func_0088f4e0(void *self, s32 a, s32 b);
 
-s32 func_0088f4e0(s32, s32, s32);
 
-void func_0088fca8(s32 arg0) {
-    func_0088f4e0(arg0, 1, 2);
+void func_0088fca8(void *self)
+{
+    func_0088f4e0(self, 1, 2);
 }
