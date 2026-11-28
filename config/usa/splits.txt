@@ -24521,8 +24521,14 @@ unk/text_00AF07F4.c:
 nonmatching/func_00af0bc4.c:
 	.text       start:0x00AF0BC4 end:0x00AF0C74
 
+unk/func_00af0c74.c:
+	.text       start:0x00AF0C74 end:0x00AF0CD0
+
 nonmatching/release_00af0cd0.c:
 	.text       start:0x00AF0CD0 end:0x00AF0E78
+
+unk/func_00af1028.c:
+	.text       start:0x00AF1028 end:0x00AF1084
 
 nonmatching/func_00af1564.c:
 	.text       start:0x00AF1564 end:0x00AF1590
