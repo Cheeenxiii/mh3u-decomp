@@ -17104,6 +17104,9 @@ game/uEm066_00804AF4.c:
 game/uEm066_00805508.c:
 	.text       start:0x00805508 end:0x0080557C
 
+game/uEm066_00805684.c:
+	.text       start:0x00805684 end:0x0080586C
+
 game/uEm066_00805B58.c:
 	.text       start:0x00805B58 end:0x00805B70
 
