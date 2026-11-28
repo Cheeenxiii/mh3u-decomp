@@ -1,8 +1,21 @@
 #include "types.h"
 
-s32 MtThread_vf0();
-extern s32 data_00d69b08;
+typedef struct Allocator Allocator;
+typedef struct AllocatorVtbl {
+    void *slots[11];
+    void (*free)(Allocator *self, void *p);
+} AllocatorVtbl;
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_005a9104(void) {
-    (*(s32 (**)(void **, s32))((u8 *)(*(*(void ***)((u8 *)(&data_00d69b08) + 0x18))) + 0x2C))((*(void ***)((u8 *)(&data_00d69b08) + 0x18)), MtThread_vf0());
+extern void *MtThread_vf0(void *self);
+extern Allocator *MtDTI_allocator(void *key);
+extern u8 nCollisionUtil_cThreadFunc_DTI;
+
+
+
+void func_0032b0ec(void *self)
+{
+    void *p = MtThread_vf0(self);
+    Allocator *a = MtDTI_allocator(&nCollisionUtil_cThreadFunc_DTI);
+    a->vt->free(a, p);
 }

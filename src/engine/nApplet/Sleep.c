@@ -2,8 +2,8 @@
 
 void **MtDTI_allocator(s32 *);
 s32 nApplet_Sleep_cancel(s32 **);
-extern s32 nApplet_Sleep_vftable;
 extern s32 nApplet_Sleep_DTI;
+extern s32 nApplet_Sleep_vftable;
 
 void nApplet_Sleep_vf1(s32 **arg0) {
     void **temp_r0;

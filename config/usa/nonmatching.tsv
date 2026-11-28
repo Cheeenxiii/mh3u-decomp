@@ -135,7 +135,6 @@ nonmatching/rGrassWind_cParamSet_dtor.c	0	0x0015B584	0x0015B600
 nonmatching/cResource_releaseResource_0015b850.c	0	0x0015B850	0x0015B8B0
 nonmatching/func_0015b8e8.c	0	0x0015B8E8	0x0015B914
 nonmatching/func_0015ba60.c	0	0x0015BA60	0x0015BAD4
-nonmatching/rQuestData_releaseQuestData.c	0	0x0015BC04	0x0015BC48
 nonmatching/func_0015cf54.c	0	0x0015CF54	0x0015CF8C
 nonmatching/rQuestData_dtor_0015d0e8.c	0	0x0015D0E8	0x0015D154
 nonmatching/rQuestList_rQuestNo_vf4.c	0	0x0015D26C	0x0015D2AC
@@ -665,7 +664,6 @@ nonmatching/release_0030d264.c	0	0x0030D264	0x0030D2C4
 nonmatching/uSimpleEffect_vf27.c	0	0x0030DB84	0x0030DBF4
 nonmatching/func_00315d04.c	0	0x00315D04	0x00315D3C
 nonmatching/MtCollisionMpr_vf16.c	0	0x00318B10	0x00318B84
-nonmatching/MtCollisionMpr_vf9.c	0	0x00318B90	0x00318BF4
 nonmatching/MtGeomTriangle_vf6.c	0	0x0031921C	0x0031927C
 nonmatching/copy_003194b8.c	0	0x003194B8	0x00319580
 nonmatching/func_003198ac.c	0	0x003198AC	0x003198CC
@@ -2147,7 +2145,6 @@ nonmatching/func_008f341c.c	0	0x008F341C	0x008F3494
 nonmatching/func_008f34c0.c	0	0x008F34C0	0x008F34E8
 nonmatching/func_008f34ec.c	0	0x008F34EC	0x008F3534
 nonmatching/func_008f3f48.c	0	0x008F3F48	0x008F3FA0
-nonmatching/func_008fa164.c	0	0x008FA164	0x008FA1E8
 nonmatching/func_008fa1ec.c	0	0x008FA1EC	0x008FA25C
 nonmatching/uPlayer_setFlag.c	0	0x008FA2E4	0x008FA314
 nonmatching/setFlagBit_008fb574.c	0	0x008FB574	0x008FB5A4
@@ -2520,6 +2517,7 @@ nonmatching/func_00a0632c.c	0	0x00A0632C	0x00A06388
 nonmatching/func_00a0675c.c	0	0x00A0675C	0x00A067DC
 nonmatching/func_00a06dcc.c	0	0x00A06DCC	0x00A06E00
 nonmatching/func_00a06e18.c	0	0x00A06E18	0x00A06E58
+nonmatching/sCollision_SbcInfo_createInstance.c	0	0x00A06E78	0x00A06EFC
 nonmatching/sCollision_SbcObject_cRegisterInfo_createInstance.c	0	0x00A07158	0x00A071B8
 nonmatching/sCollision_cColArray_createInstance.c	0	0x00A07224	0x00A07288
 nonmatching/uDOFFilter_createInstance.c	0	0x00A07EE4	0x00A07F28
@@ -2542,7 +2540,6 @@ nonmatching/cGUIObjRoot_createInstance.c	0	0x00A0B3DC	0x00A0B454
 nonmatching/func_00a0bb88.c	0	0x00A0BB88	0x00A0BBB0
 nonmatching/func_00a0bd34.c	0	0x00A0BD34	0x00A0BD78
 nonmatching/func_00a0bd7c.c	0	0x00A0BD7C	0x00A0BDC0
-nonmatching/rGUIMessage_createInstance.c	0	0x00A0BF84	0x00A0C008
 nonmatching/sMH3Network_createInstance.c	0	0x00A0C1AC	0x00A0C220
 nonmatching/uActorModel_Constraint_createInstance.c	0	0x00A0C23C	0x00A0C28C
 nonmatching/uEffect013M_createInstance.c	0	0x00A0CDBC	0x00A0CE18
@@ -2575,7 +2572,6 @@ nonmatching/sAppCollision_createInstance.c	0	0x00A1216C	0x00A121E0
 nonmatching/sHunterSearch_createInstance.c	0	0x00A122C0	0x00A12328
 nonmatching/uCameraEffect_createInstance.c	0	0x00A12540	0x00A125A8
 nonmatching/uCapsuleLight_createInstance.c	0	0x00A125BC	0x00A12600
-nonmatching/uEffect031_01_createInstance.c	0	0x00A127F8	0x00A1287C
 nonmatching/uGUIScheduler_createInstance.c	0	0x00A12894	0x00A128DC
 nonmatching/uIDCockpitAxe_createInstance.c	0	0x00A12B10	0x00A12B80
 nonmatching/uIDCockpitBox_createInstance.c	0	0x00A12C30	0x00A12C74
@@ -2591,12 +2587,14 @@ nonmatching/func_00a15c90.c	0	0x00A15C90	0x00A15D04
 nonmatching/nCollisionUtil_cOwnerSystem_createInstance.c	0	0x00A15D04	0x00A15D58
 nonmatching/rCameraListXml_createInstance.c	0	0x00A15F7C	0x00A15FF0
 nonmatching/rGrass2Setting_createInstance.c	0	0x00A1601C	0x00A16080
+nonmatching/sLtGpuParticle_createInstance.c	0	0x00A16578	0x00A165FC
 nonmatching/uIDCockpitPipe_createInstance.c	0	0x00A16C38	0x00A16C7C
 nonmatching/uIDCommonEquip_createInstance.c	0	0x00A16CE4	0x00A16D28
 nonmatching/uIDLobbyMyhBox_createInstance.c	0	0x00A16E6C	0x00A16EE4
 nonmatching/uIDLobbyMyhMe1_createInstance.c	0	0x00A16EF8	0x00A16F3C
 nonmatching/uIDLobbyShoNew_createInstance.c	0	0x00A1718C	0x00A17204
 nonmatching/func_00a17264.c	0	0x00A17264	0x00A172D8
+nonmatching/uInfiniteLight_createInstance.c	0	0x00A175B4	0x00A17638
 nonmatching/uOutlineFilter_createInstance.c	0	0x00A17654	0x00A176C4
 nonmatching/func_00a179a8.c	0	0x00A179A8	0x00A179D8
 nonmatching/MtCollisionUtil_MtArrayCustom_createInstance.c	0	0x00A17E78	0x00A17ED8
@@ -2609,6 +2607,7 @@ nonmatching/rEnemyAreaRoute_createInstance.c	0	0x00A1A5BC	0x00A1A628
 nonmatching/rLtSoundRequest_createInstance.c	0	0x00A1A800	0x00A1A880
 nonmatching/rMHSoundEmitter_createInstance.c	0	0x00A1A8A4	0x00A1A8FC
 nonmatching/uIDLobbyShoCha2_createInstance.c	0	0x00A1B064	0x00A1B0C8
+nonmatching/uIDLobbyShoCha4_createInstance.c	0	0x00A1B168	0x00A1B1EC
 nonmatching/uIDResultCommon_createInstance.c	0	0x00A1B448	0x00A1B498
 nonmatching/uSceneCaptureEx_createInstance.c	0	0x00A1B4AC	0x00A1B510
 nonmatching/uStageScheduler_createInstance.c	0	0x00A1B700	0x00A1B748
