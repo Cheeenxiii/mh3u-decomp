@@ -1,8 +1,27 @@
 #include "types.h"
 
-s32 func_0083bd88(s32 arg0, s32 arg1) {
-    if (!(arg1 & ~(*(s32 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x8A4)))) {
-        return 1;
+s32 cMHSoundSequence_dtor_003c72d8(u8 *);
+void **func_00105828(s32 *);
+void func_0097e030(s32);
+s32 uModel_dtor_00864fa4(s32);
+extern s32 data_00b4d53c;
+extern s32 data_00d59cc0;
+
+void uCharacter_dtor(u8 *arg0) {
+    s32 temp_r4;
+    void **temp_r0;
+    s32 *temp_r5;
+    s32 *temp_r6;
+
+    temp_r6 = (s32 *)&data_00b4d53c;
+    temp_r5 = (s32 *)(arg0 + 0xCA0);
+    temp_r4 = *temp_r5;
+    *(s32 **)arg0 = temp_r6;
+    if (temp_r4 != 0) {
+        func_0097e030(temp_r4);
+        *temp_r5 = 0;
     }
-    return 0;
+    temp_r4 = uModel_dtor_00864fa4((cMHSoundSequence_dtor_003c72d8(arg0 + 0xC00 + 0xE8) - 0xC00) - 0xE8);
+    temp_r0 = func_00105828(&data_00d59cc0);
+    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }
