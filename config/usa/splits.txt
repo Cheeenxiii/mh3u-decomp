@@ -14959,6 +14959,9 @@ unk/text_005CA640.c:
 nonmatching/func_005ca678.c:
 	.text       start:0x005CA678 end:0x005CA6CC
 
+unk/func_005ca6d4.c:
+	.text       start:0x005CA6D4 end:0x005CA728
+
 nonmatching/destroy_005cbc68.c:
 	.text       start:0x005CBC68 end:0x005CBCC4
 
