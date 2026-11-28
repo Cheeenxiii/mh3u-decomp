@@ -1,39 +1,40 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: onReceiveMessage */
 #include "types.h"
 #include "game/uPlayer.h"
 
-/* name: onReceiveMessage */
-
-extern u8 **DAT_008ed124;
+extern u32 *DAT_008ed124;
 extern u8 *DAT_008ed128;
 
-extern u32 FUN_00a347bc(u8 *, u8);
-extern s32 FUN_0091cc14(uPlayer *, u32, u32, u32);
-extern s32 FUN_00647c54(u8 *, s32);
+extern u8 func_00a347bc(u32 arg1);
+extern s32 func_0091cc14(void *self, u32 a, u32 b, u32 c);
+extern s32 func_00647c54(u32 a, u32 b);
 
-s32 uPlayer_onReceiveMessage(uPlayer *this, u32 param_2, s32 param_3, u32 param_4)
+s32 uPlayer_onReceiveMessage(uPlayer *self, u32 param_2, s32 param_3, u32 param_4)
 {
-    u32 message;
-    s32 received;
+    u32 *piVar1;
+    u32 uVar3;
+    s32 iVar4;
 
-    message = FUN_00a347bc(*DAT_008ed124, (*DAT_008ed124)[0xED]);
-    received = FUN_0091cc14(this, message, param_2, param_4);
-
-    if (received != 0) {
-        if (message == 9) {
-            if (!FUN_00647c54(*DAT_008ed124, param_3)) {
+    piVar1 = DAT_008ed124;
+    uVar3 = func_00a347bc(*DAT_008ed124);
+    iVar4 = func_0091cc14(self, uVar3, param_2, param_4);
+    if (iVar4 != 0) {
+        if (uVar3 == 9) {
+            if (!func_00647c54(*piVar1, param_3)) {
                 return 1;
             }
-        }
-        else if (*(s32 *)DAT_008ed128 != -0x138 || DAT_008ed128[0x16A] != param_2) {
-            switch (message) {
+        } else if ((*DAT_008ed128 == 0xfffffec8) || (*(u8 *)(DAT_008ed128 + 0x16a) != param_2)) {
+            switch (uVar3) {
+            default:
+                return 1;
             case 1:
-                if (param_2 != 7 && param_2 != 0xB) {
+                if (param_2 != 7 && param_2 != 0xb) {
                     return 1;
                 }
                 break;
             case 2:
-                if (param_2 != 0xB) {
+                if (param_2 != 0xb) {
                     return 1;
                 }
                 break;
@@ -43,27 +44,23 @@ s32 uPlayer_onReceiveMessage(uPlayer *this, u32 param_2, s32 param_3, u32 param_
                 }
                 break;
             case 5:
-                if (param_2 != 0xA) {
+                if (param_2 != 10) {
                     return 1;
                 }
                 break;
             case 6:
             case 7:
             case 10:
-            case 11:
-            case 13:
-            case 14:
+            case 0xb:
+            case 0xd:
+            case 0xe:
                 break;
-            case 12:
+            case 0xc:
                 if (param_2 != 1 && param_2 != 3) {
                     return 1;
                 }
-                break;
-            default:
-                return 1;
             }
         }
     }
-
     return 0;
 }

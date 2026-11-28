@@ -1,19 +1,12 @@
 #include "types.h"
-
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
-
-extern void *rQuestBattleData_dtor_003cbfb0(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 rQuestBattleData_DTI;
-
-void rQuestBattleData_dtor(void *self)
+typedef struct Prop { u8 d[0x38]; } Prop;
+extern void cResource_vf4(void *self, void *list);
+extern Prop *func_0013c9d8(Prop *p, void *owner, const char *name, void *field, s32 a, s32 b);
+extern void insertNode_00319e20(void *list, Prop *p);
+void rQuestBattleData_vf4(u8 *self, void *list)
 {
-    void *p = rQuestBattleData_dtor_003cbfb0(self);
-    Allocator *a = MtDTI_allocator(&rQuestBattleData_DTI);
-    a->vt->free(a, p);
+    Prop p;
+    cResource_vf4(self, list);
+    insertNode_00319e20(list, func_0013c9d8(&p, self, "em_set", self + 0x60, 0, 0));
+    insertNode_00319e20(list, func_0013c9d8(&p, self, "ac_equip", self + 0x74, 0, 0));
 }

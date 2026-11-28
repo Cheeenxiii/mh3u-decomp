@@ -1,27 +1,23 @@
 #include "types.h"
-
-typedef struct {
-    u8 pad[0xDE];
-    u8 unkDE;
-} UnkStruct;
-
-typedef struct {
-    u8 pad[0x248];
-    UnkStruct *unk248;
-} UnkStruct2;
-
-void uEm075_setFullPowerFlag(void *arg0, s32 arg1, f32 arg2)
+typedef struct Sub { u8 pad[0xd8]; s32 fd8, fdc, fe0; } Sub;
+typedef struct S { u8 pad[0x1e70]; Sub s; } S;
+extern __softfp void func_0083be78(S *self, s32 a, s32 b, s32 c, f32 f);
+static __inline void setk(Sub *s, s32 k)
 {
-    UnkStruct2 *temp_r2;
-    UnkStruct *temp_r1;
-
-    temp_r2 = (UnkStruct2 *)((u8 *)arg0 + 0x1800 + 0x248);
-    if (arg1 == 0) {
-        temp_r1 = *(UnkStruct **)temp_r2;
-        temp_r1->unkDE = temp_r1->unkDE & ~4;
-    } else if (arg1 == 1) {
-        temp_r1 = *(UnkStruct **)temp_r2;
-        temp_r1->unkDE = temp_r1->unkDE | 4;
+    s->fd8 = 0;
+    s->fdc = 0;
+    s->fe0 = 0;
+    switch (k) {
+    case 0: break;
+    case 1: s->fe0 = 0x8000; break;
     }
-    *(f32 *)((u8 *)arg0 + 0x1C00 + 0x26C) = arg2;
+}
+__softfp void uEm075_changeMode(S *self, s32 a, s32 b, s32 c, f32 f)
+{
+    s32 k = 0; Sub *s = &self->s;
+    if (a == 0xcf) { a = 0xcd; k = 1; }
+    else if (a == 0xd0) { a = 0xce; k = 1; }
+    else if (a == 0xd6) { a = 0xd5; k = 1; }
+    setk(s, k);
+    func_0083be78(self, a, b, c, f);
 }

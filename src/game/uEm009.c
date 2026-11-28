@@ -1,17 +1,12 @@
 #include "types.h"
-
-s32 uEnemy_vf44();
-typedef struct Info { u8 b0, b1, b2, b3; } Info;
-typedef struct Obj { u8 pad[0x1a48]; Info *info; } Obj;
-extern s32 uEnemy_vf79(Obj *self, s32 n);
-
-
-
-s32 uEm009_vf79(Obj *self, s32 n)
+typedef struct P { u8 pad[0x924]; s32 f924; } P;
+typedef struct S { u8 pad[0x1a48]; P *p; } S;
+extern void func_0083e044(S *self, s32 id);
+s32 uEm009_vf56(S *self)
 {
-    s32 r = uEnemy_vf79(self, n);
-    if (n != 0x40) {
-        if (n == 0x41 && self->info->b3 == 0x37) r = 1;
-    } else if (self->info->b3 == 9) r = 1;
-    return r;
+    if (self->p->f924 != -1) {
+        func_0083e044(self, self->p->f924);
+        self->p->f924 = -1;
+    }
+    return 0;
 }

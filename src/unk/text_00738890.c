@@ -1,0 +1,23 @@
+#include "types.h"
+typedef struct Sub { u8 pad[0xd8]; s32 fd8, fdc, fe0; } Sub;
+typedef struct S { u8 pad[0x1e70]; Sub s; } S;
+extern void func_0082a878(S *self, s32 a, s32 b, s32 c);
+static __inline void setk(Sub *s, s32 k)
+{
+    s->fd8 = 0;
+    s->fdc = 0;
+    s->fe0 = 0;
+    switch (k) {
+    case 0: break;
+    case 1: s->fe0 = 0x8000; break;
+    }
+}
+void func_00738890(S *self, s32 a, s32 b, s32 c)
+{
+    s32 k = 0; Sub *s = &self->s;
+    if (a == 0xcf) { a = 0xcd; k = 1; }
+    else if (a == 0xd0) { a = 0xce; k = 1; }
+    else if (a == 0xd6) { a = 0xd5; k = 1; }
+    setk(s, k);
+    func_0082a878(self, a, b, c);
+}

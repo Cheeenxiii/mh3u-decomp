@@ -1,29 +1,13 @@
 #include "types.h"
-
-s32 func_00a347bc(s32, u8);
-extern s32 data_00c42554;
-
-void uEm005_vf59(s32 arg0) {
-    u8 var_r0;
-    u8 *temp_r0;
-    u8 *temp_r4;
-    u8 *temp_r5;
-
-    temp_r4 = (u8 *)arg0 + 0x1C00;
-    temp_r4 = temp_r4 + 0x278;
-    if ((*(u8 *)temp_r4) == 0xFF) {
-        temp_r5 = (u8 *)arg0 + 0x1800;
-        temp_r5 = temp_r5 + 0x248;
-        if (func_00a347bc(data_00c42554, (*(u8 *)((u8 *)((*(void **)temp_r5)) + 0xDA))) != 4) {
-            (*(u8 *)temp_r4) = 0xFFU;
-            return;
-        }
-        temp_r0 = (*(void **)temp_r5);
-        if (((*(u8 *)((u8 *)(temp_r0) + 0xDB)) == 5) && ((*(u8 *)((u8 *)(temp_r0) + 0xAEA)) == 7)) {
-            var_r0 = 1;
-        } else {
-            var_r0 = 0;
-        }
-        (*(u8 *)temp_r4) = var_r0;
+typedef struct S { u8 pad[0x14]; f32 dt; } S;
+f32 uEm005_calcApproach(S *self, f32 cur, f32 target, f32 rate)
+{
+    f32 d = self->dt * (rate * 0.5f);
+    if (cur < target) {
+        cur += d;
+        if (cur < target) return cur;
+    } else if (cur > target) {
+        if (target + d < cur) return cur - d;
     }
+    return target;
 }

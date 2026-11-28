@@ -1,0 +1,6 @@
+#include "types.h"
+typedef struct D { u8 p[0x1c0]; u32 flags; } D;
+typedef struct P { u8 p[0xd5c]; D *d; } P;
+void setFlag_008d5788(P *self, u32 bit) {
+    self->d->flags |= 1 << (bit & 0x1f);
+}
