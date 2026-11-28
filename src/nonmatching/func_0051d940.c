@@ -1,29 +1,31 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: setID */
 #include "types.h"
+#include "game/uDrawIDGUI.h"
 
-extern void* func_0057ab4c(void*);
-extern u32 func_0057abe8(u8);
-extern void uDrawIDGUI_drawGlyph(void*, u8, u32, u8);
-extern void uDrawIDGUI_setColor(void*, void*);
+extern void *func_0057ab4c(u32 param_3);
+extern s32 func_0057abe8(u32 param);
+extern void uDrawIDGUI_drawGlyph(uDrawIDGUI *self, u32 a, s32 b, u32 c);
+extern void uDrawIDGUI_setColor(s32 param_2, void *vec);
 
-/* updateDrawID */
-void func_0051d940(void* this, void* a1, void* a2)
+void func_0051d940(uDrawIDGUI *self, s32 param_2, u32 param_3)
 {
-    void* r4;
-    u8 f2, f4;
-    u32 r2;
-    float buf[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+    u8 *p;
+    s32 v;
+    u8 *q;
+    float local[4];
 
-    r4 = func_0057ab4c(a2);
-    if (this != 0 && r4 != 0) {
-        r2 = func_0057abe8(((u8*)r4)[5]);
-        f2 = ((u8*)r4)[2];
-        f4 = ((u8*)r4)[4];
-        uDrawIDGUI_drawGlyph(this, f4, r2, f2);
-        if (a1 != 0) {
-            if (((u8*)r4)[2] & 4) {
-                uDrawIDGUI_setColor(a1, buf);
-            }
+    p = (u8 *)func_0057ab4c(param_3);
+    if (self != 0 && p != 0) {
+        v = func_0057abe8(p[5]);
+        uDrawIDGUI_drawGlyph(self, p[4], v, p[2]);
+        if (param_2 != 0 && (p[2] & 4) != 0) {
+            q = (u8 *)&local[0];
+            *(u32 *)(q + 0) = 0;
+            *(u32 *)(q + 4) = 0;
+            *(u32 *)(q + 8) = 0;
+            *(u32 *)(q + 12) = 0;
+            uDrawIDGUI_setColor(param_2, local);
         }
     }
 }

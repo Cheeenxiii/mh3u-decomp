@@ -664,6 +664,7 @@ nonmatching/release_0030d264.c	0	0x0030D264	0x0030D2C4
 nonmatching/uSimpleEffect_vf27.c	0	0x0030DB84	0x0030DBF4
 nonmatching/func_00315d04.c	0	0x00315D04	0x00315D3C
 nonmatching/MtCollisionMpr_vf16.c	0	0x00318B10	0x00318B84
+nonmatching/MtCollisionMpr_vf9.c	0	0x00318B90	0x00318BF4
 nonmatching/MtGeomTriangle_vf6.c	0	0x0031921C	0x0031927C
 nonmatching/copy_003194b8.c	0	0x003194B8	0x00319580
 nonmatching/func_003198ac.c	0	0x003198AC	0x003198CC
@@ -1297,6 +1298,7 @@ nonmatching/func_00502270.c	0	0x00502270	0x00502290
 nonmatching/func_00502324.c	0	0x00502324	0x00502388
 nonmatching/func_00502394.c	0	0x00502394	0x005023E4
 nonmatching/func_00502e48.c	0	0x00502E48	0x00502EC4
+nonmatching/func_00502fbc.c	0	0x00502FBC	0x0050303C
 nonmatching/getServiceHandle.c	0	0x00503494	0x00503508
 nonmatching/func_005036f0.c	0	0x005036F0	0x0050375C
 nonmatching/parseValue.c	0	0x005037A8	0x005037FC
@@ -1491,6 +1493,7 @@ nonmatching/func_0057b7e4.c	0	0x0057B7E4	0x0057B810
 nonmatching/func_0057c034.c	0	0x0057C034	0x0057C084
 nonmatching/func_0057c094.c	0	0x0057C094	0x0057C0B4
 nonmatching/func_0057c2d8.c	0	0x0057C2D8	0x0057C318
+nonmatching/func_0057cc08.c	0	0x0057CC08	0x0057CC88
 nonmatching/func_00584b14.c	0	0x00584B14	0x00584B44
 nonmatching/calcAngle_00584cd8.c	0	0x00584CD8	0x00584D1C
 nonmatching/func_00584d28.c	0	0x00584D28	0x00584D5C
@@ -1838,7 +1841,6 @@ nonmatching/func_006c4b64.c	0	0x006C4B64	0x006C4BB0
 nonmatching/func_006c86c4.c	0	0x006C86C4	0x006C8700
 nonmatching/uEm007_vf79.c	0	0x006CF72C	0x006CF780
 nonmatching/func_006d17d4.c	0	0x006D17D4	0x006D187C
-nonmatching/uEm008_vf46.c	0	0x006D9924	0x006D9960
 nonmatching/func_006d9d30.c	0	0x006D9D30	0x006D9DA4
 nonmatching/func_006db388.c	0	0x006DB388	0x006DB46C
 nonmatching/uEm008_checkBitFlag.c	0	0x006DBA54	0x006DBAD0
@@ -2319,7 +2321,6 @@ nonmatching/reset_0096e834.c	0	0x0096E834	0x0096E89C
 nonmatching/release_00970c04.c	0	0x00970C04	0x00970C7C
 nonmatching/func_00970f88.c	0	0x00970F88	0x00970FBC
 nonmatching/sNetwork_vf16.c	0	0x00972380	0x009723B0
-nonmatching/releaseObject_00972c80.c	0	0x00972C80	0x00972CAC
 nonmatching/sNetwork_vf14.c	0	0x00972E00	0x00972E60
 nonmatching/func_00972f94.c	0	0x00972F94	0x00972FBC
 nonmatching/func_00973478.c	0	0x00973478	0x009734A4
@@ -2719,13 +2720,11 @@ nonmatching/func_00a347bc.c	0	0x00A347BC	0x00A347E0
 nonmatching/func_00a347e4.c	0	0x00A347E4	0x00A34818
 nonmatching/uCnsIK_uCnsJoint_createInstance.c	0	0x00A34AF8	0x00A34B6C
 nonmatching/uEm003_createInstance.c	0	0x00A34F44	0x00A34FA0
-nonmatching/uEm019_createInstance.c	0	0x00A35C54	0x00A35CD8
 nonmatching/uEm022_createInstance.c	0	0x00A35E34	0x00A35EA4
 nonmatching/uEm027_createInstance.c	0	0x00A362C4	0x00A36340
 nonmatching/uEm030_createInstance.c	0	0x00A36400	0x00A36448
 nonmatching/uEm034_createInstance.c	0	0x00A366A0	0x00A36718
 nonmatching/func_00a36d08.c	0	0x00A36D08	0x00A36D34
-nonmatching/uEm066_createInstance.c	0	0x00A371A4	0x00A37228
 nonmatching/uEm075_createInstance.c	0	0x00A37434	0x00A3749C
 nonmatching/uMovie_Player_createInstance.c	0	0x00A37CF4	0x00A37D38
 nonmatching/uMovie_Player_Decoder_createInstance.c	0	0x00A37D48	0x00A37D8C
@@ -2757,7 +2756,6 @@ nonmatching/func_00a3e994.c	0	0x00A3E994	0x00A3E9E8
 nonmatching/uIDArena_createInstance.c	0	0x00A3EB58	0x00A3EBC8
 nonmatching/rLtShader_createInstance.c	0	0x00A40CEC	0x00A40D5C
 nonmatching/rVertices_createInstance.c	0	0x00A40EA0	0x00A40F00
-nonmatching/sHitCheck_createInstance.c	0	0x00A40F20	0x00A40FA4
 nonmatching/sQuestNpc_createInstance.c	0	0x00A414E4	0x00A41554
 nonmatching/sResource_RemoteInfo_createInstance.c	0	0x00A41574	0x00A415D0
 nonmatching/sTutorial_createInstance.c	0	0x00A41764	0x00A417DC

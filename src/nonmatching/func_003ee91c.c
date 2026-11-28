@@ -1,39 +1,35 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: initFarm */
 #include "types.h"
+#include "game/uIDLobbyFarmFarm1.h"
 
-extern void uIDLobbyFarmFarm1_updateFarm_003ee6ac(void *self);
-extern void func_003ee584(void *self, int a, int b);
-extern void *func_0087c540(int a, int b);
-extern void *strlen(void);
-extern void func_003ae1e0(void *a, void *b, void *c);
+extern void uIDLobbyFarmFarm1_updateFarm_003ee6ac(uIDLobbyFarmFarm1 *self);
+extern void func_003ee584(uIDLobbyFarmFarm1 *self, s32 a, s32 b);
+extern void *func_0087c540(u32 a, u32 b);
+extern void strlen(void *p);
+extern void func_003ae1e0(void *p);
 
-void func_003ee91c(void *self, void *p, int flag)
+void func_003ee91c(uIDLobbyFarmFarm1 *self, u8 *param_2, s32 param_3)
 {
-    void *v;
-    void *obj;
+    u32 uVar2;
+    void *puVar1;
+    void *piVar3;
 
     uIDLobbyFarmFarm1_updateFarm_003ee6ac(self);
-    func_003ee584(self, *(short *)((char *)p + 0xc) + 1, *(short *)((char *)p + 0xe));
-
-    if (flag == 1) {
-        v = (void *)0; /* placeholder */
-    } else if (flag == 2) {
-        v = (void *)0;
+    func_003ee584(self, (s32)*(s16 *)(param_2 + 0xc) + 1, (s32)*(s16 *)(param_2 + 0xe));
+    if (param_3 == 1) {
+        uVar2 = 0x24d;
+    } else if (param_3 == 2) {
+        uVar2 = 0x24e;
     } else {
-        v = (void *)0x24c;
+        uVar2 = 0x24c;
     }
-
-    obj = func_0087c540(0x2e, (int)v);
-
-    {
-        void *r5 = *(void **)((char *)self + 0x238);
-        if (obj != 0) {
-            void *r0 = strlen();
-            func_003ae1e0(r5, obj, r0);
-        } else {
-            void **vt = *(void ***)r5;
-            void (*fn)(void *) = (void (*)(void *))vt[0x58 / 4];
-            fn(r5);
-        }
+    puVar1 = func_0087c540(0x2e, uVar2);
+    piVar3 = *(void **)((u8 *)self + 0x238);
+    if (puVar1 == 0) {
+        (*(void (**)(void *))(*(u32 *)piVar3 + 0x58))(piVar3);
+        return;
     }
+    strlen(puVar1);
+    func_003ae1e0(piVar3);
 }
