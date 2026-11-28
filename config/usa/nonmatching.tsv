@@ -2524,14 +2524,11 @@ nonmatching/incrementFrameCounter_00ac3208.c	0	0x00AC3208	0x00AC3248
 nonmatching/insertSorted_00ac3ce8.c	0	0x00AC3CE8	0x00AC3D68
 nonmatching/setItemData.c	0	0x00AC60DC	0x00AC615C
 nonmatching/func_00ac88bc.c	0	0x00AC88BC	0x00AC8924
-nonmatching/func_00af05dc.c	0	0x00AF05DC	0x00AF0638
 nonmatching/func_00af0bc4.c	0	0x00AF0BC4	0x00AF0C74
 nonmatching/release_00af0cd0.c	0	0x00AF0CD0	0x00AF0E78
 nonmatching/func_00af1854.c	0	0x00AF1854	0x00AF18CC
 nonmatching/insertListNode.c	0	0x00AF1C18	0x00AF1C60
-nonmatching/pushNode_00af4390.c	0	0x00AF4390	0x00AF43CC
 nonmatching/pushBack_00af5160.c	0	0x00AF5160	0x00AF52A8
-nonmatching/insertNode_00af58ec.c	0	0x00AF58EC	0x00AF5934
 nonmatching/insertNode_00af5934.c	0	0x00AF5934	0x00AF5C34
 nonmatching/insertNode_00af79c4.c	0	0x00AF79C4	0x00AF7D44
 nonmatching/nNetwork_SessionListener_dtor.c	0	0x00AFB91C	0x00AFB988
