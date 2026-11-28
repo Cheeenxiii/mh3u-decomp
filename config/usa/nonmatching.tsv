@@ -128,7 +128,6 @@ nonmatching/cResource_release.c	0	0x001544CC	0x00154530
 nonmatching/rGeometry2_cGeometryArray_setAddonObject.c	0	0x00154910	0x00154954
 nonmatching/init_00154d80.c	0	0x00154D80	0x00154DBC
 nonmatching/rGeometry2_cGeometryArray_dtor_00154e28.c	0	0x00154E28	0x00154E64
-nonmatching/rGeometry2_vf15.c	0	0x001550DC	0x00155108
 nonmatching/cResource_releaseResource_0015a0d4.c	0	0x0015A0D4	0x0015A128
 nonmatching/setArray.c	0	0x0015A448	0x0015A4AC
 nonmatching/rGrassWind_cParamSet_dtor.c	0	0x0015B584	0x0015B600
@@ -428,7 +427,6 @@ nonmatching/uSysIDLobby_vf39.c	0	0x00283620	0x00283664
 nonmatching/uSysIDLobby_vf41.c	0	0x002836A8	0x002836F4
 nonmatching/addEntry_002837c8.c	0	0x002837C8	0x0028382C
 nonmatching/uSysIDLobby_vf34.c	0	0x002838C4	0x0028393C
-nonmatching/MtFileStream_vf11.c	0	0x00283AB0	0x00283ADC
 nonmatching/func_00284128.c	0	0x00284128	0x00284148
 nonmatching/func_0028416c.c	0	0x0028416C	0x002841C4
 nonmatching/func_002842c4.c	0	0x002842C4	0x0028431C
@@ -664,7 +662,6 @@ nonmatching/release_0030d264.c	0	0x0030D264	0x0030D2C4
 nonmatching/uSimpleEffect_vf27.c	0	0x0030DB84	0x0030DBF4
 nonmatching/func_00315d04.c	0	0x00315D04	0x00315D3C
 nonmatching/MtCollisionMpr_vf16.c	0	0x00318B10	0x00318B84
-nonmatching/MtCollisionMpr_vf9.c	0	0x00318B90	0x00318BF4
 nonmatching/MtGeomTriangle_vf6.c	0	0x0031921C	0x0031927C
 nonmatching/copy_003194b8.c	0	0x003194B8	0x00319580
 nonmatching/func_003198ac.c	0	0x003198AC	0x003198CC
@@ -1493,7 +1490,6 @@ nonmatching/func_0057b7e4.c	0	0x0057B7E4	0x0057B810
 nonmatching/func_0057c034.c	0	0x0057C034	0x0057C084
 nonmatching/func_0057c094.c	0	0x0057C094	0x0057C0B4
 nonmatching/func_0057c2d8.c	0	0x0057C2D8	0x0057C318
-nonmatching/func_0057cc08.c	0	0x0057CC08	0x0057CC88
 nonmatching/func_00584b14.c	0	0x00584B14	0x00584B44
 nonmatching/calcAngle_00584cd8.c	0	0x00584CD8	0x00584D1C
 nonmatching/func_00584d28.c	0	0x00584D28	0x00584D5C
@@ -2254,7 +2250,6 @@ nonmatching/func_0094c6dc.c	0	0x0094C6DC	0x0094C704
 nonmatching/func_0094c718.c	0	0x0094C718	0x0094C774
 nonmatching/func_0094e5b0.c	0	0x0094E5B0	0x0094E5E8
 nonmatching/MtThread_waitThreadEnd.c	0	0x0094EB80	0x0094EBC4
-nonmatching/MtThread_init_0094ebcc.c	0	0x0094EBCC	0x0094EBFC
 nonmatching/rArchive_DecompressStream_vf11.c	0	0x0094F3B4	0x0094F3E0
 nonmatching/func_0094f764.c	0	0x0094F764	0x0094F78C
 nonmatching/func_0094fb00.c	0	0x0094FB00	0x0094FB64

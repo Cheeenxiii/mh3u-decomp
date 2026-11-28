@@ -1,6 +1,8 @@
 /* name: releaseObject */
 #include "types.h"
 
+void releaseObject(void);
+
 
 
 void releaseObject_00972cd8(u8 *arg0) {

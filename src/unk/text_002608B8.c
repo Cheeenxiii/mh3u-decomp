@@ -2,6 +2,8 @@
 
 s32 forEach();
 
+
+
 s32 func_002608b8(void) {
-    return forEach() - 4;
+    return forEach() - 0x4;
 }

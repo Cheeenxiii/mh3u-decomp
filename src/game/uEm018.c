@@ -1,11 +1,23 @@
 #include "types.h"
 
-s32 func_0083580c(s32 arg0) {
-    s32 var_r0;
+u8 func_0082adb0(s32);
+s32 func_00843738(s32, u8, u8);
+s32 func_00843dd0(s32, u8, u8);
 
-    var_r0 = (*(u16 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x140)) & 1;
-    if (var_r0 != 0) {
-        var_r0 = 1;
+
+
+s32 uEm018_vf64(s32 arg0) {
+    u8 *temp_r4;
+    u8 *temp_r0;
+
+    temp_r4 = (u8 *)arg0 + 0x1800;
+    temp_r4 = temp_r4 + 0x248;
+    temp_r0 = *(u8 **)temp_r4;
+    if (func_00843738(arg0, *(u8 *)(temp_r0 + 0xDF), *(u8 *)(temp_r0 + 0xE0)) == 0) {
+        temp_r0 = *(u8 **)temp_r4;
+        if ((func_00843dd0(arg0, *(u8 *)(temp_r0 + 0xDF), *(u8 *)(temp_r0 + 0xE0)) == 0) && (*(u8 *)(*(u8 **)temp_r4 + 0xDC) == 4) && (func_0082adb0(arg0) == 0)) {
+            return 1;
+        }
     }
-    return var_r0;
+    return 0;
 }
