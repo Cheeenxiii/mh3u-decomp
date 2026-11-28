@@ -1,32 +1,50 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: setGeometryJoint */
 #include "types.h"
+
+typedef struct {
+    u8 pad[4];
+    u32 mType;
+} cGeometryObj;
+
+typedef struct {
+    void *mVtable;
+    cGeometryObj *mpObject;
+    u8 mLoaded;
+} cGeometry;
+
+typedef struct {
+    void *mVtable;
+    u8 mFlag;
+} cGeometrySub;
 
 u8 *func_003ac43c(u8);
 
 void nCollision_cGeometryJoint_vf16(u8 *arg0, u8 arg1) {
-    u8 *temp_r0;
+    cGeometry *geom;
+    cGeometryObj *obj;
 
-    if ((*(u8 *)((u8 *)(arg0) + 0xC)) != 0) {
-        temp_r0 = (*(void **)((u8 *)(arg0) + 8));
-        if ((u8) (*(s32 *)((u8 *)(temp_r0) + 4)) == arg1) {
-            (*(u8 *)((u8 *)(arg0) + 0xC)) = 1U;
+    if (*(u8 *)(arg0 + 0xC) != 0) {
+        geom = *(cGeometry **)(arg0 + 8);
+        obj = geom->mpObject;
+        if ((u8)obj->mType == arg1) {
+            *(u8 *)(arg0 + 0xC) = 1;
             return;
         }
-        if (temp_r0 != NULL) {
-            (*(s32 (**)())((u8 *)((*(void **)((u8 *)(temp_r0) + 0))) + 4))();
-            goto block_5;
+        if (geom != 0) {
+            (*(void (**)(void))(*(u8 **)geom + 4))();
+            goto reload;
         }
-        /* Duplicate return node #6. Try simplifying control flow for better match */
-        (*(u8 *)((u8 *)(arg0) + 0xC)) = 0U;
-        (*(void **)((u8 *)(arg0) + 8)) = func_003ac43c(arg1);
-        (*(u8 *)((u8 *)(arg0) + 0xC)) = 1U;
-        (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x3C))(arg0);
+        *(u8 *)(arg0 + 0xC) = 0;
+        *(void **)(arg0 + 8) = func_003ac43c(arg1);
+        *(u8 *)(arg0 + 0xC) = 1;
+        (*(void (**)(u8 *))(*(u8 **)arg0 + 0x3C))(arg0);
         return;
     }
-block_5:
-    (*(void **)((u8 *)(arg0) + 8)) = NULL;
-    (*(u8 *)((u8 *)(arg0) + 0xC)) = 0U;
-    (*(void **)((u8 *)(arg0) + 8)) = func_003ac43c(arg1);
-    (*(u8 *)((u8 *)(arg0) + 0xC)) = 1U;
-    (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x3C))(arg0);
+reload:
+    *(void **)(arg0 + 8) = 0;
+    *(u8 *)(arg0 + 0xC) = 0;
+    *(void **)(arg0 + 8) = func_003ac43c(arg1);
+    *(u8 *)(arg0 + 0xC) = 1;
+    (*(void (**)(u8 *))(*(u8 **)arg0 + 0x3C))(arg0);
 }

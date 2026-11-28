@@ -1,0 +1,26 @@
+/* Not matching yet: equivalent code, a few instructions differ. */
+#include "types.h"
+
+void **MtDTI_allocator(s32 *);
+u8 *func_00264fc4();
+extern s32 data_00b4dbe0;
+extern s32 uEffect009_DTI;
+
+void uEffect009_createInstance(void) {
+    void **temp_r0;
+    u8 *temp_r0_2;
+
+    temp_r0 = MtDTI_allocator(&uEffect009_DTI);
+    if ((*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0xD0, 0x10, (*(s32 *)((u8 *)(&uEffect009_DTI) + 0x1C))) != 0) {
+        temp_r0_2 = func_00264fc4();
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xC8)) = (s32) (temp_r0_2 + 0xB0);
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xB0)) = 0;
+        (*(s32 **)((u8 *)(temp_r0_2) + 0)) = &data_00b4dbe0;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xB4)) = 0;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xB8)) = 0;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xBC)) = 0;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xC0)) = 0;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xAC)) = 9;
+        (*(s32 *)((u8 *)(temp_r0_2) + 0xC4)) = 0;
+    }
+}
