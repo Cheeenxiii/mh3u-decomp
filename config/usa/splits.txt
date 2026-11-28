@@ -8149,6 +8149,9 @@ game/uIDMakeCharacter_003D99D0.c:
 game/uIDMakeCharacter_003DB2D0.c:
 	.text       start:0x003DB2D0 end:0x003DB344
 
+game/uIDMakeCharacter_003DB344.c:
+	.text       start:0x003DB344 end:0x003DB428
+
 game/uIDMakeCharacter_003DB428.c:
 	.text       start:0x003DB428 end:0x003DB5C8
 
