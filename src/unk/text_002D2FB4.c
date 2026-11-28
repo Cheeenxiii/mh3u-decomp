@@ -15,7 +15,3 @@ void func_002d2fb4(s32 arg0, s32 arg1) {
         return;
     }
 }
-
-void func_002d300c(s32 arg0) {
-    func_002d2174(0x54, 0xB8, arg0, 0);
-}

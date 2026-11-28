@@ -1,11 +1,14 @@
 #include "types.h"
-
-void **MtDTI_allocator(s32 *);
-extern s32 MtGeomCapsule_DTI;
-
-void MtGeomCapsule_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&MtGeomCapsule_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+typedef struct St St;
+struct SVT { void *f[8]; f32 (*rf)(St *); };
+struct St { struct SVT *vt; };
+typedef struct { u8 pad[0x10]; f32 a[4]; f32 b[4]; f32 r; } S;
+void MtGeomCapsule_vf6(S *self, St *s)
+{
+    u32 i;
+    for (i = 0; i < 4; i++) {
+        self->a[i] = s->vt->rf(s);
+        self->b[i] = s->vt->rf(s);
+    }
+    self->r = s->vt->rf(s);
 }

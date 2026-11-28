@@ -452,15 +452,12 @@ nonmatching/func_002b3ae8.c	0	0x002B3AE8	0x002B3B18
 nonmatching/uIDLobbyPost_setState.c	0	0x002B3B5C	0x002B3BE0
 nonmatching/func_002b4704.c	0	0x002B4704	0x002B4750
 nonmatching/func_002b4850.c	0	0x002B4850	0x002B489C
-nonmatching/uIDLobbyPost_isReady.c	0	0x002B489C	0x002B48CC
 nonmatching/showMessageByType.c	0	0x002B679C	0x002B681C
 nonmatching/func_002b6afc.c	0	0x002B6AFC	0x002B6B40
 nonmatching/setFlag_002b6c1c.c	0	0x002B6C1C	0x002B6C58
 nonmatching/func_002b7e38.c	0	0x002B7E38	0x002B7E74
 nonmatching/func_002b8520.c	0	0x002B8520	0x002B8564
 nonmatching/uIDMakeCharacter_release.c	0	0x002B8B54	0x002B8BB0
-nonmatching/uIDMakeCharacter_releaseObjects.c	0	0x002B8BB0	0x002B8C1C
-nonmatching/uIDMakeCharacter_release_002b8c1c.c	0	0x002B8C1C	0x002B8C68
 nonmatching/uIDMakeCharacter_releaseObjects_002b9014.c	0	0x002B9014	0x002B9060
 nonmatching/func_002b90ec.c	0	0x002B90EC	0x002B915C
 nonmatching/uIDMakeCharacter_releaseObjects_002b94a0.c	0	0x002B94A0	0x002B950C
@@ -475,7 +472,6 @@ nonmatching/uIDMakeCharacter_moveCursor.c	0	0x002BF804	0x002BF880
 nonmatching/func_002bf88c.c	0	0x002BF88C	0x002BF8B8
 nonmatching/func_002bf8b8.c	0	0x002BF8B8	0x002BF8DC
 nonmatching/uIDMakeCharacter_updateState_002bf978.c	0	0x002BF978	0x002BF9E0
-nonmatching/func_002bfb1c.c	0	0x002BFB1C	0x002BFB48
 nonmatching/func_002bfbd8.c	0	0x002BFBD8	0x002BFC04
 nonmatching/func_002bfc04.c	0	0x002BFC04	0x002BFC3C
 nonmatching/releaseObjects_002bfc78.c	0	0x002BFC78	0x002BFCF0
@@ -485,14 +481,12 @@ nonmatching/uPlayerEquip_vf16.c	0	0x002C17F8	0x002C1874
 nonmatching/func_002c22b4.c	0	0x002C22B4	0x002C2314
 nonmatching/uShadowLight_vf6.c	0	0x002C358C	0x002C35C0
 nonmatching/func_002c62f0.c	0	0x002C62F0	0x002C6320
-nonmatching/MtGeomCapsule_vf6.c	0	0x002C6624	0x002C6684
 nonmatching/uMovie_Player_AsyncReader_setCancelFlag.c	0	0x002C6DC0	0x002C6E0C
 nonmatching/func_002c8de8.c	0	0x002C8DE8	0x002C8E34
 nonmatching/MtGeomPlaneXZ_vf52.c	0	0x002C9444	0x002C9490
 nonmatching/func_002c9bc0.c	0	0x002C9BC0	0x002C9C60
 nonmatching/dtor_002ca48c.c	0	0x002CA488	0x002CA4F8
 nonmatching/MtGeomPlaneXZ_vf64.c	0	0x002CA4FC	0x002CA564
-nonmatching/aVillageHouse_vf9.c	0	0x002CBA98	0x002CBB00
 nonmatching/cAIFSMCluster_vf6.c	0	0x002CBD5C	0x002CBD9C
 nonmatching/cAIFSMCluster_dtor.c	0	0x002CBDD4	0x002CBE14
 nonmatching/releaseChildren.c	0	0x002CBF64	0x002CBFE4
@@ -555,7 +549,6 @@ nonmatching/func_002e70c0.c	0	0x002E70C0	0x002E7144
 nonmatching/sLobbyNetwork_sendLobbyPacket_002e7be0.c	0	0x002E7BE0	0x002E7C64
 nonmatching/func_002e7e44.c	0	0x002E7E44	0x002E7EC0
 nonmatching/uAmbientLight_dtor.c	0	0x002EAB2C	0x002EABA8
-nonmatching/uCnsTinyChain_cChainGroup_vf14.c	0	0x002EE054	0x002EE0A8
 nonmatching/dtor_002f4010.c	0	0x002F400C	0x002F4044
 nonmatching/uCnsTinyChain_vf35.c	0	0x002F404C	0x002F40A0
 nonmatching/uCnsTinyChain_vf21.c	0	0x002F4A48	0x002F4A94
