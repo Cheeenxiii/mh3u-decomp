@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtThread_DTI;
 
-
-
 void func_0093abac(s32 arg0) {
     void **temp_r0;
 

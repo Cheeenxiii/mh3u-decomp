@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 cZoneListener_DTI;
 
-
-
 void func_002da4f4(s32 arg0) {
     void **temp_r0;
 

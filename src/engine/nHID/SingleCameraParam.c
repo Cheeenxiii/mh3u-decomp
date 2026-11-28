@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nHID_SingleCameraParam_DTI;
 
-
-
 void nHID_SingleCameraParam_vf1(s32 arg0) {
     void **temp_r0;
 

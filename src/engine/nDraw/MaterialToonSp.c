@@ -11,8 +11,6 @@ extern void *nDraw_Material_dtor_00579e04(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nDraw_MaterialToonSp_DTI;
 
-
-
 void nDraw_MaterialToonSp_dtor(void *self)
 {
     void *p = nDraw_Material_dtor_00579e04(self);

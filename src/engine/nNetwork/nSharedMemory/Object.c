@@ -11,8 +11,6 @@ extern void *nNetwork_nSharedMemory_Object_dtor_00942088(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nNetwork_nSharedMemory_Object_DTI;
 
-
-
 void nNetwork_nSharedMemory_Object_dtor(void *self)
 {
     void *p = nNetwork_nSharedMemory_Object_dtor_00942088(self);

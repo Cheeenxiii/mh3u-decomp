@@ -11,8 +11,6 @@ extern void *uModel_dtor_00864fa4(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nCollision_uPreviewModel_DTI;
 
-
-
 void nCollision_uPreviewModel_dtor(void *self)
 {
     void *p = uModel_dtor_00864fa4(self);

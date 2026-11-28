@@ -3,8 +3,6 @@
 extern void MtArray_dtor_0087169c(void);
 extern void func_00871718(void);
 
-
-
 void MtArray_destroy_00ac9094(void)
 {
     MtArray_dtor_0087169c();

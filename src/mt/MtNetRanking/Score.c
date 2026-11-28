@@ -11,8 +11,6 @@ extern void *MtNetRanking_Score_dtor_00285870(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 MtNetRanking_Score_DTI;
 
-
-
 void MtNetRanking_Score_dtor(void *self)
 {
     void *p = MtNetRanking_Score_dtor_00285870(self);

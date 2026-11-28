@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nApplet_ExtraPad_DTI;
 
-
-
 void nApplet_ExtraPad_vf1(s32 arg0) {
     void **temp_r0;
 

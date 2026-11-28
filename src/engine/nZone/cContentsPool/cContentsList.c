@@ -11,8 +11,6 @@ extern void *nZone_cContentsPool_cContentsList_dtor_00588e24(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nZone_cContentsPool_cContentsList_DTI;
 
-
-
 void nZone_cContentsPool_cContentsList_dtor(void *self)
 {
     void *p = nZone_cContentsPool_cContentsList_dtor_00588e24(self);

@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtGeomConvex_DTI;
 
-
-
 void func_00283cf8(s32 arg0) {
     void **temp_r0;
 

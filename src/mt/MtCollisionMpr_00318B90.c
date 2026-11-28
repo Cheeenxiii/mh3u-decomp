@@ -10,6 +10,8 @@ extern s32 data_00d60a40;
 
 
 
+
+
 void MtCollisionMpr_vf9(u8 *arg0) {
     s32 temp_r4_2;
     void **temp_r0;

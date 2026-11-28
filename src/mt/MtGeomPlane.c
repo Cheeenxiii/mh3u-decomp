@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtGeomPlane_DTI;
 
-
-
 void MtGeomPlane_dtor(s32 arg0) {
     void **temp_r0;
 

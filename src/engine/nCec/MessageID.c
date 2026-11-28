@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nCec_MessageID_DTI;
 
-
-
 void nCec_MessageID_vf1(s32 arg0) {
     void **temp_r0;
 

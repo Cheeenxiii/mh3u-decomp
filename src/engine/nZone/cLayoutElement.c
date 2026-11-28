@@ -11,8 +11,6 @@ extern void *nZone_cLayoutElement_dtor_0058a5f4(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nZone_cLayoutElement_DTI;
 
-
-
 void nZone_cLayoutElement_dtor(void *self)
 {
     void *p = nZone_cLayoutElement_dtor_0058a5f4(self);

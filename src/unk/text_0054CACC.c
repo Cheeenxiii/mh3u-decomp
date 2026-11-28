@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtMap_DTI;
 
-
-
 void func_0054cacc(s32 arg0) {
     void **temp_r0;
 

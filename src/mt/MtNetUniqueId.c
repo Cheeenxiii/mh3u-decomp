@@ -11,8 +11,6 @@ extern void *MtNetObject_dtor_0022d3f8(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 MtNetUniqueId_DTI;
 
-
-
 void MtNetUniqueId_dtor(void *self)
 {
     void *p = MtNetObject_dtor_0022d3f8(self);

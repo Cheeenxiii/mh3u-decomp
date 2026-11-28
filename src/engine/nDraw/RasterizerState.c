@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nDraw_RasterizerState_DTI;
 
-
-
 void nDraw_RasterizerState_dtor(s32 arg0) {
     void **temp_r0;
 

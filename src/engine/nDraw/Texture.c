@@ -11,8 +11,6 @@ extern void *nDraw_Texture_dtor_00577714(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nDraw_Texture_DTI;
 
-
-
 void nDraw_Texture_dtor(void *self)
 {
     void *p = nDraw_Texture_dtor_00577714(self);

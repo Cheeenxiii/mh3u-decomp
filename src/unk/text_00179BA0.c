@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 sCollision_cSbcMoveReserveInfoAll_DTI;
 
-
-
 void func_00179ba0(s32 arg0) {
     void **temp_r0;
 

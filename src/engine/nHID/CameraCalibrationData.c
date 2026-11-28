@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nHID_CameraCalibrationData_DTI;
 
-
-
 void nHID_CameraCalibrationData_vf1(s32 arg0) {
     void **temp_r0;
 

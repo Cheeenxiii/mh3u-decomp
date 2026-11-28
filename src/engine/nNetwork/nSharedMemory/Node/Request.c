@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nNetwork_nSharedMemory_Node_Request_DTI;
 
-
-
 void nNetwork_nSharedMemory_Node_Request_dtor(s32 arg0) {
     void **temp_r0;
 

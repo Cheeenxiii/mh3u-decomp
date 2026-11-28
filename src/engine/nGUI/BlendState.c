@@ -3,8 +3,6 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nGUI_BlendState_DTI;
 
-
-
 void nGUI_BlendState_dtor(s32 arg0) {
     void **temp_r0;
 
