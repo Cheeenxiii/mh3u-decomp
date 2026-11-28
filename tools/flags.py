@@ -8,6 +8,7 @@ FLAGSETS = [
     [*COMMON, "-O2", "-Ospace", "--arm"],
     [*COMMON, "-O3", "-Otime", "--thumb"],
     [*COMMON, "-O3", "-Ospace", "--thumb"],
+    [*COMMON, "-O2", "-Otime", "--arm"],
 ]
 
 INCLUDES = ["-Iinclude", "-Isrc", "--diag_suppress=1295"]
