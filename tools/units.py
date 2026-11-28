@@ -189,7 +189,43 @@ def matches(obj, name, addr):
             data[r.offset:r.offset + 4] = orig[r.offset:r.offset + 4] = b"\0\0\0\0"
         else:  # branch: keep the condition and opcode, drop the offset
             data[r.offset:r.offset + 3] = orig[r.offset:r.offset + 3] = b"\0\0\0"
-    return len(data) if data == orig else None
+    if data != orig:
+        return None
+    return len(data) if targets_ok(f, sec, addr) else None
+
+
+_BY_NAME = None
+
+
+def targets_ok(f, sec, addr):
+    """Every global symbol the function refers to is in symbols.txt, at the address the original uses: the
+    byte comparison masks relocated words, so a call to memcpy (not in the game: armlink would fail) or a
+    pointer to the wrong global used to pass the judge and break the link afterwards. Local/section symbols
+    (string literals, the function's own data) are left to the linker."""
+    global _BY_NAME
+    if _BY_NAME is None:
+        _BY_NAME = {}
+        for x in symbols():
+            _BY_NAME.setdefault(x.name, []).append(x)
+    raw = code()
+    for r in sec.relocs:
+        sym = f.symbols[r.symbol] if isinstance(r.symbol, int) and r.symbol < len(f.symbols) else None
+        if sym is None or sym.bind == elf.STB_LOCAL or sym.type in (elf.STT_SECTION, elf.STT_FILE) or not sym.name:
+            continue
+        cands = _BY_NAME.get(sym.name)
+        if not cands:
+            return False  # undefined at link time
+        w = int.from_bytes(raw[addr - BASE + r.offset:addr - BASE + r.offset + 4], "little")
+        if r.type == elf.R_ARM_ABS32:
+            if not any(c.address <= (w & ~1) < c.address + max(c.size or 0, 4) for c in cands):
+                return False
+        elif (w >> 25) & 7 == 5:  # b/bl/blx: the original's target
+            tgt = addr + r.offset + 8 + ((((w & 0xFFFFFF) ^ 0x800000) - 0x800000) << 2)
+            if w >> 28 == 0xF:  # blx imm: H bit
+                tgt += ((w >> 24) & 1) << 1
+            if not any(c.address & ~1 == tgt & ~1 for c in cands):
+                return False
+    return True
 
 
 def try_source(text, name, addr, flagsets=(0,), builds=(DEFAULT_BUILD,)):
