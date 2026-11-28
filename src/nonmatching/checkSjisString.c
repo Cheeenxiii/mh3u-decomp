@@ -1,4 +1,5 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: checkSjisString */
 #include "types.h"
 
 s32 compareMemory(u8 *, s32 *, s32);
@@ -30,7 +31,7 @@ s32 checkSjisString(u8 *arg0, s32 arg1) {
     var_r5 = arg0;
     var_r0 = arg1;
     var_r6 = 0;
-    if ((s64) var_r0 < 0) {
+    if (var_r0 < 0) {
         var_r0 = strlen_00105564(arg0);
     }
     temp_r0 = &var_r5[var_r0];

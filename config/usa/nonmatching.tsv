@@ -72,11 +72,8 @@ nonmatching/uQuestNpc_findFreeNpcSlot.c	0	0x0013A3E0	0x0013A46C
 nonmatching/func_0013ab88.c	0	0x0013AB88	0x0013ABC0
 nonmatching/func_0013af70.c	0	0x0013AF70	0x0013AFC8
 nonmatching/func_0013c500.c	0	0x0013C500	0x0013C550
-nonmatching/func_0013c554.c	0	0x0013C554	0x0013C5AC
 nonmatching/func_0013c770.c	0	0x0013C770	0x0013C7C4
 nonmatching/func_0013c820.c	0	0x0013C820	0x0013C878
-nonmatching/func_0013c8d0.c	0	0x0013C8D0	0x0013C924
-nonmatching/func_0013c980.c	0	0x0013C980	0x0013C9D4
 nonmatching/aFreeQuest_vf8.c	0	0x0013D618	0x0013D6F8
 nonmatching/aStaffroll_vf7.c	0	0x0013E2C4	0x0013E300
 nonmatching/aStartMenu_vf8.c	0	0x0013EBB0	0x0013EC20
@@ -435,6 +432,7 @@ nonmatching/uIDMakeCharacter_releaseObjects_002b9014.c	0	0x002B9014	0x002B9060
 nonmatching/func_002b90ec.c	0	0x002B90EC	0x002B915C
 nonmatching/uIDMakeCharacter_releaseObjects_002b94a0.c	0	0x002B94A0	0x002B950C
 nonmatching/uIDMakeCharacter_release_002bb5e4.c	0	0x002BB5E4	0x002BB65C
+nonmatching/releaseObjects_002bb65c.c	0	0x002BB65C	0x002BB99C
 nonmatching/uIDMakeCharacter_releaseParts.c	0	0x002BD1C0	0x002BD1FC
 nonmatching/func_002bf290.c	0	0x002BF290	0x002BF2BC
 nonmatching/func_002bf33c.c	0	0x002BF33C	0x002BF368
@@ -584,7 +582,6 @@ nonmatching/cResource_destroy_0032e024.c	0	0x0032E020	0x0032E074
 nonmatching/func_00330738.c	0	0x00330738	0x00330764
 nonmatching/unlink.c	0	0x00331E84	0x00331ED0
 nonmatching/uEm006_vf39.c	0	0x00332D14	0x00332D8C
-nonmatching/spawnEffect_003363b8.c	0	0x003363B8	0x00336438
 nonmatching/uEffectEmitter_vf16.c	0	0x0033A8D0	0x0033A950
 nonmatching/uEffectEmitter_vf6.c	0	0x0033B3E4	0x0033B438
 nonmatching/func_0033b43c.c	0	0x0033B43C	0x0033B4B4
@@ -710,6 +707,7 @@ nonmatching/rQuestBattleData_dtor_003cbfb0.c	0	0x003CBFB0	0x003CBFF4
 nonmatching/func_003ce69c.c	0	0x003CE69C	0x003CE6C0
 nonmatching/initState_003cea68.c	0	0x003CEA68	0x003CEAB4
 nonmatching/init_003cf290.c	0	0x003CF290	0x003CF300
+nonmatching/uIDCommonMixlist_vf58.c	0	0x003D06A0	0x003D083C
 nonmatching/uIDMakeCharacter_createEffect.c	0	0x003D0F68	0x003D0FCC
 nonmatching/uIDContinuePlate_vf58.c	0	0x003D0FD8	0x003D1020
 nonmatching/uIDLobbyMyhMyset_dtor.c	0	0x003D47C4	0x003D4824
@@ -1778,6 +1776,7 @@ nonmatching/func_009192cc.c	0	0x009192CC	0x00919338
 nonmatching/func_009195ac.c	0	0x009195AC	0x009195D4
 nonmatching/func_00919ce4.c	0	0x00919CE4	0x00919D14
 nonmatching/func_00919d18.c	0	0x00919D18	0x00919D74
+nonmatching/func_0091a110.c	0	0x0091A110	0x0091A244
 nonmatching/func_0091a3f8.c	0	0x0091A3F8	0x0091A444
 nonmatching/uPlayer_setTransparency_0091abb8.c	0	0x0091ABB8	0x0091AC18
 nonmatching/func_0091ba44.c	0	0x0091BA44	0x0091BA8C
@@ -1943,6 +1942,7 @@ nonmatching/sResource_TypeInfo_vf14.c	0	0x00994E28	0x00994E70
 nonmatching/createThread_00994e70.c	0	0x00994E70	0x00994ED8
 nonmatching/func_00995634.c	0	0x00995634	0x00995670
 nonmatching/func_00995ed8.c	0	0x00995ED8	0x00995F70
+nonmatching/func_00995f84.c	0	0x00995F84	0x009960A4
 nonmatching/func_00996154.c	0	0x00996154	0x009961CC
 nonmatching/showErrorMessage.c	0	0x009961CC	0x00996250
 nonmatching/sSaveData_checkSaveData.c	0	0x00996348	0x009963A8
@@ -1995,6 +1995,7 @@ nonmatching/uCnsGroup_cGroup_vf8.c	0	0x0099E9F8	0x0099EA5C
 nonmatching/func_0099ef0c.c	0	0x0099EF0C	0x0099EF40
 nonmatching/func_009a2e00.c	0	0x009A2E00	0x009A2E58
 nonmatching/func_009a55e4.c	0	0x009A55E4	0x009A5618
+nonmatching/uIDCommonPauch_setupParts.c	0	0x009A5618	0x009A580C
 nonmatching/uIdSprite_dtor.c	0	0x009A9F80	0x009A9FD4
 nonmatching/uLobbyNpc_updateTalk.c	0	0x009AA328	0x009AA5B8
 nonmatching/func_009b2878.c	0	0x009B2878	0x009B28B4
