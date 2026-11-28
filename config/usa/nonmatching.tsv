@@ -23,8 +23,6 @@ nonmatching/formatString.c	0	0x001052C4	0x0010531C
 nonmatching/svcSendSyncRequest_109.c	0	0x00105B98	0x00105BD0
 nonmatching/func_00105bd4.c	0	0x00105BD4	0x00105BFC
 nonmatching/func_00105f44.c	0	0x00105F44	0x00105F68
-nonmatching/func_00105fc4.c	0	0x00105FC4	0x00106000
-nonmatching/func_00106464.c	0	0x00106464	0x001064A4
 nonmatching/svcSendSyncRequest_151.c	0	0x00106E54	0x00106E84
 nonmatching/svcSendSyncRequest_125.c	0	0x00106E8C	0x00106ECC
 nonmatching/printLog.c	0	0x00107298	0x001072F4
@@ -1038,7 +1036,6 @@ nonmatching/func_004e5dac.c	0	0x004E5DAC	0x004E5DE8
 nonmatching/func_004e63bc.c	0	0x004E63BC	0x004E63FC
 nonmatching/getInstance_004e77f0.c	0	0x004E77F0	0x004E785C
 nonmatching/func_004e80dc.c	0	0x004E80DC	0x004E814C
-nonmatching/func_004e8560.c	0	0x004E8560	0x004E85B4
 nonmatching/svcSendSyncRequest_127.c	0	0x004E87E8	0x004E8824
 nonmatching/svcSendSyncRequest_3.c	0	0x004E89AC	0x004E89E4
 nonmatching/rGUI_reset.c	0	0x004E9734	0x004E978C
@@ -1060,13 +1057,11 @@ nonmatching/tryAddEntry.c	0	0x004EA580	0x004EA5E0
 nonmatching/removeNode_004ea6a0.c	0	0x004EA6A0	0x004EA700
 nonmatching/findNode_004ea970.c	0	0x004EA970	0x004EA9C4
 nonmatching/func_004ec7f0.c	0	0x004EC7F0	0x004EC870
-nonmatching/setClampedValue.c	0	0x004EC870	0x004EC8BC
 nonmatching/func_004ec8bc.c	0	0x004EC8BC	0x004EC940
 nonmatching/func_004ed55c.c	0	0x004ED55C	0x004ED580
 nonmatching/func_004ed7e4.c	0	0x004ED7E4	0x004ED810
 nonmatching/func_004eddb0.c	0	0x004EDDB0	0x004EDDE0
 nonmatching/reportError_004edde0.c	0	0x004EDDE0	0x004EDE10
-nonmatching/func_004ee51c.c	0	0x004EE51C	0x004EE53C
 nonmatching/func_004eea58.c	0	0x004EEA58	0x004EEA90
 nonmatching/func_004eea90.c	0	0x004EEA90	0x004EEABC
 nonmatching/func_004ef57c.c	0	0x004EF57C	0x004EF5DC
@@ -1080,11 +1075,9 @@ nonmatching/func_004f0598.c	0	0x004F0598	0x004F05C8
 nonmatching/func_004f064c.c	0	0x004F064C	0x004F06A4
 nonmatching/func_004f077c.c	0	0x004F077C	0x004F07F8
 nonmatching/copyFrom_004f07fc.c	0	0x004F07FC	0x004F083C
-nonmatching/func_004f0c30.c	0	0x004F0C30	0x004F0C80
 nonmatching/func_004f0ea4.c	0	0x004F0EA0	0x004F0EDC
 nonmatching/func_004f1710.c	0	0x004F1710	0x004F1794
 nonmatching/init_004f17c8.c	0	0x004F17C8	0x004F1820
-nonmatching/func_004f1d94.c	0	0x004F1D94	0x004F1DB4
 nonmatching/func_004f1e08.c	0	0x004F1E08	0x004F1E4C
 nonmatching/func_004f2a00.c	0	0x004F2A00	0x004F2A7C
 nonmatching/func_004f2efc.c	0	0x004F2EFC	0x004F2F78
@@ -1095,20 +1088,15 @@ nonmatching/setState_004f5618.c	0	0x004F5618	0x004F5644
 nonmatching/release_004f5874.c	0	0x004F5874	0x004F58C8
 nonmatching/setName_004f6164.c	0	0x004F6164	0x004F61D4
 nonmatching/setString_004f61d8.c	0	0x004F61D8	0x004F624C
-nonmatching/setName_004f62e8.c	0	0x004F62E8	0x004F636C
 nonmatching/func_004f6678.c	0	0x004F6678	0x004F66DC
 nonmatching/func_004f66e4.c	0	0x004F66E4	0x004F6750
 nonmatching/getRemainingTime.c	0	0x004F6764	0x004F67B0
 nonmatching/func_004f67b0.c	0	0x004F67B0	0x004F6828
 nonmatching/initTimer.c	0	0x004F6828	0x004F6894
 nonmatching/init_004f68b8.c	0	0x004F68B8	0x004F68DC
-nonmatching/checkState_004f6988.c	0	0x004F6988	0x004F6A0C
-nonmatching/func_004f857c.c	0	0x004F857C	0x004F85CC
-nonmatching/init_004f9838.c	0	0x004F9838	0x004F985C
 nonmatching/insertNode_004f9dc4.c	0	0x004F9DC4	0x004F9E30
 nonmatching/func_004faa18.c	0	0x004FAA18	0x004FAA90
 nonmatching/popFront.c	0	0x004FADDC	0x004FAE4C
-nonmatching/advanceState.c	0	0x004FB3F8	0x004FB468
 nonmatching/initList_004fb724.c	0	0x004FB724	0x004FB74C
 nonmatching/func_004fb874.c	0	0x004FB874	0x004FB8F4
 nonmatching/initList_004fc5f8.c	0	0x004FC5F8	0x004FC61C
@@ -1121,7 +1109,6 @@ nonmatching/init_004fdbcc.c	0	0x004FDBCC	0x004FDC14
 nonmatching/skipData.c	0	0x004FDEC8	0x004FDF0C
 nonmatching/setRange.c	0	0x004FDF0C	0x004FDF30
 nonmatching/func_004fdf34.c	0	0x004FDF34	0x004FDF7C
-nonmatching/func_004fe404.c	0	0x004FE404	0x004FE434
 nonmatching/func_004fee34.c	0	0x004FEE34	0x004FEE84
 nonmatching/func_004feeb4.c	0	0x004FEEB4	0x004FEEF8
 nonmatching/func_004ff4b0.c	0	0x004FF4B0	0x004FF500
@@ -1136,7 +1123,6 @@ nonmatching/func_004ffdbc.c	0	0x004FFDBC	0x004FFE10
 nonmatching/func_004fff58.c	0	0x004FFF58	0x004FFFBC
 nonmatching/func_005004e8.c	0	0x005004E8	0x00500538
 nonmatching/func_0050053c.c	0	0x0050053C	0x00500590
-nonmatching/func_00500818.c	0	0x00500818	0x0050086C
 nonmatching/func_00500870.c	0	0x00500870	0x005008CC
 nonmatching/release_00500f88.c	0	0x00500F88	0x00500FC8
 nonmatching/func_00501128.c	0	0x00501128	0x0050118C
@@ -1188,7 +1174,6 @@ nonmatching/func_0050bf84.c	0	0x0050BF84	0x0050C028
 nonmatching/closeSession.c	0	0x0050E274	0x0050E2B8
 nonmatching/func_0050e438.c	0	0x0050E438	0x0050E494
 nonmatching/func_0050e790.c	0	0x0050E790	0x0050E7C8
-nonmatching/getInstance_0050e8f8.c	0	0x0050E8F8	0x0050E940
 nonmatching/func_0050eb50.c	0	0x0050EB50	0x0050EBCC
 nonmatching/svcSendSyncRequest_41.c	0	0x0050EC18	0x0050EC54
 nonmatching/func_0050f050.c	0	0x0050F050	0x0050F0B4
@@ -2081,7 +2066,6 @@ nonmatching/func_0096d634.c	0	0x0096D634	0x0096D6B0
 nonmatching/func_0096d9d4.c	0	0x0096D9D4	0x0096DA48
 nonmatching/func_0096e13c.c	0	0x0096E13C	0x0096E194
 nonmatching/release_0096e770.c	0	0x0096E76C	0x0096E7D8
-nonmatching/reset_0096e834.c	0	0x0096E834	0x0096E89C
 nonmatching/func_0096e8ec.c	0	0x0096E8EC	0x0096E970
 nonmatching/release_00970c04.c	0	0x00970C04	0x00970C7C
 nonmatching/func_00970f88.c	0	0x00970F88	0x00970FBC
@@ -2409,7 +2393,6 @@ nonmatching/func_00a2a6ec.c	0	0x00A2A6EC	0x00A2A710
 nonmatching/sendSyncRequest_00a2a714.c	0	0x00A2A714	0x00A2A74C
 nonmatching/func_00a2a7e8.c	0	0x00A2A7E8	0x00A2A844
 nonmatching/func_00a2aa04.c	0	0x00A2AA04	0x00A2AA7C
-nonmatching/func_00a2ac68.c	0	0x00A2AC68	0x00A2AC9C
 nonmatching/func_00a2b7ec.c	0	0x00A2B7EC	0x00A2B81C
 nonmatching/calcInterpolation.c	0	0x00A2B984	0x00A2B9BC
 nonmatching/cGUIFontFilterGradationOverlay_createInstance.c	0	0x00A2BA18	0x00A2BA64
@@ -2431,7 +2414,6 @@ nonmatching/findItem_00a2d810.c	0	0x00A2D810	0x00A2D874
 nonmatching/findItem_00a2d874.c	0	0x00A2D874	0x00A2D8D0
 nonmatching/sHit_createInstance.c	0	0x00A2D92C	0x00A2D984
 nonmatching/sPad_ExtraPadSearchThread_createInstance.c	0	0x00A2D9D4	0x00A2DA58
-nonmatching/findItemById_00a2df8c.c	0	0x00A2DF8C	0x00A2DFD0
 nonmatching/uGas_createInstance.c	0	0x00A2E088	0x00A2E0CC
 nonmatching/MtMap_createInstance.c	0	0x00A2E18C	0x00A2E208
 nonmatching/func_00a2e230.c	0	0x00A2E230	0x00A2E25C
@@ -2734,7 +2716,6 @@ nonmatching/createInstance_00ab05b0.c	0	0x00AB05B0	0x00AB0620
 nonmatching/func_00ab0660.c	0	0x00AB0660	0x00AB06A8
 nonmatching/func_00ab0758.c	0	0x00AB0758	0x00AB07C8
 nonmatching/func_00ab0890.c	0	0x00AB0890	0x00AB08D0
-nonmatching/getItem_00ab1038.c	0	0x00AB1038	0x00AB1068
 nonmatching/func_00ab8304.c	0	0x00AB8304	0x00AB8358
 nonmatching/func_00abec80.c	0	0x00ABEC80	0x00ABECC8
 nonmatching/func_00abefe8.c	0	0x00ABEFE8	0x00ABF038
@@ -2744,9 +2725,7 @@ nonmatching/func_00abf1bc.c	0	0x00ABF1BC	0x00ABF1F8
 nonmatching/updateCountdown.c	0	0x00ABF608	0x00ABF670
 nonmatching/func_00abfc10.c	0	0x00ABFC10	0x00ABFC54
 nonmatching/func_00abfd58.c	0	0x00ABFD58	0x00ABFDC4
-nonmatching/func_00abfdc8.c	0	0x00ABFDC8	0x00ABFE0C
 nonmatching/addEntry_00ac0194.c	0	0x00AC0194	0x00AC0200
-nonmatching/setFlag_00ac071c.c	0	0x00AC071C	0x00AC0758
 nonmatching/func_00ac0ebc.c	0	0x00AC0EBC	0x00AC0EF4
 nonmatching/func_00ac1b10.c	0	0x00AC1B10	0x00AC1B44
 nonmatching/func_00ac1cb0.c	0	0x00AC1CB0	0x00AC1CE8
@@ -2756,13 +2735,11 @@ nonmatching/setItemData.c	0	0x00AC60DC	0x00AC615C
 nonmatching/func_00ac96a0.c	0	0x00AC96A0	0x00AC96D0
 nonmatching/allocEntry_00ac96d0.c	0	0x00AC96D0	0x00AC9710
 nonmatching/func_00af05dc.c	0	0x00AF05DC	0x00AF0638
-nonmatching/removeFromList_00af0740.c	0	0x00AF0740	0x00AF0784
 nonmatching/func_00af0bc4.c	0	0x00AF0BC4	0x00AF0C74
 nonmatching/release_00af0cd0.c	0	0x00AF0CD0	0x00AF0E78
 nonmatching/func_00af1564.c	0	0x00AF1564	0x00AF1590
 nonmatching/func_00af1590.c	0	0x00AF1590	0x00AF15B8
 nonmatching/func_00af1854.c	0	0x00AF1854	0x00AF18CC
-nonmatching/clearList_00af1af0.c	0	0x00AF1AF0	0x00AF1B48
 nonmatching/insertListNode.c	0	0x00AF1C18	0x00AF1C60
 nonmatching/func_00af1d08.c	0	0x00AF1D08	0x00AF1D3C
 nonmatching/func_00af1da4.c	0	0x00AF1DA4	0x00AF1DD8

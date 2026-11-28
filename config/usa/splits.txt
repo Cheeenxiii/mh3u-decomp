@@ -121,13 +121,13 @@ nonmatching/func_00105bd4.c:
 nonmatching/func_00105f44.c:
 	.text       start:0x00105F44 end:0x00105F68
 
-nonmatching/func_00105fc4.c:
-	.text       start:0x00105FC4 end:0x00106000
+unk/func_00105fc4.c:
+	.text       start:0x00105FC4 end:0x00106008
 
 unk/text_00106008.c:
 	.text       start:0x00106008 end:0x00106058
 
-nonmatching/func_00106464.c:
+unk/func_00106464.c:
 	.text       start:0x00106464 end:0x001064A4
 
 unk/text_00106698.c:
@@ -11020,8 +11020,11 @@ unk/text_004E815C.c:
 unk/text_004E8374.c:
 	.text       start:0x004E8374 end:0x004E8394
 
-nonmatching/func_004e8560.c:
-	.text       start:0x004E8560 end:0x004E85B4
+unk/func_004e8420.c:
+	.text       start:0x004E8420 end:0x004E84B0
+
+unk/func_004e8560.c:
+	.text       start:0x004E8560 end:0x004E85C0
 
 nonmatching/svcSendSyncRequest_127.c:
 	.text       start:0x004E87E8 end:0x004E8824
@@ -11122,7 +11125,7 @@ unk/text_004EC7A8.c:
 nonmatching/func_004ec7f0.c:
 	.text       start:0x004EC7F0 end:0x004EC870
 
-nonmatching/setClampedValue.c:
+unk/setClampedValue.c:
 	.text       start:0x004EC870 end:0x004EC8BC
 
 nonmatching/func_004ec8bc.c:
@@ -11170,8 +11173,8 @@ unk/text_004EDE14.c:
 unk/text_004EE2F0.c:
 	.text       start:0x004EE2F0 end:0x004EE300
 
-nonmatching/func_004ee51c.c:
-	.text       start:0x004EE51C end:0x004EE53C
+unk/func_004ee51c.c:
+	.text       start:0x004EE51C end:0x004EE540
 
 unk/text_004EE580.c:
 	.text       start:0x004EE580 end:0x004EE590
@@ -11260,7 +11263,7 @@ unk/text_004F0898.c:
 unk/text_004F08B0.c:
 	.text       start:0x004F08B0 end:0x004F08C0
 
-nonmatching/func_004f0c30.c:
+unk/func_004f0c30.c:
 	.text       start:0x004F0C30 end:0x004F0C80
 
 unk/text_004F0C80.c:
@@ -11293,7 +11296,7 @@ unk/text_004F1D48.c:
 unk/text_004F1D70.c:
 	.text       start:0x004F1D70 end:0x004F1D94
 
-nonmatching/func_004f1d94.c:
+unk/func_004f1d94.c:
 	.text       start:0x004F1D94 end:0x004F1DB4
 
 nonmatching/func_004f1e08.c:
@@ -11341,6 +11344,9 @@ unk/text_004F5020.c:
 unk/text_004F5378.c:
 	.text       start:0x004F5378 end:0x004F53A4
 
+unk/func_004f53a4.c:
+	.text       start:0x004F53A4 end:0x004F53CC
+
 unk/text_004F551C.c:
 	.text       start:0x004F551C end:0x004F5530
 
@@ -11383,7 +11389,7 @@ nonmatching/setString_004f61d8.c:
 unk/text_004F62BC.c:
 	.text       start:0x004F62BC end:0x004F62E8
 
-nonmatching/setName_004f62e8.c:
+unk/setName_004f62e8.c:
 	.text       start:0x004F62E8 end:0x004F636C
 
 unk/text_004F63D8.c:
@@ -11419,7 +11425,7 @@ unk/text_004F6898.c:
 nonmatching/init_004f68b8.c:
 	.text       start:0x004F68B8 end:0x004F68DC
 
-nonmatching/checkState_004f6988.c:
+unk/checkState_004f6988.c:
 	.text       start:0x004F6988 end:0x004F6A0C
 
 unk/text_004F7588.c:
@@ -11428,10 +11434,10 @@ unk/text_004F7588.c:
 unk/text_004F82C8.c:
 	.text       start:0x004F82C8 end:0x004F82D8
 
-nonmatching/func_004f857c.c:
+unk/func_004f857c.c:
 	.text       start:0x004F857C end:0x004F85CC
 
-nonmatching/init_004f9838.c:
+unk/init_004f9838.c:
 	.text       start:0x004F9838 end:0x004F985C
 
 unk/text_004F985C.c:
@@ -11449,7 +11455,7 @@ nonmatching/func_004faa18.c:
 nonmatching/popFront.c:
 	.text       start:0x004FADDC end:0x004FAE4C
 
-nonmatching/advanceState.c:
+unk/advanceState.c:
 	.text       start:0x004FB3F8 end:0x004FB468
 
 nonmatching/initList_004fb724.c:
@@ -11497,7 +11503,7 @@ nonmatching/func_004fdf34.c:
 unk/text_004FDFA0.c:
 	.text       start:0x004FDFA0 end:0x004FDFB0
 
-nonmatching/func_004fe404.c:
+unk/func_004fe404.c:
 	.text       start:0x004FE404 end:0x004FE434
 
 unk/text_004FE66C.c:
@@ -11584,8 +11590,8 @@ nonmatching/func_0050053c.c:
 unk/text_005005D0.c:
 	.text       start:0x005005D0 end:0x005006B8
 
-nonmatching/func_00500818.c:
-	.text       start:0x00500818 end:0x0050086C
+unk/func_00500818.c:
+	.text       start:0x00500818 end:0x00500870
 
 nonmatching/func_00500870.c:
 	.text       start:0x00500870 end:0x005008CC
@@ -11803,8 +11809,8 @@ unk/text_0050E864.c:
 unk/text_0050E8A8.c:
 	.text       start:0x0050E8A8 end:0x0050E8C0
 
-nonmatching/getInstance_0050e8f8.c:
-	.text       start:0x0050E8F8 end:0x0050E940
+unk/getInstance_0050e8f8.c:
+	.text       start:0x0050E8F8 end:0x0050E94C
 
 nonmatching/func_0050eb50.c:
 	.text       start:0x0050EB50 end:0x0050EBCC
@@ -19594,7 +19600,7 @@ unk/text_0096E72C.c:
 nonmatching/release_0096e770.c:
 	.text       start:0x0096E76C end:0x0096E7D8
 
-nonmatching/reset_0096e834.c:
+unk/reset_0096e834.c:
 	.text       start:0x0096E834 end:0x0096E89C
 
 unk/text_0096E89C.c:
@@ -21856,8 +21862,8 @@ nonmatching/func_00a2aa04.c:
 unk/text_00A2AA84.c:
 	.text       start:0x00A2AA84 end:0x00A2AAF4
 
-nonmatching/func_00a2ac68.c:
-	.text       start:0x00A2AC68 end:0x00A2AC9C
+unk/func_00a2ac68.c:
+	.text       start:0x00A2AC68 end:0x00A2ACA0
 
 unk/text_00A2B2A0.c:
 	.text       start:0x00A2B2A0 end:0x00A2B2C0
@@ -21958,7 +21964,7 @@ nonmatching/sPad_ExtraPadSearchThread_createInstance.c:
 unk/text_00A2DD50.c:
 	.text       start:0x00A2DD50 end:0x00A2DD64
 
-nonmatching/findItemById_00a2df8c.c:
+unk/findItemById_00a2df8c.c:
 	.text       start:0x00A2DF8C end:0x00A2DFD0
 
 nonmatching/uGas_createInstance.c:
@@ -23371,8 +23377,8 @@ nonmatching/func_00ab0758.c:
 nonmatching/func_00ab0890.c:
 	.text       start:0x00AB0890 end:0x00AB08D0
 
-nonmatching/getItem_00ab1038.c:
-	.text       start:0x00AB1038 end:0x00AB1068
+unk/getItem_00ab1038.c:
+	.text       start:0x00AB1038 end:0x00AB106C
 
 unk/text_00AB1914.c:
 	.text       start:0x00AB1914 end:0x00AB1970
@@ -23444,6 +23450,9 @@ nonmatching/func_00abf178.c:
 nonmatching/func_00abf1bc.c:
 	.text       start:0x00ABF1BC end:0x00ABF1F8
 
+unk/func_00abf440.c:
+	.text       start:0x00ABF440 end:0x00ABF468
+
 unk/text_00ABF560.c:
 	.text       start:0x00ABF560 end:0x00ABF590
 
@@ -23462,14 +23471,14 @@ nonmatching/func_00abfc10.c:
 nonmatching/func_00abfd58.c:
 	.text       start:0x00ABFD58 end:0x00ABFDC4
 
-nonmatching/func_00abfdc8.c:
+unk/func_00abfdc8.c:
 	.text       start:0x00ABFDC8 end:0x00ABFE0C
 
 nonmatching/addEntry_00ac0194.c:
 	.text       start:0x00AC0194 end:0x00AC0200
 
-nonmatching/setFlag_00ac071c.c:
-	.text       start:0x00AC071C end:0x00AC0758
+unk/setFlag_00ac071c.c:
+	.text       start:0x00AC071C end:0x00AC075C
 
 nonmatching/func_00ac0ebc.c:
 	.text       start:0x00AC0EBC end:0x00AC0EF4
@@ -23488,6 +23497,9 @@ unk/text_00AC1EF4.c:
 
 unk/text_00AC241C.c:
 	.text       start:0x00AC241C end:0x00AC2448
+
+unk/func_00ac24f0.c:
+	.text       start:0x00AC24F0 end:0x00AC252C
 
 unk/text_00AC265C.c:
 	.text       start:0x00AC265C end:0x00AC26A8
@@ -23600,7 +23612,7 @@ nonmatching/func_00af05dc.c:
 unk/text_00AF063C.c:
 	.text       start:0x00AF063C end:0x00AF0658
 
-nonmatching/removeFromList_00af0740.c:
+unk/removeFromList_00af0740.c:
 	.text       start:0x00AF0740 end:0x00AF0784
 
 unk/text_00AF07BC.c:
@@ -23636,7 +23648,7 @@ unk/text_00AF18CC.c:
 unk/text_00AF1A70.c:
 	.text       start:0x00AF1A70 end:0x00AF1ACC
 
-nonmatching/clearList_00af1af0.c:
+unk/clearList_00af1af0.c:
 	.text       start:0x00AF1AF0 end:0x00AF1B48
 
 nonmatching/insertListNode.c:
