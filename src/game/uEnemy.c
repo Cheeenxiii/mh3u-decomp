@@ -1,16 +1,4 @@
 #include "types.h"
-
-s32 func_0083f5c0(u8 *, s32, s32);
-s32 uEnemy_vf6(u8 *);
-
-void func_007add8c(u8 *arg0, s32 arg1) {
-    u8 *temp_r0;
-
-    func_0083f5c0(arg0, arg1 + 0x20, 0);
-    uEnemy_vf6(arg0);
-    (*(s32 *)((u8 *)(arg0) + 0x15C)) = 1;
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0x2020));
-    if (temp_r0 != NULL) {
-        (*(s32 *)((u8 *)(temp_r0) + 0x15C)) = 0x91;
-    }
-}
+typedef struct E { u8 p[0x130]; } E;
+typedef struct A { u8 p[0x270]; struct { f32 y; u8 q[0x12c]; } e[1]; } A;
+void uEnemy_setRateY(A *self, s32 i, f32 v) { self->e[i].y = v; }

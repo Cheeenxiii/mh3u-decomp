@@ -16,3 +16,7 @@ void copyFrom_0018be2c(u8 *arg0, u8 *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0x54)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x54));
     (*(s32 *)((u8 *)(arg0) + 0x58)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x58));
 }
+
+void func_0018be98(void)
+{
+}

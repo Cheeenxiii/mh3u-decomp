@@ -11,3 +11,7 @@ s32 func_0025a218(void) {
     }
     return -1;
 }
+
+void func_0025a238(void)
+{
+}

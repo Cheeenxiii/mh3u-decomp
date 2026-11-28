@@ -1,19 +1,11 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 MtNetRanking_reportFatalError();
+s32 MtNetObject_vf4(s32, s32);
 
-extern void *MtNetRanking_dtor_00285a18(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 MtNetRanking_DTI;
 
-void MtNetRanking_dtor(void *self)
-{
-    void *p = MtNetRanking_dtor_00285a18(self);
-    Allocator *a = MtDTI_allocator(&MtNetRanking_DTI);
-    a->vt->free(a, p);
+
+void MtNetRanking_vf4(s32 arg0, s32 arg1) {
+    MtNetRanking_reportFatalError();
+    MtNetObject_vf4(arg0, arg1);
 }

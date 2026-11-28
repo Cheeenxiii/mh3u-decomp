@@ -9,3 +9,7 @@ void func_00538150(void) {
     sp0 = func_004e94e8();
     func_00537d88(&sp0);
 }
+
+void func_00538168(void)
+{
+}

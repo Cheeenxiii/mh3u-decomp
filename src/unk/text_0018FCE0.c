@@ -52,3 +52,7 @@ void func_0018fd24(u8 *arg0)
   }
   *((s8 *) (arg0 + 0x14)) = 0;
 }
+
+void func_0018fd70(void)
+{
+}

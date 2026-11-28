@@ -7,3 +7,7 @@ void func_0087f6e8(s32 arg0) {
         func_0087f420();
     }
 }
+
+void func_0087f704(void)
+{
+}

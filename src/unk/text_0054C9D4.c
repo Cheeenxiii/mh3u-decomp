@@ -12,3 +12,7 @@ u8 *getItemData(s32 arg0, s32 arg1) {
     }
     return var_r0;
 }
+
+void func_0054c9fc(void)
+{
+}

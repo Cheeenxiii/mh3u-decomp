@@ -24,3 +24,7 @@ void func_0016d0d0(u8 *arg0, u32 arg1, u32 arg2, s8 arg3) {
         }
     }
 }
+
+void func_0016d10c(void)
+{
+}

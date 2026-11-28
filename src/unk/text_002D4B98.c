@@ -7,3 +7,7 @@ void func_002d4b98(u8 *arg0) {
         uCharacter_vf9((*(s32 *)((u8 *)(arg0) + 8)));
     }
 }
+
+void func_002d4bb8(void)
+{
+}

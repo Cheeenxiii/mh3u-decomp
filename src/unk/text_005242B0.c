@@ -49,3 +49,23 @@ u8 *func_005242f0(u8 *arg0) {
     }
     return var_r0;
 }
+
+u8 *func_00524300(u8 *arg0) {
+    u8 *var_r0;
+
+    var_r0 = (*(void **)((u8 *)(arg0) + 0x3C));
+    if (var_r0 != NULL) {
+        var_r0 = (*(void **)((u8 *)(var_r0) + 0xD4));
+    }
+    return var_r0;
+}
+
+u8 *func_00524310(u8 *arg0) {
+    u8 *var_r0;
+
+    var_r0 = (*(void **)((u8 *)(arg0) + 0x3C));
+    if (var_r0 != NULL) {
+        var_r0 = (*(void **)((u8 *)(var_r0) + 0xCC));
+    }
+    return var_r0;
+}

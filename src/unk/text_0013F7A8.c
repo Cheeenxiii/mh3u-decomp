@@ -9,7 +9,6 @@ typedef struct aStaffroll {
     s32 mAreaPt;
 } aStaffroll;
 
-
 u32 func_0013f7a8(aStaffroll *this)
 {
     u32 (*fp)(void *);
@@ -17,4 +16,8 @@ u32 func_0013f7a8(aStaffroll *this)
     fp = *(u32 (**)(void *))(*(u32 *)this + 0x14);
     r = fp(this);
     return *(u32 *)(r + 4);
+}
+
+void func_0013f7c0(void)
+{
 }

@@ -7,16 +7,16 @@ struct AllocatorVtbl {
     void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
 };
 struct Allocator { AllocatorVtbl *vt; };
-
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI MtMemoryStream_DTI;
-
-
 
 void *func_003199dc(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&MtMemoryStream_DTI);
     return a->vt->alloc(a, size, align, MtMemoryStream_DTI.tag);
+}
+
+s32 swap16_00319a14(u32 arg0) {
+    return (0xFF00 & (arg0 << 8)) | (arg0 >> 8);
 }

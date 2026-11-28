@@ -12,10 +12,18 @@ extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uIDLobbyShoNew_DTI;
 extern void *findEntryIndex_00a2dd74(void *self, s32 a);
 extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
-
-
+u8 *init_00537520();
+extern s32 uIDStartMenuCommonBG_vftable;
 
 void func_00456734(void *self)
 {
     uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 5), 80, 0);
+}
+
+void func_00456750(void) {
+    u8 *temp_r0;
+
+    temp_r0 = init_00537520();
+    (*(s32 *)((u8 *)(temp_r0) + 0x1E8)) = 0;
+    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDStartMenuCommonBG_vftable;
 }

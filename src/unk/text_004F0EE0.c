@@ -15,3 +15,7 @@ void finalize(u8 *arg0) {
     }
     func_004f1ae8(release_004f62bc(arg0 + 8) - 8);
 }
+
+void func_004f0f14(void)
+{
+}

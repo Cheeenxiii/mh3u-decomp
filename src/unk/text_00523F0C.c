@@ -7,16 +7,20 @@ struct AllocatorVtbl {
     void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
 };
 struct Allocator { AllocatorVtbl *vt; };
-
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI sID_IDDLContents_DTI;
-
-
+typedef struct Obj { u8 pad[0x2c]; void *f3f4; } Obj;
+extern void func_0053064c(void *p);
 
 void *func_00523f0c(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&sID_IDDLContents_DTI);
     return a->vt->alloc(a, size, align, sID_IDDLContents_DTI.tag);
+}
+
+void func_00523f44(Obj *self)
+{
+    if (self->f3f4)
+        func_0053064c(self->f3f4);
 }

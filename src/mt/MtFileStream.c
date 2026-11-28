@@ -1,11 +1,11 @@
 #include "types.h"
-
-void **MtDTI_allocator(s32 *);
-extern s32 MtFileStream_DTI;
-
-void MtFileStream_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&MtFileStream_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+typedef struct S S;
+typedef struct T T;
+struct TVT { void *f[8]; s32 (*rd)(T *, void *, s32); };
+struct T { struct TVT *vt; };
+struct VT { void *f[6]; s32 (*ok)(S *); };
+struct S { struct VT *vt; T *t; };
+void MtFileStream_vf13(S *self, void *buf, s32 n)
+{
+    if (self->t && self->vt->ok(self)) self->t->vt->rd(self->t, buf, n);
 }

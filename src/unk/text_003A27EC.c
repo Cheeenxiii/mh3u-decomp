@@ -1,5 +1,9 @@
 #include "types.h"
 
+typedef struct Obj { void *vt; } Obj;
+extern Obj *init_001f56e4(Obj *self);
+extern void *uIDStartMenuCI_vftable;
+
 u32 func_003a27ec(void *arg0)
 {
     u32 v;
@@ -10,4 +14,15 @@ u32 func_003a27ec(void *arg0)
         return 1;
     }
     return 0;
+}
+
+void func_003a2810(void)
+{
+}
+
+Obj *func_003a2814(Obj *self)
+{
+    Obj *p = init_001f56e4(self);
+    p->vt = &uIDStartMenuCI_vftable;
+    return p;
 }

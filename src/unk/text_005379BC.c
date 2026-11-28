@@ -9,3 +9,7 @@ void func_005379bc(s32 arg0) {
     sp0 = func_004e7958(arg0 + 4);
     func_00537f54(&sp0);
 }
+
+void func_005379d8(void)
+{
+}

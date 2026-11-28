@@ -1,8 +1,9 @@
 #include "types.h"
 
 s32 clearMemory(s32, s32);
-u8 *func_0022d354();
-extern s32 data_00b4f59c;
+typedef struct Obj { void *vt; u8 pad[0x20]; s32 f24; s32 f28; s32 f2c; } Obj;
+extern Obj *func_0022d354(Obj *self);
+extern void *data_00b4f59c;
 
 void MtGeomRayY_vf63(u8 *arg0) {
     s32 temp_r2;
@@ -13,12 +14,12 @@ void MtGeomRayY_vf63(u8 *arg0) {
     }
 }
 
-void init_0022ccd8(void) {
-    u8 *temp_r0;
-
-    temp_r0 = func_0022d354();
-    (*(s32 *)((u8 *)(temp_r0) + 0x24)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b4f59c;
-    (*(s32 *)((u8 *)(temp_r0) + 0x28)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0x2C)) = 0;
+Obj *init_0022ccd8(Obj *self)
+{
+    self = func_0022d354(self);
+    self->vt = &data_00b4f59c;
+    self->f24 = 0;
+    self->f28 = 0;
+    self->f2c = 0;
+    return self;
 }
