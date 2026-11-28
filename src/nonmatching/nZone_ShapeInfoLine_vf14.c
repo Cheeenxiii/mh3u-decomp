@@ -14,5 +14,5 @@ void nZone_ShapeInfoLine_vf14(nZone_ShapeInfoLine_unk *arg0, u32 *arg1)
     p = arg1;
     fn = (f32 (*)(u32 *))p[0];
     arg0->unk4 = fn(p);
-    memcpy(arg0->pad8, arg1, 0x20);
+    memcpy_0010ad38(arg0->pad8, arg1, 0x20);
 }

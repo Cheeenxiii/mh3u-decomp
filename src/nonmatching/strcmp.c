@@ -3,7 +3,7 @@
 
 extern s32 data_00ca957c;
 
-s32 strcmp(s8 *arg0, s8 *arg1) {
+s32 strcmp_00134610(s8 *arg0, s8 *arg1) {
     s32 temp_r4;
     s8 *var_r0;
     s8 *var_r1;

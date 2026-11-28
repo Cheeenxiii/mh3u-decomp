@@ -3,7 +3,7 @@
 #include "types.h"
 
 s32 clearMemory(s32, s32);
-s32 memcpy(s32, s32, s32);
+s32 memcpy_0010ad38(s32, s32, s32);
 extern s32 data_00cb9328;
 
 void func_002321f8(s32 arg0) {
@@ -36,5 +36,5 @@ block_10:
         var_r1 = temp_r1 + 0xA0500;
         break;
     }
-    memcpy(var_r0, var_r1, var_r5);
+    memcpy_0010ad38(var_r0, var_r1, var_r5);
 }

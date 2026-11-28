@@ -176,6 +176,14 @@ def load_nonmatching():
     return units
 
 
+def _write(path, text):
+    """Whole file or nothing: readers (the permuter, the queues, the report) run while tables are rewritten,
+    and a killed writer must not leave half a table that the next writer takes for the whole."""
+    tmp = Path(f"{path}.{os.getpid()}.tmp")
+    tmp.write_text(text)
+    os.replace(tmp, path)
+
+
 def write_tables(units, nonmatching=None):
     """units.tsv, nonmatching.tsv (units overlapping a matching one are dropped, file removed) and
     splits.txt with both."""
@@ -191,15 +199,15 @@ def write_tables(units, nonmatching=None):
         (ROOT / "src" / u).unlink(missing_ok=True)
         del nm[u]
     for name, table in (("units.tsv", units), ("nonmatching.tsv", nm)):
-        with open(CONFIG / name, "w") as f:
-            f.write("# unit\tflags\tstart\tend\n")
-            for u, (fi, s, e) in sorted(table.items(), key=lambda kv: kv[1][1]):
-                f.write(f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n")
+        _write(CONFIG / name, "# unit\tflags\tstart\tend\n" + "".join(
+            f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n" for u, (fi, s, e) in sorted(table.items(), key=lambda kv: kv[1][1])))
     order = sorted({**units, **nm}.items(), key=lambda kv: kv[1][1])
     head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
-    (CONFIG / "splits.txt").write_text("\n".join(
+    _write(CONFIG / "splits.txt", "\n".join(
         [head] + [f"{u}:\n\t.text       start:0x{s:08X} end:0x{e:08X}\n" for u, (fi, s, e) in order]))
-    sync_symbols({s: e for _, (fi, s, e) in order})
+    # sizes come from matching units only: a non-matching unit's end is a copy of the symbol's size at the
+    # time it was added, and writing it back undid later size fixes of symbols.txt
+    sync_symbols({s: e for fi, s, e in units.values()}, units)
 
 
 def add_units(new):
@@ -207,9 +215,17 @@ def add_units(new):
     symbols the sources use that symbols.txt lacks (<prefix>_<address> names). A non-matching
     unit replaced by a matching one is removed."""
     units = load_units()
-    for addr, (text, fi, size) in new.items():
+    spans = sorted((s, e, u) for u, (_, s, e) in units.items())
+    for addr, (text, fi, size) in sorted(new.items()):
+        k = bisect.bisect_right(spans, (addr, 1 << 40, ""))
+        clash = [u for s, e, u in spans[max(0, k - 1):k + 1] if s < addr + size and addr < e and u != unit_name(addr)]
+        if clash:  # one overlap in splits.txt fails configure, and with it every new function of the batch
+            print(f"unit_{addr:08X}: [0x{addr:08X}, 0x{addr + size:08X}) overlaps {clash[0]}: not added", file=sys.stderr)
+            continue
+        (ROOT / "src" / unit_name(addr)).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / "src" / unit_name(addr)).write_text(text)
         units[unit_name(addr)] = (fi, addr, addr + size)
+        bisect.insort(spans, (addr, addr + size, unit_name(addr)))
     write_tables(units)
 
 
@@ -228,13 +244,17 @@ def add_nonmatching(new):
     write_tables(units, nm)
 
 
-def sync_symbols(ends):
+def sync_symbols(ends, units=None):
     path = CONFIG / "symbols.txt"
-    lines = path.read_text().splitlines()
+    lines = [l for l in path.read_text().splitlines() if l.strip()]
     have = {l.split(" ")[0] for l in lines}
-    for f in (ROOT / "src").rglob("*.c"):
-        if f.parts[len(ROOT.parts) + 1] == "nonmatching":
-            continue  # not linked: its guessed references must not reach symbols.txt
+    # only the sources that are linked: files in no table (orphans) are checked by nothing, and
+    # non-matching ones hold guessed references; neither may add symbols
+    files = [ROOT / "src" / u for u in units] if units is not None else \
+        [f for f in (ROOT / "src").rglob("*.c") if f.parts[len(ROOT.parts) + 1] != "nonmatching"]
+    for f in files:
+        if not f.exists():
+            continue
         for n in set(re.findall(r"\b[A-Za-z]+_[0-9a-f]{8}\b", f.read_text())) - have:
             addr = int(n[-8:], 16)
             sec = section_of(addr)
@@ -251,5 +271,5 @@ def sync_symbols(ends):
             k = bisect.bisect_right(starts, a)
             end = min(ends[a], starts[k]) if k < len(starts) else ends[a]
             lines[i] = re.sub(r"size:0x\w+", f"size:0x{end - a:X}", l)
-    lines.sort(key=lambda l: int(re.search(r":0x(\w+);", l)[1], 16))
-    path.write_text("\n".join(lines) + "\n")
+    lines.sort(key=lambda l: int(m[1], 16) if (m := re.search(r":0x(\w+);", l)) else -1)
+    _write(path, "\n".join(lines) + "\n")

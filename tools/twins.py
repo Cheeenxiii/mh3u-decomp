@@ -73,10 +73,15 @@ def carry(jobs):
     syms = U.symbols()
     units = {s: (u, fi) for u, (fi, s, e) in U.load_units().items()}
     covered = U.matched()  # functions inside a unit, not only unit starts
+    # a merged file (several functions) can never be copied as it is: try_source wants one section
+    single = {s for u, (fi, s, e) in U.load_units().items()
+              if sum(1 for x in syms.in_range(s, e) if x.is_function) == 1}
     todo = []
     for g in groups():
-        src = next((s for s in g if s.address in units), None)
+        src = next((s for s in g if s.address in single), None)
         if src is None:
+            if any(s.address in covered for s in g) and any(s.address not in covered for s in g):
+                print(f"twin group of {g[0].name}: its matched members are inside merged units, not copied")
             continue
         u, fi = units[src.address]
         text = (U.ROOT / "src" / u).read_text()

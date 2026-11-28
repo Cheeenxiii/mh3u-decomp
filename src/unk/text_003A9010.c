@@ -1,7 +1,7 @@
 #include "types.h"
 
-s32 strcpy(s32, u8 *);
-s32 strlen(u8 *);
+s32 strcpy_00102d60(s32, u8 *);
+s32 strlen_00105564(u8 *);
 void **MtDTI_allocator(s32 *);
 extern s32 data_00d93178;
 
@@ -23,9 +23,9 @@ void setName(u8 *arg0, u8 *arg1) {
         (*(s32 *)((u8 *)(arg0) + 4)) = 0;
         return;
     }
-    size = strlen(p) + 1;
+    size = strlen_00105564(p) + 1;
     temp_r0_2 = MtDTI_allocator(&data_00d93178);
     temp_r0_3 = (*(s32 (**)(void **, s32, s32))((u8 *)(*temp_r0_2) + 0x20))(temp_r0_2, size, 0x10);
     (*(s32 *)((u8 *)(arg0) + 4)) = temp_r0_3;
-    strcpy(temp_r0_3, p);
+    strcpy_00102d60(temp_r0_3, p);
 }

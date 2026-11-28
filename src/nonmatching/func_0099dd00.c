@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 memcpy(u8 *, s32, s32);
+s32 memcpy_0010ad38(u8 *, s32, s32);
 extern s32 data_00c3b978;
 
 void func_0099dd00(s32 arg0, s32 arg1) {
@@ -13,7 +13,7 @@ void func_0099dd00(s32 arg0, s32 arg1) {
 
     temp_r4 = (u8 *)arg0 + 0x18;
     temp_r5 = (u8 *)data_00c3b978 + 0x14;
-    memcpy(temp_r4, arg1, 0x7A00);
+    memcpy_0010ad38(temp_r4, arg1, 0x7A00);
     var_r0 = 0;
 loop_1:
     temp_r1 = temp_r5 + (var_r0 * 2);

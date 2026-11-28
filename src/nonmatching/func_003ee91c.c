@@ -6,7 +6,7 @@
 extern void uIDLobbyFarmFarm1_updateFarm_003ee6ac(uIDLobbyFarmFarm1 *self);
 extern void func_003ee584(uIDLobbyFarmFarm1 *self, s32 a, s32 b);
 extern void *func_0087c540(u32 a, u32 b);
-extern void strlen(void *p);
+extern void strlen_00105564(void *p);
 extern void func_003ae1e0(void *p);
 
 void func_003ee91c(uIDLobbyFarmFarm1 *self, u8 *param_2, s32 param_3)
@@ -30,6 +30,6 @@ void func_003ee91c(uIDLobbyFarmFarm1 *self, u8 *param_2, s32 param_3)
         (*(void (**)(void *))(*(u32 *)piVar3 + 0x58))(piVar3);
         return;
     }
-    strlen(puVar1);
+    strlen_00105564(puVar1);
     func_003ae1e0(piVar3);
 }

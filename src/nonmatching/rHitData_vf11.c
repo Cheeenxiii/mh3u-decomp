@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
-s32 memcpy(s32, u8 *, s32);
+s32 memcpy_0010ad38(s32, u8 *, s32);
 extern s32 data_00d69b08;
 extern s32 func_00445448;
 extern s32 rAppResource_DTI;
@@ -28,7 +28,7 @@ u8 *rHitData_vf11(u8 *arg0, void **arg1) {
             temp_r0_2 = (*(s32 (**)(void **, s32, s32))((u8 *)(*temp_r0) + 0x20))(temp_r0, temp_r0_2, 0x10);
             (*(s32 *)((u8 *)(arg0) + 0x60)) = temp_r0_2;
             if (temp_r0_2 != 0) {
-                memcpy(temp_r0_2, var_r0, temp_r0_2);
+                memcpy_0010ad38(temp_r0_2, var_r0, temp_r0_2);
                 var_r5 = (u8 *)1;
             }
         }
