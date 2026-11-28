@@ -154,7 +154,8 @@ if Path(f"config/{config.version}/unit_compilers.tsv").exists():
             UNIT_COMPILERS[_u] = f"4.1/b{_b}"
 for _ver in sorted(set(UNIT_COMPILERS.values()) - set(LIB_COMPILERS.values())):
     config.scratch_compilers.setdefault(_ver, "armcc_41_" + _ver.split("/b")[1])
-    EXPECTED_VSN.setdefault(_ver, "Build " + _ver.split("/b")[1])
+    # decomp.me's armcc_41_561 reports itself as "RVCT4.0 [Build 902]" (it is not the same binary as 4.0 b902)
+    EXPECTED_VSN.setdefault(_ver, {"561": "RVCT4.0 [Build 902]"}.get(_ver.split("/b")[1], "Build " + _ver.split("/b")[1]))
     check_compiler(_ver)
 
 
