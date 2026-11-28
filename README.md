@@ -1,5 +1,7 @@
 # Monster Hunter 3 Ultimate
 
+[![Code](https://bytematch.dev/Cheeenxiii/mh3u-decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/Cheeenxiii/mh3u-decomp) [![Code (fuzzy)](https://bytematch.dev/Cheeenxiii/mh3u-decomp.svg?mode=shield&label=Code%20(fuzzy)&measure=fuzzy_match_percent)](https://bytematch.dev/Cheeenxiii/mh3u-decomp) [![Functions](https://bytematch.dev/Cheeenxiii/mh3u-decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/Cheeenxiii/mh3u-decomp)
+
 This is a decompilation of Monster Hunter 3 Ultimate (3DS).
 
 It builds the following file:
@@ -11,6 +13,9 @@ To set up the repository, see [INSTALL.md](INSTALL.md).
 This is a work in progress, still at an early stage.
 
 ![Progress](progress/usa/treemap.svg)
+
+Progress is tracked on [ByteMatch](https://bytematch.dev/Cheeenxiii/mh3u-decomp). The fuzzy figure also counts the best unfinished
+candidates, which are not in this repository.
 
 The decompilation is AI-assisted.
 
