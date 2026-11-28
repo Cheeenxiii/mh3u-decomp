@@ -155,7 +155,7 @@ def main():
     ap.add_argument("-j", "--jobs", type=int, default=4)
     ap.add_argument("addrs", nargs="*")
     args = ap.parse_args()
-    units = {s for _, s, _ in U.load_units().values()}
+    units = U.matched()
     lo, hi = int(args.min, 16), int(args.max, 16)
     want = {int(a, 16) for a in args.addrs}
     todo = []

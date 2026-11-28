@@ -92,6 +92,14 @@ def load_units():
     return units
 
 
+def matched():
+    """Addresses of every symbol inside a unit (a unit can hold several functions)."""
+    syms, out = symbols(), set()
+    for _, s, e in load_units().values():
+        out.update(x.address for x in syms.in_range(s, e))
+    return out
+
+
 def compile_c(text, flagset, workdir):
     """Object file for this source, or (None, compiler messages)."""
     src = Path(workdir) / "unit.c"

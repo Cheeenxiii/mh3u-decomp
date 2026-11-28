@@ -72,6 +72,7 @@ def copy(job):
 def carry(jobs):
     syms = U.symbols()
     units = {s: (u, fi) for u, (fi, s, e) in U.load_units().items()}
+    covered = U.matched()  # functions inside a unit, not only unit starts
     todo = []
     for g in groups():
         src = next((s for s in g if s.address in units), None)
@@ -79,7 +80,7 @@ def carry(jobs):
             continue
         u, fi = units[src.address]
         text = (U.ROOT / "src" / u).read_text()
-        todo += [(text, src.address, src.size, s.address, s.size, fi) for s in g if s.address not in units]
+        todo += [(text, src.address, src.size, s.address, s.size, fi) for s in g if s.address not in covered]
     print(f"{len(todo)} copies to try")
     new = {}
     with ProcessPoolExecutor(jobs) as ex:
