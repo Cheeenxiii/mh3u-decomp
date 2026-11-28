@@ -1,11 +1,19 @@
 #include "types.h"
-
-void **MtDTI_allocator(s32 *);
-extern s32 nZone_ShapeInfoAABB_DTI;
-
-void nZone_ShapeInfoAABB_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&nZone_ShapeInfoAABB_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+typedef struct V3 { f32 x, y, z; } V3;
+typedef struct V4 { f32 x, y, z, w; } V4;
+typedef struct Self Self;
+typedef struct Vt { void *slot[18]; void (*getCenter)(V4 *out, Self *self); } Vt;
+struct Self { Vt *vt; s32 f4; V4 mn; V4 mx; };
+static __inline void vadd(V4 *v, const V3 *d) { v->x += d->x; v->y += d->y; v->z += d->z; }
+void nZone_ShapeInfoAABB_vf19(Self *self, V3 *p)
+{
+    V4 c;
+    V3 d;
+    self->vt->getCenter(&c, self);
+    d.z = p->z - c.z;
+    d.x = p->x - c.x;
+    d.y = p->y - c.y;
+    vadd(&self->mn, &d);
+    self = (Self *)((u8 *)self + 0x18);
+    vadd((V4 *)self, &d);
 }

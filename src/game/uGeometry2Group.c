@@ -1,19 +1,17 @@
-#include "types.h"
-
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
-
-extern void *uGeometry2Group_dtor_003b99c8(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uGeometry2Group_DTI;
-
-void uGeometry2Group_dtor(void *self)
+typedef unsigned int u32;
+typedef struct Obj Obj;
+struct ObjVt { void *f[11]; void (*vf11)(Obj *); };
+struct Obj { struct ObjVt *vt; };
+typedef struct { char pad[0x40]; u32 count; char pad2[8]; Obj **arr; } Grp;
+static __inline Obj *at(Grp *self, u32 i) { Obj *o; if (i < self->count) o = self->arr[i]; else o = 0; return o; }
+void uGeometry2Group_vf11(Grp *self)
 {
-    void *p = uGeometry2Group_dtor_003b99c8(self);
-    Allocator *a = MtDTI_allocator(&uGeometry2Group_DTI);
-    a->vt->free(a, p);
+    Grp *s = self;
+    u32 n = s->count;
+    u32 i = 0;
+    while (i < n) {
+        Obj *o = at(s, i);
+        if (o) o->vt->vf11(o);
+        i++;
+    }
 }

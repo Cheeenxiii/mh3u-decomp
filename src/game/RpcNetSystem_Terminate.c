@@ -1,14 +1,16 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-extern Alloc *MtDTI_allocator(void *dti);
-typedef struct { void *vt; } Obj;
-extern char cRemoteCall_vftable[];
-extern char RpcNetSystem_Terminate_DTI[];
-static __inline Obj *dtor(Obj *self) { self->vt = cRemoteCall_vftable; return self; }
-static __inline void del(Obj *p) { Alloc *a = MtDTI_allocator(RpcNetSystem_Terminate_DTI); a->vt->free(a, p); }
-
-void func_0046cdc8(Obj *self)
+typedef unsigned char u8;
+typedef unsigned long long u64;
+typedef struct { int w[10]; } Rd;
+typedef struct { void *vt; int f4; u8 b8; char pad[7]; u64 v; } S;
+extern void func_00949340(Rd *r, void *src);
+extern int readBits_00949214(Rd *r, int n);
+extern u64 readBits_009492a0(Rd *r, int n);
+extern void dtor_00949374(Rd *r);
+void RpcNetSystem_Terminate_vf7(S *self, void *src)
 {
-    del(dtor(self));
+    Rd r;
+    func_00949340(&r, src);
+    self->b8 = readBits_00949214(&r, 1) == 1;
+    self->v = readBits_009492a0(&r, 8);
+    dtor_00949374(&r);
 }
