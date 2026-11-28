@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nCollisionUtil_cOwnerSystem_DTI;
 
+
+
 void nCollisionUtil_cOwnerSystem_dtor(s32 arg0) {
     void **temp_r0;
 

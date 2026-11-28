@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtGeomSphere_DTI;
 
+
+
 void MtGeomSphere_dtor(s32 arg0) {
     void **temp_r0;
 

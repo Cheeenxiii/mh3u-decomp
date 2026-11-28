@@ -1,19 +1,21 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 cSystem_DTI;
+typedef struct Allocator Allocator;
+typedef struct AllocatorVtbl {
+    void *slots[11];
+    void (*free)(Allocator *self, void *p);
+} AllocatorVtbl;
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_00874cec(u8 *arg0) {
-    void **temp_r0;
+extern void *nApplet_SoftwareKeyboard_vf0(void *self);
+extern Allocator *MtDTI_allocator(void *key);
+extern u8 nApplet_SoftwareKeyboard_DTI;
 
-    temp_r0 = MtDTI_allocator(&cSystem_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, (*(s32 *)((u8 *)(arg0) + 0x408)));
-    (*(s32 *)((u8 *)((arg0 + 0x400)) + 8)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0x40C)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x410)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x414)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x418)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x41C)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x420)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x424)) = 0;
+
+
+void nApplet_SoftwareKeyboard_vf1(void *self)
+{
+    void *p = nApplet_SoftwareKeyboard_vf0(self);
+    Allocator *a = MtDTI_allocator(&nApplet_SoftwareKeyboard_DTI);
+    a->vt->free(a, p);
 }

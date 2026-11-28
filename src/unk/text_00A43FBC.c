@@ -4,6 +4,8 @@ extern s32 nCec_Allocator_DTI;
 
 extern u32 *MtDTI_allocator(u32 *p);
 
+
+
 void func_00a43fbc(void *this, u32 param_1)
 {
     u32 *piVar1;

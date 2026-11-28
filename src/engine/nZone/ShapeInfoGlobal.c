@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nZone_ShapeInfoGlobal_DTI;
 
+
+
 void nZone_ShapeInfoGlobal_dtor(s32 arg0) {
     void **temp_r0;
 

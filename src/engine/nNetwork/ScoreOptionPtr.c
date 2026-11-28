@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nNetwork_ScoreOptionPtr_DTI;
 
+
+
 void nNetwork_ScoreOptionPtr_dtor(s32 arg0) {
     void **temp_r0;
 

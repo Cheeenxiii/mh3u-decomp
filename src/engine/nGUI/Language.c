@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nGUI_Language_DTI;
 
+
+
 void nGUI_Language_dtor(s32 arg0) {
     void **temp_r0;
 

@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 cStateMachineBase_StateBase_DTI;
 
+
+
 void func_003e96fc(s32 arg0) {
     void **temp_r0;
 

@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nCollision_cMotionSequenceSupport_DTI;
 
+
+
 void nCollision_cAllocaterIntermediate_vf1(s32 arg0) {
     void **temp_r0;
 

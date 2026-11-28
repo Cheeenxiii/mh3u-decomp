@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nNetwork_SessionListener_DTI;
 
+
+
 void func_00945fe8(s32 arg0) {
     void **temp_r0;
 

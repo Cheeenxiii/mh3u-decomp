@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nDraw_Buffer_DTI;
 
+
+
 void nDraw_Buffer_dtor(s32 arg0) {
     void **temp_r0;
 

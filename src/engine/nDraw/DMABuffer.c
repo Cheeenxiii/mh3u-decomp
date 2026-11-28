@@ -11,6 +11,8 @@ extern void *nDraw_DMABuffer_dtor_0057a9e8(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 nDraw_DMABuffer_DTI;
 
+
+
 void nDraw_DMABuffer_dtor(void *self)
 {
     void *p = nDraw_DMABuffer_dtor_0057a9e8(self);

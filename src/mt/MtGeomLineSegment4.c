@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtGeomLineSegment4_DTI;
 
+
+
 void MtGeomLineSegment4_dtor(s32 arg0) {
     void **temp_r0;
 

@@ -3,6 +3,8 @@
 void **MtDTI_allocator(s32 *);
 extern s32 MtDtiSelecter_DTI;
 
+
+
 void MtDtiSelecter_dtor(s32 arg0) {
     void **temp_r0;
 
