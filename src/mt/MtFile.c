@@ -1,19 +1,16 @@
 #include "types.h"
-
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
-
-extern void *MtFile_dtor_005ab614(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 MtFile_DTI;
-
-void MtFile_dtor(void *self)
+/* MtFile: layout from include/mt/MtFile.h (field_008). */
+typedef struct MtFile MtFile;
+typedef struct MtFile_vtbl {
+    void *slot[19];
+    s32 (*vf19)(MtFile *self, u32 mode);
+} MtFile_vtbl;
+struct MtFile {
+    MtFile_vtbl *vt;
+    u8 unk_004[0x4];
+    u8 field_008;
+};
+s32 MtFile_vf16(MtFile *self)
 {
-    void *p = MtFile_dtor_005ab614(self);
-    Allocator *a = MtDTI_allocator(&MtFile_DTI);
-    a->vt->free(a, p);
+    return self->vt->vf19(self, self->field_008);
 }

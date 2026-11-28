@@ -1,0 +1,17 @@
+#include "types.h"
+typedef struct N N;
+typedef struct { void *vt; s32 id; } K;
+struct NV { void *s[6]; K (*key)(N *); void *s2[4]; N *(*next)(N *); };
+struct N { struct NV *vt; };
+typedef struct { u8 pad[0x1c]; N *head; } T;
+
+
+N *findChild(T *self, K *k)
+{
+    N *n;
+    for (n = self->head; n; n = n->vt->next(n)) {
+        K t = n->vt->key(n);
+        if (t.id == k->id) return n;
+    }
+    return 0;
+}

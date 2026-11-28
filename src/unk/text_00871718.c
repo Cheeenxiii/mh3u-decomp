@@ -9,3 +9,60 @@ void func_00871718(s32 arg0) {
     temp_r0 = MtDTI_allocator(&MtArray_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }
+
+void setColorFromFloat(u8 *dst, f32 *src)
+{
+    f32 scale;
+    f32 v;
+    s32 bits;
+
+    scale = 255.0f;
+
+    v = src[0];
+    bits = *(s32 *)&v;
+    if (bits > 0x3f800000)
+    {
+        v = scale;
+    }
+    else
+    {
+        v = v * scale;
+    }
+    dst[0] = (u8)v;
+
+    v = src[1];
+    bits = *(s32 *)&v;
+    if (bits > 0x3f800000)
+    {
+        v = scale;
+    }
+    else
+    {
+        v = v * scale;
+    }
+    dst[1] = (u8)v;
+
+    v = src[2];
+    bits = *(s32 *)&v;
+    if (bits > 0x3f800000)
+    {
+        v = scale;
+    }
+    else
+    {
+        v = v * scale;
+    }
+    dst[2] = (u8)v;
+
+    v = src[3];
+    bits = *(s32 *)&v;
+    if (bits > 0x3f800000)
+    {
+        v = scale;
+    }
+    else
+    {
+        v = v * scale;
+    }
+    dst[3] = (u8)v;
+}

@@ -1,11 +1,14 @@
 #include "types.h"
+typedef struct { s32 x, y, z; f32 w; } V;
+typedef struct { u8 pad[0x8]; V v; } T;
+typedef struct { s32 x, y, z; } V3;
 
-void **MtDTI_allocator(s32 *);
-extern s32 nZone_ShapeInfoPoint_DTI;
 
-void nZone_ShapeInfoPoint_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&nZone_ShapeInfoPoint_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void nZone_ShapeInfoPoint_vf19(T *self, V3 *p)
+{
+    V *v = &self->v;
+    v->x = p->x;
+    v->y = p->y;
+    v->z = p->z;
+    v->w = 0.0f;
 }

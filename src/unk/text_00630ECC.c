@@ -2,7 +2,11 @@
 
 s32 isFlagSet_0099b62c(s32, u16);
 extern s32 data_00c43360;
-extern u8 *data_00c3b978;
+typedef struct Tgt { u8 pad[0x1e0]; u32 flags; } Tgt;
+typedef struct Sub { u8 pad[0x3c]; Tgt *tgt; } Sub;
+typedef struct Obj { u8 pad[0xaf98]; Sub *sub; } Obj;
+typedef struct G { u8 pad[0x191]; u8 f191; } G;
+extern G *data_00c3b978;
 
 s32 func_00630ecc(s32 arg0) {
     s32 temp_r0;
@@ -28,17 +32,13 @@ s32 func_00630ecc(s32 arg0) {
     return var_r4;
 }
 
-s32 func_00630f38(s32 arg0, u8 *arg1) {
-    s32 var_r0;
-    u8 *var_r1;
-
-    var_r1 = arg1;
-    if (((*(u8 *)((u8 *)(data_00c3b978) + 0x191)) != 1) && ((var_r1 != NULL) || (var_r1 = (*(void **)((u8 *)((*(void **)((u8 *)((arg0 + 0xAC00)) + 0x398))) + 0x3C)), (var_r1 != NULL)))) {
-        var_r0 = (*(s32 *)((u8 *)(var_r1) + 0x1E0)) & 0x10;
-        if (var_r0 != 0) {
-            var_r0 = 1;
-        }
-        return var_r0;
+s32 func_00630f38(Obj *self, Tgt *t)
+{
+    if (data_00c3b978->f191 == 1) return 0;
+    if (t == 0) {
+        t = self->sub->tgt;
+        if (t == 0) return 0;
     }
+    if (t->flags & 0x10) return 1;
     return 0;
 }

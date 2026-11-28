@@ -1,11 +1,7 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 nZone_ShapeInfoSphere_DTI;
-
-void nZone_ShapeInfoSphere_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&nZone_ShapeInfoSphere_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void nZone_ShapeInfoSphere_vf19(u8 *arg0, u8 *arg1) {
+    (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(arg1) + 0));
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
+    (*(s32 *)((u8 *)(arg0) + 0x10)) = (s32) (*(s32 *)((u8 *)(arg1) + 8));
 }

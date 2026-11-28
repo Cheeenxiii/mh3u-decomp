@@ -2,8 +2,8 @@
 
 void **MtDTI_allocator(s32 *);
 s32 nYuv_RgbBuffer_release(s32 **);
-extern s32 nYuv_RgbBuffer_vftable;
 extern s32 nYuv_RgbBuffer_DTI;
+extern s32 nYuv_RgbBuffer_vftable;
 
 void nYuv_RgbBuffer_vf1(s32 **arg0) {
     void **temp_r0;

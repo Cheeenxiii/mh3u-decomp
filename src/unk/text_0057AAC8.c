@@ -7,16 +7,23 @@ struct AllocatorVtbl {
     void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
 };
 struct Allocator { AllocatorVtbl *vt; };
-
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI nDraw_DMABuffer_DTI;
-
-
+extern s32 data_00cb9954;
 
 void *func_0057aac8(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_DMABuffer_DTI);
     return a->vt->alloc(a, size, align, nDraw_DMABuffer_DTI.tag);
+}
+
+s32 getFlag(u32 arg0, s32 arg1) {
+    u32 var_r0;
+
+    var_r0 = arg0;
+    if (var_r0 >= 0x5FDU) {
+        var_r0 = 0;
+    }
+    return (*(u8 *)((u8 *)((data_00cb9954 + (var_r0 * 0x14))) + 2)) & arg1;
 }

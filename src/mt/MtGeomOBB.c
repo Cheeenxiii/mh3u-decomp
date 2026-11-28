@@ -1,11 +1,25 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 MtGeomOBB_DTI;
+typedef struct {
+    u8 pad0[0x20];
+    f32 (*unk20)(void *);
+} Vtable;
 
-void MtGeomOBB_dtor(s32 arg0) {
-    void **temp_r0;
+typedef struct {
+    Vtable *vt;
+} Obj;
 
-    temp_r0 = MtDTI_allocator(&MtGeomOBB_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void MtGeomOBB_vf6(u8 *r0, Obj *r1)
+{
+    u32 i;
+    u32 j;
+    u8 *p;
+
+    for (i = 0; i < 4; i++) {
+        p = r0 + (i << 4);
+        for (j = 0; j < 4; j++) {
+            *(f32 *)(p + (j << 2) + 0x10) = r1->vt->unk20(r1);
+        }
+        *(f32 *)(r0 + (i << 2) + 0x50) = r1->vt->unk20(r1);
+    }
 }

@@ -7,6 +7,15 @@ extern void calcRayPlaneIntersection(void *box, void *a, void *b, void *c, void 
 extern void checkLineOfSight_0020d0dc(void *box, void *a, void *b, void *c, void *d, void *e);
 extern void checkSphereHit_0020cb90(void *box, void *a, void *b, void *c, void *d, void *e);
 extern void calcRaySphereIntersection_0020ce8c(void *box, void *a, void *b, void *c, void *d, void *e);
+typedef struct {
+    u8 pad0[0x10];
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 r;
+} MtGeomSphere;
+extern s32 checkSphereCollision_0021e05c(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
+extern s32 raycastSegment(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
 
 void MtGeomSphere_vf46(u8 *self, void *a, void *b, void *c)
 {
@@ -41,4 +50,14 @@ void MtGeomSphere_vf41(u8 *self, void *a, void *b, void *c)
 void MtGeomSphere_vf45(u8 *self, void *a, void *b, void *c)
 {
     calcRaySphereIntersection_0020ce8c(self + 0x10, a, b, 0, c, 0);
+}
+
+s32 MtGeomSphere_vf47(MtGeomSphere *this, f32 *param_1, f32 *param_2, f32 *param_3, f32 *param_4, f32 *param_5)
+{
+    return checkSphereCollision_0021e05c(&this->x, param_1, param_2, param_3, (f32 *)0, param_4, param_5);
+}
+
+s32 MtGeomSphere_vf48(MtGeomSphere *this, f32 *param_1, f32 *param_2, f32 *param_3, f32 *param_4, f32 *param_5)
+{
+    return raycastSegment(&this->x, param_1, param_2, param_3, (f32 *)0, param_4, param_5);
 }

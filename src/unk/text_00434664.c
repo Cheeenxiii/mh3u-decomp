@@ -4,8 +4,9 @@ typedef struct {
     s32 sp0;
     s32 sp4;
 } Args;
-extern u32 uIDPanelButtonArrow_vftable;
-extern void *initState_00389498(void *);
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initState_00389498(Obj *self);
+extern void *uIDPanelButtonArrow_vftable;
 
 void func_00434664(void **arg0, Args *arg1) {
     Args a;
@@ -14,9 +15,9 @@ void func_00434664(void **arg0, Args *arg1) {
     (*(s32 (**)(void **, Args *))((u8 *)(*arg0) + 0x12C))(arg0, &a);
 }
 
-void *func_0043468c(void *param_1)
+Obj *func_0043468c(Obj *self)
 {
-    u32 *p = (u32 *)initState_00389498(param_1);
-    *p = (u32)&uIDPanelButtonArrow_vftable;
+    Obj *p = initState_00389498(self);
+    p->vt = &uIDPanelButtonArrow_vftable;
     return p;
 }

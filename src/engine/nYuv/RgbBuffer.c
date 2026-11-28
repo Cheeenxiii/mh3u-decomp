@@ -1,15 +1,15 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-s32 nYuv_RgbBuffer_release(s32 **);
-extern s32 nYuv_RgbBuffer_DTI;
-extern s32 nYuv_RgbBuffer_vftable;
+s32 func_0057a154();
 
-void nYuv_RgbBuffer_vf1(s32 **arg0) {
-    void **temp_r0;
-
-    *arg0 = &nYuv_RgbBuffer_vftable;
-    nYuv_RgbBuffer_release(arg0);
-    temp_r0 = MtDTI_allocator(&nYuv_RgbBuffer_DTI);
-    (*(s32 (**)(void **, s32 **))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void nYuv_RgbBuffer_release(u8 *arg0) {
+    if ((*(s32 *)((u8 *)(arg0) + 4)) != 0) {
+        func_0057a154();
+        (*(s32 *)((u8 *)(arg0) + 4)) = 0;
+    }
+    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
+    (*(s8 *)((u8 *)(arg0) + 0x10)) = 1;
+    (*(s8 *)((u8 *)(arg0) + 0x11)) = 0;
+    (*(s8 *)((u8 *)(arg0) + 0x12)) = 1;
 }

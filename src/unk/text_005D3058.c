@@ -10,13 +10,3 @@ s32 func_005d3058(s32 arg0) {
     }
     return 0;
 }
-
-s32 func_005d3094(void) {
-    s32 var_r0;
-
-    var_r0 = isFlag(data_00c43360, 0xFE);
-    if (var_r0 != 0) {
-        var_r0 = 1;
-    }
-    return var_r0;
-}

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 data_00cb9964[];
+extern s32 data_00cb9964[];
 
 s32 func_0057abd8(s32 arg0) {
     if (arg0 != 0x5D) {
@@ -9,7 +9,7 @@ s32 func_0057abd8(s32 arg0) {
     return 1;
 }
 
-u32 func_0057abe8(u32 index)
+s32 func_0057abe8(s32 i)
 {
-    return data_00cb9964[index];
+    return data_00cb9964[i];
 }

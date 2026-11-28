@@ -1,21 +1,20 @@
 #include "types.h"
 
-s32 func_0052d510();
+typedef struct { u8 pad[0x34]; u8 *p; } T;
+typedef struct Obj { u8 pad[0x3c]; void *f3f4; } Obj;
+extern void func_0052d510(void *p);
 
-s32 func_00525160(u8 *arg0) {
-    s32 var_r0;
-
-    var_r0 = (*(s32 *)((u8 *)(arg0) + 0x34));
-    if (var_r0 != 0) {
-        var_r0 += 0x58;
-    }
-    return var_r0;
+u8 *func_00525160(T *self)
+{
+    u8 *p = self->p;
+    if (p) return p + 0x58;
+    return 0;
 }
 
-void func_00525170(u8 *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x3C)) != 0) {
-        func_0052d510();
-    }
+void func_00525170(Obj *self)
+{
+    if (self->f3f4)
+        func_0052d510(self->f3f4);
 }
 
 u8 *func_00525184(u8 *arg0) {

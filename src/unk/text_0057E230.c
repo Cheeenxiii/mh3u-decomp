@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u32 data_00c40738;
-extern void func_00894d64(u32 a, u32 b);
+extern void func_00894d64(void *mgr, void *a);
+extern void *data_00c40738;
 
 s32 func_0057e230(u8 *arg0, s32 arg1) {
     s32 var_r0;
@@ -18,7 +18,7 @@ s32 func_0057e230(u8 *arg0, s32 arg1) {
     return var_r0;
 }
 
-void func_0057e254(u32 param_1)
+void func_0057e254(void *a)
 {
-    func_00894d64(data_00c40738, param_1);
+    func_00894d64(data_00c40738, a);
 }
