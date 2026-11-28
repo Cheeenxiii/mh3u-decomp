@@ -47,6 +47,20 @@ def section_of(addr):
     return next((name for name, lo, hi in SECTIONS if lo <= addr < hi), None)
 
 
+def pool_load(w):
+    """Signed pc-relative offset of a vldr (s/d) or ldrd literal load, or None."""
+    if w & 0x0F3F0E00 == 0x0D1F0A00:  # vldr s/d, [pc, #±imm8*4]
+        imm = (w & 0xFF) * 4
+    elif w & 0x0E5F00F0 == 0x004F00D0:  # ldrd rt, [pc, #±imm8]
+        imm = ((w >> 4) & 0xF0) | (w & 0xF)
+    else:
+        return None
+    return imm if w & 0x00800000 else -imm
+
+
+pool_load.width = lambda w: 8 if (w & 0x0F3F0F00 == 0x0D1F0B00 or w & 0x0E5F00F0 == 0x004F00D0) else 4
+
+
 def refs(addr, size):
     """External references of an ARM function, in order: targets of b/bl outside it, then the
     literal pool words it loads. Also returns the length of its code without the pool."""
@@ -66,6 +80,10 @@ def refs(addr, size):
             pool.append(word(addr + q))
             if 0 <= q < end:
                 end = q
+        elif w >> 28 != 0xF and pool_load(w) is not None:  # vldr / ldrd constants also sit in the pool
+            q = off + 8 + pool_load(w)
+            if 0 <= q < end:
+                end = q
         off += 4
     return calls + pool, end
 
@@ -77,6 +95,8 @@ def extent(addr, size):
         w = word(addr + off)
         if (w & 0x0F7F0000) == 0x051F0000 and w & 0x00800000:
             end = max(end, off + 8 + (w & 0xFFF) + 4)
+        elif w >> 28 != 0xF and (d := pool_load(w)) is not None and d > 0:
+            end = max(end, off + 8 + d + pool_load.width(w))
     return end
 
 
