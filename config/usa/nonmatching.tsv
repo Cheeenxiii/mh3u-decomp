@@ -406,7 +406,7 @@ nonmatching/sAppSaveData_dtor_002a27c0.c	0	0x002A27C0	0x002A2804
 nonmatching/func_002a2c10.c	0	0x002A2C10	0x002A2C48
 nonmatching/func_002a2c48.c	0	0x002A2C48	0x002A2C80
 nonmatching/func_002a2c80.c	0	0x002A2C80	0x002A2CE4
-nonmatching/func_002a331c.c	0	0x002A331C	0x002A3378
+nonmatching/func_002a331c.c	1	0x002A331C	0x002A3378
 nonmatching/consumeFlag.c	0	0x002A39AC	0x002A39CC
 nonmatching/func_002a4374.c	0	0x002A4374	0x002A43D4
 nonmatching/func_002a4aa8.c	0	0x002A4AA8	0x002A4B28
@@ -427,7 +427,7 @@ nonmatching/uIDLobbyMaki_vf58.c	0	0x002B2C38	0x002B2C64
 nonmatching/uIDLobbyMaki_vf53.c	0	0x002B36D0	0x002B36F8
 nonmatching/func_002b3ae8.c	0	0x002B3AE0	0x002B3B24
 nonmatching/uIDLobbyPost_setState.c	0	0x002B3B5C	0x002B3BE4
-nonmatching/func_002b4704.c	0	0x002B4704	0x002B4750
+nonmatching/func_002b4704.c	1	0x002B4704	0x002B4750
 nonmatching/showMessageByType.c	0	0x002B679C	0x002B681C
 nonmatching/func_002b6afc.c	0	0x002B6AFC	0x002B6B40
 nonmatching/setFlag_002b6c1c.c	0	0x002B6C1C	0x002B6C58
@@ -1267,7 +1267,7 @@ nonmatching/func_0059d0b8.c	0	0x0059D0B8	0x0059D138
 nonmatching/endEffect.c	0	0x0059D608	0x0059D654
 nonmatching/func_0059dd20.c	0	0x0059DD20	0x0059DD68
 nonmatching/func_0059e0ec.c	0	0x0059E0EC	0x0059E110
-nonmatching/func_0059fd2c.c	0	0x0059FD2C	0x0059FDA0
+nonmatching/func_0059fd2c.c	2	0x0059FD2C	0x0059FDA0
 nonmatching/func_005a429c.c	0	0x005A429C	0x005A4310
 nonmatching/func_005a489c.c	0	0x005A489C	0x005A4910
 nonmatching/setResource_005a6530.c	0	0x005A6530	0x005A6598
@@ -2020,7 +2020,7 @@ nonmatching/uLobbyNpc_calcNpcVelocity.c	0	0x009B31D8	0x009B323C
 nonmatching/func_009b3984.c	0	0x009B3984	0x009B39FC
 nonmatching/uLobbyNpc_setLobbyNpcPos.c	0	0x009B3AAC	0x009B3B1C
 nonmatching/func_009b4cd0.c	0	0x009B4CD0	0x009B4D30
-nonmatching/func_009b563c.c	0	0x009B563C	0x009B56B4
+nonmatching/func_009b563c.c	2	0x009B563C	0x009B56B4
 nonmatching/func_009b8ebc.c	0	0x009B8EBC	0x009B8EDC
 nonmatching/func_009ba49c.c	0	0x009BA49C	0x009BA4E4
 nonmatching/uLobbyNpc_vf9.c	0	0x009BAE80	0x009BAED0

@@ -1,30 +1,36 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-u8 divide(s32, s32);
-s8 func_0010d048(s16, s32);
+typedef struct {
+    s16 unk0;
+    s8 unk2;
+    s8 unk3;
+    s8 unk4;
+    s8 unk5;
+    u8 unk6;
+    u8 unk7;
+    s16 unk8;
+} Unk0059fd2c;
 
-void func_0059fd2c(u8 *arg1, s16 arg2, s32 arg3, s32 arg4) {
-    s32 var_r5;
-    s32 temp_r1;
-    s8 temp_r0_3;
-    u8 temp_r0;
-    u8 temp_r0_2;
+void func_0059fd2c(void *arg0, Unk0059fd2c *arg1, u32 arg2, s32 arg3, s32 arg4) {
+    u8 n;
+    u8 last;
+    s32 q;
+    s32 w = arg4;
+    s32 t = arg3 - 1;
 
-    var_r5 = arg4;
-    (*(s16 *)((u8 *)(arg1) + 0)) = arg2;
-    (*(s8 *)((u8 *)(arg1) + 2)) = (s8) var_r5;
-    temp_r0 = divide((arg3 - 1) + var_r5, var_r5);
-    (*(u8 *)((u8 *)(arg1) + 6)) = temp_r0;
-    temp_r0_2 = arg3 + (var_r5 * (1 - temp_r0));
-    (*(u8 *)((u8 *)(arg1) + 7)) = temp_r0_2;
-    temp_r0_3 = func_0010d048(arg2, var_r5);
-    temp_r1 = SECOND_REG(temp_r0_3);
-    (*(s8 *)((u8 *)(arg1) + 4)) = temp_r0_3;
-    if ((s32) (temp_r0 - 1) <= (s32) temp_r0_3) {
-        var_r5 = (s32) temp_r0_2;
+    arg1->unk0 = arg2;
+    arg1->unk2 = arg4;
+    n = (t + arg4) / arg4;
+    arg1->unk6 = n;
+    last = arg3 + (s16)arg4 * (s16)(1 - n);
+    arg1->unk7 = last;
+    q = arg2 / (u32)arg4;
+    arg1->unk4 = q;
+    if (n - 1 <= q) {
+        w = last;
     }
-    (*(s8 *)((u8 *)(arg1) + 3)) = (s8) temp_r1;
-    (*(s8 *)((u8 *)(arg1) + 5)) = (s8) var_r5;
-    (*(s16 *)((u8 *)(arg1) + 8)) = 0;
+    arg1->unk3 = arg2 % (u32)arg4;
+    arg1->unk5 = w;
+    arg1->unk8 = 0;
 }
