@@ -1,26 +1,28 @@
-#include "types.h"
-
-s32 func_00403418(u8 *, s32);
-s32 cParticleGeneratorPolygonStrip_updateParticle(u8 *, u8 *);
-s32 cParticleGeneratorPolygonStrip_updateVertex_005124a8(u8 *, u8 *);
-s32 cParticleGeneratorPolygonStrip_calcVertex(u8 *, u8 *);
-
-void cParticleGeneratorPolygonStrip_vf19(u8 *arg0) {
-    u8 *var_r4;
-
-    (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x40))(arg0);
-    if ((*(s32 *)((u8 *)(arg0) + 0x1B0)) != 0) {
-        func_00403418(arg0, 1);
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef float f32;
+typedef struct { f32 x, y, z, w; } V4;
+typedef struct { char pad[0x14]; char *owner; } S;
+typedef struct { char pad[0xc]; u32 fl; } P;
+typedef struct { char pad[0x2c]; f32 f2c; char pad2[0x14]; u32 fl; char pad3[8]; V4 v; } N;
+extern void normalizeVector_004248e8(N *n, V4 *v);
+extern void addPosition_0097d8f8(P *p, void *v);
+void func_004069c4(S *self, P *p, N *n)
+{
+    V4 v;
+    u32 f = 0x180;
+    *(u32 *)&v.x = *(u32 *)&n->v.x;
+    v.y = n->v.y;
+    *(u32 *)&v.z = *(u32 *)&n->v.z;
+    v.w = 0.0f;
+    v.y -= n->f2c;
+    normalizeVector_004248e8(n, &v);
+    if (n->fl & 0x100) {
+        f = 0x980;
+        *(u16 *)&n->fl = n->fl & ~0x100;
+    } else if (n->fl & 0x200) {
+        addPosition_0097d8f8(p, self->owner + 0xd0);
+        f = 0x980;
     }
-    var_r4 = (*(void **)((u8 *)(arg0) + 0xA8));
-    if ((var_r4 != NULL) && ((*(s32 *)((u8 *)(arg0) + 0xC)) & 4)) {
-        do {
-            if (!((*(s32 *)((u8 *)(var_r4) + 0x10)) & 1)) {
-                cParticleGeneratorPolygonStrip_updateParticle(arg0, var_r4);
-                cParticleGeneratorPolygonStrip_calcVertex(arg0, var_r4);
-                cParticleGeneratorPolygonStrip_updateVertex_005124a8(arg0, var_r4);
-            }
-            var_r4 = (*(void **)((u8 *)(var_r4) + 4));
-        } while (var_r4 != NULL);
-    }
+    *(u16 *)&p->fl = p->fl | f;
 }
