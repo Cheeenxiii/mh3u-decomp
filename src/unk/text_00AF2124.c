@@ -1,4 +1,12 @@
+#include "types.h"
 
+typedef struct MtDTI MtDTI;
+struct MtDTI { void *vt; u32 id; u32 pad[2]; MtDTI *parent; };
+typedef struct Obj Obj;
+typedef struct ObjVt { void *s[5]; MtDTI *(*getDTI)(Obj *); } ObjVt;
+struct Obj { ObjVt *vt; };
+extern MtDTI cGUIVarInt_DTI;
+extern Obj *findEntryIndex_00a2dd74(void *self, u32 id);
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -9,6 +17,32 @@ typedef signed int s32;
 typedef signed long long s64;
 typedef float f32;
 typedef double f64;
+
+static __inline s32 isKindOf(MtDTI *d, MtDTI *t)
+{
+    if (d->id == t->id) return 1;
+    for (d = d->parent; d; d = d->parent)
+        if (d->id == t->id) return 1;
+    return 0;
+}
+Obj *func_00af2124(void *self, u32 id)
+{
+    Obj *p = findEntryIndex_00a2dd74(self, id);
+    Obj *o;
+    MtDTI *d;
+    Obj *r;
+    if (p == 0) return p;
+    o = p;
+    d = o->vt->getDTI(o);
+    if (d->id == cGUIVarInt_DTI.id) goto found;
+    r = 0;
+    for (d = d->parent; d; d = d->parent)
+        if (d->id == cGUIVarInt_DTI.id) goto found;
+    return r;
+found:
+    return o;
+}
+
 void func_00af2198(void **arg0)
 {
   u8 *temp_r2;
