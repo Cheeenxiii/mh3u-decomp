@@ -18,8 +18,8 @@ from ctr import elf
 
 
 def piece_of(addr):
-    for u, (fi, s, e) in U.load_units().items():
-        if s == addr:
+    for u, (fi, s, e) in {**U.load_units(), **U.load_nonmatching()}.items():
+        if s <= addr < e:
             return u[:-2]
     return f"auto/text_{addr & ~0xFFFF:08X}"
 
