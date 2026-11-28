@@ -1,18 +1,32 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-typedef struct { void *vt; } Obj;
-extern char data_00b6ab6c[];
-extern char uShell028_DTI[];
-extern Obj *uShell_dtor_0086f2c4(Obj *self);
-extern Alloc *MtDTI_allocator(void *dti);
-
-void uShell_dtor_009f032c(Obj *self)
+#include "types.h"
+typedef struct Unit Unit;
+typedef struct UnitVtbl { void *slot[16]; void (*kill)(Unit *self); } UnitVtbl;
+struct Unit { UnitVtbl *vt; union { struct { u32 state : 3; u32 rest : 29; } b; u32 flags; } u; };
+typedef struct Holder { Unit *child; } Holder;
+typedef struct Shell { Unit base; u8 pad[0x4b8 - 8]; Holder *h; } Shell;
+static __inline int alive(Unit *u) { return u->u.b.state == 2 || u->u.b.state == 1; }
+static __inline u32 isFix(Unit *u) { return (u->u.flags & 0x2000) >> 13; }
+static __inline void die(Unit *u) { if (!isFix(u) && alive(u)) u->u.b.state = 3; }
+static __inline void killChild(Holder **ph, Unit *c)
 {
-    Obj *p;
-    Alloc *a;
-    self->vt = data_00b6ab6c;
-    p = uShell_dtor_0086f2c4(self);
-    a = MtDTI_allocator(uShell028_DTI);
-    a->vt->free(a, p);
+    if (alive(c)) {
+        c->vt->kill(c);
+        (*ph)->child = 0;
+    }
+}
+static __inline void kids(Shell *self)
+{
+    Holder **ph = &self->h;
+    if (self->h->child) {
+        if (!alive((*ph)->child)) {
+            (*ph)->child = 0;
+        } else {
+            killChild(ph, (*ph)->child);
+        }
+    }
+}
+void uShell028_vf16(Shell *self)
+{
+    die(&self->base);
+    kids(self);
 }
