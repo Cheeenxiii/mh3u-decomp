@@ -494,7 +494,7 @@ game/rDemoEnemy.c:
 	.text       start:0x00154488 end:0x001544C8
 
 nonmatching/cResource_release.c:
-	.text       start:0x001544CC end:0x00154530
+	.text       start:0x001544C8 end:0x00154530
 
 nonmatching/rGeometry2_cGeometryArray_setAddonObject.c:
 	.text       start:0x00154910 end:0x00154954
@@ -818,7 +818,7 @@ unk/text_0017440C.c:
 	.text       start:0x0017440C end:0x00174434
 
 nonmatching/func_001746b8.c:
-	.text       start:0x001746B8 end:0x001746E4
+	.text       start:0x001746B4 end:0x001746E4
 
 nonmatching/func_00176a10.c:
 	.text       start:0x00176A10 end:0x00176A38
@@ -1637,7 +1637,7 @@ nonmatching/uEffect062_vf6.c:
 	.text       start:0x001ED718 end:0x001ED780
 
 nonmatching/dtor_001eda44.c:
-	.text       start:0x001EDA44 end:0x001EDA78
+	.text       start:0x001EDA40 end:0x001EDA78
 
 game/uEffect063.c:
 	.text       start:0x001EDA80 end:0x001EDA84
@@ -1820,7 +1820,7 @@ nonmatching/cancel.c:
 	.text       start:0x0022D178 end:0x0022D200
 
 nonmatching/func_0022d3bc.c:
-	.text       start:0x0022D3BC end:0x0022D3EC
+	.text       start:0x0022D3B8 end:0x0022D3EC
 
 mt/MtNetObject.c:
 	.text       start:0x0022D3F8 end:0x0022D410
