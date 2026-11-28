@@ -157,7 +157,7 @@ def sync_symbols(ends):
     path = CONFIG / "symbols.txt"
     lines = path.read_text().splitlines()
     have = {l.split(" ")[0] for l in lines}
-    for f in (ROOT / "src" / "game").iterdir():
+    for f in (ROOT / "src").rglob("*.c"):
         for n in set(re.findall(r"\b[A-Za-z]+_[0-9a-f]{8}\b", f.read_text())) - have:
             addr = int(n[-8:], 16)
             sec = section_of(addr)
