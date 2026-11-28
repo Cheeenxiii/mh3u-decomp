@@ -12,3 +12,7 @@ void uIDPanelScrollTradeIO_vf57(s32 arg0) {
         var_r4 += 1;
     } while (var_r4 < 2);
 }
+
+void func_0046a56c(void)
+{
+}

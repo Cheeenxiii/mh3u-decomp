@@ -1,10 +1,8 @@
 #include "types.h"
 
-extern void uIDCommonPauch_setupTexts(void *self);
-extern void uID_vf53(void *self);
+extern void func_00535b08();
 
-void uIDCommonPauch_vf53(void *self)
+void func_00370660(void)
 {
-    uIDCommonPauch_setupTexts(self);
-    uID_vf53(self);
+    func_00535b08();
 }

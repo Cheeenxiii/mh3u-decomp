@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uSysIDGalleryMenu_vftable;
-extern void *func_0056500c(void *);
-
-void *func_003fadf8(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *func_0056500c(Obj *self);
+extern void *uSysIDGalleryMenu_vftable;
+Obj *func_003fadf8(Obj *self)
 {
-    u32 *p = (u32 *)func_0056500c(param_1);
-    *p = (u32)&uSysIDGalleryMenu_vftable;
+    Obj *p = func_0056500c(self);
+    p->vt = &uSysIDGalleryMenu_vftable;
     return p;
 }

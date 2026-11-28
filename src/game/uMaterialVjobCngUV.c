@@ -1,19 +1,5 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
-
-extern void *uMaterialControl_dtor_003e2e8c(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uMaterialVjobCngUV_DTI;
-
-void uMaterialVjobCngUV_dtor(void *self)
+void func_0041cb84(void)
 {
-    void *p = uMaterialControl_dtor_003e2e8c(self);
-    Allocator *a = MtDTI_allocator(&uMaterialVjobCngUV_DTI);
-    a->vt->free(a, p);
 }

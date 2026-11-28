@@ -1,36 +1,33 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: sendLobbyPacket */
 #include "types.h"
+#include "game/sLobbyNetwork.h"
 
 s32 func_002e7434(u8 *arg0);
-s8 func_004155f8(s32);
+s8 func_004155f8(s32 arg0);
 s32 func_00415b8c(s32, s8 *, s32, s32, s32, s32);
 extern s32 data_00c17a08;
 
-/* name: updateLobbyNetwork */
-void func_002e80ec(u8 *this) {
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
+void func_002e80ec(sLobbyNetwork *self) {
+    u8 buf[0x24];
+    s32 *p;
+    u32 v;
 
-    if (func_002e7434(this) != 0) {
-        sp8 = 0;
-        sp1C = 0;
-        spC = 0;
-        sp10 = 0;
-        sp14 = 0;
-        sp8 = 0xC;
-        sp18 = 0;
-        sp20 = 0;
-        sp24 = 0;
-        sp28 = 0;
-        *((s8 *)&sp8 + 1) = 1;
-        *((s8 *)&sp8 + 2) = func_004155f8(data_00c17a08);
-        func_00415b8c(data_00c17a08, (s8 *)&sp8, 0x24, 0x402, 0x10, 6);
+    if (func_002e7434((u8 *)self) != 0) {
+        p = (s32 *)buf;
+        p[0] = 0x10C;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        p[4] = 0;
+        p[5] = 0;
+        p[6] = 0;
+        p[7] = 0;
+        p[8] = 0;
+        v = (u8)func_004155f8(data_00c17a08);
+        buf[0] = (u8)v;
+        buf[1] = 0;
+        buf[2] = 0x01;
+        func_00415b8c(data_00c17a08, (s8 *)buf, 0x24, 0x402, 0x10, 6);
     }
 }

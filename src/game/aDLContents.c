@@ -1,20 +1,8 @@
 #include "types.h"
 
-typedef struct aStaffroll {
-    u8 pad0[0x4];
-    u32 mRno;
-    u8 pad8[0x14 - 0x8];
-    u8 mInit;
-    u8 pad15[0x18 - 0x15];
-    s32 mAreaPt;
-} aStaffroll;
+extern void func_0028d924();
 
-
-u32 aDLContents_vf11(aStaffroll *this)
+void func_0022eb38(void)
 {
-    u32 (*fp)(void *);
-    u32 r;
-    fp = *(u32 (**)(void *))(*(u32 *)this + 0x14);
-    r = fp(this);
-    return *(u32 *)(r + 4);
+    func_0028d924();
 }

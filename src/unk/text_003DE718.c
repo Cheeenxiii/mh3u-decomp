@@ -1,11 +1,7 @@
 #include "types.h"
-
-extern u32 findEntryIndex_00a2dd74(u32 a, u32 b);
-extern void uIDCockpitItem_setId(u32 a, u32 b, u32 c);
-
-void func_003de718(u32 param_1)
+extern void *findEntryIndex_00a2dd74(void *self, s32 a);
+extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
+void func_003de718(void *self)
 {
-    u32 iVar1;
-    iVar1 = findEntryIndex_00a2dd74(param_1, 9);
-    uIDCockpitItem_setId(iVar1, 1, 0);
+    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 9), 1, 0);
 }

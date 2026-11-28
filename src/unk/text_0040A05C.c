@@ -1,0 +1,21 @@
+#include "types.h"
+typedef struct Node { s32 f0; struct Node *next; u32 f8; } Node;
+typedef struct Obj { u8 pad[0x20]; s32 f20; u8 pad2[0x84]; Node *head; u8 pad3[0x14]; s32 c0; u8 pad4[0xc]; u32 d0; u32 d4; } Obj;
+extern void moveEntry(Node *n, u32 v);
+extern s32 func_00404b50(Obj *self, Node *n, s32 pos, s32 f);
+extern Node *removeListNode(Obj *self, Node *n);
+void func_0040a05c(Obj *self)
+{
+    Node *n = self->head;
+    while (n) {
+        u32 w;
+        u32 h;
+        moveEntry(n, self->d4 >> 16);
+        w = (u16)n->f8;
+        h = self->d0 >> 16;
+        if (func_00404b50(self, n, self->c0 + h * w + self->f20, 1))
+            n = n->next;
+        else
+            n = removeListNode(self, n);
+    }
+}

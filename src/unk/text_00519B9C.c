@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 cParticleGeneratorSizeBillboard_vftable;
-extern void *initDefault_004147bc(void *);
-
-void *func_00519b9c(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initDefault_004147bc(Obj *self);
+extern void *cParticleGeneratorSizeBillboard_vftable;
+Obj *func_00519b9c(Obj *self)
 {
-    u32 *p = (u32 *)initDefault_004147bc(param_1);
-    *p = (u32)&cParticleGeneratorSizeBillboard_vftable;
+    Obj *p = initDefault_004147bc(self);
+    p->vt = &cParticleGeneratorSizeBillboard_vftable;
     return p;
 }

@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 cParticleGeneratorTexline_vftable;
-extern void *initDefault_004147bc(void *);
-
-void *func_00493600(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initDefault_004147bc(Obj *self);
+extern void *cParticleGeneratorTexline_vftable;
+Obj *func_00493600(Obj *self)
 {
-    u32 *p = (u32 *)initDefault_004147bc(param_1);
-    *p = (u32)&cParticleGeneratorTexline_vftable;
+    Obj *p = initDefault_004147bc(self);
+    p->vt = &cParticleGeneratorTexline_vftable;
     return p;
 }

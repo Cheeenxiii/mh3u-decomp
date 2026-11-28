@@ -1,18 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI MtGeomPlane_DTI;
 
-extern Obj *MtDTI_allocator(void *key);
-extern Key MtGeomPlane_DTI;
-
-void func_0022c8d8(void *a, void *b)
+void *func_0022c8d8(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&MtGeomPlane_DTI);
-    o->vt->call(o, a, b, MtGeomPlane_DTI.value);
+    Allocator *a = MtDTI_allocator(&MtGeomPlane_DTI);
+    return a->vt->alloc(a, size, align, MtGeomPlane_DTI.tag);
+}
+
+void func_0022c910(void)
+{
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 setState_00526558(s32, s32);
-extern s32 data_00c406a0;
+extern void cArea_vf4();
 
-void aAppAreaBase_vf7(void) {
-    setState_00526558(data_00c406a0, 0);
+void func_0028d924(void)
+{
+    cArea_vf4();
 }

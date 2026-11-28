@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 sID_IDArena_vftable;
-extern void *func_00529398(void *);
-
-void *func_00529e14(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *func_00529398(Obj *self);
+extern void *sID_IDArena_vftable;
+Obj *func_00529e14(Obj *self)
 {
-    u32 *p = (u32 *)func_00529398(param_1);
-    *p = (u32)&sID_IDArena_vftable;
+    Obj *p = func_00529398(self);
+    p->vt = &sID_IDArena_vftable;
     return p;
 }

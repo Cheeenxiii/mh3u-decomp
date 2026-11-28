@@ -1,27 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key sID_IDResult_DTI;
-extern void func_00531230(void *p);
-extern void func_005312d8(void *p);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_00533460(void *a, void *b)
-{
-    Obj *o = MtDTI_allocator(&sID_IDResult_DTI);
-    o->vt->call(o, a, b, sID_IDResult_DTI.value);
-}
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 
-void func_00533498(u8 *p)
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI sID_IDResult_DTI;
+
+
+
+void *func_00533460(u32 size, u32 align)
 {
-    u8 *q;
-    q = *(u8 **)(p + 0x2c);
-    if (q != 0)
-        func_00531230(q);
+    Allocator *a = MtDTI_allocator(&sID_IDResult_DTI);
+    return a->vt->alloc(a, size, align, sID_IDResult_DTI.tag);
 }

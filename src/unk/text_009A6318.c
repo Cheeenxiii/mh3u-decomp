@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uIDCommon_vftable;
-extern void *init_00537520(void *);
-
-void *func_009a6318(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *init_00537520(Obj *self);
+extern void *uIDCommon_vftable;
+Obj *func_009a6318(Obj *self)
 {
-    u32 *p = (u32 *)init_00537520(param_1);
-    *p = (u32)&uIDCommon_vftable;
+    Obj *p = init_00537520(self);
+    p->vt = &uIDCommon_vftable;
     return p;
 }

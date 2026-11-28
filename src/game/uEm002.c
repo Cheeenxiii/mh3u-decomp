@@ -1,28 +1,14 @@
 #include "types.h"
-
-void **MtDTI_allocator(s32 *);
-s32 func_0097e030(s32);
-s32 uEnemy_dtor_00858fe8(s32 **);
-extern s32 data_00b64284;
-extern s32 uEm002_DTI;
-
-void uEm002_dtor(s32 **arg0) {
-    s32 temp_r4;
-    u32 var_r4;
-    void **temp_r0;
-    u8 *temp_r5;
-
-    var_r4 = 0;
-    *arg0 = &data_00b64284;
-    do {
-        temp_r5 = (u8 *)arg0 + (var_r4 * 4) + 0x1000 + 0xEE0;
-        if ((*(s32 *)temp_r5) != 0) {
-            func_0097e030(*(s32 *)temp_r5);
-            (*(s32 *)temp_r5) = 0;
+typedef struct Obj { u8 pad[0x1ee0]; void *arr[0x20]; } Obj;
+extern void func_0097e030(void *p);
+void uEm002_vf46(Obj *self)
+{
+    u32 i;
+    for (i = 0; i < 0x20; i++) {
+        void **p = &self->arr[i];
+        if (*p) {
+            func_0097e030(*p);
+            *p = 0;
         }
-        var_r4 += 1;
-    } while (var_r4 < 0x20U);
-    temp_r4 = uEnemy_dtor_00858fe8(arg0);
-    temp_r0 = MtDTI_allocator(&uEm002_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
+    }
 }

@@ -1,44 +1,38 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key sID_IDGalleryMenu_DTI;
-extern void setVisible_0052d31c(void *p);
-extern void func_00530678(void *p);
-extern void func_0052d354(void *p);
-extern void func_005311d0(void);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI sID_IDGalleryMenu_DTI;
+typedef struct Obj { u8 pad[0x2c]; void *f2c; u8 pad2[0xc]; void *f3c; } Obj;
+extern void setVisible_0052d31c(void *o);
+extern void func_00530678(void *o);
+extern void func_0052d354(void *o);
 
-void func_00524e04(void *a, void *b)
+void *func_00524e04(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&sID_IDGalleryMenu_DTI);
-    o->vt->call(o, a, b, sID_IDGalleryMenu_DTI.value);
+    Allocator *a = MtDTI_allocator(&sID_IDGalleryMenu_DTI);
+    return a->vt->alloc(a, size, align, sID_IDGalleryMenu_DTI.tag);
 }
 
-void func_00524e3c(u8 *param_1)
+void func_00524e3c(Obj *self)
 {
-    if (*(u32 *)(param_1 + 0x3c) != 0)
-        setVisible_0052d31c(*(void **)(param_1 + 0x3c));
-    if (*(u32 *)(param_1 + 0x2c) != 0)
-        func_00530678(*(void **)(param_1 + 0x2c));
+    if (self->f3c)
+        setVisible_0052d31c(self->f3c);
+    if (self->f2c)
+        func_00530678(self->f2c);
 }
 
-void func_00524e68(u8 *param_1)
+void func_00524e68(Obj *self)
 {
-    if (*(u32 *)(param_1 + 0x3c) != 0)
-        func_0052d354(*(void **)(param_1 + 0x3c));
-    if (*(u32 *)(param_1 + 0x2c) != 0)
-        func_00530678(*(void **)(param_1 + 0x2c));
-}
-
-void func_00524e94(void *p)
-{
-    void **pp = (void **)p;
-    if (pp[11] != 0)
-        func_005311d0();
+    if (self->f3c)
+        func_0052d354(self->f3c);
+    if (self->f2c)
+        func_00530678(self->f2c);
 }

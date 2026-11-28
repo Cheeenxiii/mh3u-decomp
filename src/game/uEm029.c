@@ -1,9 +1,5 @@
 #include "types.h"
 
-extern void uEnemy_vf6(void *self);
-
-void uEm029_vf6(void *self)
+void func_00789b04(void)
 {
-    uEnemy_vf6(self);
-    *(u32 *)((u8 *)self + 0x15c) = 1;
 }

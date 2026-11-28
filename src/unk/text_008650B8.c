@@ -1,24 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key uModel_DTI;
-s32 openMovie(u8 *, s32, u8, s32, s32, s32);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_008650b8(void *a, void *b)
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uModel_DTI;
+
+
+
+void *func_008650b8(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&uModel_DTI);
-    o->vt->call(o, a, b, uModel_DTI.value);
-}
-
-void func_008650f0(u8 *arg0, s32 arg1) {
-    u8 temp;
-    temp = (u8) (*(s32 *)((u8 *)(arg0) + 0x208));
-    openMovie(arg0 + 0x30, arg1, temp, 0x80000, 0x10, 0);
+    Allocator *a = MtDTI_allocator(&uModel_DTI);
+    return a->vt->alloc(a, size, align, uModel_DTI.tag);
 }

@@ -1,23 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key uIDPanelScrollGuild_DTI;
-extern void func_00535fa8(int param_1, int param_2, int param_3);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_00437b28(void *a, void *b)
-{
-    Obj *o = MtDTI_allocator(&uIDPanelScrollGuild_DTI);
-    o->vt->call(o, a, b, uIDPanelScrollGuild_DTI.value);
-}
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 
-void func_00437b60(int param_1)
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uIDPanelScrollGuild_DTI;
+
+
+
+void *func_00437b28(u32 size, u32 align)
 {
-    func_00535fa8(param_1, 5, 0);
+    Allocator *a = MtDTI_allocator(&uIDPanelScrollGuild_DTI);
+    return a->vt->alloc(a, size, align, uIDPanelScrollGuild_DTI.tag);
 }

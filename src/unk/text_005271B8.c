@@ -1,12 +1,11 @@
 #include "types.h"
-
-extern void func_0052dd98(void *p);
-extern void func_00530678(void *p);
-
-void func_005271b8(u8 *param_1)
+typedef struct Obj { u8 pad[0x2c]; void *f2c; u8 pad2[0xc]; void *f3c; } Obj;
+extern void func_0052dd98(void *o);
+extern void func_00530678(void *o);
+void func_005271b8(Obj *self)
 {
-    if (*(u32 *)(param_1 + 0x3c) != 0)
-        func_0052dd98(*(void **)(param_1 + 0x3c));
-    if (*(u32 *)(param_1 + 0x2c) != 0)
-        func_00530678(*(void **)(param_1 + 0x2c));
+    if (self->f3c)
+        func_0052dd98(self->f3c);
+    if (self->f2c)
+        func_00530678(self->f2c);
 }

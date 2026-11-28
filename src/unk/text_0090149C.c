@@ -9,7 +9,3 @@ u8 func_0090149c(u8 *arg0) {
     }
     return var_r0;
 }
-
-void func_009014b0(u8 *arg0) {
-    (*(s8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x6D9)) = 1;
-}

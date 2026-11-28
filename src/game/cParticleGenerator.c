@@ -1,19 +1,5 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
-
-extern void *cParticleGenerator_dtor_00414904(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 cParticleGenerator_DTI;
-
-void cParticleGenerator_dtor(void *self)
+void func_00412e0c(void)
 {
-    void *p = cParticleGenerator_dtor_00414904(self);
-    Allocator *a = MtDTI_allocator(&cParticleGenerator_DTI);
-    a->vt->free(a, p);
 }

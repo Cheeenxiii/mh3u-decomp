@@ -12,3 +12,7 @@ s32 rLtSoundSource_vf29(u8 *arg0, s32 *arg1, s32 *arg2) {
     }
     return 1;
 }
+
+void func_0032d208(void)
+{
+}

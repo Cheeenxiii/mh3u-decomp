@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 cParticleGeneratorHit_vftable;
-extern void *initDefault_004147bc(void *);
-
-void *func_00456fe8(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initDefault_004147bc(Obj *self);
+extern void *cParticleGeneratorHit_vftable;
+Obj *func_00456fe8(Obj *self)
 {
-    u32 *p = (u32 *)initDefault_004147bc(param_1);
-    *p = (u32)&cParticleGeneratorHit_vftable;
+    Obj *p = initDefault_004147bc(self);
+    p->vt = &cParticleGeneratorHit_vftable;
     return p;
 }

@@ -1,26 +1,25 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key uIDLobbyShoQueOrder7_DTI;
-extern u32 findEntryIndex_00a2dd74(u32 a, u32 b);
-extern void uIDCockpitItem_setId(u32 a, u32 b, u32 c);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uIDLobbyShoQueOrder7_DTI;
+extern void *findEntryIndex_00a2dd74(void *self, s32 a);
+extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
 
-void func_00455058(void *a, void *b)
+void *func_00455058(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&uIDLobbyShoQueOrder7_DTI);
-    o->vt->call(o, a, b, uIDLobbyShoQueOrder7_DTI.value);
+    Allocator *a = MtDTI_allocator(&uIDLobbyShoQueOrder7_DTI);
+    return a->vt->alloc(a, size, align, uIDLobbyShoQueOrder7_DTI.tag);
 }
 
-void func_00455090(u32 param_1)
+void func_00455090(void *self)
 {
-    u32 iVar1;
-    iVar1 = findEntryIndex_00a2dd74(param_1, 9);
-    uIDCockpitItem_setId(iVar1, 1, 0);
+    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 9), 1, 0);
 }

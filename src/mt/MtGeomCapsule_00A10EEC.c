@@ -1,20 +1,20 @@
 #include "types.h"
 
-extern void raycast(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void func_0020d65c(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void func_0020d97c(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
+extern void raycast(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void func_0020d65c(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void func_0020d97c(void *box, void *a, void *b, void *c, void *d, void *e);
 
-void MtGeomCapsule_vf46(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomCapsule_vf46(u8 *self, void *a, void *b, void *c)
 {
-    raycast((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    raycast(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomCapsule_vf43(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomCapsule_vf43(u8 *self, void *a, void *b, void *c)
 {
-    func_0020d65c((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_0020d65c(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomCapsule_vf42(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomCapsule_vf42(u8 *self, void *a, void *b, void *c)
 {
-    func_0020d97c((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_0020d97c(self + 0x10, a, b, 0, c, 0);
 }

@@ -1,8 +1,7 @@
 #include "types.h"
-
-extern u32 data_00b4f738;
-
-void initVtable(u32 *p)
+typedef struct Obj { void *vt; } Obj;
+extern void *data_00b4f738;
+void initVtable(Obj *self)
 {
-    *p = (u32)&data_00b4f738;
+    self->vt = &data_00b4f738;
 }

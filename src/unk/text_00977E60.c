@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uQnpc000_vftable;
-extern void *func_009bdb94(void *);
-
-void *func_00977e60(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *func_009bdb94(Obj *self);
+extern void *uQnpc000_vftable;
+Obj *func_00977e60(Obj *self)
 {
-    u32 *p = (u32 *)func_009bdb94(param_1);
-    *p = (u32)&uQnpc000_vftable;
+    Obj *p = func_009bdb94(self);
+    p->vt = &uQnpc000_vftable;
     return p;
 }

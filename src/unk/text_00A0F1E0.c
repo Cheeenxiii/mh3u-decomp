@@ -1,0 +1,15 @@
+#include "types.h"
+typedef struct Obj { void *vt; u8 pad[0x48]; u32 f4c; } Obj;
+extern Obj *func_0029c008(void);
+extern Obj *func_00298994(Obj *self);
+extern void *data_00b5155c;
+Obj *func_00a0f1e0(void)
+{
+    Obj *p = func_0029c008();
+    if (p) {
+        p = func_00298994(p);
+        p->f4c = 0x16;
+        p->vt = &data_00b5155c;
+    }
+    return p;
+}

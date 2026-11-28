@@ -1,30 +1,11 @@
 #include "types.h"
-
-extern void func_0052e4a8(void *p);
-extern void func_00530678(void *p);
-extern void func_0052e4dc(void);
-extern void loadResources_0052e510(void);
-
-void func_00527c3c(u8 *param_1)
+typedef struct Obj { u8 pad[0x2c]; void *f2c; u8 pad2[0xc]; void *f3c; } Obj;
+extern void func_0052e4a8(void *o);
+extern void func_00530678(void *o);
+void func_00527c3c(Obj *self)
 {
-    if (*(u32 *)(param_1 + 0x3c) != 0)
-        func_0052e4a8(*(void **)(param_1 + 0x3c));
-    if (*(u32 *)(param_1 + 0x2c) != 0)
-        func_00530678(*(void **)(param_1 + 0x2c));
-}
-
-void func_00527c68(void *a1)
-{
-    void **v1;
-    v1 = *(void **)((u8 *)a1 + 0x3C);
-    if (v1 != 0)
-        func_0052e4dc();
-}
-
-void func_00527c7c(void *a1)
-{
-    void **v1;
-    v1 = *(void **)((u8 *)a1 + 0x3C);
-    if (v1 != 0)
-        loadResources_0052e510();
+    if (self->f3c)
+        func_0052e4a8(self->f3c);
+    if (self->f2c)
+        func_00530678(self->f2c);
 }

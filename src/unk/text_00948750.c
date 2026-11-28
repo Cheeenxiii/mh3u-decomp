@@ -1,18 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
 
-extern Obj *MtDTI_allocator(void *key);
-extern Key nNetwork_Connect_DTI;
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 
-void func_00948750(void *a, void *b)
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI nNetwork_Connect_DTI;
+
+
+
+void *func_00948750(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&nNetwork_Connect_DTI);
-    o->vt->call(o, a, b, nNetwork_Connect_DTI.value);
+    Allocator *a = MtDTI_allocator(&nNetwork_Connect_DTI);
+    return a->vt->alloc(a, size, align, nNetwork_Connect_DTI.tag);
 }

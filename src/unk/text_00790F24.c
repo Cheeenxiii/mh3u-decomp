@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uEm030_vftable;
-extern void *initParam(void *);
-
-void *func_00790f24(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initParam(Obj *self);
+extern void *uEm030_vftable;
+Obj *func_00790f24(Obj *self)
 {
-    u32 *p = (u32 *)initParam(param_1);
-    *p = (u32)&uEm030_vftable;
+    Obj *p = initParam(self);
+    p->vt = &uEm030_vftable;
     return p;
 }

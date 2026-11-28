@@ -1,5 +1,8 @@
 #include "types.h"
 
-void func_0083a97c(s32 arg0) {
-    (*(s8 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x7CA)) = 0;
+extern void uEnemy_vf44();
+
+void func_0074bd44(void)
+{
+    uEnemy_vf44();
 }

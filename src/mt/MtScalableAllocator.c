@@ -1,12 +1,8 @@
 #include "types.h"
 
-s32 func_0097e030();
+extern void MtCtrAllocator_vf4();
 
-
-
-void MtScalableAllocator_vf32(u8 *arg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x6c)) != 0) {
-        func_0097e030();
-        (*(s32 *)((u8 *)(arg0) + 0x6c)) = 0;
-    }
+void func_0041d8ac(void)
+{
+    MtCtrAllocator_vf4();
 }

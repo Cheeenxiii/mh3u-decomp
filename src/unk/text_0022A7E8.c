@@ -1,10 +1,6 @@
 #include "types.h"
-
-extern f32 calcDistSqFromAxis(f32 *a, f32 *b, f32 *c, f32 *d);
-
-s32 isMoving(f32 *a, f32 *b, f32 *c, f32 *d)
+extern f32 calcDistSqFromAxis(void *a, void *b, void *c, void *d);
+s32 isMoving(void *a, void *b, void *c, void *d)
 {
-    f32 v;
-    v = calcDistSqFromAxis(a, b, c, d);
-    return (*(s32 *)&v) < 0x34000000;
+    return calcDistSqFromAxis(a, b, c, d) < 1.1920929e-07f;
 }

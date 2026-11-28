@@ -1,13 +1,12 @@
 #include "types.h"
-
-void *init_00537520();
-extern s32 uIDStartMenuAttention_vftable;
-
-void func_0046b604(void) {
-    void *temp_r0;
-
-    temp_r0 = init_00537520();
-    (*(s32 *)((u8 *)(temp_r0) + 0x1E8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDStartMenuAttention_vftable;
-    (*(s32 *)((u8 *)(temp_r0) + 0x1EC)) = 0;
+typedef struct Obj { void *vt; u8 pad[0x1e4]; s32 f1e8; s32 f1ec; } Obj;
+extern Obj *init_00537520(Obj *self);
+extern void *uIDStartMenuAttention_vftable;
+Obj *func_0046b604(Obj *self)
+{
+    self = init_00537520(self);
+    self->vt = &uIDStartMenuAttention_vftable;
+    self->f1e8 = 0;
+    self->f1ec = 0;
+    return self;
 }

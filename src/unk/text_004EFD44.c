@@ -1,17 +1,7 @@
 #include "types.h"
-
-extern u32 data_00b70ca0;
-extern s32 data_00cb9094;
-
-void func_004efd44(u32 *p)
+typedef struct Obj { void *vt; } Obj;
+extern void *data_00b70ca0;
+void func_004efd44(Obj *self)
 {
-    *p = (u32)&data_00b70ca0;
-}
-
-void setFlag_004efd54(s32 arg0) {
-    data_00cb9094 |= arg0;
-}
-
-void clearFlags_004efd6c(s32 arg0) {
-    data_00cb9094 &= ~arg0;
+    self->vt = &data_00b70ca0;
 }

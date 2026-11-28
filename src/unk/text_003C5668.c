@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uStageScheduler_vftable;
-extern void *init_001f56e4(void *);
-
-void *func_003c5668(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *init_001f56e4(Obj *self);
+extern void *uStageScheduler_vftable;
+Obj *func_003c5668(Obj *self)
 {
-    u32 *p = (u32 *)init_001f56e4(param_1);
-    *p = (u32)&uStageScheduler_vftable;
+    Obj *p = init_001f56e4(self);
+    p->vt = &uStageScheduler_vftable;
     return p;
 }

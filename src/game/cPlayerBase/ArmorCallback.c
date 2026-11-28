@@ -9,3 +9,7 @@ void cPlayerBase_ArmorCallback_dtor(s32 arg0) {
     temp_r0 = MtDTI_allocator(&cPlayerBase_ArmorCallback_DTI);
     (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }
+
+void func_0023aec4(void)
+{
+}

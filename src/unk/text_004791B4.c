@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 cParticleGeneratorLight_vftable;
-extern void *initDefault_004147bc(void *);
-
-void *func_004791b4(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *initDefault_004147bc(Obj *self);
+extern void *cParticleGeneratorLight_vftable;
+Obj *func_004791b4(Obj *self)
 {
-    u32 *p = (u32 *)initDefault_004147bc(param_1);
-    *p = (u32)&cParticleGeneratorLight_vftable;
+    Obj *p = initDefault_004147bc(self);
+    p->vt = &cParticleGeneratorLight_vftable;
     return p;
 }

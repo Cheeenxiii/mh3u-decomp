@@ -1,9 +1,9 @@
 #include "types.h"
-
-extern u32 MtPropertyList_vftable;
-
-void func_0031a060(u32 *param_1)
+typedef struct Obj { void *vt; s32 f4; } Obj;
+extern void *MtPropertyList_vftable;
+Obj *func_0031a060(Obj *self)
 {
-    param_1[0] = (u32)&MtPropertyList_vftable;
-    param_1[1] = 0;
+    self->vt = &MtPropertyList_vftable;
+    self->f4 = 0;
+    return self;
 }

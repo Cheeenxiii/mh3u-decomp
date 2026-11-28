@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 rAppResource_vftable;
-extern void *init_0097e064(void *);
-
-void *func_00298994(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *init_0097e064(Obj *self);
+extern void *rAppResource_vftable;
+Obj *func_00298994(Obj *self)
 {
-    u32 *p = (u32 *)init_0097e064(param_1);
-    *p = (u32)&rAppResource_vftable;
+    Obj *p = init_0097e064(self);
+    p->vt = &rAppResource_vftable;
     return p;
 }

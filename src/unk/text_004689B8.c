@@ -1,25 +1,22 @@
 #include "types.h"
 
-typedef struct Obj Obj;
-typedef struct ObjVtbl {
-    void *slots[9];
-    void (*call)(Obj *self, void *a, void *b, u32 c);
-} ObjVtbl;
-struct Obj { ObjVtbl *vt; };
-typedef struct Key { u8 pad[0x1c]; u32 value; } Key;
-extern Obj *MtDTI_allocator(void *key);
-extern Key uIDLobbyVsCounterRoot_DTI;
-s32 uIDCockpitItem_setId(s32, s32, s32);
-s32 func_00535fa8(s32, s32, s32);
-s32 findEntryIndex_00a2dd74(s32, s32);
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
 
-void func_004689b8(void *a, void *b)
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uIDLobbyVsCounterRoot_DTI;
+
+
+
+void *func_004689b8(u32 size, u32 align)
 {
-    Obj *o = MtDTI_allocator(&uIDLobbyVsCounterRoot_DTI);
-    o->vt->call(o, a, b, uIDLobbyVsCounterRoot_DTI.value);
-}
-
-void func_004689f0(s32 arg0) {
-    uIDCockpitItem_setId(findEntryIndex_00a2dd74(arg0, 9), 1, 0);
-    func_00535fa8(arg0, 0x19, 0);
+    Allocator *a = MtDTI_allocator(&uIDLobbyVsCounterRoot_DTI);
+    return a->vt->alloc(a, size, align, uIDLobbyVsCounterRoot_DTI.tag);
 }

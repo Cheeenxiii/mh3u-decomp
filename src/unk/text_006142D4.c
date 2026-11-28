@@ -1,8 +1,7 @@
 #include "types.h"
-
-s32 func_00528284(s32);
-extern s32 data_00c406a0;
-
-void func_006142d4(void) {
+extern void *data_00c406a0;
+extern void func_00528284(void *self);
+void func_006142d4(void)
+{
     func_00528284(data_00c406a0);
 }

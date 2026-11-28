@@ -1,12 +1,8 @@
 #include "types.h"
-
-extern u32 func_002651e0(u32 a, u32 b);
-
-u32 func_001624cc(u32 param_1, u32 param_2)
+typedef struct Obj { u8 pad[0x3f4]; void *f3f4; } Obj;
+extern void func_002651e0(void *p);
+void func_001624cc(Obj *self)
 {
-    u32 p;
-    p = *(u32 *)(param_1 + 0x3f4);
-    if (p == 0)
-        return 0;
-    return func_002651e0(p, param_2);
+    if (self->f3f4)
+        func_002651e0(self->f3f4);
 }

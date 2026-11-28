@@ -1,44 +1,44 @@
 #include "types.h"
 
-extern void calcPlaneFromTriangle(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void calcInverseMatrix_00205db0(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void func_0020668c(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void intersectRayPlane(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void func_00206dc8(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void checkRayIntersection(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
-extern void intersectSphere(void *line, void *param_1, void *param_2, void *param_3, void *param_4);
+extern void calcPlaneFromTriangle(void *line, void *a, void *b, void *c, void *d);
+extern void calcInverseMatrix_00205db0(void *line, void *a, void *b, void *c, void *d);
+extern void func_0020668c(void *line, void *a, void *b, void *c, void *d);
+extern void intersectRayPlane(void *line, void *a, void *b, void *c, void *d);
+extern void func_00206dc8(void *line, void *a, void *b, void *c, void *d);
+extern void checkRayIntersection(void *line, void *a, void *b, void *c, void *d);
+extern void intersectSphere(void *line, void *a, void *b, void *c, void *d);
 
-void MtGeomRay_vf46(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf46(u8 *self, void *a, void *b, void *c)
 {
-    calcPlaneFromTriangle((char *)this + 8, param_1, 0, param_3, 0);
+    calcPlaneFromTriangle(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf43(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf43(u8 *self, void *a, void *b, void *c)
 {
-    calcInverseMatrix_00205db0((char *)this + 8, param_1, 0, param_3, 0);
+    calcInverseMatrix_00205db0(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf42(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf42(u8 *self, void *a, void *b, void *c)
 {
-    func_0020668c((char *)this + 8, param_1, 0, param_3, 0);
+    func_0020668c(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf44(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf44(u8 *self, void *a, void *b, void *c)
 {
-    intersectRayPlane((char *)this + 8, param_1, 0, param_3, 0);
+    intersectRayPlane(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf40(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf40(u8 *self, void *a, void *b, void *c)
 {
-    func_00206dc8((char *)this + 8, param_1, 0, param_3, 0);
+    func_00206dc8(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf41(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf41(u8 *self, void *a, void *b, void *c)
 {
-    checkRayIntersection((char *)this + 8, param_1, 0, param_3, 0);
+    checkRayIntersection(self + 8, a, 0, c, 0);
 }
 
-void MtGeomRay_vf45(void *this, void *param_1, void *param_2, void *param_3)
+void MtGeomRay_vf45(u8 *self, void *a, void *b, void *c)
 {
-    intersectSphere((char *)this + 8, param_1, 0, param_3, 0);
+    intersectSphere(self + 8, a, 0, c, 0);
 }

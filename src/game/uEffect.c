@@ -1,12 +1,20 @@
 #include "types.h"
-
-s32 uBaseEffect_vf30(u8 *);
-
-void uEffect_vf30(u8 *arg0) {
-    (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0xD4))(arg0);
-    uBaseEffect_vf30(arg0);
-    (*(s32 *)((u8 *)(arg0) + 0x1C4)) = -1;
-    (*(s32 *)((u8 *)(arg0) + 0x1CC)) = -1;
-    (*(s32 *)((u8 *)(arg0) + 0x1C8)) = -1;
-    (*(s8 *)((u8 *)(arg0) + 0x1BB)) = 0;
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uEffect_DTI;
+extern void *func_008a24e0(void *self);
+static void *opnew(u32 size, u32 align)
+{
+    Allocator *a = MtDTI_allocator(&uEffect_DTI);
+    return a->vt->alloc(a, size, align, uEffect_DTI.tag);
+}
+void *uEffect_vf51(void)
+{
+    void *p = opnew(0x210, 0x10);
+    if (p) return func_008a24e0(p);
+    return p;
 }

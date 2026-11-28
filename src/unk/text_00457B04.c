@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 cParticleNodeInfinite_vftable;
-extern void *init_002d8ef8(void *);
-
-void *func_00457b04(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *init_002d8ef8(Obj *self);
+extern void *cParticleNodeInfinite_vftable;
+Obj *func_00457b04(Obj *self)
 {
-    u32 *p = (u32 *)init_002d8ef8(param_1);
-    *p = (u32)&cParticleNodeInfinite_vftable;
+    Obj *p = init_002d8ef8(self);
+    p->vt = &cParticleNodeInfinite_vftable;
     return p;
 }

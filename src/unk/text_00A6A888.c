@@ -1,15 +1,15 @@
 #include "types.h"
 
+extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00beb9f0;
-extern void func_004f643c(u8 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern u8 data_00beba10;
 
 void func_00a6a888(void)
 {
-    func_004f643c(&data_00beb9f0, 0x270f, 0xc, 0x1f, 0x17, 0x3b, 0x3b);
+    func_004f643c(&data_00beb9f0, 9999, 12, 31, 23, 59, 59);
 }
 
 void func_00a6a8c8(void)
 {
-    func_004f643c(&data_00beba10, 0x270f, 0xc, 0x1f, 0x17, 0x3b, 0x3b);
+    func_004f643c(&data_00beba10, 9999, 12, 31, 23, 59, 59);
 }

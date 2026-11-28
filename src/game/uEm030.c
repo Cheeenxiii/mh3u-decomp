@@ -19,3 +19,7 @@ void uEm030_vf57(s32 arg0) {
         }
     }
 }
+
+void func_0078d724(void)
+{
+}

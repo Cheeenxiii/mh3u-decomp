@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern u32 uSysIDStartMenu_vftable;
-extern void *func_0056500c(void *);
-
-void *func_003c56f4(void *param_1)
+typedef struct Obj { void *vt; } Obj;
+extern Obj *func_0056500c(Obj *self);
+extern void *uSysIDStartMenu_vftable;
+Obj *func_003c56f4(Obj *self)
 {
-    u32 *p = (u32 *)func_0056500c(param_1);
-    *p = (u32)&uSysIDStartMenu_vftable;
+    Obj *p = func_0056500c(self);
+    p->vt = &uSysIDStartMenu_vftable;
     return p;
 }

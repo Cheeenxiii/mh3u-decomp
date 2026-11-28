@@ -1,38 +1,38 @@
 #include "types.h"
 
-extern void func_00207f88(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void func_002086f8(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void calcRayBoxIntersection_0020810c(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void func_0020839c(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void rayIntersectsSphere(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
-extern void func_002086ac(f32 *aabb, f32 *param_1, f32 *param_2, u32 zero, u32 *param_3, u32 zero2);
+extern void func_00207f88(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void func_002086f8(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void calcRayBoxIntersection_0020810c(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void func_0020839c(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void rayIntersectsSphere(void *box, void *a, void *b, void *c, void *d, void *e);
+extern void func_002086ac(void *box, void *a, void *b, void *c, void *d, void *e);
 
-void MtGeomAABB_vf43(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf43(u8 *self, void *a, void *b, void *c)
 {
-    func_00207f88((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_00207f88(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomAABB_vf42(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf42(u8 *self, void *a, void *b, void *c)
 {
-    func_002086f8((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_002086f8(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomAABB_vf44(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf44(u8 *self, void *a, void *b, void *c)
 {
-    calcRayBoxIntersection_0020810c((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    calcRayBoxIntersection_0020810c(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomAABB_vf40(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf40(u8 *self, void *a, void *b, void *c)
 {
-    func_0020839c((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_0020839c(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomAABB_vf41(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf41(u8 *self, void *a, void *b, void *c)
 {
-    rayIntersectsSphere((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    rayIntersectsSphere(self + 0x10, a, b, 0, c, 0);
 }
 
-void MtGeomAABB_vf45(void *this, f32 *param_1, f32 *param_2, u32 *param_3)
+void MtGeomAABB_vf45(u8 *self, void *a, void *b, void *c)
 {
-    func_002086ac((f32 *)((u8 *)this + 0x10), param_1, param_2, 0, param_3, 0);
+    func_002086ac(self + 0x10, a, b, 0, c, 0);
 }

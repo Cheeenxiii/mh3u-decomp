@@ -1,8 +1,13 @@
 #include "types.h"
 
-extern u32 data_00b71058;
+typedef struct Obj { void *vt; } Obj;
+extern void *data_00b71058;
 
-void func_004f551c(u32 *p)
+void func_004f551c(Obj *self)
 {
-    *p = (u32)&data_00b71058;
+    self->vt = &data_00b71058;
+}
+
+void func_004f552c(void)
+{
 }
