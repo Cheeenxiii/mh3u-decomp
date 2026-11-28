@@ -109,11 +109,11 @@ def clean(c):
     return None if "M2C_" in c else '#include "types.h"\n\n' + c.lstrip("\n")
 
 
-def draft(addr, size, m2c, context):
+def draft(addr, size, m2c, context, extra=()):
     with tempfile.TemporaryDirectory() as wd:
         s = Path(wd) / "f.s"
         s.write_text(asm(addr, size, one.syms))
-        cmd = [sys.executable, m2c, "-t", "arm", "--valid-syntax", str(s)]
+        cmd = [sys.executable, m2c, "-t", "arm", "--valid-syntax", *extra, str(s)]
         if context:
             cmd[3:3] = ["--context", context]
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)

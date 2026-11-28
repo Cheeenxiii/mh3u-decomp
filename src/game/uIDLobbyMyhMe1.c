@@ -1,19 +1,37 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 uID_vf54(u8 *);
 
-extern void *uIDLobbyMyhMe1_vf0(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uIDLobbyMyhMe1_DTI;
+void uIDLobbyMyhMe1_vf54(u8 *arg0) {
+    s32 var_r4;
+    s32 var_r4_2;
+    void **temp_r0;
+    void **temp_r0_2;
+    void **temp_r0_3;
+    void (*fn)(void *);
 
-void uIDLobbyMyhMe1_vf1(void *self)
-{
-    void *p = uIDLobbyMyhMe1_vf0(self);
-    Allocator *a = MtDTI_allocator(&uIDLobbyMyhMe1_DTI);
-    a->vt->free(a, p);
+    var_r4 = 0;
+    do {
+        temp_r0 = (*(void ***)((u8 *)((arg0 + (var_r4 * 4))) + 0x1E8));
+        if (temp_r0 != NULL) {
+            fn = ((void (**)())*temp_r0)[0x36];
+            fn(temp_r0);
+        }
+        var_r4 += 1;
+    } while (var_r4 < 0xC);
+    temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x248));
+    if (temp_r0_2 != NULL) {
+        fn = ((void (**)())*temp_r0_2)[0x36];
+        fn(temp_r0_2);
+    }
+    var_r4_2 = 0;
+    do {
+        temp_r0_3 = (*(void ***)((u8 *)((arg0 + (var_r4_2 * 4))) + 0x24C));
+        if (temp_r0_3 != NULL) {
+            fn = ((void (**)())*temp_r0_3)[0x36];
+            fn(temp_r0_3);
+        }
+        var_r4_2 += 1;
+    } while (var_r4_2 < 4);
+    uID_vf54(arg0);
 }

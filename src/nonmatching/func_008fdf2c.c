@@ -1,34 +1,34 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern s16 g_00900000[];
-extern s16 g_00900004;
-extern void func_009194dc(void*, s32);
+typedef struct {
+    s16 id;
+    u16 type;
+} ActionEntry;
 
-/* name: updateSomething */
-void func_008fdf2c(void* a0, s32 a1, s32 a2)
+extern ActionEntry gActionTable[];
+extern s32 gCurrentActionId;
+extern s16 func_9194dc(void *arg0, s16 arg1);
+
+/* name: updateActionState */
+s16 func_008fdf2c(void *arg0, s16 arg1, s16 arg2)
 {
-    s32 ip;
-    s16* p;
-    s32 val;
+    s32 i;
+    s16 value;
 
-    if (a1 != 0) {
-        return;
-    }
-
-    ip = 0;
-    p = g_00900000;
-    while (p[ip * 2] != 0) {
-        if ((u16)p[ip * 2 + 1] == 3) {
-            val = (s32)p[ip * 2] - a2;
-            if (val <= 0) {
-                val = 0;
+    if (arg1 == 0) {
+        for (i = 0; gActionTable[i].id != gCurrentActionId; i++) {
+            if (gActionTable[i].type == 3) {
+                value = (s16)((u16)gActionTable[i].id - arg2);
+                if (value <= 0) {
+                    value = 0;
+                }
+                return func_9194dc(arg0, value);
             }
-            func_009194dc(a0, val);
-            return;
         }
-        ip++;
+
+        return func_9194dc(arg0, 0);
     }
 
-    func_009194dc(a0, 0);
+    return 0;
 }

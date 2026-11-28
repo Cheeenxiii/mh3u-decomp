@@ -1,18 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
+/* name: lerpColor */
 void lerpColor_00875f34(u8 *arg0, u8 *arg1, s32 arg2) {
-    u32 temp_ip;
-    u32 temp_r1;
-    u32 temp_r3;
-    u32 temp_r4;
+    u32 start = *(volatile u32 *)(arg1 + 4);
+    u32 end = *(volatile u32 *)(arg1 + 8);
+    s32 delta1 = (s32)(((end << 16) >> 24) - ((start << 16) >> 24)) * arg2;
+    s32 delta2 = (s32)(((end << 8) >> 24) - ((start << 8) >> 24)) * arg2;
+    s32 delta3 = (s32)((end >> 24) - (start >> 24)) * arg2;
+    s32 delta0 = (s32)((end & 0xff) - (start & 0xff)) * arg2;
 
-    temp_r3 = (*(u32 *)((u8 *)(arg1) + 4));
-    temp_r1 = (*(u32 *)((u8 *)(arg1) + 8));
-    temp_r4 = temp_r3 << 0x10;
-    temp_ip = temp_r3 << 8;
-    (*(s8 *)((u8 *)(arg0) + 0)) = (s8) (temp_r3 + ((s32) (((u8) temp_r1 - (u8) temp_r3) * arg2) >> 8));
-    (*(s8 *)((u8 *)(arg0) + 1)) = (s8) (((s32) ((((u32) (temp_r1 << 0x10) >> 0x18) - (temp_r4 >> 0x18)) * arg2) >> 8) + (temp_r4 >> 0x18));
-    (*(s8 *)((u8 *)(arg0) + 2)) = (s8) (((s32) ((((u32) (temp_r1 << 8) >> 0x18) - (temp_ip >> 0x18)) * arg2) >> 8) + (temp_ip >> 0x18));
-    (*(s8 *)((u8 *)(arg0) + 3)) = (s8) (((s32) (((temp_r1 >> 0x18) - (temp_r3 >> 0x18)) * arg2) >> 8) + (temp_r3 >> 0x18));
+    *(u8 *)(arg0 + 0) = (u8)((start & 0xff) + (delta0 >> 8));
+    *(u8 *)(arg0 + 1) = (u8)(((start << 16) >> 24) + (delta1 >> 8));
+    *(u8 *)(arg0 + 2) = (u8)(((start << 8) >> 24) + (delta2 >> 8));
+    *(u8 *)(arg0 + 3) = (u8)((start >> 24) + (delta3 >> 8));
 }

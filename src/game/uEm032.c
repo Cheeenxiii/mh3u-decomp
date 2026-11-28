@@ -1,19 +1,27 @@
+/* name: isTargetable */
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 func_00843738(s32, u8, u8);
+s32 func_00843dd0(s32, u8, u8);
 
-extern void *uEnemy_dtor_00858fe8(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uEm032_DTI;
+s32 uEm032_vf64(s32 arg0) {
+    u8 *temp_r4;
+    u8 *temp_r0;
+    u8 temp_r0_3;
 
-void uEm032_dtor(void *self)
-{
-    void *p = uEnemy_dtor_00858fe8(self);
-    Allocator *a = MtDTI_allocator(&uEm032_DTI);
-    a->vt->free(a, p);
+    temp_r4 = (u8 *)arg0 + 0x1800;
+    temp_r4 = temp_r4 + 0x248;
+    temp_r0 = *(u8 **)temp_r4;
+    if (func_00843738(arg0, *(u8 *)(temp_r0 + 0xDF), *(u8 *)(temp_r0 + 0xE0)) != 0) {
+        return 0;
+    }
+    temp_r0 = *(u8 **)temp_r4;
+    if (func_00843dd0(arg0, *(u8 *)(temp_r0 + 0xDF), *(u8 *)(temp_r0 + 0xE0)) != 0) {
+        return 0;
+    }
+    temp_r0_3 = *(u8 *)(*(u8 **)temp_r4 + 0xA);
+    if ((temp_r0_3 != 0) && (temp_r0_3 != 2) && (temp_r0_3 != 5) && (temp_r0_3 != 6)) {
+        return 0;
+    }
+    return 1;
 }

@@ -1,40 +1,34 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: updateMotionFrame */
 #include "types.h"
 #include "game/uPlayer.h"
 
-/* name: updatePlayer */
-void func_00900968(uPlayer *this, void *arg)
-{
-    void *p;
-    u8 *q;
-    void **r4;
-    s32 r2;
-    s16 s;
-    u16 h;
+extern void *func_0A39894(uPlayer *this, s32 arg);
+extern s32 func_0A39DE0(uPlayer *this, u16 frame);
+extern void func_08D5810(uPlayer *this, u16 frame, s16 value);
 
-    p = arg;
-    if (func_00a39894(this) == 0) {
+void func_00900968(uPlayer *this, s32 arg)
+{
+    if (func_0A39894(this, arg) == 0)
+    {
         return;
     }
-    r4 = (void **)((char *)this + 0xd5c);
-    q = (u8 *)*r4;
-    if (q[0xe7d] != (u8)((char *)p + 0x80)) {
+
+    if ((*(u8 **)((u8 *)this + 0xd5c))[0xe7d] != arg + 0x80)
+    {
         return;
     }
-    q[0xe7e] = 1;
+
+    (*(u8 **)((u8 *)this + 0xd5c))[0xe7e] = 1;
+
+    if (func_0A39DE0(this,
+                     *(u16 *)(*(u8 **)((u8 *)this + 0xd5c) + 0xe00 + 0x78)) <
+        *(s16 *)(*(u8 **)((u8 *)this + 0xd5c) + 0xe00 + 0x7a))
     {
-        void *base = (void *)((char *)*r4 + 0xe00);
-        h = *(u16 *)((char *)base + 0x78);
-        r2 = uPlayerTest_getJointIndex(this, h);
+        return;
     }
-    {
-        void *base = (void *)((char *)*r4 + 0xe00);
-        s = *(s16 *)((char *)base + 0x7a);
-        if (r2 < s) {
-            return;
-        }
-        r2 = -s;
-        h = *(u16 *)((char *)base + 0x78);
-    }
-    func_008d5810(this, h, (s16)r2);
+
+    func_08D5810(this,
+                 *(u16 *)(*(u8 **)((u8 *)this + 0xd5c) + 0xe00 + 0x78),
+                 (s16)-*(s16 *)(*(u8 **)((u8 *)this + 0xd5c) + 0xe00 + 0x7a));
 }
