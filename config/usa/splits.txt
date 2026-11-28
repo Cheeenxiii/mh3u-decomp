@@ -15205,6 +15205,9 @@ nonmatching/func_005dc084.c:
 nonmatching/func_005dcaac.c:
 	.text       start:0x005DCAAC end:0x005DCB28
 
+unk/func_005dcc80.c:
+	.text       start:0x005DCC80 end:0x005DCCDC
+
 unk/text_005DD6D4.c:
 	.text       start:0x005DD6D4 end:0x005DD6DC
 
