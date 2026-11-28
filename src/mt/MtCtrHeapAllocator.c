@@ -8,6 +8,10 @@ extern s32 data_00b54cdc;
 extern s32 data_00b70a40;
 extern s32 data_00d60a60;
 
+
+
+
+
 void MtCtrHeapAllocator_vf1(u8 *arg0) {
     s32 temp_r4_2;
     void **temp_r0;

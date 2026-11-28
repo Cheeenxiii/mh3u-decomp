@@ -3,6 +3,8 @@
 void func_0097e030(s32 arg0);
 extern s32 data_00b6c27c;
 
+
+
 u8 *release_00193b28(u8 *arg0) {
     s32 temp;
 

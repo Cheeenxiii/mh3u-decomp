@@ -664,6 +664,7 @@ nonmatching/release_0030d264.c	0	0x0030D264	0x0030D2C4
 nonmatching/uSimpleEffect_vf27.c	0	0x0030DB84	0x0030DBF4
 nonmatching/func_00315d04.c	0	0x00315D04	0x00315D3C
 nonmatching/MtCollisionMpr_vf16.c	0	0x00318B10	0x00318B84
+nonmatching/MtCollisionMpr_vf9.c	0	0x00318B90	0x00318BF4
 nonmatching/MtGeomTriangle_vf6.c	0	0x0031921C	0x0031927C
 nonmatching/copy_003194b8.c	0	0x003194B8	0x00319580
 nonmatching/func_003198ac.c	0	0x003198AC	0x003198CC
@@ -2587,14 +2588,12 @@ nonmatching/func_00a15c90.c	0	0x00A15C90	0x00A15D04
 nonmatching/nCollisionUtil_cOwnerSystem_createInstance.c	0	0x00A15D04	0x00A15D58
 nonmatching/rCameraListXml_createInstance.c	0	0x00A15F7C	0x00A15FF0
 nonmatching/rGrass2Setting_createInstance.c	0	0x00A1601C	0x00A16080
-nonmatching/sLtGpuParticle_createInstance.c	0	0x00A16578	0x00A165FC
 nonmatching/uIDCockpitPipe_createInstance.c	0	0x00A16C38	0x00A16C7C
 nonmatching/uIDCommonEquip_createInstance.c	0	0x00A16CE4	0x00A16D28
 nonmatching/uIDLobbyMyhBox_createInstance.c	0	0x00A16E6C	0x00A16EE4
 nonmatching/uIDLobbyMyhMe1_createInstance.c	0	0x00A16EF8	0x00A16F3C
 nonmatching/uIDLobbyShoNew_createInstance.c	0	0x00A1718C	0x00A17204
 nonmatching/func_00a17264.c	0	0x00A17264	0x00A172D8
-nonmatching/uInfiniteLight_createInstance.c	0	0x00A175B4	0x00A17638
 nonmatching/uOutlineFilter_createInstance.c	0	0x00A17654	0x00A176C4
 nonmatching/func_00a179a8.c	0	0x00A179A8	0x00A179D8
 nonmatching/MtCollisionUtil_MtArrayCustom_createInstance.c	0	0x00A17E78	0x00A17ED8
@@ -2649,6 +2648,7 @@ nonmatching/MtPerformanceCounter_createInstance.c	0	0x00A26B90	0x00A26BD4
 nonmatching/cGUIFontFilterBorder_createInstance.c	0	0x00A26E0C	0x00A26E70
 nonmatching/calcSize_00a27254.c	0	0x00A27254	0x00A27274
 nonmatching/rLtProceduralTexture_createInstance.c	0	0x00A274B4	0x00A27504
+nonmatching/uIDLobbyShoQueOrder6_createInstance.c	0	0x00A279C8	0x00A27A4C
 nonmatching/uIDPanelScrollBallet_createInstance.c	0	0x00A27D34	0x00A27D7C
 nonmatching/MtGeomLineSweptSphere_createInstance.c	0	0x00A27EB4	0x00A27F20
 nonmatching/cGUIFontFilterShading_createInstance.c	0	0x00A283D0	0x00A28420
@@ -2670,6 +2670,7 @@ nonmatching/func_00a2b7ec.c	0	0x00A2B7EC	0x00A2B81C
 nonmatching/calcInterpolation.c	0	0x00A2B984	0x00A2B9BC
 nonmatching/cGUIFontFilterGradationOverlay_createInstance.c	0	0x00A2BA18	0x00A2BA64
 nonmatching/cMenuItem_createInstance.c	0	0x00A2C300	0x00A2C344
+nonmatching/cMenuPage_createInstance.c	0	0x00A2C354	0x00A2C3D8
 nonmatching/rAI_createInstance.c	0	0x00A2C4F4	0x00A2C550
 nonmatching/sID_IDStaffroll_createInstance.c	0	0x00A2C6C4	0x00A2C714
 nonmatching/sID_IDStartMenu_createInstance.c	0	0x00A2C728	0x00A2C77C
@@ -2685,6 +2686,7 @@ nonmatching/rGUI_vf19.c	0	0x00A2D480	0x00A2D4EC
 nonmatching/findItem_00a2d810.c	0	0x00A2D810	0x00A2D874
 nonmatching/findItem_00a2d874.c	0	0x00A2D874	0x00A2D8D0
 nonmatching/sHit_createInstance.c	0	0x00A2D92C	0x00A2D984
+nonmatching/sPad_ExtraPadSearchThread_createInstance.c	0	0x00A2D9D4	0x00A2DA58
 nonmatching/sPad_Pad_createInstance.c	0	0x00A2DAB0	0x00A2DB18
 nonmatching/findEntryIndex_00a2dd74.c	0	0x00A2DD74	0x00A2DDB4
 nonmatching/findItemById_00a2df8c.c	0	0x00A2DF8C	0x00A2DFD0
@@ -2701,6 +2703,7 @@ nonmatching/nDraw_RasterizerState_createInstance.c	0	0x00A2F454	0x00A2F49C
 nonmatching/nDraw_DepthStencilState_createInstance.c	0	0x00A2F8AC	0x00A2F8F4
 nonmatching/findItemData.c	0	0x00A2FEB8	0x00A2FF28
 nonmatching/nDraw_DMABuffer_createInstance.c	0	0x00A30440	0x00A304B8
+nonmatching/nZone_ShapeInfoPanel_vf9.c	0	0x00A31F2C	0x00A31FB0
 nonmatching/rZone_cGroupManager_createInstance.c	0	0x00A326F0	0x00A3275C
 nonmatching/sArea_AreaInfo_createInstance.c	0	0x00A32904	0x00A32968
 nonmatching/sMain_createInstance.c	0	0x00A329DC	0x00A32A20
@@ -2710,6 +2713,7 @@ nonmatching/MtTree_Node_createInstance.c	0	0x00A33160	0x00A331CC
 nonmatching/cSwing_createInstance.c	0	0x00A332FC	0x00A3335C
 nonmatching/rMovie_createInstance.c	0	0x00A338D4	0x00A33924
 nonmatching/rNulls_createInstance.c	0	0x00A33948	0x00A339AC
+nonmatching/func_00a33df4.c	0	0x00A33DF4	0x00A33E78
 nonmatching/calcTypeAdvantage.c	0	0x00A33E7C	0x00A33EFC
 nonmatching/sShell_createInstance.c	0	0x00A34570	0x00A345D4
 nonmatching/func_00a347bc.c	0	0x00A347BC	0x00A347E0

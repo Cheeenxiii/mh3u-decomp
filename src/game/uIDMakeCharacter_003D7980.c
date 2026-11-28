@@ -2,6 +2,12 @@
 
 extern s32 data_00c43360;
 
+void func_003d7980(u8 *arg0) {
+    s32 x = *(s32 *)(arg0 + 0x5D8);
+    *(s32 *)(arg0 + 0x5D0) = x % 4;
+    *(s32 *)(arg0 + 0x5D4) = x / 4;
+}
+
 void uIDMakeCharacter_initUID(u8 *arg0) {
     s32 *p;
     s32 zero;
