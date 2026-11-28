@@ -166,6 +166,9 @@ game/unit_001351E8.c:
 game/unit_00135320.c:
 	.text       start:0x00135320 end:0x00135348
 
+game/unit_001353E4.c:
+	.text       start:0x001353E4 end:0x00135434
+
 game/unit_001354C8.c:
 	.text       start:0x001354C8 end:0x001354F4
 
