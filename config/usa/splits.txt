@@ -16534,6 +16534,9 @@ game/uEm015_007087F0.c:
 nonmatching/uEm015_vf68.c:
 	.text       start:0x00708864 end:0x007088DC
 
+game/uEm015_007088E4.c:
+	.text       start:0x007088E4 end:0x00708ACC
+
 game/uEm015_00708ACC.c:
 	.text       start:0x00708ACC end:0x00708B58
 
