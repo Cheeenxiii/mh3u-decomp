@@ -1,10 +1,14 @@
-#include "types.h"
-typedef struct Obj { void *vt; u32 a, b; s32 c; } Obj;
-extern void *data_00b4f5fc;
-Obj *MtNetObject_dtor_0022d3f8(Obj *self)
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { void *vt; int f4, f8, fc; } Obj;
+extern char data_00b4f5fc[];
+extern char MtNetObject_DTI[];
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(MtNetObject_DTI); a->vt->free(a, p); }
+static __inline Obj *dtor(Obj *self) { void *v = data_00b4f5fc; self->vt = v; self->fc = -1; return self; }
+
+void func_0022d3bc(Obj *self)
 {
-    void *v = &data_00b4f5fc; s32 m = -1;
-    self->vt = v;
-    self->c = m;
-    return self;
+    del(dtor(self));
 }
