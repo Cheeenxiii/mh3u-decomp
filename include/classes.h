@@ -560,6 +560,7 @@
 #include "game/sLtHID/YuvEncodeThread.h"
 #include "game/sLtMH3GMain.h"
 #include "game/sLtPrimitive.h"
+#include "game/LtRenderRecords.h"
 #include "game/sLtRender.h"
 #include "game/sLtShader.h"
 #include "game/sLtSound.h"

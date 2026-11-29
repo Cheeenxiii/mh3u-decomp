@@ -150,12 +150,12 @@ typedef struct sPad {
     sPad_Pad mPad;              /* 0x02C */
     u32 mDecideButton;          /* 0x0BC refl */
     u32 mCancelButton;          /* 0x0C0 refl */
-    u32 mTouchUpdateInterval;   /* 0x0C4 refl: ms between Circle Pad Pro polls */
+    u32 mTouchUpdateInterval;   /* 0x0C4 refl: ms between touch panel reads */
     u32 mTouchTimeCount;        /* 0x0C8 refl */
     u8 pad_0CC[0xC];
     sPad_CppSearch mCppSearch;  /* 0x0D8 */
     sPad_HidReader mHid;        /* 0x158 */
-    u8 mCppReader[0x10];        /* 0x208 Circle Pad Pro reader */
+    u8 mTouchReader[0x10];      /* 0x208 touch panel reader */
     P(void) mpAccReader;        /* 0x218 refl */
     P(void) mpGyroReader;       /* 0x21C refl */
     u8 pad_220[0x10];
@@ -319,8 +319,8 @@ typedef struct sPad_HidWork {
     u8 f_14;             /* 0x14 -> sPad+0x234 */
     s8 mCppStatus;       /* 0x15 0 = Circle Pad Pro answered nothing */
     u8 pad_16[2];
-    u8 mCpp[8];          /* 0x18 Circle Pad Pro state */
-    u8 mCppRead;         /* 0x20 1 when the CPP was polled this frame */
+    u8 mTouch[8];        /* 0x18 touch panel sample (touch ring) */
+    u8 mTouchRead;       /* 0x20 1 when the touch panel was polled this frame */
     u8 pad_21[7];
 } sPad_HidWork;
 
@@ -334,12 +334,11 @@ void func_004ed59c(void);
 void MtCriticalSection_enter(void *cs);
 void MtCriticalSection_leave(void *cs);
 void func_00105dc4(void *event);
-s32 func_004ec7f0(void *cpp, void *out);
+s32 func_004ec7f0(void *reader, void *out);
 void updatePosition(void *accReader);
 void func_0053bda4(void *gyroReader);
 extern u8 data_00b37e88[];
 
-/* 0x10a690 / 0x10a724 are MtCriticalSection::enter / leave (misnamed in the table). */
 #define CS_ENTER MtCriticalSection_enter
 #define CS_LEAVE MtCriticalSection_leave
 
@@ -396,11 +395,11 @@ s32 sPad_readHid(sPad *self, sPad_Pad *pad, sPad_HidWork *work) {
             }
             self->mTouchTimeCount += self->mDeltaTime;
             if (self->mTouchUpdateInterval > self->mTouchTimeCount) {
-                work->mCppRead = 0;
+                work->mTouchRead = 0;
             } else {
-                work->mCppRead = 1;
+                work->mTouchRead = 1;
                 self->mTouchTimeCount = 0;
-                if (!func_004ec7f0(self->mCppReader, work->mCpp))
+                if (!func_004ec7f0(self->mTouchReader, work->mTouch))
                     return ok;
             }
             if (self->mSensorFlags & 2)
