@@ -4,6 +4,13 @@ typedef struct Obj { void *vt; } Obj;
 extern Obj *init_001f56e4(Obj *self);
 extern void *uIDStartMenuCI_vftable;
 
+s32 func_003a27c4(u8 *arg0) {
+    if ((u32) ((u32) (*(f32 *)((u8 *)(arg0) + 0x34)) - 0xA) < 0x136U) {
+        return 1;
+    }
+    return 0;
+}
+
 u32 func_003a27ec(void *arg0)
 {
     u32 v;

@@ -1,19 +1,14 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+void func_002f5848(u8 *self, s32 arg1) {
+    s32 var_r2;
 
-extern void *uDrawIDSprite_dtor_002f6ee4(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uDrawIDSprite_DTI;
-
-void uDrawIDSprite_dtor(void *self)
-{
-    void *p = uDrawIDSprite_dtor_002f6ee4(self);
-    Allocator *a = MtDTI_allocator(&uDrawIDSprite_DTI);
-    a->vt->free(a, p);
+    var_r2 = 0;
+    if (arg1 & 1) {
+        var_r2 = 1;
+    }
+    if (arg1 & 2) {
+        var_r2 |= 2;
+    }
+    (*(s32 *)((u8 *)(self) + 4)) = (s32) (((*(s32 *)((u8 *)(self) + 4)) & ~0x03000000 & ~0xFF0000) | (0x03FFFFFF & (var_r2 << 0x10)));
 }

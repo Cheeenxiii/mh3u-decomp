@@ -1,19 +1,16 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 func_00a345ec(s32 arg0);
+s32 isBelowThreshold(u8 *self);
+void uHazeFilter_vf9(u8 *self);
+extern u8 *data_00c3b9cc;
+extern s32 data_00c42554;
 
-extern void *uHazeFilter_dtor_0027346c(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uAppHazeFilter_DTI;
-
-void uAppHazeFilter_dtor(void *self)
-{
-    void *p = uHazeFilter_dtor_0027346c(self);
-    Allocator *a = MtDTI_allocator(&uAppHazeFilter_DTI);
-    a->vt->free(a, p);
+void uAppHazeFilter_vf9(u8 *self) {
+    if ((func_00a345ec(data_00c42554) != 0) && (isBelowThreshold(data_00c3b9cc) != 0)) {
+        (*(s32 *)((u8 *)(self) + 4)) = (s32) ((*(s32 *)((u8 *)(self) + 4)) | 0x800);
+        uHazeFilter_vf9(self);
+        return;
+    }
+    (*(s32 *)((u8 *)(self) + 4)) = (s32) ((*(s32 *)((u8 *)(self) + 4)) & ~0x800);
 }
