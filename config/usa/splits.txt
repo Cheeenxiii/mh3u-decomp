@@ -3770,10 +3770,7 @@ unk/text_0023844C.c:
 	.text       start:0x0023844C end:0x00238450
 
 game/cGUIObjText_00238450.c:
-	.text       start:0x00238450 end:0x00238588
-
-game/cGUIObjText_00238588.c:
-	.text       start:0x00238588 end:0x00238608
+	.text       start:0x00238450 end:0x00238608
 
 game/cMH3Session.c:
 	.text       start:0x00238654 end:0x00238680
@@ -5084,10 +5081,7 @@ unk/text_00294C30.c:
 	.text       start:0x00294C30 end:0x00294C34
 
 game/cGUIInstText_00294C34.c:
-	.text       start:0x00294C34 end:0x00294D6C
-
-game/cGUIInstText_00294D6C.c:
-	.text       start:0x00294D6C end:0x00294DC0
+	.text       start:0x00294C34 end:0x00294DC0
 
 unk/text_00294DC0.c:
 	.text       start:0x00294DC0 end:0x00294DF0
@@ -6134,10 +6128,7 @@ nonmatching/udsTransport_readAsync.c:
 	.text       start:0x002C6B38 end:0x002C6BC0
 
 unk/text_002C6CE4.c:
-	.text       start:0x002C6CE4 end:0x002C6D00
-
-unk/text_002C6D00.c:
-	.text       start:0x002C6D00 end:0x002C6D58
+	.text       start:0x002C6CE4 end:0x002C6D58
 
 unk/text_002C6DC0.c:
 	.text       start:0x002C6DC0 end:0x002C6E10
@@ -6164,19 +6155,10 @@ unk/text_002C7BCC.c:
 	.text       start:0x002C7BCC end:0x002C7BE0
 
 unk/text_002C7DB4.c:
-	.text       start:0x002C7DB4 end:0x002C7DDC
-
-unk/text_002C7DDC.c:
-	.text       start:0x002C7DDC end:0x002C7E14
-
-unk/text_002C7E14.c:
-	.text       start:0x002C7E14 end:0x002C7E28
+	.text       start:0x002C7DB4 end:0x002C7E28
 
 unk/text_002C7E6C.c:
-	.text       start:0x002C7E6C end:0x002C7EAC
-
-unk/text_002C7EAC.c:
-	.text       start:0x002C7EAC end:0x002C7F1C
+	.text       start:0x002C7E6C end:0x002C7F1C
 
 unk/text_002C81C8.c:
 	.text       start:0x002C81C8 end:0x002C8200
@@ -16720,8 +16702,8 @@ nonmatching/func_00541900.c:
 unk/text_00542058.c:
 	.text       start:0x00542058 end:0x00542070
 
-nonmatching/func_00542070.c:
-	.text       start:0x00542070 end:0x0054221C
+unk/text_00542070.c:
+	.text       start:0x00542070 end:0x00542220
 
 unk/text_00542220.c:
 	.text       start:0x00542220 end:0x005422B8
@@ -17055,6 +17037,9 @@ unk/text_00560394.c:
 
 unk/text_005604FC.c:
 	.text       start:0x005604FC end:0x00560560
+
+unk/text_00560C8C.c:
+	.text       start:0x00560C8C end:0x00560D6C
 
 unk/text_00560EFC.c:
 	.text       start:0x00560EFC end:0x00560F54
@@ -18042,6 +18027,9 @@ unk/text_005A0524.c:
 
 unk/text_005A060C.c:
 	.text       start:0x005A060C end:0x005A062C
+
+game/sUnit_005A0910.c:
+	.text       start:0x005A0910 end:0x005A0A38
 
 game/sUnit_005A0E58.c:
 	.text       start:0x005A0E58 end:0x005A0ECC
@@ -26514,6 +26502,9 @@ game/sLobbyNpc_0098906C.c:
 
 unk/text_00989098.c:
 	.text       start:0x00989098 end:0x009890D0
+
+unk/text_009896D0.c:
+	.text       start:0x009896D0 end:0x009898DC
 
 unk/text_00989B00.c:
 	.text       start:0x00989B00 end:0x00989B04

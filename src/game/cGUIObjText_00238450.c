@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ptr.h"
+
 typedef struct N { u32 type : 8; u32 rest : 24; u32 f4, f8; P(struct N) next; u32 f10; u8 f14[4]; s32 f18; s32 f1c; } N;
 typedef struct B { u8 p[0x20]; s32 f20; s32 f24; } B;
 typedef struct A A;
@@ -15,6 +16,15 @@ typedef struct VT { P(void) p[0x1a];
     FPTR(FnF80) f80;
 } VT;
 struct A { P(VT) vt; u8 p[0x10c]; P(N) f110; P(N) f114; };
+void **MtDTI_allocator(s32 *);
+s32 collectItemIds(s32, s32);
+extern s32 cGUIObject_vftable;
+extern s32 cGUIObjMessage_vftable;
+extern s32 data_00ca8924;
+extern s32 cGUIObjText_DTI;
+typedef s32 FnField4(void *);
+typedef s32 VFnB(void **, u8 *);
+
 void cGUIObjText_vf25(A *self, void *a, B *b)
 {
     N *n;
@@ -30,4 +40,28 @@ void cGUIObjText_vf25(A *self, void *a, B *b)
         case 8: break;
         }
     }
+}
+
+void cGUIObjText_dtor(u8 *arg0) {
+    void **temp_r0;
+    u8 *temp_r4;
+    u8 *var_r0;
+    void *temp_r1;
+
+    LDP(s32, arg0, 0) = (s32 *)&cGUIObjMessage_vftable;
+    collectItemIds(data_00ca8924, (s32)(arg0 + 0xBC));
+    LDP(s32, arg0, 0) = (s32 *)&cGUIObject_vftable;
+    var_r0 = LDP(void, arg0, 0x7C);
+    if (var_r0 != NULL) {
+        do {
+            temp_r4 = LDP(void, var_r0, 0x80);
+            if (var_r0 != NULL) {
+                temp_r1 = LDP(void, var_r0, 0);
+                CALL_FPTR(LD(FPTR(FnField4), temp_r1, 4))((void *)var_r0);
+            }
+            var_r0 = temp_r4;
+        } while (var_r0 != NULL);
+    }
+    temp_r0 = MtDTI_allocator((s32 *)&cGUIObjText_DTI);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, arg0);
 }

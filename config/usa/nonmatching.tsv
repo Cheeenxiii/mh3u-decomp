@@ -1104,7 +1104,6 @@ nonmatching/func_0053fed0.c	0	0x0053FED0	0x0053FF4C
 nonmatching/func_0053ff50.c	0	0x0053FF50	0x0053FF8C
 nonmatching/pop_0053ff8c.c	0	0x0053FF8C	0x0053FFD4
 nonmatching/func_00541900.c	0	0x00541900	0x0054196C
-nonmatching/func_00542070.c	0	0x00542070	0x0054221C
 nonmatching/uMovie_Player_AsyncReader_update_0054243c.c	0	0x0054243C	0x005424FC
 nonmatching/init_005431b8.c	0	0x005431B4	0x0054321C
 nonmatching/sPad_dtor_00543960.c	0	0x00543960	0x00543ABC
