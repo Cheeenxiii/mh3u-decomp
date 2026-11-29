@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/aLobby.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
@@ -23,7 +24,7 @@ extern s32 data_00beb6d0;
 extern s32 data_00c1bc30;
 extern s32 data_00c1bd40;
 extern s32 data_00c3b968;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00c406a0;
 extern s32 data_00c406c0;
 extern s32 data_00ca8920;

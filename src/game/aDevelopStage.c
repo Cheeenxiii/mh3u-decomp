@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
 struct FormatState;
@@ -14,7 +15,7 @@ u64 func_0028d8ec(void *self);
 s32 func_0058e158(u8 *);
 s32 func_0058f300(u8 *);
 s32 func_00641238(s32);
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00c3b9cc;
 extern s32 data_00c406f0;
 extern s32 data_00c40738;

@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 unsigned long long func_00a2dd28(void) { return 0x8ULL; }
-extern void *data_00c3b978;
+extern P(void) data_00c3b978;
 extern int func_00590c80(void *g, int a);
 float calcAngle(void);
 // From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp

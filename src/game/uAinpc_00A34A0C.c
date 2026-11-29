@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
 struct FormatState;
@@ -12,9 +13,9 @@ struct FormatState *uAinpc_getDTI(void)
 }
 
 u8 func_00a34a18(u8 *arg0) {
-    return (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x54));
+    return (LD(u8, LDP(void, arg0, 0xD5C), 0x54));
 }
 
 f32 func_00a34a24(u8 *self) {
-    return (*(f32 *)((u8 *)((*(void **)((u8 *)(self) + 0xD5C))) + 0x4C));
+    return (LD(f32, LDP(void, self, 0xD5C), 0x4C));
 }
