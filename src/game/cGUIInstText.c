@@ -1,17 +1,17 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-extern Alloc *MtDTI_allocator(void *dti);
-typedef struct { void *vt; char pad[0xd8]; char dc[4]; } Obj;
-extern char data_00b5739c[];
-extern void *data_00ca8924;
-extern char cGUIInstText_DTI[];
-extern void collectItemIds(void *mgr, void *p);
-extern Obj *cGUIInstNull_dtor_00293cd0(Obj *self);
-static __inline void del(void *p) { Alloc *a = MtDTI_allocator(cGUIInstText_DTI); a->vt->free(a, p); }
-static __inline Obj *dtor(Obj *self) { self->vt = data_00b5739c; collectItemIds(data_00ca8924, self->dc); return cGUIInstNull_dtor_00293cd0(self); }
+#include "types.h"
 
-void cGUIInstText_destroy(Obj *self)
-{
-    del(dtor(self));
+f64 collectItemIds(s32 arg0, u8 *arg1);
+extern s32 data_00ca8924;
+
+void cGUIInstText_vf22(u8 *self) {
+    collectItemIds(data_00ca8924, self + 0xDC);
+    (*(s32 *)((u8 *)(self) + 0xDC)) = 0;
+    (*(f32 *)((u8 *)(self) + 0xE0)) = 0.0f;
+    (*(f32 *)((u8 *)(self) + 0xE4)) = 0.0f;
+    (*(s32 *)((u8 *)(self) + 0x130)) = 0;
+    (*(s32 *)((u8 *)(self) + 0x134)) = 0;
+    (*(s32 *)((u8 *)(self) + 0x120)) = 0;
+    (*(s32 *)((u8 *)(self) + 0x118)) = 0;
+    (*(f32 *)((u8 *)(self) + 0x124)) = 0.0f;
+    (*(s32 *)((u8 *)(self) + 0x12C)) = 0;
 }
