@@ -931,6 +931,7 @@ nonmatching/uIDLobbyGuildCardView_vf58.c	0	0x00463E90	0x00464064
 nonmatching/func_00464384.c	0	0x00464384	0x00464408
 nonmatching/uIDLobbyGuildCardView_vf53.c	0	0x0046440C	0x004644A0
 nonmatching/uIDLobbyGuildCardView_updateCursor.c	0	0x00464570	0x0046478C
+nonmatching/uIDLobbyGuildCardView_init.c	0	0x00466350	0x00466418
 nonmatching/func_00466444.c	0	0x00466444	0x00466488
 nonmatching/uIDLobbyGuildCardView_dtor_004668fc.c	0	0x004668FC	0x0046696C
 nonmatching/uIDLobbyVsCounterRoot_vf16.c	0	0x00467BBC	0x00467E14
@@ -1609,6 +1610,7 @@ nonmatching/func_006e8218.c	0	0x006E8218	0x006E829C
 nonmatching/init_006f8f48.c	0	0x006F8F48	0x006F8F80
 nonmatching/uEm012_vf59.c	0	0x006FA810	0x006FA868
 nonmatching/uEm066_updateMode_006fe1f8.c	0	0x006FE1F8	0x006FE340
+nonmatching/uEm066_updateDead.c	0	0x006FEC28	0x006FED14
 nonmatching/uEm015_vf51.c	0	0x00704498	0x00704860
 nonmatching/uEm015_vf68.c	0	0x00708864	0x007088DC
 nonmatching/func_00708e7c.c	0	0x00708E78	0x00708EB8
@@ -1921,7 +1923,6 @@ nonmatching/uPlayer_setShowJointNo_0091d110.c	0	0x0091D110	0x0091D168
 nonmatching/func_0091d170.c	0	0x0091D170	0x0091D1D0
 nonmatching/func_0092160c.c	0	0x0092160C	0x00921640
 nonmatching/uPlayerTest_isMotionEnd.c	0	0x00921644	0x00921670
-nonmatching/func_00922894.c	0	0x00922894	0x009229C0
 nonmatching/uPlayer_changeState.c	0	0x00924608	0x009246E4
 nonmatching/func_00925b98.c	0	0x00925B98	0x00925CD0
 nonmatching/func_00931590.c	0	0x00931590	0x00931838
@@ -2083,6 +2084,7 @@ nonmatching/sSaveData_initSaveData.c	0	0x00994C40	0x00994CF4
 nonmatching/sResource_TypeInfo_vf14.c	0	0x00994E28	0x00994E70
 nonmatching/createThread_00994e70.c	0	0x00994E70	0x00994ED8
 nonmatching/sSaveData_calcUsedSize.c	0	0x00995438	0x009955AC
+nonmatching/sSaveData_loadSaveData_009955ac.c	0	0x009955AC	0x00995610
 nonmatching/func_00995634.c	0	0x00995634	0x00995670
 nonmatching/func_00995ed8.c	0	0x00995ED8	0x00995F70
 nonmatching/func_00995f84.c	0	0x00995F84	0x009960A4

@@ -10969,6 +10969,9 @@ nonmatching/uIDLobbyGuildCardView_updateCursor.c:
 game/uIDLobbyGuildCardView_00464DE4.c:
 	.text       start:0x00464DE4 end:0x00464E18
 
+nonmatching/uIDLobbyGuildCardView_init.c:
+	.text       start:0x00466350 end:0x00466418
+
 nonmatching/func_00466444.c:
 	.text       start:0x00466444 end:0x00466488
 
@@ -17578,6 +17581,9 @@ game/uEm012_006FD9BC.c:
 nonmatching/uEm066_updateMode_006fe1f8.c:
 	.text       start:0x006FE1F8 end:0x006FE340
 
+nonmatching/uEm066_updateDead.c:
+	.text       start:0x006FEC28 end:0x006FED14
+
 unk/text_00701A4C.c:
 	.text       start:0x00701A4C end:0x00701A84
 
@@ -20734,7 +20740,7 @@ nonmatching/uPlayerTest_isMotionEnd.c:
 game/uPlayerPreview_00921670.c:
 	.text       start:0x00921670 end:0x0092172C
 
-nonmatching/func_00922894.c:
+game/uPlayer_00922894.c:
 	.text       start:0x00922894 end:0x009229C0
 
 nonmatching/uPlayer_changeState.c:
@@ -22485,6 +22491,9 @@ unk/text_00995414.c:
 
 nonmatching/sSaveData_calcUsedSize.c:
 	.text       start:0x00995438 end:0x009955AC
+
+nonmatching/sSaveData_loadSaveData_009955ac.c:
+	.text       start:0x009955AC end:0x00995610
 
 game/sSaveData.c:
 	.text       start:0x00995610 end:0x00995634
