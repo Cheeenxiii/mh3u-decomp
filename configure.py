@@ -265,6 +265,8 @@ config.progress_categories = [
     ProgressCategory("nw", "NintendoWare"),
     ProgressCategory("net", "Network libraries"),
     ProgressCategory("lib", "Other libraries"),
+    ProgressCategory("gl", "DMPGL graphics library"),
+    ProgressCategory("static_init", "C++ static initialisers"),
     ProgressCategory("unknown", "Unidentified"),
 ]
 

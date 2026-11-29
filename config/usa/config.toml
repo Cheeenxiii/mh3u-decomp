@@ -72,7 +72,21 @@ start = 0x00A44FEC
 end = 0x00A47000
 
 [[regions]]
-id = "lib"
-name = "GL, zlib, Mobiclip and nn C wrappers"
+id = "gl"
+name = "DMPGL internals (state validation, PICA command emission)"
+start = 0x00A47000
+end = 0x00A4FD58
+
+# One C++ dynamic initialiser (__sti___<TU>) per game TU, 1,222 in all: exactly the functions
+# listed by the relative .init_array at 0x00AFE2B8 (the last 0x1318 bytes of .text).
+[[regions]]
+id = "static_init"
+name = "C++ static initialisers"
+start = 0x00A4FD58
+end = 0x00AB0928
+
+[[regions]]
+id = "gl"
+name = "DMPGL API, zlib, Mobiclip and nn C wrappers"
 start = 0x00AB0928
 end = 0x00AC60DC
