@@ -8,6 +8,10 @@ s32 func_00a345ec(s32);
 extern s32 data_00c3b9cc;
 extern s32 data_00c42554;
 
+void uShadowLight_createProperty(u8 *self) {
+
+}
+
 void uShadowLight_vf9(u8 *arg0) {
     s32 var_r0;
 

@@ -20,7 +20,6 @@ nonmatching/func_00102ffc.c	0	0x00102FFC	0x00103028	equivalent
 nonmatching/func_001032d4.c	0	0x001032D4	0x00103318	equivalent
 nonmatching/sendSyncRequest.c	0	0x00103320	0x00103364	equivalent
 nonmatching/func_00103510.c	0	0x00103510	0x00103538	equivalent
-nonmatching/func_0010353c.c	0	0x0010353C	0x00103560	equivalent
 nonmatching/func_00103798.c	0	0x00103798	0x0010379C	equivalent
 nonmatching/insertToList.c	0	0x00103ED0	0x00103F30	equivalent
 nonmatching/func_0010411c.c	0	0x0010411C	0x00104160	equivalent
@@ -176,9 +175,7 @@ nonmatching/func_0018dd0c.c	0	0x0018DD0C	0x0018DD7C	equivalent
 nonmatching/releaseObjects_0018e590.c	0	0x0018E590	0x0018E614	equivalent
 nonmatching/checkAnyMatch.c	0	0x0018EDBC	0x0018EE1C	equivalent
 nonmatching/sCollision_SbcObject_createProperty.c	0	0x0018F2FC	0x0018F638	equivalent
-nonmatching/func_00191220.c	0	0x00191220	0x00191284	equivalent
 nonmatching/func_001923a4.c	0	0x001923A4	0x001923D4	equivalent
-nonmatching/func_0019304c.c	0	0x0019304C	0x001930C0	equivalent
 nonmatching/sMH3GMovie_stopMovie.c	0	0x001932C8	0x0019337C	equivalent
 nonmatching/createInstance_001934c0.c	0	0x001934C0	0x001934EC	equivalent
 nonmatching/func_00193bb4.c	0	0x00193BB4	0x00193BDC	equivalent
@@ -219,7 +216,6 @@ nonmatching/uEffect014_vf9.c	0	0x001B1668	0x001B16E0	equivalent
 nonmatching/uEffect015_vf16.c	0	0x001B2B1C	0x001B2BD8	equivalent
 nonmatching/uEffect016_clearParticles.c	0	0x001B3A90	0x001B3B18	equivalent
 nonmatching/uEffect016_ctor.c	0	0x001B4D18	0x001B4D44	equivalent
-nonmatching/func_001b5180.c	0	0x001B5180	0x001B51EC	equivalent
 nonmatching/func_001b62e0.c	0	0x001B62E0	0x001B6314	equivalent
 nonmatching/func_001c2e20.c	0	0x001C2E20	0x001C2E94	equivalent
 nonmatching/startAction.c	0	0x001C3208	0x001C3284	equivalent
@@ -260,7 +256,6 @@ nonmatching/uIDCockpit_vf59.c	0	0x001F26C4	0x001F275C	equivalent
 nonmatching/func_001f2890.c	0	0x001F2890	0x001F28C0	equivalent
 nonmatching/func_001f38dc.c	0	0x001F38DC	0x001F3900	equivalent
 nonmatching/setTarget_001f5544.c	0	0x001F5544	0x001F5598	equivalent
-nonmatching/func_001f5694.c	0	0x001F5694	0x001F56E4	equivalent
 nonmatching/uStageScheduler_dtor.c	0	0x001F5774	0x001F5778	equivalent
 nonmatching/uSunFilter_FilterProperty_createProperty.c	0	0x001F60E8	0x001F6534	equivalent
 nonmatching/MtCtrAllocator_vf1.c	0	0x001F7DCC	0x001F7E08	equivalent
@@ -285,7 +280,6 @@ nonmatching/func_002320b8.c	1	0x002320B8	0x00232100	equivalent
 nonmatching/func_002321f8.c	0	0x002321F8	0x00232274	equivalent
 nonmatching/cGUIObjRoot_createProperty.c	0	0x00237458	0x00237708	equivalent
 nonmatching/cGUIObjRoot_vf21.c	0	0x002378B8	0x00237908	equivalent
-nonmatching/func_00237c04.c	0	0x00237C04	0x00237C84	equivalent
 nonmatching/func_00238680.c	0	0x00238680	0x002386F0	equivalent
 nonmatching/initNetBuffer.c	0	0x002399A8	0x00239A30	untested
 nonmatching/cPlayerBase_WeaponCallback_vf12.c	0	0x0023C684	0x0023C700	equivalent
@@ -348,7 +342,6 @@ nonmatching/uGameCamera_vf6.c	0	0x0026F728	0x0026F838	equivalent
 nonmatching/uCoord_setPosQuatFromMatrix.c	0	0x0026FE44	0x00270018	equivalent
 nonmatching/uHarborGong_vf6.c	0	0x0027260C	0x00272684	equivalent
 nonmatching/findEntry.c	0	0x00274E48	0x00274EB4	equivalent
-nonmatching/func_002750b0.c	0	0x002750B0	0x0027512C	equivalent
 nonmatching/setState_0027512c.c	0	0x0027512C	0x00275278	equivalent
 nonmatching/func_00275278.c	0	0x00275278	0x002752F0	equivalent
 nonmatching/uIDLobbyTop_resetLobbyState.c	0	0x002798E4	0x00279998	untested
@@ -356,7 +349,6 @@ nonmatching/func_002799b8.c	0	0x002799B8	0x00279A54	equivalent
 nonmatching/uIDLobbyTop_changeTab.c	0	0x0027A9E4	0x0027AC04	equivalent
 nonmatching/func_0027b04c.c	0	0x0027B04C	0x0027B0F8	equivalent
 nonmatching/uIDLobbyTop_updateLobbyTop_0027d20c.c	0	0x0027D20C	0x0027D4BC	equivalent
-nonmatching/func_0027de10.c	0	0x0027DE10	0x0027E048	equivalent
 nonmatching/uIDLobbyTop_updateLobbyMembers.c	0	0x0027EDB8	0x0027F08C	equivalent
 nonmatching/uPointLight_createProperty.c	0	0x00280730	0x00280A28	equivalent
 nonmatching/uSwingModel_dtor.c	0	0x002829B0	0x00282A20	equivalent
@@ -427,7 +419,6 @@ nonmatching/func_002a2844.c	1	0x002A2844	0x002A28D0	equivalent
 nonmatching/func_002a28e0.c	1	0x002A28E0	0x002A2980	equivalent
 nonmatching/func_002a2c10.c	0	0x002A2C10	0x002A2C48	equivalent
 nonmatching/func_002a2c48.c	0	0x002A2C48	0x002A2C80	equivalent
-nonmatching/func_002a331c.c	1	0x002A331C	0x002A3378	equivalent
 nonmatching/func_002a4448.c	0	0x002A4448	0x002A4634	equivalent
 nonmatching/func_002a4aa8.c	0	0x002A4AA8	0x002A4B28	equivalent
 nonmatching/func_002a4b30.c	0	0x002A4B30	0x002A4B40	equivalent
@@ -445,7 +436,6 @@ nonmatching/uIDCMakeUpBG_vf24.c	0	0x002AD390	0x002AD41C	equivalent
 nonmatching/func_002ad4ac.c	0	0x002AD4AC	0x002AD4B8	equivalent
 nonmatching/init_002ae7d0.c	0	0x002AE7D0	0x002AE824	equivalent
 nonmatching/func_002aff98.c	0	0x002AFF98	0x002B00C0	equivalent
-nonmatching/func_002b4704.c	1	0x002B4704	0x002B4750	equivalent
 nonmatching/func_002b4c6c.c	1	0x002B4C6C	0x002B4DB0	equivalent
 nonmatching/func_002b6820.c	0	0x002B6820	0x002B6918	equivalent
 nonmatching/uIDLobbyPost_updateLobbyFlags.c	0	0x002B69AC	0x002B6A58	equivalent
@@ -520,7 +510,6 @@ nonmatching/func_002cfc30.c	0	0x002CFC30	0x002CFC8C	untested
 nonmatching/func_002cfd38.c	0	0x002CFD38	0x002CFDB8	equivalent
 nonmatching/func_002cfdbc.c	0	0x002CFDBC	0x002CFE00	equivalent
 nonmatching/func_002cfe04.c	0	0x002CFE04	0x002CFE4C	equivalent
-nonmatching/func_002cfe4c.c	0	0x002CFE4C	0x002CFEB8	equivalent
 nonmatching/func_002d03a8.c	0	0x002D03A8	0x002D03F0	equivalent
 nonmatching/func_002d09f8.c	0	0x002D09F8	0x002D0A30	equivalent
 nonmatching/func_002d0a54.c	0	0x002D0A54	0x002D0AD4	equivalent
@@ -741,7 +730,6 @@ nonmatching/func_003a9c4c.c	0	0x003A9C4C	0x003A9C64	equivalent
 nonmatching/MtCollisionUtil_MtArrayElement_vf1.c	0	0x003AC1E8	0x003AC210	equivalent
 nonmatching/MtCollisionUtil_MtList_destroy.c	0	0x003ACD40	0x003ACD94	equivalent
 nonmatching/func_003adbb8.c	0	0x003ADBB8	0x003ADC10	equivalent
-nonmatching/func_003adc10.c	0	0x003ADC10	0x003ADC8C	equivalent
 nonmatching/isFlagSet.c	0	0x003AE048	0x003AE094	equivalent
 nonmatching/cGUIInstMessage_vf10.c	0	0x003AFAC0	0x003AFAF8	equivalent
 nonmatching/func_003afafc.c	0	0x003AFAFC	0x003AFB3C	equivalent

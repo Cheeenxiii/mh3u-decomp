@@ -1,8 +1,5 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState sMH3Network_DTI;
+#include "types.h"
 
-struct FormatState *sMH3Network_getDTI(void)
-{
-    return &sMH3Network_DTI;
+void sMH3Network_createProperty(u8 *self) {
+
 }

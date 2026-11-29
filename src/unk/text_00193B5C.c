@@ -22,3 +22,7 @@ void releaseSlots(s32 arg0) {
         var_r4 += 1;
     } while (var_r4 < 8U);
 }
+
+void func_00193bb0(void) {
+
+}

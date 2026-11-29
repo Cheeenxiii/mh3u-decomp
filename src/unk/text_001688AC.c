@@ -16,3 +16,7 @@ void copyFrom_001688ac(u8 *arg0, u8 *arg1) {
     LD(u16, arg0, 0x30) = (u16) (LD(u16, arg1, 0x30));
     LD(u8, arg0, 0x32) = (u8) (LD(u8, arg1, 0x32));
 }
+
+void func_00168918(void) {
+
+}

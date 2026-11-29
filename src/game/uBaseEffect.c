@@ -12,3 +12,6 @@ void func_0025b4dc(Obj *self, s32 on)
         self->flags &= ~2;
 }
 
+void func_0025b4fc(u8 *self) {
+
+}

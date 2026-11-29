@@ -79,3 +79,13 @@ void func_002f5cb0(u8 *self, u8 *arg1) {
     LD(s32, self, 0x88) = (s32) (LD(s32, arg1, 8));
     LD(s32, self, 0x8C) = (s32) (LD(s32, arg1, 0xC));
 }
+
+void func_002f5cd4(u8 *arg0, s32 arg1) {
+    u8 *temp_r0;
+
+    temp_r0 = (u8 *)(*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x64)) + (arg1 * 4)));
+    if (temp_r0 != NULL) {
+        (*(s32 *)((u8 *)(temp_r0) + 8)) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 8)) & ~0x18000000);
+        (*(s32 *)((u8 *)((temp_r0 + 8)) + 0x40)) = 0;
+    }
+}

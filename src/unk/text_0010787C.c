@@ -1,4 +1,4 @@
-
+#include "types.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/00103BF0.c
 // From albw-decomp-ai (MIT, (c) its authors): src/work7/ds7/hid/_bulk_00103c00.cpp
@@ -13,3 +13,6 @@ void func_0010787c(const unsigned *value, unsigned *out)
         *out = *value;
 }
 
+void func_00107898(void) {
+
+}
