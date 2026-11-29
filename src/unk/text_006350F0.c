@@ -1,16 +1,17 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct P { u8 pad[0x3c]; void *f3c; u8 pad2[0x350 - 0x40]; u16 ids[5]; u8 pad3[0x36e - 0x35a]; u8 slot[5]; } P;
-typedef struct Sub { P *p; } Sub;
+typedef struct P { u8 pad[0x3c]; P(void) f3c; u8 pad2[0x350 - 0x40]; u16 ids[5]; u8 pad3[0x36e - 0x35a]; u8 slot[5]; } P;
+typedef struct Sub { P(P) p; } Sub;
 typedef struct Self { u8 pad[0xaf98]; Sub sub; } Self;
 typedef struct G { u8 pad[0x191]; u8 f191; } G;
-extern G *data_00c3b978;
+extern P(G) data_00c3b978;
 static __inline P *getP(Sub *s) { return s->p; }
 
 u16 func_006350f0(s32 arg0) {
     u8 *var_r0;
 
-    var_r0 = (*(void **)((u8 *)((*(void **)((u8 *)((arg0 + 0xAC00)) + 0x398))) + 0x3C));
+    var_r0 = LDP(void, LDP(void, arg0 + 0xAC00, 0x398), 0x3C);
     if (var_r0 != NULL) {
         return *(u16 *)((u8 *)(var_r0) + 0x25E);
     }

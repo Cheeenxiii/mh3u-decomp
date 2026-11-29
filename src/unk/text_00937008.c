@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,10 +28,10 @@ void func_00937028(void *arg0, f32 arg1)
 {
     f32 temp;
 
-    temp = *(f32 *)((u8 *)arg0 + 0x3c);
+    temp = LD(f32, arg0, 0x3c);
     if (temp != arg1)
     {
-        *(f32 *)((u8 *)arg0 + 0x3c) = arg1;
-        *(u8 *)((u8 *)arg0 + 0x7c) = 1;
+        LD(f32, arg0, 0x3c) = arg1;
+        LD(u8, arg0, 0x7c) = 1;
     }
 }

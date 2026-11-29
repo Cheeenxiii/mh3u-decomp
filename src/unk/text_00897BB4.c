@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0062faec(s32, s32);
 s32 func_00634028(s32, s32);
@@ -16,7 +17,7 @@ s32 func_00897bb4(void) {
 }
 
 s32 func_00897bf0(void) {
-    if ((*(u8 *)((u8 *)(func_0099a0ec(data_00c43360)) + 0x34E)) == 2) {
+    if (LD(u8, func_0099a0ec(data_00c43360), 0x34E) == 2) {
         return 1;
     }
     return 0;

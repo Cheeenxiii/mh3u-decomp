@@ -1,12 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0058e258(u8 *);
 s32 func_0058fe00(u8 *);
 s32 func_006483e0(s32);
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 
 void func_006444e8(s32 arg0) {
-    if ((func_0058e258(data_00c3b978) == 0) && (func_0058fe00(data_00c3b978) == 0) && ((*(u8 *)((u8 *)(data_00c3b978) + 0x28)) != 2) && ((*(u8 *)((u8 *)(data_00c3b978) + 0x29)) != 2)) {
+    if ((func_0058e258(data_00c3b978) == 0) && (func_0058fe00(data_00c3b978) == 0) && (LD(u8, data_00c3b978, 0x28) != 2) && (LD(u8, data_00c3b978, 0x29) != 2)) {
         func_006483e0(arg0);
     }
 }

@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef struct { u8 d[0x130]; } E;
 typedef struct { u8 pad[0x22c]; u16 lo:8; u16 slot:4; u16 hi:4; u16 h22e; } W;
-typedef struct { u8 pad[0x21c]; u32 n; u8 p2[0x9cc]; void *tex[8]; } S;
+typedef struct { u8 pad[0x21c]; u32 n; u8 p2[0x9cc]; P(void) tex[8]; } S;
 extern void func_0097e030(void *); extern void func_0097dff4(void *);
 static __inline void addRef(void *q) { if (q) func_0097dff4(q); }
 void func_0085c618(S *self, void *tex, u32 slot) { u32 i, n;

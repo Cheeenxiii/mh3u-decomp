@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct {
     u8 pad0[4];
     u32 flags;
     u8 pad8[4];
-    u8 *ptr;
+    P(u8) ptr;
 } S;
 
 void func_0051d548(S *s)

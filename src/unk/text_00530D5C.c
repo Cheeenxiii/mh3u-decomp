@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct Obj { u8 pad[0x84]; void *f34; } Obj;
+#include "ptr.h"
+typedef struct Obj { u8 pad[0x84]; P(void) f34; } Obj;
 extern __softfp void dispatchCommand(void *o, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z);
 
 

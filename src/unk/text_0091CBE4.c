@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct D { u8 p[0x1f8]; u32 flags[8]; } D;
-typedef struct P { u8 p[0xd5c]; D *d; } P;
+typedef struct P { u8 p[0xd5c]; P(D) d; } P;
 
 
 

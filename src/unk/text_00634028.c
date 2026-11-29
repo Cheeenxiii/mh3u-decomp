@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Tgt { u8 pad[0x1e0]; u32 flags; } Tgt;
-typedef struct Sub { u8 pad[0x3c]; Tgt *tgt; } Sub;
-typedef struct Obj { u8 pad[0xaf98]; Sub *sub; } Obj;
+typedef struct Sub { u8 pad[0x3c]; P(Tgt) tgt; } Sub;
+typedef struct Obj { u8 pad[0xaf98]; P(Sub) sub; } Obj;
 typedef struct G { u8 pad[0x191]; u8 f191; } G;
-extern G *data_00c3b978;
+extern P(G) data_00c3b978;
 
 s32 func_00634028(Obj *self, Tgt *t)
 {

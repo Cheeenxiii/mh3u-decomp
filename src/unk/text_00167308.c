@@ -1,12 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void *func_003b88e0(u32 size, u32 align);
 extern void *init_003b8844(void *self);
 extern void func_003b7cdc(void *self, void *a, s32 b, s32 c, f32 f);
 extern void sUnit_addBottom(void *mgr, s32 line, void *unit, u64 flags);
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 typedef struct { u8 pad[0xee]; u8 id; } G;
-extern G *data_00c42554;
+extern P(G) data_00c42554;
 typedef union { f32 f; u32 u; } FU;
 extern void *func_001c0700(u32 size, u32 align);
 extern void *func_001c0688(void *self);

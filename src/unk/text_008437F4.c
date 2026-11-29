@@ -1,10 +1,11 @@
+#include "ptr.h"
 typedef float f32;
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { char pad[0x38]; char v38[0x250]; char v288[0x20]; f32 f2a8; char pad2[0x3e0 - 0x2ac]; char v3e0[0x10]; u32 f3f0; u16 f3f4; char pad3[0x7c9 - 0x3f6]; u8 f7c9; } P;
-typedef struct { char pad[0xc68]; f32 fc68; char pad2[0x1a48 - 0xc6c]; P *p; } S;
+typedef struct { char pad[0xc68]; f32 fc68; char pad2[0x1a48 - 0xc6c]; P(P) p; } S;
 extern f32 func_0083db3c(S *);
 extern f32 calcDistance_005852b4(void *, void *);
 extern f32 calcDistance_005858f4(void *, void *);

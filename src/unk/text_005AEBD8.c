@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
 struct FormatState;
@@ -30,8 +31,8 @@ extern struct FormatState data_00c15be8;
 void *func_005aed0c(void) { return (void *)0xc16b80; }
 
 void func_005aebd8(u8 *arg0) {
-    (*(f32 *)((u8 *)(arg0) + 0x24)) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x34)) = 0.0f;
+    LD(f32, arg0, 0x24) = 0.0f;
+    LD(f32, arg0, 0x34) = 0.0f;
 }
 
 struct FormatState *func_005aebec(void)

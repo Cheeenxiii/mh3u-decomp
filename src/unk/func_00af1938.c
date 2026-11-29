@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct L { struct L *prev, *next; void *alloc; } L;
+typedef struct L { struct L *prev, *next; P(void) alloc; } L;
 typedef struct { s32 v; u8 type; u8 pad; union { u16 h; u8 b; } u; L list; } S;
 extern s32 RangeList_assign_00af1b48(L *, L *);
 s32 func_00af1938(S *dst, S *src, s32 *pv, void *alloc)

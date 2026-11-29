@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8;
 typedef struct { u8 pad[0x13c]; u32 fl; } Obj;
-typedef struct { u8 pad[0x3d8]; u32 n; s32 f3dc, f3e0; Obj **arr; } Self;
+typedef struct { u8 pad[0x3d8]; u32 n; s32 f3dc, f3e0; P(Obj *) arr; } Self;
 extern s32 func_0051ba2c(Obj *, s32);
 static __inline Obj *get(Self *self, u32 i) { if (i < self->n) return self->arr[i]; return 0; }
 static __inline s32 isOn(Self *self, u32 i) { Obj *o = get(self, i); return o && (o->fl & 1); }

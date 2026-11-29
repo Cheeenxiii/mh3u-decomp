@@ -1,15 +1,16 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_005c7518(s32, s32, s32);
-extern u8 *data_00c3b978;
-extern void *data_00c179a8;
+extern P(u8) data_00c3b978;
+extern P(void) data_00c179a8;
 extern s32 func_00590ebc(void *);
 extern s32 func_002e263c(void *, s32);
 
 s32 func_005c06b8(u8 *arg0, s32 arg1) {
     s32 var_r0;
 
-    var_r0 = (*(s32 *)((u8 *)(arg0) + 0x138C));
+    var_r0 = LD(s32, arg0, 0x138C);
     if (var_r0 != 0) {
         var_r0 = *(s32 *)(var_r0 + (arg1 * 4));
     }

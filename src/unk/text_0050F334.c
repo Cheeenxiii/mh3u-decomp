@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DCC4.cpp
 typedef struct S0_57DCC4 S0_57DCC4;
@@ -9,7 +10,7 @@ struct S0_57DCC4 { char padC[0xC]; u32 mC; };
 u32 func_0050f334(S0_57DCC4* p) { return p->mC; }
 extern void func_0097e030(void *t);
 extern void func_0097dff4(void *t);
-typedef struct S { u8 pad[0xc]; void *tex; } S;
+typedef struct S { u8 pad[0xc]; P(void) tex; } S;
 static __inline void addRef(void *q) { if (q) func_0097dff4(q); }
 
 

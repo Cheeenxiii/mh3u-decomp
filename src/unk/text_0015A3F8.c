@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x74]; void **tbl; } Obj;
+typedef struct Obj { u8 pad[0x74]; P(void *) tbl; } Obj;
 
 void *func_0015a3f8(Obj *self, s32 i)
 {
@@ -8,7 +9,7 @@ void *func_0015a3f8(Obj *self, s32 i)
 }
 
 void func_0015a404(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((*(s32 *)((u8 *)(arg0) + 0x74)) + (arg2 * 4)) = arg1;
+    *(s32 *)(LD(s32, arg0, 0x74) + (arg2 * 4)) = arg1;
 }
 
 s32 getValueByIndex(u8 *arg0, u32 arg1) {
@@ -24,5 +25,5 @@ s32 getValueByIndex(u8 *arg0, u32 arg1) {
 }
 
 s32 func_0015a440(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0x78));
+    return (LD(s32, arg0, 0x78));
 }

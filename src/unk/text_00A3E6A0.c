@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 /* name: getEntryById */
 extern u32 DAT_00a3e724;
@@ -52,7 +53,7 @@ u32 func_00a3e6a0(s32 param_1, s32 param_2, u32 param_3)
 f32 func_00a3e72c(u8 *arg0) {
     f32 temp_s0;
 
-    temp_s0 = (*(f32 *)((u8 *)(arg0) + 0x92E0));
+    temp_s0 = LD(f32, arg0, 0x92E0);
     if (temp_s0 == 0.0f) {
         return -96.0f;
     }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Obj { u8 pad[0xf0]; u32 flags; } Obj;
 
@@ -19,5 +20,5 @@ void func_0025bfcc(Obj *self, s32 on)
 }
 
 void func_0025bfe4(u8 *arg0, s8 arg1) {
-    (*(s8 *)((u8 *)(arg0) + 0x116)) = arg1;
+    LD(s8, arg0, 0x116) = arg1;
 }

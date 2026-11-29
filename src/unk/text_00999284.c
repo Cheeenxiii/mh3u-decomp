@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00999284(void *self, s32 arg1, u32 arg2, u8 *arg3) {
     s32 var_r0;
@@ -23,6 +24,6 @@ loop_7:
         if (var_r0 < 6) {
             goto loop_7;
         }
-        (*(u8 *)((u8 *)(temp_r1) + 0xC)) = (u8) (*(u8 *)((u8 *)(arg3) + 0xC));
+        LD(u8, temp_r1, 0xC) = (u8) (LD(u8, arg3, 0xC));
     }
 }

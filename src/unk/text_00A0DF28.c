@@ -1,7 +1,8 @@
+#include "ptr.h"
 
 
 typedef int s32;
-typedef struct { char pad[0x30]; s32 n; void *arr[1]; } Self;
+typedef struct { char pad[0x30]; s32 n; P(void) arr[1]; } Self;
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_004BE2E0.cpp
 typedef struct S0_4BE2E0 S0_4BE2E0;
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;

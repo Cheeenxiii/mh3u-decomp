@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002a1390(s32 arg0, s32 arg1);
 s32 func_002a1fb8(u8 *arg0, s32 arg1) {
@@ -7,12 +8,12 @@ s32 func_002a1fb8(u8 *arg0, s32 arg1) {
     s8 temp_r2;
 
     temp_r2 = (s8) arg1;
-    (*(s8 *)((u8 *)(arg0) + 0x265)) = temp_r2;
+    LD(s8, arg0, 0x265) = temp_r2;
     switch (temp_r2) {
     case 0:
         var_r2 = 0x100000;
 block_7:
-        (*(s32 *)((u8 *)(arg0) + 0x28)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x28)) & ~var_r2);
+        LD(s32, arg0, 0x28) = (s32) (LD(s32, arg0, 0x28) & ~var_r2);
         break;
     case 1:
         var_r2 = 0x200000;

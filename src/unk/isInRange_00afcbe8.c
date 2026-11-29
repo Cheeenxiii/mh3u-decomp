@@ -1,3 +1,4 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -5,7 +6,7 @@ typedef unsigned short u16;
 typedef struct L { struct L *prev, *next; u16 lo, hi; } L;
 typedef struct { s32 a; u8 type; u8 pad; u16 val; L list; } S;
 typedef struct { u16 lo, hi; } R;
-typedef struct { L *n; } It;
+typedef struct { P(L) n; } It;
 static __inline s32 in(R *r, u32 v) { return r->lo <= v && v <= r->hi; }
 static __inline L *end(S *s) { return &s->list; }
 static __inline void iend(It *i, S *s) { i->n = &s->list; }

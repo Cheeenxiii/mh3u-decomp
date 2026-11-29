@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef struct { char pad[0xee]; unsigned char cur; } G;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void *func_001c0700(int size, int align);
 extern void *func_001c0688(void *m);
 extern void func_001c0614(void *p, int a, int b, int c);

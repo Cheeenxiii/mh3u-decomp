@@ -1,16 +1,17 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 rGUI_zeroMemory(s32 arg0, s32 arg1);
 typedef struct Sub { u8 pad[0x36]; u8 f36; } Sub;
 
 void func_0058e158(u8 *arg0) {
     rGUI_zeroMemory((s32) (arg0 + 0x138), 0xF8);
-    (*(u8 *)((u8 *)(arg0) + 0x161)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x389));
-    (*(u8 *)((u8 *)(arg0) + 0x15E)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x38A));
+    LD(u8, arg0, 0x161) = (u8) (LD(u8, arg0, 0x389));
+    LD(u8, arg0, 0x15E) = (u8) (LD(u8, arg0, 0x38A));
 }
 
 s32 func_0058e180(u8 *arg0) {
-    if ((*(u8 *)((u8 *)(arg0) + 0x134)) == 2) {
+    if (LD(u8, arg0, 0x134) == 2) {
         return 1;
     }
     return 0;
@@ -19,7 +20,7 @@ s32 func_0058e180(u8 *arg0) {
 u8 func_0058e194(u8 *arg0) {
     u8 var_r0;
 
-    var_r0 = (*(u8 *)((u8 *)(arg0) + 0x41));
+    var_r0 = LD(u8, arg0, 0x41);
     if (var_r0 != 1) {
         var_r0 = 0;
     }

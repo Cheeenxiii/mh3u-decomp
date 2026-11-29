@@ -1,12 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
 struct AllocatorVtbl {
-    void *slot[9];
-    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+    P(void) slot[9];
+    FPTR(FnAlloc) alloc;
 };
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI MtFile_DTI;
@@ -16,12 +18,12 @@ typedef unsigned int u32; typedef float f32;
 void *func_005ab6a0(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&MtFile_DTI);
-    return a->vt->alloc(a, size, align, MtFile_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, MtFile_DTI.tag);
 }
 
 void func_005ab6d8(u8 *arg0) {
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x1C)) = 0.0f;
+    LD(f32, arg0, 0xC) = 0.0f;
+    LD(f32, arg0, 0x1C) = 0.0f;
 }
 
 f32 calcCosTable_005ab6ec(f32 x) {
@@ -37,15 +39,15 @@ f32 func_005ab724(f32 x) {
 }
 
 void add(u8 *arg0, u8 *arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0)) + (*(s32 *)((u8 *)(arg1) + 0)));
-    (*(s32 *)((u8 *)(arg0) + 8)) = (s32) ((*(s32 *)((u8 *)(arg0) + 8)) + (*(s32 *)((u8 *)(arg1) + 0)));
-    (*(s32 *)((u8 *)(arg0) + 4)) = (s32) ((*(s32 *)((u8 *)(arg0) + 4)) + (*(s32 *)((u8 *)(arg1) + 4)));
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) ((*(s32 *)((u8 *)(arg1) + 4)) + (*(s32 *)((u8 *)(arg0) + 0xC)));
+    LD(s32, arg0, 0) = (s32) (LD(s32, arg0, 0) + LD(s32, arg1, 0));
+    LD(s32, arg0, 8) = (s32) (LD(s32, arg0, 8) + LD(s32, arg1, 0));
+    LD(s32, arg0, 4) = (s32) (LD(s32, arg0, 4) + LD(s32, arg1, 4));
+    LD(s32, arg0, 0xC) = (s32) (LD(s32, arg1, 4) + LD(s32, arg0, 0xC));
 }
 
 void func_005ab79c(u8 *arg0, u8 *arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(arg1) + 0));
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
+    LD(s32, arg0, 0) = 0;
+    LD(s32, arg0, 4) = 0;
+    LD(s32, arg0, 8) = (s32) (LD(s32, arg1, 0));
+    LD(s32, arg0, 0xC) = (s32) (LD(s32, arg1, 4));
 }

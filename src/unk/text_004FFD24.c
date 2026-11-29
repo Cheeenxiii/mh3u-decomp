@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0010b828(void);
 s32 func_00500164(s32 arg0, s32 arg1, s32 arg2);
@@ -18,8 +19,8 @@ s32 func_004ffd24(u8 *arg0, s16 arg1) {
 
 void func_004ffd6c(s32 arg0, f32 farg0) {
     if (func_0010b828() != 0) {
-        (*(s16 *)((u8 *)(&data_00d97b90) + 0xE)) = 0;
-        (*(f32 *)((u8 *)(&data_00d97b90) + 0)) = farg0;
+        LD(s16, &data_00d97b90, 0xE) = 0;
+        LD(f32, &data_00d97b90, 0) = farg0;
         func_00500164(arg0, 1, (s32) &data_00d97b90);
     }
 }

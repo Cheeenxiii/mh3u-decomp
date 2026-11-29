@@ -1,19 +1,20 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 func_0087c2d4(u8 *arg0) {
-    return (f32) ((u8) (*(u8 *)((u8 *)(arg0) + 4)) >> 4);
+    return (f32) ((u8) (LD(u8, arg0, 4)) >> 4);
 }
 
 f32 func_0087c2e8(u8 *arg0) {
-    return (f32) ((u16) (*(u16 *)((u8 *)(arg0) + 4)) >> 0xC);
+    return (f32) ((u16) (LD(u16, arg0, 4)) >> 0xC);
 }
 
 f32 func_0087c2fc(u8 *arg0) {
-    return (f32) (*(u8 *)((u8 *)(arg0) + 3));
+    return (f32) (LD(u8, arg0, 3));
 }
 
 f32 func_0087c30c(u8 *arg0) {
-    return (f32) (*(u16 *)((u8 *)(arg0) + 6));
+    return (f32) (LD(u16, arg0, 6));
 }
 
 f32 func_0087c31c(u32 *arg0) {

@@ -1,7 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void **data_00c406a0;
+extern P(void *) data_00c406a0;
 
+typedef s32 VFn23(void **, s32, s32);
 void func_002ffde4(s32 arg0) {
-    (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0xA0, arg0);
+    VCALL(data_00c406a0, 0x23, VFn23)(data_00c406a0, 0xA0, arg0);
 }

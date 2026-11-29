@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { u32 f0; u8 pad[0x3c]; s32 f40; u8 pad2[0xc]; f32 f50; f32 f54; } A;
 typedef struct { u8 pad[8]; s32 f8; s32 fc; u8 pad1[0xc]; s32 f1c; u8 pad2[4]; f32 f24; f32 f28; u8 pad3[0x14]; V3 f40; u8 pad4[0xc]; s32 f5c; s32 f60; } B;
-typedef struct { u8 pad[0xa0]; B *fa0; u8 pad2[0x7c]; A *f120; } S;
+typedef struct { u8 pad[0xa0]; P(B) fa0; u8 pad2[0x7c]; P(A) f120; } S;
 typedef struct { u16 f0; u16 f2; u8 pad[8]; } T;
 extern T data_00c49460[];
-extern void *data_00c39f90;
+extern P(void) data_00c39f90;
 extern void func_002647ec(S *self, s32 a, s32 b);
 extern s32 func_008858f8(void *g);
 static __inline void set(V3 *o, const V3 *s) { o->x = s->x; o->y = s->y; o->z = s->z; o->w = 0.0f; }

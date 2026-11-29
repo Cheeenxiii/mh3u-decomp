@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_00160874(s32, s32);
 s32 func_00160c84(s32, s32);
 s32 func_008959c0(s32, s8);
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00c40738;
 extern s32 data_00ca8920;
 extern u32 data_00bff894[];

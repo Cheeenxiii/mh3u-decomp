@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0099a6c4(void *self, u8 *arg1) {
     s32 var_r0;
     u8 temp_r1; u8 vv2;
 
-    vv2 = (*(u8 *)((u8 *)(arg1) + 0)); temp_r1 = (*(u8 *)((u8 *)(arg1) + 0x28));
+    vv2 = LD(u8, arg1, 0); temp_r1 = LD(u8, arg1, 0x28);
     if (vv2 == 0) {
         var_r0 = 1;
     } else {

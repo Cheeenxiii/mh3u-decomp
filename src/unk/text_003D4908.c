@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
+typedef struct Obj { P(void) vt; } Obj;
 extern Obj *func_00974308(Obj *self);
-extern void *uIDLobbyShoShip1_vftable;
+extern P(void) uIDLobbyShoShip1_vftable;
 
 void func_003d4908(void)
 {

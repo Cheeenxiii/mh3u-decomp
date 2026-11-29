@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_001478e8(u8 *arg0, s32 arg1) {
     s32 temp_r1;
@@ -16,6 +17,6 @@ loop_1:
     if (var_r2 == 0x20) {
         var_r2 = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 8)) = temp_r1;
-    (*(u8 *)((u8 *)(arg0) + 0xC)) = var_r2;
+    LD(s32, arg0, 8) = temp_r1;
+    LD(u8, arg0, 0xC) = var_r2;
 }

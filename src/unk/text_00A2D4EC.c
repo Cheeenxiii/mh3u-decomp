@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct M { s32 id; s32 a, b; } M;
-typedef struct P { u8 pad[0x7c]; u32 n; u8 pad2[0x6c]; M *m; } P;
-typedef struct S { u8 pad[0x60]; P *p; } S;
+typedef struct P { u8 pad[0x7c]; u32 n; u8 pad2[0x6c]; P(M) m; } P;
+typedef struct S { u8 pad[0x60]; P(P) p; } S;
 
 M *findEntry_00a2d4ec(S *self, s32 id)
 {
@@ -16,5 +17,5 @@ M *findEntry_00a2d4ec(S *self, s32 id)
 }
 
 u32 func_00a2d530(u8 *arg0) {
-    return (u32) ((*(s32 *)((u8 *)(arg0) + 0x64)) & 2) >> 1;
+    return (u32) (LD(s32, arg0, 0x64) & 2) >> 1;
 }

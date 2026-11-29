@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef signed char s8;
 
@@ -11,5 +12,5 @@ int readChar_003c9ce8(s8 **p)
 }
 
 s32 func_003c9cfc(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0x60));
+    return (LD(s32, arg0, 0x60));
 }

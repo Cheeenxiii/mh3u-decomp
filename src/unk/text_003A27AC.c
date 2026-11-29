@@ -1,17 +1,18 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
+typedef struct Obj { P(void) vt; } Obj;
 extern Obj *init_001f56e4(Obj *self);
-extern void *uIDStartMenuCI_vftable;
+extern P(void) uIDStartMenuCI_vftable;
 
 void func_003a27ac(u8 *arg0, f32 farg0) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x50)) != 0) {
-        (*(f32 *)((u8 *)(arg0) + 0x34)) = 638.0f;
+    if (LD(s32, arg0, 0x50) != 0) {
+        LD(f32, arg0, 0x34) = 638.0f;
     }
 }
 
 s32 func_003a27c4(u8 *arg0) {
-    if ((u32) ((u32) (*(f32 *)((u8 *)(arg0) + 0x34)) - 0xA) < 0x136U) {
+    if ((u32) ((u32) (LD(f32, arg0, 0x34)) - 0xA) < 0x136U) {
         return 1;
     }
     return 0;

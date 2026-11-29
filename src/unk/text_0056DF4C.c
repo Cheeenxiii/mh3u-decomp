@@ -1,6 +1,7 @@
 #include "types.h"
-typedef struct Self { u8 pad[0x11]; u8 type; u8 pad2[2]; void *name; void *h; s32 f1c; s32 f20; void *buf; void *st; s32 f2c; } Self;
-extern void *data_00ca87f8;
+#include "ptr.h"
+typedef struct Self { u8 pad[0x11]; u8 type; u8 pad2[2]; P(void) name; P(void) h; s32 f1c; s32 f20; P(void) buf; P(void) st; s32 f2c; } Self;
+extern P(void) data_00ca87f8;
 extern void *func_0056d098(void *g, s32 a, s32 b, void *name, s32 al);
 extern void *func_0056d0e8(void *g, s32 a, void *name, s32 al);
 void openFile_0056df4c(Self *self, void *name)

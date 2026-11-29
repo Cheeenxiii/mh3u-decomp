@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x2c]; void *f3f4; } Obj;
+typedef struct Obj { u8 pad[0x2c]; P(void) f3f4; } Obj;
 extern void func_00530df0(void *p);
 extern void func_00530e04(void *p);
 extern void func_00530e18(void *p);
@@ -24,8 +25,8 @@ void func_00526a88(Obj *self)
 }
 
 s32 clearIfEqual(u8 *arg0, s32 arg1) {
-    if ((*(s32 *)((u8 *)(arg0) + 0x370)) == arg1) {
-        (*(s32 *)((u8 *)(arg0) + 0x370)) = 0;
+    if (LD(s32, arg0, 0x370) == arg1) {
+        LD(s32, arg0, 0x370) = 0;
         return 1;
     }
     return 0;

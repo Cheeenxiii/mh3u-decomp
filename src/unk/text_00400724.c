@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_004046a4(s32 arg0, s32 arg1, u8 *arg2);
 s32 func_00404b50(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
@@ -17,13 +18,13 @@ s32 execAction(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 temp_r0;
     u32 temp_r0_2;
 
-    moveEntry(arg1, (s32) ((u32) (*(u32 *)((u8 *)(arg0) + 0xD4)) >> 0x10));
-    temp_r0 = (*(s32 *)((u8 *)(arg2) + 0x10));
+    moveEntry(arg1, (s32) ((u32) (LD(u32, arg0, 0xD4)) >> 0x10));
+    temp_r0 = LD(s32, arg2, 0x10);
     if (!(3 & ~temp_r0)) {
         return 0;
     }
     if (temp_r0 & 3) {
-        temp_r0_2 = (u32) ((*(s32 *)((u8 *)(arg0) + 0x3C)) << 8) >> 0x1C;
+        temp_r0_2 = (u32) (LD(s32, arg0, 0x3C) << 8) >> 0x1C;
         switch (temp_r0_2) {
         default:
             /* Duplicate return node #30. Try simplifying control flow for better match */

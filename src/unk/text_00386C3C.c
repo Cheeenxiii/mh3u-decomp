@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 **func_00974308();
 extern s32 data_00b565f4;
@@ -13,9 +14,9 @@ void init_00386c3c(void) {
     *temp_r0 = &data_00b565f4;
     var_r1 = 0;
     do {
-        (*(s32 *)((u8 *)(&temp_r0[var_r2]) + 0x1E8)) = 0;
+        LD(s32, &temp_r0[var_r2], 0x1E8) = 0;
         var_r2 += 1;
-        (*(s32 *)((u8 *)(&temp_r0[var_r2]) + 0x1E8)) = 0;
+        LD(s32, &temp_r0[var_r2], 0x1E8) = 0;
         var_r2 += 1;
         var_r1 += 2;
     } while (var_r1 < 0xAU);

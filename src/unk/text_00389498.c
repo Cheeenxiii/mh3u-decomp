@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
-typedef struct { void *vt; u8 pad[0x27b-4]; u8 f27b; u8 p1[0x284-0x27c]; u32 f284; u8 p2[0x294-0x288]; u8 f294; u8 f295; u8 p3[2];
+typedef struct { P(void) vt; u8 pad[0x27b-4]; u8 f27b; u8 p1[0x284-0x27c]; u32 f284; u8 p2[0x294-0x288]; u8 f294; u8 f295; u8 p3[2];
   s32 f298; u8 p4[0x2a8-0x29c]; s32 f2a8, f2ac, f2b0; f32 f2b4; s32 f2b8, f2bc, f2c0, f2c4, f2c8, f2cc, f2d0; s32 f2d4; u8 sub[0x48]; u8 f320; } Self;
 extern u8 data_00b56924[];
 extern Self *func_00977450(Self *);

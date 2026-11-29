@@ -1,21 +1,22 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00948f68(u8 *arg0, s32 arg1, s32 arg2);
 
 void func_00948e74(u8 *self, s32 arg1, s32 arg2) {
-    func_00948f68((*(u8 **)((u8 *)(self) + 4)), 6, arg2);
+    func_00948f68(LDP(u8, self, 4), 6, arg2);
 }
 
 void func_00948e80(u8 *self, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 2:
-        func_00948f68((*(u8 **)((u8 *)(self) + 4)), 4, 0);
+        func_00948f68(LDP(u8, self, 4), 4, 0);
         return;
     case 0:
-        func_00948f68((*(u8 **)((u8 *)(self) + 4)), 2, 0);
+        func_00948f68(LDP(u8, self, 4), 2, 0);
         return;
     case 1:
-        func_00948f68((*(u8 **)((u8 *)(self) + 4)), 3, 0);
+        func_00948f68(LDP(u8, self, 4), 3, 0);
         return;
     }
 }
@@ -23,8 +24,8 @@ void func_00948e80(u8 *self, s32 arg1, s32 arg2) {
 void func_00948ecc(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r0;
 
-    temp_r0 = (*(u8 **)((u8 *)(arg0) + 4));
-    if ((*(s32 *)((u8 *)(temp_r0) + 4)) != 1) {
+    temp_r0 = LDP(u8, arg0, 4);
+    if (LD(s32, temp_r0, 4) != 1) {
         switch (arg1) {
         case 2:
             func_00948f68(temp_r0, 4, arg2);

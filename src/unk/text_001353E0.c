@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct { u8 pad[0x24]; u8 *buf; u32 size; u32 pos; } S;
-typedef struct { const void *p; u16 len; } Str;
+typedef struct { u8 pad[0x24]; P(u8) buf; u32 size; u32 pos; } S;
+typedef struct { P(const void) p; u16 len; } Str;
 extern u16 swap16_00319a14(u32);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void memcpy_0010ad38(void *, const void *, u32);
@@ -10,16 +11,17 @@ void func_001353e0(void)
 {
 }
 
+typedef s32 VFnE(void **, s32, s32);
 void readBlock(u8 *arg0, void **arg1) {
     s32 temp_r1;
     u32 temp_r2;
 
-    temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x2C));
-    temp_r2 = (*(u32 *)((u8 *)(arg0) + 0x28));
-    if (((temp_r1 + 0x40) > temp_r2) || ((*(s32 (**)(void **, s32, s32))((u8 *)(*arg1) + 0x38))(arg1, temp_r1 + (*(s32 *)((u8 *)(arg0) + 0x24)), 0x40) <= 0)) {
+    temp_r1 = LD(s32, arg0, 0x2C);
+    temp_r2 = LD(u32, arg0, 0x28);
+    if (((temp_r1 + 0x40) > temp_r2) || (VCALL(arg1, 0xE, VFnE)(arg1, temp_r1 + LD(s32, arg0, 0x24), 0x40) <= 0)) {
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2C)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x2C)) + 0x40);
+    LD(s32, arg0, 0x2C) = (s32) (LD(s32, arg0, 0x2C) + 0x40);
 }
 
 static __inline void push16(S *self, u32 v)

@@ -1,7 +1,8 @@
+#include "ptr.h"
 
 
 typedef struct { char pad[0x90]; unsigned flags; char p2[0x70 - 0x94 + 0x90]; } It;
-typedef struct { void *cs; } L;
+typedef struct { P(void) cs; } L;
 extern void lock_0010b740(void *cs);
 extern __weak void signal(void *cs);
 static __inline void L_ctor(L *l, void *cs) { l->cs = cs; lock_0010b740(l->cs); }

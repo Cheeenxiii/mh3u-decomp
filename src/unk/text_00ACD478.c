@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct V3 { f32 x, y, z, w; } V3;
 typedef struct Face { V3 n; V3 nd; u8 f20; u8 p21[3]; u16 i0, i1, i2; u8 p2a[0xe]; u8 neg; u8 p39; u16 idx; u8 p3c[4]; } Face;
-typedef struct { V3 *v; s32 f4, f8, fc; Face *pool; u32 used; Face *list[0x80]; u16 count; u16 p21a; Face *freeList[0x80]; u32 nfree; } S;
+typedef struct { P(V3) v; s32 f4, f8, fc; P(Face) pool; u32 used; P(Face) list[0x80]; u16 count; u16 p21a; P(Face) freeList[0x80]; u32 nfree; } S;
 extern f32 __sqrtf(f32);
 static __inline V3 vsubv(const V3 *a, const V3 *b) { V3 t; f32 x = a->x - b->x, y = a->y - b->y, z = a->z - b->z; t.x = x; t.y = y; t.z = z; t.w = 0.0f; return t; }
 static __inline void cross3(V3 *o, V3 p, V3 q) { const V3 *a = &p, *b = &q; V3 t; f32 x = a->y * b->z - a->z * b->y, y = a->z * b->x - a->x * b->z, z = a->x * b->y - a->y * b->x; t.x = x; t.y = y; t.z = z; *o = t; }

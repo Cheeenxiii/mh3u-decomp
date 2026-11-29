@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00474fd0(u8 *arg0, u8 *arg1);
 void func_00475108(u8 *arg0, s32 arg1);
 u8 * func_005272a4(u8 *arg0);
 extern s32 data_00c3b968;
-extern u8 *data_00c406a0;
+extern P(u8) data_00c406a0;
 
 void func_002a2ce8(s32 arg0) {
     u8 *temp_r0;

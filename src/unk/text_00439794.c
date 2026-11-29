@@ -1,5 +1,6 @@
 /* name: getEntry */
 #include "types.h"
+#include "ptr.h"
 
 typedef struct {
     u8 data[0xA8];
@@ -8,13 +9,13 @@ typedef struct {
 typedef struct {
     u8 pad[0x208];
     u32 count;
-    Entry *entries;
-    u8 *lookup;
+    P(Entry) entries;
+    P(u8) lookup;
 } WorkTable;
 
 typedef struct {
     u8 pad[0x30];
-    WorkTable *table;
+    P(WorkTable) table;
     u8 pad2[0x83];
     u8 flagB7;
     u8 flagB8;

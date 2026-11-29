@@ -1,10 +1,11 @@
+#include "ptr.h"
 typedef struct { char pad[0xee]; unsigned char cur; } G;
 typedef union { float f; unsigned u; } FU;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void sUnit_addBottom(void *mgr, int k, void *p, unsigned long long f);
 typedef struct { char dtpad2_80[80]; int p0; unsigned char id; } PD;
-typedef struct { char pad[0xd5c]; PD *d; } O;
+typedef struct { char pad[0xd5c]; P(PD) d; } O;
 extern void *func_001efe90(int size, int align);
 extern void *init_001efe04(void *m);
 extern void startPlay(void *p, O *o, int a, int b, float x, FU y);

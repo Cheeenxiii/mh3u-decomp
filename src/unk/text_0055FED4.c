@@ -1,19 +1,20 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct Node { u32 lo : 24; u32 type : 4; u32 hi : 4; s32 f4; u8 pad[0x88]; } Node;
-typedef struct Entry { u32 idx : 27; u32 bit : 5; Node *node; } Entry;
+typedef struct Entry { u32 idx : 27; u32 bit : 5; P(Node) node; } Entry;
 typedef struct Self {
     u8 pad[0x14];
-    u8 *cur;
-    u8 *end;
+    P(u8) cur;
+    P(u8) end;
     u8 pad2[0x34 - 0x1c];
-    Entry *arr;
+    P(Entry) arr;
     s32 cnt;
     u8 pad3[0x1d0 - 0x3c];
     u32 f1d0;
     u8 pad4[0xc];
     u32 f1e0;
 } Self;
-extern void *data_00ca8944;
+extern P(void) data_00ca8944;
 extern u8 *readRingBuffer_0098c1b4(void *g, s32 size, s32 *out);
 static __inline void ninit(Node *n) { n->type = 0xb; n->f4 = 2; }
 static __inline void ninit2(Node *n) { n->f4 = 2; n->type = 0xb; }

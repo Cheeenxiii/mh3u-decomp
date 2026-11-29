@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 getThreadId();
 
 s32 func_00a2b410(u8 *arg0) {
-    if (getThreadId() != (*(s32 *)((u8 *)(arg0) + 8))) {
+    if (getThreadId() != LD(s32, arg0, 8)) {
         return 0;
     }
     return 1;

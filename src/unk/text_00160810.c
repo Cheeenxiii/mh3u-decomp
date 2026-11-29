@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void *func_001ddfd8(u32 size, u32 align);
 extern void *init_001ddf64(void *self);
 extern void func_001dd614(void *self, void *a);
 extern void sUnit_addBottom(void *mgr, s32 line, void *unit, u64 flags);
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 extern void *func_001ded74(u32 size, u32 align);
 extern void *initList(void *self);
 extern void func_001de76c(void *self, void *a);

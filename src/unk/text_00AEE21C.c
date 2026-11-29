@@ -1,6 +1,7 @@
 #include "types.h"
-typedef struct S { void *vt; s32 f4; s32 f8; void *fc; } S;
-extern void *data_00b6e758;
+#include "ptr.h"
+typedef struct S { P(void) vt; s32 f4; s32 f8; P(void) fc; } S;
+extern P(void) data_00b6e758;
 extern void sCollision_cSbcMoveReserveInfoAll_dtor_00179b04(void *);
 extern void *func_0010ffb0(void *, void (*)(void *));
 extern void func_00179ba0(void *);

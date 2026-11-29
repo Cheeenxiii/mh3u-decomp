@@ -1,29 +1,30 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x48]; void **tbl; } Obj;
+typedef struct Obj { u8 pad[0x48]; P(void *) tbl; } Obj;
 typedef unsigned int u32;
-typedef struct { char pad[0x3c]; u32 n; char pad2[8]; char **arr; } S;
+typedef struct { char pad[0x3c]; u32 n; char pad2[8]; P(char *) arr; } S;
 
 s8 func_00a29c30(u8 *arg0) {
-    return (*(s8 *)((u8 *)(arg0) + 0x50));
+    return (LD(s8, arg0, 0x50));
 }
 
 s32 func_00a29c38(u8 *arg0, u32 arg1) {
-    if ((u32) (*(u32 *)((u8 *)(arg0) + 0x3C)) <= arg1) { } else {
-        return (*(s32 *)((u8 *)(*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x48)) + (arg1 * 4))) + 0xC));
+    if ((u32) (LD(u32, arg0, 0x3C)) <= arg1) { } else {
+        return (LD(s32, *(s32 *)(LD(s32, arg0, 0x48) + (arg1 * 4)), 0xC));
     }
     return 0;
 }
 
 s8 func_00a29c54(u8 *arg0, u32 arg1) {
-    if ((u32) (*(u32 *)((u8 *)(arg0) + 0x3C)) <= arg1) { } else {
-        return (*(s8 *)((u8 *)(*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x48)) + (arg1 * 4))) + 0x50));
+    if ((u32) (LD(u32, arg0, 0x3C)) <= arg1) { } else {
+        return (LD(s8, *(s32 *)(LD(s32, arg0, 0x48) + (arg1 * 4)), 0x50));
     }
     return 0;
 }
 
 s32 func_00a29c70(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0x3C));
+    return (LD(s32, arg0, 0x3C));
 }
 
 void *func_00a29c78(Obj *self, s32 i)

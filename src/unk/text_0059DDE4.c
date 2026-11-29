@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 func_009545c0(u8 *);
-extern u8 *data_00c1bd40;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c1bd40;
+extern P(u8) data_00c3b978;
 
 u8 func_0059dde4(s32 arg0, u8 *arg1) {
     u8 *temp_r0_2;

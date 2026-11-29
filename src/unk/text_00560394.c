@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct M { u32 flags; u8 pad[0x44]; s32 f48, f4c, f50; } M;
-typedef struct T { void *p; s32 n; } T;
-typedef struct S { u8 pad[0x10]; T *tbl; u8 pad2[0x18c]; u32 f1a0; void *f1a4; void *f1a8; s32 f1ac, f1b0, f1b4; M *f1b8; u8 pad3[0x18]; u32 lo:8; u32 sub:8; u32 hi:16; u8 pad4[0x20]; s32 id; s32 f1fc; void *f200; void *f204; } S;
-extern void *data_00ca8948;
+typedef struct T { P(void) p; s32 n; } T;
+typedef struct S { u8 pad[0x10]; P(T) tbl; u8 pad2[0x18c]; u32 f1a0; P(void) f1a4; P(void) f1a8; s32 f1ac, f1b0, f1b4; P(M) f1b8; u8 pad3[0x18]; u32 lo:8; u32 sub:8; u32 hi:16; u8 pad4[0x20]; s32 id; s32 f1fc; P(void) f200; P(void) f204; } S;
+extern P(void) data_00ca8948;
 extern u8 data_00b3c9ec[], data_00b3c790[];
 extern M *func_00990df0(void *g, void *p, u32 sub);
 void setMotion_00560394(S *self, u32 id, u32 sub)

@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 **func_00102c80();
 extern s32 sToolBase_vftable;
-extern s32 **data_00ca8988;
+extern P(s32 *) data_00ca8988;
 
 void func_00997458(void) {
     s32 **temp_r0;

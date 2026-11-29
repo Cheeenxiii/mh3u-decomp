@@ -1,9 +1,10 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { s32 x; f32 y; s32 z; f32 w; } V3i;
 typedef struct { u8 pad[0x38]; s32 f38; f32 f3c; s32 f40; u8 pad2[0x40]; u32 f84; u8 pad3[0x98]; f32 f120; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } Self;
-extern void *data_00c42538; extern void *data_00ca8920;
+typedef struct { u8 pad[0x1a48]; P(P) p; } Self;
+extern P(void) data_00c42538; extern void *data_00ca8920;
 extern f32 func_0083db3c(Self *self);
 extern void uEm041_rotatePos(V3 *p, u32 b);
 extern void createParticle(void *, Self *, V3 *, s32, s32, f32);

@@ -1,7 +1,8 @@
 #include "types.h"
-typedef struct Obj { void *vt; } Obj;
+#include "ptr.h"
+typedef struct Obj { P(void) vt; } Obj;
 extern Obj *initDefault_004147bc(Obj *self);
-extern void *cParticleGeneratorBillboard_vftable;
+extern P(void) cParticleGeneratorBillboard_vftable;
 Obj *func_0049db9c(Obj *self)
 {
     Obj *p = initDefault_004147bc(self);

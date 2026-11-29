@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 pad[4]; u8 id; } E;
 typedef struct { u8 kind; s32 id; } K;
-extern E *data_00c3a610[];
+extern P(E) data_00c3a610[];
 E *findEntryById(K *k)
 {
     E **p;

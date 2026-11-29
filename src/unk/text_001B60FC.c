@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8;
 typedef struct { u8 pad[0x108]; u32 fl[16]; } D;
-typedef struct { u8 pad[0x1c]; D *d; } P;
-typedef struct { u8 pad[0x148]; P *p; } Self;
+typedef struct { u8 pad[0x1c]; P(D) d; } P;
+typedef struct { u8 pad[0x148]; P(P) p; } Self;
 static __inline void setBit(Self *self, u32 i, u32 v)
 {
     D *d = self->p->d;

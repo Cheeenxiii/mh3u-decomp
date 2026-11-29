@@ -1,8 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void **data_00c406a0;
+extern P(void *) data_00c406a0;
 extern void func_0057bfa8(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
+typedef s32 FnField8C(void **, s32, u32);
 void func_0057b7b0(u32 arg0) {
     void **p;
 
@@ -10,7 +12,7 @@ void func_0057b7b0(u32 arg0) {
         arg0 = 0;
     }
     p = *data_00c406a0;
-    (*(s32 (**)(void **, s32, u32))((u8 *)p + 0x8C))(data_00c406a0, 5, arg0);
+    CALL_FPTR(LD(FPTR(FnField8C), p, 0x8C))(data_00c406a0, 5, arg0);
 }
 
 void func_0057b7e4(u32 arg0) {
@@ -20,7 +22,7 @@ void func_0057b7e4(u32 arg0) {
         arg0 = 0;
     }
     p = *data_00c406a0;
-    (*(s32 (**)(void **, s32, u32))((u8 *)p + 0x8C))(data_00c406a0, 4, arg0);
+    CALL_FPTR(LD(FPTR(FnField8C), p, 0x8C))(data_00c406a0, 4, arg0);
 }
 
 void func_0057b818(void *self, s32 a, s32 b, s32 c, s32 d)

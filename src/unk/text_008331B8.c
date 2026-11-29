@@ -1,16 +1,17 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_008331b8(s32 arg0) {
     u8 temp_r0_2;
     u8 temp_r1;
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)((arg0 + 0x1800)) + 0x248));
-    temp_r1 = (*(u8 *)((u8 *)(temp_r0) + 0xDF));
+    temp_r0 = LDP(void, arg0 + 0x1800, 0x248);
+    temp_r1 = LD(u8, temp_r0, 0xDF);
     if (temp_r1 == 0xE) {
         return 3;
     }
-    temp_r0_2 = (*(u8 *)((u8 *)(temp_r0) + 0xE0));
+    temp_r0_2 = LD(u8, temp_r0, 0xE0);
     if (temp_r0_2 == 0x10) {
         return 3;
     }
@@ -27,5 +28,5 @@ s32 func_008331b8(s32 arg0) {
 }
 
 void func_00833218(s32 arg0) {
-    (*(s16 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x898)) = 2;
+    LD(s16, LDP(void, arg0 + 0x1800, 0x248), 0x898) = 2;
 }

@@ -1,10 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct MtDTI MtDTI;
-struct MtDTI { void *vt; u32 id; u32 pad[2]; MtDTI *parent; };
+struct MtDTI { P(void) vt; u32 id; u32 pad[2]; P(MtDTI) parent; };
 typedef struct Obj Obj;
-typedef struct ObjVt { void *s[5]; MtDTI *(*getDTI)(Obj *); } ObjVt;
-struct Obj { ObjVt *vt; };
+typedef MtDTI *FnGetDTI(Obj *);
+typedef struct ObjVt { P(void) s[5]; FPTR(FnGetDTI) getDTI; } ObjVt;
+struct Obj { P(ObjVt) vt; };
 extern MtDTI cGUIVarInt_DTI;
 extern Obj *findEntryIndex_00a2dd74(void *self, u32 id);
 typedef unsigned char u8;
@@ -33,7 +35,7 @@ Obj *func_00af2124(void *self, u32 id)
     Obj *r;
     if (p == 0) return p;
     o = p;
-    d = o->vt->getDTI(o);
+    d = CALL_FPTR(o->vt->getDTI)(o);
     if (d->id == cGUIVarInt_DTI.id) goto found;
     r = 0;
     for (d = d->parent; d; d = d->parent)

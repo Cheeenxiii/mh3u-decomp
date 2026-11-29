@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef int s32;
 typedef struct { u8 type; u8 val; u16 id; } Key;
-typedef struct { u8 pad[0x94]; u8 **tbl; } S;
+typedef struct { u8 pad[0x94]; P(u8 *) tbl; } S;
 typedef struct { u8 pad[0xd]; u8 fd; } EA;
 typedef struct { u8 pad[0x14]; u8 f14; u8 pad2[7]; } EB;
 typedef struct { u8 pad[0x11]; u8 f11; u8 pad2[0x52]; } EC;

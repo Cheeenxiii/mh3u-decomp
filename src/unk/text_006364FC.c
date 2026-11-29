@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -15,7 +16,7 @@ typedef long long M2C_UNK64;
 #define M2C_STRUCT_COPY(a, b) (a = b)
 s32 func_001924e0(s32);                             /* extern */
 extern s32 data_00c3a740;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 
 u8 getButtonIndex(s32 arg0, u32 arg1) {
     s32 var_r0_2;

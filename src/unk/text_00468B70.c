@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uIDCockpitItem_setId(s32, s32, s32);
 s32 func_00535fa8(s32, s32, s32);
@@ -19,6 +20,6 @@ void init_00468ba4(void) {
     u8 *temp_r0;
 
     temp_r0 = init_00537520();
-    (*(s32 *)((u8 *)(temp_r0) + 0x1E8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDOptMenuLanguageSet_vftable;
+    LD(s32, temp_r0, 0x1E8) = 0;
+    LDP(s32, temp_r0, 0) = &uIDOptMenuLanguageSet_vftable;
 }

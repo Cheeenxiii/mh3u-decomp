@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
-typedef struct Unit { void *vt; u32 fl:3; u32 line:7; u32 rest:22; s32 f8; struct Unit *prev; struct Unit *next; } Unit;
-typedef struct { s32 a, b, c; Unit *top; Unit *bottom; s32 d; } Line;
+typedef struct Unit { P(void) vt; u32 fl:3; u32 line:7; u32 rest:22; s32 f8; P(struct Unit) prev; P(struct Unit) next; } Unit;
+typedef struct { s32 a, b, c; P(Unit) top; P(Unit) bottom; s32 d; } Line;
 typedef struct { char pad[0x14]; Line line[1]; } S;
 extern void lock_00872e5c(S *);
 extern void release_00872edc(S *);

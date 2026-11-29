@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { s32 d; f32 y; } DY;
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 extern s32 dispatchMessage_00162934(void *, s32, u8 *, s32, s32);
 extern void *func_001a4188(u32, u32);
 extern void *init_001a40fc(void *);

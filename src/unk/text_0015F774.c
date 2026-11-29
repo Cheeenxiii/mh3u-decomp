@@ -1,13 +1,15 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32; typedef unsigned long long u64; typedef unsigned short u16;
 typedef struct { u8 pad[0xee]; u8 fee; } G;
 typedef struct { u8 f0; u8 f1; } D;
 typedef struct A A;
-typedef struct { void *pad[0x21]; s32 (*f84)(A *); } Vt;
-struct A { Vt *vt; u8 pad[0xd58]; D *d; };
+typedef s32 FnF84(A *);
+typedef struct { P(void) pad[0x21]; FPTR(FnF84) f84; } Vt;
+struct A { P(Vt) vt; u8 pad[0xd58]; P(D) d; };
 typedef struct { u16 f0; u8 pad[0x1e]; } T;
-extern G *data_00c42554;
+extern P(G) data_00c42554;
 extern T data_00c48d30[];
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 extern s32 func_00a39890(A *);
 extern void *func_001b0f50(u32 size, u32 align);
 extern void *func_001b0ed8(void *m);
@@ -16,7 +18,7 @@ extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 void func_0015f774(void *self, A *a, s32 t)
 {
     void *m, *p;
-    if (a->vt->f84(a) != data_00c42554->fee) return;
+    if (CALL_FPTR(a->vt->f84)(a) != data_00c42554->fee) return;
     switch (t) {
     case 0: case 3: case 4: case 0xb:
         if (func_00a39890(a) == 0) return;

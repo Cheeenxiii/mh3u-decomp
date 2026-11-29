@@ -1,33 +1,34 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct S { u8 pad[0x68]; u32 f68; u8 pad2[0xb8 - 0x6c]; u32 fb8; } S;
 
 f32 func_00a404b8(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0x98));
+    return (LD(f32, arg0, 0x98));
 }
 
 f32 func_00a404c0(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0x9C));
+    return (LD(f32, arg0, 0x9C));
 }
 
 f32 func_00a404c8(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0xA0));
+    return (LD(f32, arg0, 0xA0));
 }
 
 f32 func_00a404d0(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0xA8)) * 57.295776f;
+    return (LD(f32, arg0, 0xA8)) * 57.295776f;
 }
 
 f32 func_00a404e4(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0xAC)) * 57.295776f;
+    return (LD(f32, arg0, 0xAC)) * 57.295776f;
 }
 
 f32 func_00a404f8(u8 *arg0) {
-    return (*(f32 *)((u8 *)(arg0) + 0xB0)) * 57.295776f;
+    return (LD(f32, arg0, 0xB0)) * 57.295776f;
 }
 
 s32 func_00a4050c(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0xB8)) & 0xF;
+    return (LD(s32, arg0, 0xB8)) & 0xF;
 }
 
 void func_00a40518(S *self, f32 *o, f32 *in)

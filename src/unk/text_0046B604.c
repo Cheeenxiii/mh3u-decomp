@@ -1,7 +1,8 @@
 #include "types.h"
-typedef struct Obj { void *vt; u8 pad[0x1e4]; s32 f1e8; s32 f1ec; } Obj;
+#include "ptr.h"
+typedef struct Obj { P(void) vt; u8 pad[0x1e4]; s32 f1e8; s32 f1ec; } Obj;
 extern Obj *init_00537520(Obj *self);
-extern void *uIDStartMenuAttention_vftable;
+extern P(void) uIDStartMenuAttention_vftable;
 Obj *func_0046b604(Obj *self)
 {
     self = init_00537520(self);

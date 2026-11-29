@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0022d080();
 s32 release_0022d104(void **);
@@ -10,6 +11,7 @@ s32 func_0022d448(s32, s32);
 s32 func_0054e238(s32, s32);
 s32 func_00554d78(s32, s32, s32);
 
+typedef s32 VFn8(void **);
 void func_0097c888(void **arg0) {
     s32 *p;
     func_0022d080();
@@ -19,7 +21,7 @@ void func_0097c888(void **arg0) {
     if (*p != 0) {
         func_002c6a70();
     }
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x20))(arg0);
+    VCALL(arg0, 0x8, VFn8)(arg0);
 }
 
 s32 func_0097c8d4(s32 arg0, s32 arg2, s32 arg1) {

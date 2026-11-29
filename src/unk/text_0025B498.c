@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Obj { u8 pad[0xf0]; u32 flags; } Obj;
 
@@ -12,7 +13,7 @@ void func_0025b498(Obj *self, s32 on)
 
 void func_0025b4b0(u8 *arg0, s16 arg1) {
     if ((u32) (arg1 - 1) < 0x258U) {
-        (*(s16 *)((u8 *)(arg0) + 0x112)) = arg1;
+        LD(s16, arg0, 0x112) = arg1;
     }
 }
 

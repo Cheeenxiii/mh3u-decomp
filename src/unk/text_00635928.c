@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00c3b978;
 
@@ -8,7 +9,7 @@ s32 func_00635928(void *self, s32 arg1) {
 
     temp_r0_2 = data_00c3b978 + 0x138;
     if (temp_r0_2 != 0) {
-        temp_r0 = (*(u8 *)((u8 *)((temp_r0_2 + arg1)) + 0x98));
+        temp_r0 = LD(u8, temp_r0_2 + arg1, 0x98);
         if (temp_r0 != 0) {
             return temp_r0 & 0x3F;
         }

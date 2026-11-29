@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef struct { int a, b; int x, y; } R;
-typedef struct { R *r; int z; int one; } T;
+typedef struct { P(R) r; int z; int one; } T;
 typedef struct { char pad[0x38]; int f38; int f3c; } G;
 extern G data_00b3c0e0;
 extern void func_00326398(void *self, void *o, void *self2, int a, int b, T t);

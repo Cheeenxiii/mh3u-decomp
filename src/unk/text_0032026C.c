@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef struct Node Node;
 struct Node { void (**vt)(Node *); };
 typedef struct { void * volatile vt; volatile int id; } Key;
-typedef struct { void *vt; int id; } A;
+typedef struct { P(void) vt; int id; } A;
 extern char data_00b52fb8[];
 extern Node *findNode_00322818(void *self, Key *k);
 static Node *f(void *self, Key *k, int id, void *v) { k->id = id; k->vt = v; return findNode_00322818(self, k); }

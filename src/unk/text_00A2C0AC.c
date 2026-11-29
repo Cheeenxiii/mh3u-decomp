@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 isItemId(u8 *arg0, u32 arg1) {
-    if ((arg1 < 0xC6U) && ((*(u8 *)((u8 *)(arg0) + 0xC)) == arg1)) {
+    if ((arg1 < 0xC6U) && (LD(u8, arg0, 0xC) == arg1)) {
         return 1;
     }
     return 0;
@@ -10,7 +11,7 @@ s32 isItemId(u8 *arg0, u32 arg1) {
 s32 func_00a2c0cc(u8 *arg0) {
     u8 temp_r0;
 
-    temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xD));
+    temp_r0 = LD(u8, arg0, 0xD);
     switch (temp_r0) {
     case 0x0:
     case 0x11:

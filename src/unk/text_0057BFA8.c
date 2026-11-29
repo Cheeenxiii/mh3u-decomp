@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
-typedef struct { void *vt; s32 id; } R;
+typedef struct { P(void) vt; s32 id; } R;
 extern void func_002d44c8(R *, s32);
 u8 *func_0057ab30();
 
@@ -33,7 +34,7 @@ u8 func_0057c034(void *self, s32 arg1) {
     temp_r0 = func_0057ab30();
     var_r1 = 0;
     if (temp_r0 != NULL) {
-        temp_r2 = (*(u8 *)((u8 *)(temp_r0) + 8));
+        temp_r2 = LD(u8, temp_r0, 8);
         if (temp_r2 != 0) {
             if (arg1 == 0) {
                 return temp_r2;
@@ -42,7 +43,7 @@ u8 func_0057c034(void *self, s32 arg1) {
             goto block_6;
         }
 block_6:
-        var_r0 = (*(u8 *)((u8 *)(temp_r0) + 0xA));
+        var_r0 = LD(u8, temp_r0, 0xA);
         if ((var_r0 == 0) || (var_r1 != arg1)) {
             goto block_8;
         }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct { u8 pad[0x70]; u32 fl; u8 pad2[0x44]; f32 fb8; } S;
 
@@ -16,13 +17,13 @@ void setAlpha(u8 *arg0, f32 farg0) {
     s32 temp_r1;
 
     var_s0 = farg0;
-    if ((*(f32 *)((u8 *)(arg0) + 0xBC)) != var_s0) {
-        temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x70));
+    if (LD(f32, arg0, 0xBC) != var_s0) {
+        temp_r1 = LD(s32, arg0, 0x70);
         if ((temp_r1 & 0x100000) && (var_s0 < 1.1920929e-07f)) {
             var_s0 = 1.1920929e-7f;
         }
-        (*(f32 *)((u8 *)(arg0) + 0xBC)) = var_s0;
-        (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (temp_r1 | 0x10000);
+        LD(f32, arg0, 0xBC) = var_s0;
+        LD(s32, arg0, 0x70) = (s32) (temp_r1 | 0x10000);
     }
 }
 
@@ -31,12 +32,12 @@ void func_00293af0(u8 *arg0, f32 farg0) {
     s32 temp_r1;
 
     var_s0 = farg0;
-    if ((*(f32 *)((u8 *)(arg0) + 0xC0)) != var_s0) {
-        temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x70));
+    if (LD(f32, arg0, 0xC0) != var_s0) {
+        temp_r1 = LD(s32, arg0, 0x70);
         if ((temp_r1 & 0x100000) && (var_s0 < 1.1920929e-07f)) {
             var_s0 = 1.1920929e-7f;
         }
-        (*(f32 *)((u8 *)(arg0) + 0xC0)) = var_s0;
-        (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) (temp_r1 | 0x10000);
+        LD(f32, arg0, 0xC0) = var_s0;
+        LD(s32, arg0, 0x70) = (s32) (temp_r1 | 0x10000);
     }
 }

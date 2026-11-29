@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef unsigned int u32;
 typedef struct { char pad[0xf8]; u32 count; } List;
-typedef struct { char pad[0x30]; List *list; } Res;
+typedef struct { char pad[0x30]; P(List) list; } Res;
 typedef struct { char pad[0x18]; u32 lo:23; u32 id:8; u32 hi:1; } Item;
-typedef struct { void *vt; Res *res; int id; } S;
+typedef struct { P(void) vt; P(Res) res; int id; } S;
 typedef struct { int a, b; } R;
 extern R data_00ca85a0;
 extern R data_00ca8574;

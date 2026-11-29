@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00beb850[2];
-extern u8 *data_00beb848[2];
-extern u8 *data_00beb838[2];
-extern u8 *data_00beb840[2];
+extern P(u8) data_00beb850[2];
+extern P(u8) data_00beb848[2];
+extern P(u8) data_00beb838[2];
+extern P(u8) data_00beb840[2];
 
 u8 func_00322b24(u32 param_1, u32 param_2)
 {

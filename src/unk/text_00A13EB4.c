@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8;
-typedef struct Node Node; struct Node { u8 pad[0x34]; Node *next; };
-typedef struct { void *vt; Node *head; } Self;
+typedef struct Node Node; struct Node { u8 pad[0x34]; P(Node) next; };
+typedef struct { P(void) vt; P(Node) head; } Self;
 Node *getLastNode(Self *self) {
     Node *n = self->head;
     Node *m;

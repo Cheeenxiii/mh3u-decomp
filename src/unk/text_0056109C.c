@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef unsigned short u16;
 typedef struct { s32 f0; s32 f4; u8 pad[0x10]; u32 f18; u32 lo:28; u32 fmt:4; } Tex;
-typedef struct { u8 pad[0x120]; Tex *t1; Tex *t2; u32 f128; u8 p2[0x16c-0x12c]; u16 w; u16 h; u8 p3[0x1a0-0x170]; u32 f1a0; u8 p4[0x1dc-0x1a4]; u32 f1dc; } Self;
+typedef struct { u8 pad[0x120]; P(Tex) t1; P(Tex) t2; u32 f128; u8 p2[0x16c-0x12c]; u16 w; u16 h; u8 p3[0x1a0-0x170]; u32 f1a0; u8 p4[0x1dc-0x1a4]; u32 f1dc; } Self;
 extern s32 data_00ca8800, data_00ca8804;
 static __inline void setb(Self *self) { self->f128 |= 8; }
 
@@ -27,11 +28,11 @@ void setTexture_0056109c(Self *self, Tex *t1, Tex *t2, u32 v) {
 }
 
 void func_00561188(u8 *arg0) {
-    (*(s32 *)((u8 *)(arg0) + 0xF0)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x38));
+    LD(s32, arg0, 0xF0) = (s32) (LD(s32, arg0, 0x38));
 }
 
 f32 func_00561194(u8 *arg0) {
-    return (*(f32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x400)) & ~0xF)) + 0xC));
+    return (LD(f32, LD(s32, arg0, 0x400) & ~0xF, 0xC));
 }
 
 u32 func_005611a4(u8 *self)
@@ -40,5 +41,5 @@ u32 func_005611a4(u8 *self)
 }
 
 f32 func_005611b4(u8 *arg0) {
-    return (*(f32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x400)) & ~0xF)) + 0x1C));
+    return (LD(f32, LD(s32, arg0, 0x400) & ~0xF, 0x1C));
 }

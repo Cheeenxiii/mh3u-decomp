@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uIDCockpitItem_setId(s32, s32, s32);
 
@@ -9,7 +10,7 @@ void func_00493e48(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     if (arg1 >= 0xAU) {
         return;
     }
-    temp_r0 = (*(s32 *)((u8 *)((arg0 + (arg1 * 4))) + 0x234));
+    temp_r0 = LD(s32, arg0 + (arg1 * 4), 0x234);
     if (temp_r0 == 0) {
         return;
     }

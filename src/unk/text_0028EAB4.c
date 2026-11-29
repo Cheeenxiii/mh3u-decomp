@@ -1,5 +1,6 @@
 /* name: resetScene */
 #include "types.h"
+#include "ptr.h"
 
 void func_00167900(s32);
 void func_0054549c(u8 *arg0);
@@ -28,7 +29,7 @@ extern s32 data_00c1bc30;
 extern s32 data_00c1bc58;
 extern s32 data_00c1bff8;
 extern s32 data_00c39f90;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00c3b9cc;
 extern s32 data_00c406a0;
 extern s32 data_00c40768;

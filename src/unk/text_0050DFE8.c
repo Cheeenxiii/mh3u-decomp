@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
-extern void *data_00b712f4;
+typedef struct Obj { P(void) vt; } Obj;
+extern P(void) data_00b712f4;
 void **MtDTI_allocator(s32 *);
 extern s32 nCollision_cAllocaterIntermediate_DTI;
 

@@ -1,13 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002cbd9c(u8 *arg0, u32 arg1) {
     s32 var_hi;
     u32 temp_r2;
 
-    temp_r2 = (*(u32 *)((u8 *)(arg0) + 0x14));
+    temp_r2 = LD(u32, arg0, 0x14);
     var_hi = temp_r2 > 0U;
     if (temp_r2 != 0) {
-        var_hi = (u32) (*(u32 *)((u8 *)(arg0) + 0x10)) > arg1;
+        var_hi = (u32) (LD(u32, arg0, 0x10)) > arg1;
     }
     if (var_hi) {
         return *(s32 *)(temp_r2 + (arg1 * 4));
@@ -19,10 +20,10 @@ void func_002cbdb8(u8 *arg0, s32 arg1, u32 arg2) {
     s32 var_hi;
     u32 temp_r3;
 
-    temp_r3 = (*(u32 *)((u8 *)(arg0) + 0x14));
+    temp_r3 = LD(u32, arg0, 0x14);
     var_hi = temp_r3 > 0U;
     if (temp_r3 != 0) {
-        var_hi = (u32) (*(u32 *)((u8 *)(arg0) + 0x10)) > arg2;
+        var_hi = (u32) (LD(u32, arg0, 0x10)) > arg2;
     }
     if (var_hi) {
         *(s32 *)(temp_r3 + (arg2 * 4)) = arg1;

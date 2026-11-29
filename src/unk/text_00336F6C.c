@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef float f32;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { u8 pad[0x224]; s32 f224; s32 f228; u8 p1[4]; s32 f230; s32 f234; f32 f238; u8 p2[4]; V3 f240; V3 f250; u8 p3[0x50]; s32 f2b0; u8 f2b4; } E;
-extern void *data_00ca8920;
+extern P(void) data_00ca8920;
 extern E *createNode_001671d4(void *);
 extern void addNodeToList(void *, E *);
 static __inline V3 *vcp(V3 *o, const V3 *s) { o->x = s->x; o->y = s->y; o->z = s->z; o->w = 0.0f; return o; }

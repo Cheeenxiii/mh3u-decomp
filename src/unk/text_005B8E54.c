@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 sAinpc_getActiveNpc(s32, u32);
 s32 func_0065d010();
 /* name: getValue */
 
 u16 func_005b8e54(s32 arg0, s32 arg1) {
-    return (*(u16 *)((u8 *)((arg0 + (arg1 * 0x12))) + 0x44));
+    return (LD(u16, arg0 + (arg1 * 0x12), 0x44));
 }
 
 s32 func_005b8e64(s32 arg0, s32 arg1) {

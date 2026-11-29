@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef int s32;
-extern void *data_00c40768;
+extern P(void) data_00c40768;
 extern void *func_00547dac(void *g, s32 i);
 extern void func_00545408(void *g, void *p);
 static void body(s32 i) {

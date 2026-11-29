@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef struct { u8 pad[4]; s32 f4; u8 p[0x18]; } T;
-typedef struct { u8 pad[0x68]; T *t; } Obj;
+typedef struct { u8 pad[0x68]; P(T) t; } Obj;
 typedef struct { u16 h0, h2; u32 lo:16; u32 hi:16; f32 f8; f32 fc; } O;
 static __inline s32 cnt(Obj *obj, s32 i) { T *t; if (obj != 0) { t = obj->t; t += i; return t->f4; } return 1; }
 static __inline void setHi(O *o, u32 v) { o->hi = v; }

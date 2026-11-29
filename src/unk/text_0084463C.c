@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 *func_00a33b50(s32, u8, u8);
 extern s32 data_00c1bff8;
 
 s32 func_0084463c(s32 arg0) {
-    return (*(u8 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 2)) + 3;
+    return (LD(u8, LDP(void, arg0 + 0x1800, 0x248), 2)) + 3;
 }
 
 s32 func_00844654(s32 arg0) {

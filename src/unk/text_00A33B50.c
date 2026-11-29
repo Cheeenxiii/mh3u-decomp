@@ -1,6 +1,7 @@
 #include "types.h"
-typedef struct { u8 pad[0xdc]; s32 **tbl; } G;
-extern G *data_00c3b978;
+#include "ptr.h"
+typedef struct { u8 pad[0xdc]; P(s32 *) tbl; } G;
+extern P(G) data_00c3b978;
 s32 func_00a33b50(void *self, s32 a, s32 b)
 {
     s32 i;

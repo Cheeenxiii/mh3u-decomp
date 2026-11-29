@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 transformPosition(s32, u8 *, s32);
 
@@ -8,15 +9,15 @@ void func_003feacc(u8 *arg0) {
     u8 *temp_r1;
     u8 *var_r1;
 
-    temp_r3 = (*(s32 *)((u8 *)(arg0) + 0x1AC));
+    temp_r3 = LD(s32, arg0, 0x1AC);
     if (temp_r3 != 0) {
-        temp_r1 = (*(void **)((u8 *)(arg0) + 0x30));
-        temp_r2 = (*(u32 *)((u8 *)(temp_r1) + 0x3C));
+        temp_r1 = LDP(void, arg0, 0x30);
+        temp_r2 = LD(u32, temp_r1, 0x3C);
         if ((temp_r2 >> 0x10) != 0) {
             var_r1 = temp_r1 + (temp_r2 >> 0x10);
         } else {
             var_r1 = NULL;
         }
-        transformPosition(temp_r3, var_r1, (*(s32 *)((u8 *)(arg0) + 0x14)));
+        transformPosition(temp_r3, var_r1, LD(s32, arg0, 0x14));
     }
 }

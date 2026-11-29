@@ -1,9 +1,10 @@
 #include "types.h"
-typedef struct Unit { void *vt; u32 flags; } Unit;
+#include "ptr.h"
+typedef struct Unit { P(void) vt; u32 flags; } Unit;
 typedef struct P { s32 d; f32 x; } P;
 typedef struct G { u8 pad[0xee]; u8 fee; } G;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void *func_001c0700(u32 size, u32 align);
 extern void *func_001c0688(void *m);
 extern void func_001bbcdc(void *p, Unit *a, s32 b, s32 c, P q);

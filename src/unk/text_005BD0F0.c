@@ -1,12 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { s32 x, y, z; f32 w; } V3;
 typedef struct { s32 a, b, c; } T3;
 typedef struct { u16 f0; u16 f2; u8 f4, f5, f6, f7, f8, f9, fa, fb; s32 fc; V3 f10; T3 f20; s32 f2c; } E;
 typedef struct { u8 f0, f1, f2, f3; u8 pad[4]; u8 f8, f9, fa; u8 pad2[0xb]; u16 f16; u8 pad3[0x3c]; } Pl;
 typedef struct { u8 pad[0xa0]; u8 fa0[0x1b0]; E e[10]; u8 pad2[0x1444 - 0x250 - 0x1e0]; Pl pl[0x80]; } S;
 typedef struct { u8 pad[0xed]; u8 fed; } G;
-extern G *data_00c42554;
-extern void *data_00c179a8;
+extern P(G) data_00c42554;
+extern P(void) data_00c179a8;
 extern u32 *func_00a33b50(S *, s32, s32);
 extern s32 countMatchingPlayers(S *, s32, s32, u32, s32);
 extern s32 func_0085377c(Pl *, u32, u32);

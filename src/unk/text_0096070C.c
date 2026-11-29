@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef union FU { f32 f; u32 u; } FU;
 typedef struct { s32 w[5]; } L5;
-typedef struct { L5 *l; FU e; } T;
+typedef struct { P(L5) l; FU e; } T;
 extern void func_00965728(void *a, void *b, void *c, void *d, T t, s32 n, s32 x, s32 y, s32 z);
 
 void func_0096070c(void *a, void *b, void *c, void *d, FU e) {
@@ -13,16 +14,16 @@ void func_0096070c(void *a, void *b, void *c, void *d, FU e) {
 }
 
 void func_0096075c(u8 *arg0) {
-    (*(s32 *)((u8 *)(arg0) + 0)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0xC)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0x30)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x1C)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x20)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x34)) = 0;
+    LD(s32, arg0, 0) = 0;
+    LD(s32, arg0, 4) = 0;
+    LD(s32, arg0, 8) = 0;
+    LD(s8, arg0, 0xC) = 0;
+    LD(s32, arg0, 0x10) = 0;
+    LD(s8, arg0, 0x30) = 0;
+    LD(s32, arg0, 0x14) = 0;
+    LD(s32, arg0, 0x18) = 0;
+    LD(s32, arg0, 0x1C) = 0;
+    LD(s32, arg0, 0x20) = 0;
+    LD(s32, arg0, 0x24) = 0;
+    LD(s32, arg0, 0x34) = 0;
 }

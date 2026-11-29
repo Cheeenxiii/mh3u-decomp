@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00ca87f8;
 typedef int s32;
@@ -7,10 +8,11 @@ s32 convertTexEnvOperandRgb(s32 id) { s32 r; switch (id) { case 0x300: r = 0; br
 typedef int s32; typedef float f32;
 s32 convertTexEnvOperandAlpha(s32 id) { s32 r; switch (id) { case 0x302: r = 0; break; case 0x303: r = 1; break; case 0x8580: r = 2; break; case 0x8583: r = 3; break; case 0x8581: r = 4; break; case 0x8584: r = 5; break; case 0x8582: r = 6; break; case 0x8585: r = 7; break; default: r = 0; break; } return r; }
 
+typedef s32 VFn1(void *);
 void releaseObject(void) {
-    if ((*(void ***)((u8 *)(&data_00ca87f8) + 4)) != NULL) {
-        (*(s32 (**)(void *))((u8 *)(*(*(void ***)((u8 *)(&data_00ca87f8) + 4))) + 4))((*(void ***)((u8 *)(&data_00ca87f8) + 4)));
-        (*(void ***)((u8 *)(&data_00ca87f8) + 4)) = NULL;
+    if (LDP(void *, &data_00ca87f8, 4) != NULL) {
+        VCALL(LDP(void *, &data_00ca87f8, 4), 0x1, VFn1)(LDP(void *, &data_00ca87f8, 4));
+        LDP(void *, &data_00ca87f8, 4) = NULL;
     }
 }
 

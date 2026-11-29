@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 func_001983fc(void *self, u8 a, s32 b);
 
@@ -10,7 +11,7 @@ s32 func_0083336c(void *self, s32 a)
 s32 func_00833378(s32 arg0) {
     s32 var_r0;
 
-    var_r0 = (*(s32 *)((u8 *)((arg0 + 0x1C00)) + 0x48));
+    var_r0 = LD(s32, arg0 + 0x1C00, 0x48);
     if (var_r0 != 0) {
         var_r0 += 0x64;
     }

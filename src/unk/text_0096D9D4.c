@@ -1,8 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct O O;
-typedef struct OV { void *f[30]; void (*f78)(O *, void *); } OV;
-struct O { OV *vt; };
-typedef struct S { u8 p[0x1fc]; O *o; u8 p1[4]; void *h[2]; u32 flags; } S;
+typedef void FnF78(O *, void *);
+typedef struct OV { P(void) f[30]; FPTR(FnF78) f78; } OV;
+struct O { P(OV) vt; };
+typedef struct S { u8 p[0x1fc]; P(O) o; u8 p1[4]; P(void) h[2]; u32 flags; } S;
 extern void func_005021d8(void *h, s32 a);
 extern void func_00501408(void *h);
 void func_0096d9d4(S *self) {
@@ -16,7 +18,7 @@ void func_0096d9d4(S *self) {
     }
     if (self->o) {
         S *key = self;
-        self->o->vt->f78(self->o, &key);
+        CALL_FPTR(self->o->vt->f78)(self->o, &key);
     }
     self->flags &= ~3;
 }

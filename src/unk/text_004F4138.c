@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_004ee944(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 data_00b4c620;
@@ -14,8 +15,8 @@ s32 func_004f4138(s32 arg0, s32 arg1, u32 arg2) {
         return var_r0;
     }
     temp_r0 = (u8 *) (arg0 + (arg2 * 4));
-    if ((*(s32 *)((u8 *)(temp_r0) + 4)) == 0) {
-        (*(s32 *)((u8 *)(temp_r0) + 4)) = arg1;
+    if (LD(s32, temp_r0, 4) == 0) {
+        LD(s32, temp_r0, 4) = arg1;
         var_r0 = 1;
         return var_r0;
     }

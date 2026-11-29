@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct { s32 a; s32 b, c, d, e; } L5;
-typedef struct { L5 *l; s32 e; } TH;
+typedef struct { P(L5) l; s32 e; } TH;
 typedef struct { s32 n, x; } TM;
 typedef struct { s32 n, x, y; } TM3;
 typedef struct { s32 n, x, y, z; } TM4;

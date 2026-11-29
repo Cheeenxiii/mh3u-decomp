@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern u8 data_00c42588[];
 
@@ -26,7 +27,7 @@ u8 *func_00644ed0(s32 arg0, u8 *arg1, s32 arg2) {
     }
     var_r0 = *var_r0_2;
     if (var_r0 != NULL) {
-        var_r0 = (u8 *)((*(s32 *)((u8 *)(var_r0) + 0x14)) + (arg2 * 0x10));
+        var_r0 = (u8 *)(LD(s32, var_r0, 0x14) + (arg2 * 0x10));
     }
     return var_r0;
 }

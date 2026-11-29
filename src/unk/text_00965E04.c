@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void func_0096060c(void *a, void *b, void *c, void *d, void *l, s32 e, s32 n, s32 x, s32 y, s32 z);
-typedef struct Obj { u8 pad[0x999c]; void *res; } Obj;
+typedef struct Obj { u8 pad[0x999c]; P(void) res; } Obj;
 extern void func_0097e030(void *p);
 extern void func_0097dff4(void *p);
 static __inline void addRef(void *q) { if (q) func_0097dff4(q); }

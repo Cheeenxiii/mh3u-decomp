@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x2ac]; void *f3f4; } Obj;
+typedef struct Obj { u8 pad[0x2ac]; P(void) f3f4; } Obj;
 extern void func_00324680(void *p);
 s32 uIDCockpitItem_setId(s32, s32, s32);
 s32 func_00af2124(u8 *, s32);
@@ -14,15 +15,16 @@ void func_00388664(Obj *self)
 void func_00388678(u8 *arg0, s32 arg1) {
     s32 temp_r0;
 
-    if ((*(s32 *)((u8 *)(arg0) + 0x17C)) == 0xD) {
+    if (LD(s32, arg0, 0x17C) == 0xD) {
         temp_r0 = func_00af2124(arg0, 0xA);
-        (*(s32 *)((u8 *)(arg0) + 0x2A8)) = temp_r0;
+        LD(s32, arg0, 0x2A8) = temp_r0;
         if (temp_r0 != 0) {
             uIDCockpitItem_setId(temp_r0, arg1, 0);
         }
     }
 }
 
+typedef s32 VFn4F(void **);
 void func_003886bc(void **arg0) {
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x13C))(arg0);
+    VCALL(arg0, 0x4F, VFn4F)(arg0);
 }

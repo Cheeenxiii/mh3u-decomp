@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef struct { s32 a, b; } P;
-typedef struct { s32 id; u16 w; u16 fl; void *owner; s32 f0c; char pad[0xc]; P p0; P p1; s32 f2c, f30, f34; } S;
+typedef struct { s32 id; u16 w; u16 fl; P(void) owner; s32 f0c; char pad[0xc]; P p0; P p1; s32 f2c, f30, f34; } S;
 typedef struct { char pad[0xc0]; P p0; P p1; } G;
 extern G data_00b11244;
 void init_0013c4a4(S *self, void *owner, s32 id, u16 w, u16 fl)

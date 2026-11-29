@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct E { u8 d[0x20]; } E;
 typedef struct P { u8 pad[7]; u8 step; u8 p1[0x600-8]; f32 f600; } P;
-typedef struct S { u8 pad[0xd5c]; P *p; } S;
+typedef struct S { u8 pad[0xd5c]; P(P) p; } S;
 extern E data_00c97fa8[];
-extern void *data_00c95868[];
+extern P(void) data_00c95868[];
 extern s32 func_008fb45c(S *self);
 extern void func_008cd8c0(S *self, s32 a, s32 b, s32 c);
 extern void func_008fa314(S *self, s32 a, s32 b, s32 c);

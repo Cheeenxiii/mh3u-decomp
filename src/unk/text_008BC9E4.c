@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 func_008a6254(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_008a62b4(u8 *self, s32 arg1, s32 arg2);
@@ -13,7 +14,7 @@ void func_008bc9e4(u8 *arg0, s32 arg1) {
     u8 temp_r0;
     u8 *temp_r0_2;
 
-    temp_r0 = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 7));
+    temp_r0 = LD(u8, LDP(void, arg0, 0xD5C), 7);
     switch (temp_r0) {
     case 1:
         if (func_008fb45c(arg0) != 0) goto vg1; vg1b:;
@@ -29,8 +30,8 @@ void func_008bc9e4(u8 *arg0, s32 arg1) {
             func_008a6254(arg0, 0x4A3, 4, 0);
             func_008a62b4(arg0, (s32) &data_00c7bba4, 0);
         }
-        temp_r0_2 = (*(void **)((u8 *)(arg0) + 0xD5C));
-        (*(u8 *)((u8 *)(temp_r0_2) + 7)) = (u8) ((*(u8 *)((u8 *)(temp_r0_2) + 7)) + 1);
+        temp_r0_2 = LDP(void, arg0, 0xD5C);
+        LD(u8, temp_r0_2, 7) = (u8) (LD(u8, temp_r0_2, 7) + 1);
         break;
     }
  return; vg1: { {

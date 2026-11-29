@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
-extern void *nYuv_EncodeParam_vftable;
+typedef struct Obj { P(void) vt; } Obj;
+extern P(void) nYuv_EncodeParam_vftable;
 
 void func_0053d080(void)
 {

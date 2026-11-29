@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef union { f32 f; u32 u; } FU;
 typedef struct { u8 pad[0x1e]; u8 f1e; u8 pad2[0x2ad]; s32 f2cc; u8 f2d0; u8 f2d1; } Sub;
 typedef struct { u8 pad[0x14]; Sub sub; } G;
 typedef struct { u8 pad[0x15c]; f32 f15c; } R;
-typedef struct { u8 pad[0x58]; R *r; } Q;
-typedef struct { u8 pad[0x28]; Q *q; } Self;
-extern G *data_00c40728;
+typedef struct { u8 pad[0x58]; P(R) r; } Q;
+typedef struct { u8 pad[0x28]; P(Q) q; } Self;
+extern P(G) data_00c40728;
 extern u32 data_00b916c0;
 extern s32 func_00133f48(void);
 extern void func_00134040(s32);

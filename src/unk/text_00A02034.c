@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_00a02034(u8 *self) {
-    return (*(s32 *)((u8 *)(self) + 0x64));
+    return (LD(s32, self, 0x64));
 }
 
 s32 getEntry_00a0203c(u8 *arg0, u32 arg1) {

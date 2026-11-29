@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Sub { u8 pad[0x18]; s32 f18; u8 f1c, f1d; } Sub;
 typedef struct S { s32 a; Sub s; } S;
@@ -28,7 +29,7 @@ s32 func_00949388(s32 arg0, s32 arg1, s32 arg2) {
         var_r2 = 0;
 loop_3:
         temp_r3 = (u8 *) (arg0 + (var_r2 * 4));
-        if (((*(s32 *)((u8 *)(temp_r3) + 0xE1C)) != arg1) && ((*(s32 *)((u8 *)(temp_r3) + 0xE20)) != arg1)) goto vg2; vg2b:;
+        if ((LD(s32, temp_r3, 0xE1C) != arg1) && (LD(s32, temp_r3, 0xE20) != arg1)) goto vg2; vg2b:;
         /* Duplicate return node #6. Try simplifying control flow for better match */
         return 1;
     }
@@ -38,14 +39,14 @@ loop_3:
             if (var_r2 >= 0x10U) {
                 var_r2_2 = 0;
 loop_9:
-                if ((*(s32 *)((u8 *)((arg0 + (var_r2_2 * 4))) + 0xE1C)) != 0) {
+                if (LD(s32, arg0 + (var_r2_2 * 4), 0xE1C) != 0) {
                     var_r2_2 += 1;
                     if (var_r2_2 >= 0x10U) {
                         return 0;
                     }
                     goto loop_9;
                 }
-                (*(s32 *)((u8 *)((arg0 + (var_r2_2 * 4))) + 0xE1C)) = arg1;
+                LD(s32, arg0 + (var_r2_2 * 4), 0xE1C) = arg1;
                 return 1;
             }
             goto loop_3;

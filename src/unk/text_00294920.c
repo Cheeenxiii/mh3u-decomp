@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c406c0;
+extern P(u8) data_00c406c0;
 
 
 
 void func_00294920(u8 *arg0) {
-    (*(s32 *)((u8 *)(arg0) + 0x118)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x118)) | 2);
+    LD(s32, arg0, 0x118) = (s32) (LD(s32, arg0, 0x118) | 2);
 }

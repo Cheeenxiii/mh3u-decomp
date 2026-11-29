@@ -1,9 +1,10 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { char pad[0x58]; char cs[4]; } Obj;
-typedef struct { s32 vt; Obj *o; u8 a, b; s8 c; } S;
-typedef struct { void *p; } Lock;
+typedef struct { s32 vt; P(Obj) o; u8 a, b; s8 c; } S;
+typedef struct { P(void) p; } Lock;
 extern void setCurrentThread(Lock *, void *);
 extern void release_004e4d84(Lock *);
 extern s32 tryAddEntry(Obj *, s32, s32, u8, u8, s8);

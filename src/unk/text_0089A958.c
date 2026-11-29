@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 findValue();
 s32 func_009987ac();
@@ -18,7 +19,7 @@ s32 func_0089a958(s32 arg0, s32 arg1) {
         var_r2 = 0;
         var_r3 = 0x10;
 loop_2:
-        temp_z = ((*(u16 *)((u8 *)((arg1 + (var_ip * 2))) + 0x307E)) & (1 << var_r2)) == 0;
+        temp_z = (LD(u16, arg1 + (var_ip * 2), 0x307E) & (1 << var_r2)) == 0;
         var_r2 += 1;
         if (!temp_z) {
             var_r0 = (s16) (var_r0 + 1);

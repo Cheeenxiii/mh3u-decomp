@@ -1,7 +1,8 @@
 #include "types.h"
-typedef struct T { f32 cur; f32 prev; f32 *dt; } T;
+#include "ptr.h"
+typedef struct T { f32 cur; f32 prev; P(f32) dt; } T;
 typedef struct P { u8 pad[5]; u8 step; u8 pad2[0x28 - 6]; T tm; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
+typedef struct S { u8 pad[0x1a48]; P(P) p; } S;
 extern void func_00833af4(S *self);
 extern void func_0082d1cc(S *self);
 extern void func_0082fe88(S *self, s32 a);

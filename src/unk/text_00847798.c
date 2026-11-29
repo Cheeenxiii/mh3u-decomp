@@ -1,5 +1,6 @@
 #include "types.h"
-extern void *data_00c3b978;
+#include "ptr.h"
+extern P(void) data_00c3b978;
 extern void func_0059070c(void *g, s32 a, s32 b);
 extern void func_00590508(void *g, s32 a);
 void func_00847798(void *self, s32 a, s32 b)

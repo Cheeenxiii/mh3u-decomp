@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_005bfce8(s32, u8 *, s32);
 extern s32 data_00c1bff8;
@@ -6,8 +7,8 @@ extern s32 data_00c1bff8;
 void setFlags_00845688(s32 arg0, s32 arg1) {
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)((arg0 + 0x1800)) + 0x248));
-    (*(u16 *)((u8 *)(temp_r0) + 0x880)) = (u16) (arg1 | (*(u16 *)((u8 *)(temp_r0) + 0x880)));
+    temp_r0 = LDP(void, arg0 + 0x1800, 0x248);
+    LD(u16, temp_r0, 0x880) = (u16) (arg1 | LD(u16, temp_r0, 0x880));
 }
 
 void func_008456a8(s32 arg0) {

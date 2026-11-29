@@ -1,13 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 #define LOOP     for (i = 0; i < 0xd; i++) { void *o = get(self, i); if (o && func_00528e24(o)) return 0; }
 
-typedef struct Obj { u8 pad[0x34]; void *f3f4; } Obj;
+typedef struct Obj { u8 pad[0x34]; P(void) f3f4; } Obj;
 extern void func_00534558(void *p);
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
-typedef struct { u8 pad[0x24]; void *a[13]; u8 p2[0x390]; s32 f3e8; } Self;
+typedef struct { u8 pad[0x24]; P(void) a[13]; u8 p2[0x390]; s32 f3e8; } Self;
 typedef struct { u8 pad[0x64]; s32 f64; } G1;
 typedef struct { u8 pad[0x35]; u8 f35; } G2;
-extern G1 *data_00ca87d8; extern G2 *data_00c179d0;
+extern P(G1) data_00ca87d8; extern G2 *data_00c179d0;
 extern s32 func_00528e24(void *);
 extern s32 func_002e9dc0(G2 *);
 extern void func_00530678(void *);

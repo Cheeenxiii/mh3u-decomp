@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 typedef union { f32 f; u32 u; } FU;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { u8 pad[0xe3b]; u8 be3b; u8 pad2[0x48]; f32 fe84; } A;
 typedef struct { u8 pad[0xee]; u8 fee; } G;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void func_00199d00(A *a, s32 b, V4 *v);
 extern void *func_001d2760(u32 size, u32 align);
 extern void *init_001d26cc(void *m);

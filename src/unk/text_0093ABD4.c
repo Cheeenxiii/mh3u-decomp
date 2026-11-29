@@ -1,12 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
 struct AllocatorVtbl {
-    void *slot[9];
-    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+    P(void) slot[9];
+    FPTR(FnAlloc) alloc;
 };
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 
@@ -18,5 +20,5 @@ extern MtDTI MtThread_DTI;
 void *func_0093abd4(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&MtThread_DTI);
-    return a->vt->alloc(a, size, align, MtThread_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, MtThread_DTI.tag);
 }

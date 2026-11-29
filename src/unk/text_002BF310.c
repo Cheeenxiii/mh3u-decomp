@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8;
-typedef struct { u8 pad[0x170c0]; void *o; } Self;
+typedef struct { u8 pad[0x170c0]; P(void) o; } Self;
 extern void setWhiteColor(void *);
 extern s32 func_0051ca28(s32);
 

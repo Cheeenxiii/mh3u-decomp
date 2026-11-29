@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void *data_00c43360;
+extern P(void) data_00c43360;
 extern void func_0099ac20(void *self);
 void func_005247c0(u8 *self);
 f32 rGUI_zeroMemory(s32 arg0, s32 arg1);
 void resetGame(s32 arg0);
-extern u8 *data_00c406a0;
+extern P(u8) data_00c406a0;
 
 void func_005f13dc(void)
 {

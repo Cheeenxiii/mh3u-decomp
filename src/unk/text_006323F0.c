@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 
 s32 func_006323f0(s32 arg0) {
     u8 *temp_r0;

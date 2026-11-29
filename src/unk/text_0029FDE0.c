@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void loadSaveData(s32 arg0, s32 arg1);
 void loadSaveDataList(s32 arg0, s32 arg1);
@@ -8,7 +9,7 @@ extern s32 data_00c409d0;
 s32 func_0029fde0(u8 *arg0) {
     s32 temp_r1;
 
-    temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x138));
+    temp_r1 = LD(s32, arg0, 0x138);
     if (temp_r1 == 0) {
         return 0;
     }

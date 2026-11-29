@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -7,11 +8,11 @@ u32 func_00a347bc(void *self, u32 i);
 s32 func_00a347e4(u8 *arg0);
 
 u8 *func_00a3472c(u8 *arg0, s32 arg1, s32 arg2) {
-    return arg0 + ((*(u8 *)((u8 *)(arg0) + 0xEE)) * 0x240) + (arg1 << 6) + (arg2 * 4) + 0x158;
+    return arg0 + (LD(u8, arg0, 0xEE) * 0x240) + (arg1 << 6) + (arg2 * 4) + 0x158;
 }
 
 u8 *func_00a34748(u8 *arg0, s32 arg1, s32 arg2) {
-    return arg0 + ((*(u8 *)((u8 *)(arg0) + 0xEE)) * 0x240) + (arg1 << 6) + (arg2 * 0x10) + 0x168;
+    return arg0 + (LD(u8, arg0, 0xEE) * 0x240) + (arg1 << 6) + (arg2 * 0x10) + 0x168;
 }
 
 s32 func_00a34764(u8 *arg0) {
@@ -55,12 +56,12 @@ s32 func_00a347e4(u8 *arg0) {
     u8 temp_r0;
     u8 temp_r1;
 
-    temp_r1 = (*(u8 *)((u8 *)(arg0) + 0xED));
+    temp_r1 = LD(u8, arg0, 0xED);
     if ((temp_r1 != 4) && (temp_r1 != 0x12)) {
         /* Duplicate return node #4. Try simplifying control flow for better match */
         return -1;
     }
-    temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xEE));
+    temp_r0 = LD(u8, arg0, 0xEE);
     if ((temp_r0 != 4) && (temp_r0 != 5) && (temp_r0 != 6)) {
         return -1;
     }
@@ -97,12 +98,12 @@ s32 func_00a34874(u8 *arg0) {
     u8 temp_r0;
     u8 temp_r1;
 
-    temp_r1 = (*(u8 *)((u8 *)(arg0) + 0xED));
+    temp_r1 = LD(u8, arg0, 0xED);
     if ((temp_r1 != 4) && (temp_r1 != 0x12)) {
         /* Duplicate return node #4. Try simplifying control flow for better match */
         return -1;
     }
-    temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xEE));
+    temp_r0 = LD(u8, arg0, 0xEE);
     if ((temp_r0 != 4) && (temp_r0 != 5) && (temp_r0 != 6)) {
         return -1;
     }
@@ -113,12 +114,12 @@ s32 func_00a348a8(u8 *arg0) {
     u8 temp_r0;
     u8 temp_r1;
 
-    temp_r1 = (*(u8 *)((u8 *)(arg0) + 0xED));
+    temp_r1 = LD(u8, arg0, 0xED);
     if ((temp_r1 != 4) && (temp_r1 != 0x12)) {
         /* Duplicate return node #4. Try simplifying control flow for better match */
         return -1;
     }
-    temp_r0 = (*(u8 *)((u8 *)(arg0) + 0xEE));
+    temp_r0 = LD(u8, arg0, 0xEE);
     if ((temp_r0 != 4) && (temp_r0 != 5) && (temp_r0 != 6)) {
         return -1;
     }

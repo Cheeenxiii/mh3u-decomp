@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct S { u8 pad[0xc64]; f32 fc64; f32 fc68; } S;
 /* name: isSomeState */
@@ -19,11 +20,11 @@ s32 func_00839e24(s32 arg0) {
     u8 *temp_r0;
     s32 temp_r0_2;
 
-    temp_r0 = (*(void **)((u8 *)((arg0 + 0x1800)) + 0x248));
-    if ((*(u8 *)((u8 *)(temp_r0) + 0xDF)) != 0xA) {
+    temp_r0 = LDP(void, arg0 + 0x1800, 0x248);
+    if (LD(u8, temp_r0, 0xDF) != 0xA) {
         return 0;
     }
-    temp_r0_2 = (*(u8 *)((u8 *)(temp_r0) + 0xE0));
+    temp_r0_2 = LD(u8, temp_r0, 0xE0);
     if (temp_r0_2 == 0xCB) {
         return 1;
     }

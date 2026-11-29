@@ -1,7 +1,8 @@
+#include "ptr.h"
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003D290C.cpp
 typedef struct G G;
 typedef unsigned int u32;
-struct G{u32 a,b;void*child;};
+struct G{u32 a,b;P(void) child;};
 extern G data_00ca8db0;
 extern const u32 data_00b3a838;
 extern u32 svcSendSyncRequest_8(void*,u32,void*,u32);

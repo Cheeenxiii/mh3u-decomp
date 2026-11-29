@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef union { f32 f; u32 u; } FU;
 typedef struct { s32 w[5]; } L5;
-typedef struct { void *f0; s32 f4, f8; u8 fc; f32 f10; L5 f14; f32 f28, f2c; u8 f30; void *f34; s32 f38, f3c; } E;
-typedef struct { u8 pad[0x7898]; E buf[0x40]; u8 pad2[0x8f98 - 0x7898 - 0x1000]; u8 cs[0x50]; E *head; E *tail; } Self;
-typedef struct { void *cs; } Lk;
+typedef struct { P(void) f0; s32 f4, f8; u8 fc; f32 f10; L5 f14; f32 f28, f2c; u8 f30; P(void) f34; s32 f38, f3c; } E;
+typedef struct { u8 pad[0x7898]; E buf[0x40]; u8 pad2[0x8f98 - 0x7898 - 0x1000]; u8 cs[0x50]; P(E) head; P(E) tail; } Self;
+typedef struct { P(void) cs; } Lk;
 extern void lock_0010b740(void *);
 extern __weak void signal(void *);
 extern void reset_0096e834(E *);

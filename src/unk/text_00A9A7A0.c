@@ -1,16 +1,17 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00ca9f18;
 extern u8 data_00c75430;
 extern u8 data_00c76540;
-typedef struct MtDTI { void *vt; } MtDTI;
+typedef struct MtDTI { P(void) vt; } MtDTI;
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_003e9638(void *);
 extern u8 data_00ca87b8;
 extern MtDTI cStateMachineBase_StateBase_DTI, data_00d6d7f4;
-extern void *data_00b6f504;
+extern P(void) data_00b6f504;
 extern u8 svcExitProcess;
 
 void sti_00a9a7a0(void)

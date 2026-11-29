@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00b913a0[];
 extern u8 data_00b00a34[];
 extern void func_005b996c(void *mgr, void *a);
-extern void *data_00c1bc30;
+extern P(void) data_00c1bc30;
 
 s32 func_005ae3c0(s32 i)
 {

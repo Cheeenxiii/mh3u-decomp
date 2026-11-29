@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 unsigned long long func_00a39530(void) { return 0x1ULL; }
-extern void *data_00c3b978;
+extern P(void) data_00c3b978;
 extern int func_00590c80(void *g, int a);
 float calcAngle(void);
 

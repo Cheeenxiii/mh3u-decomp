@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0043bc40(s32);
 typedef unsigned char u8;
@@ -26,8 +27,8 @@ void clearEntries_0018fce0(u8 *arg0) {
         func_0043bc40(temp_r5 + 0xA60);
         var_r4 += 1;
     } while (var_r4 < 0x20U);
-    (*(s32 *)((u8 *)(arg0) + 0x38)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x4C)) = 0;
+    LD(s32, arg0, 0x38) = 0;
+    LD(s32, arg0, 0x4C) = 0;
 }
 
 void func_0018fd24(u8 *arg0)

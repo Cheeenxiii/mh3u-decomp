@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef short s16; typedef int s32; typedef unsigned short u16; typedef unsigned char u8; typedef unsigned int u32;
 typedef struct { u16 a; s16 b; } E;
-typedef struct { u8 type; char pad[0xf]; u16 idx; char pad2[0x12]; E *tbl; } A;
-extern void *data_00c406a0;
+typedef struct { u8 type; char pad[0xf]; u16 idx; char pad2[0x12]; P(E) tbl; } A;
+extern P(void) data_00c406a0;
 extern __weak void func_0052663c(void *, u32, s32, s32, s32, s32, s32);
 void func_0041af70(void *self, A *a)
 {

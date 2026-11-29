@@ -1,19 +1,22 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[11]; void (*free)(Allocator *self, void *p); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void FnFree(Allocator *self, void *p);
+struct AllocatorVtbl { P(void) slot[11]; FPTR(FnFree) free; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct Elem Elem;
-struct ElemVt { void *f0; void (*dtor)(Elem *self); };
-struct Elem { struct ElemVt *vt; };
-typedef struct Arr { void *vt; u32 count; u32 cap; u8 autoDelete; Elem **arr; } Arr;
+typedef void FnDtor(Elem *self);
+struct ElemVt { P(void) f0; FPTR(FnDtor) dtor; };
+struct Elem { P(struct ElemVt) vt; };
+typedef struct Arr { P(void) vt; u32 count; u32 cap; u8 autoDelete; P(Elem *) arr; } Arr;
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 MtArray_DTI;
-extern void *data_00b67cf0;
+extern P(void) data_00b67cf0;
 static __inline void mfree(Arr *self)
 {
     Allocator *a = MtDTI_allocator(&MtArray_DTI);
-    a->vt->free(a, self->arr);
+    CALL_FPTR(a->vt->free)(a, self->arr);
 }
 static __inline void release2(Arr *self)
 {
@@ -28,7 +31,7 @@ static __inline void clear(Arr *self)
     u32 i;
     for (i = 0; i < self->count; i++)
         if (self->arr[i])
-            self->arr[i]->vt->dtor(self->arr[i]);
+            CALL_FPTR(self->arr[i]->vt->dtor)(self->arr[i]);
     release2(self);
 }
 static __inline void arr_dtor(Arr *self)

@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct E { char dtpad0_36[36]; s32 f0, f4; u32 f8; } E;
-typedef struct S { u8 pad[0x4c]; u32 f2c; char dtpad4_40[40]; s32 f30; u32 n; s32 f38, f3c; E **arr; } S;
+typedef struct S { u8 pad[0x4c]; u32 f2c; char dtpad4_40[40]; s32 f30; u32 n; s32 f38, f3c; P(E *) arr; } S;
 
 void setFlagWithChildren(S *self, s32 on)
 {

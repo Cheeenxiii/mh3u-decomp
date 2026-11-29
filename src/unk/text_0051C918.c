@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00b916c0;
 
 s32 func_0051c918(u8 *arg0) {
     s32 temp_r0;
 
-    temp_r0 = (*(s32 *)((u8 *)(arg0) + 8));
+    temp_r0 = LD(s32, arg0, 8);
     if (temp_r0 & 8) {
         return 2;
     }

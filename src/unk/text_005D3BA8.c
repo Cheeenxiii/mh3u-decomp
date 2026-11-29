@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 f0, f1, f2, f3; u16 f4; u16 f6; } E;
-typedef struct { u8 pad[0xc]; E *fc; } T;
-typedef struct { u8 pad[9]; u8 f9; u8 pad2[0xa]; s32 f14; s32 f18; s32 f1c; s32 f20; u8 f24; u8 f25; u8 f26, f27; u16 f28; u16 f2a; s32 f2c; T *f30; } Sub;
+typedef struct { u8 pad[0xc]; P(E) fc; } T;
+typedef struct { u8 pad[9]; u8 f9; u8 pad2[0xa]; s32 f14; s32 f18; s32 f1c; s32 f20; u8 f24; u8 f25; u8 f26, f27; u16 f28; u16 f2a; s32 f2c; P(T) f30; } Sub;
 typedef struct { u8 pad[0x4dd8]; Sub s; } G;
 typedef struct { u8 pad[0x4dfc]; u8 c; } G2;
-extern G *data_00c406c0;
-extern void *data_00c406a0;
+extern P(G) data_00c406c0;
+extern P(void) data_00c406a0;
 extern void func_00524e94(void *);
 extern void clear_00a441a4(void *);
 extern void func_005d813c(void *, u32);

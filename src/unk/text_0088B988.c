@@ -1,5 +1,6 @@
 /* name: updateSomething */
 #include "types.h"
+#include "ptr.h"
 
 s32 removeNode_00320304(u8 *, s32 **);
 s32 lock_00872e5c();
@@ -7,7 +8,7 @@ s32 release_00872edc(u8 *);
 extern s32 data_00b52fb8;
 
 typedef struct {
-    s32 *field0;
+    P(s32) field0;
     s32 field4;
 } StackObj;
 

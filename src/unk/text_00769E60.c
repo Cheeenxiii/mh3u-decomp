@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef union { f32 f; u32 u; } FU;
 typedef struct P { u8 pad[0x38]; s32 f38; f32 f3c; s32 f40; u8 pad1[0x3c]; u8 f80[0x5b]; u8 fdb; u8 pad2[0x44]; f32 f120; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
+typedef struct S { u8 pad[0x1a48]; P(P) p; } S;
 typedef struct { s32 x, y, z; f32 w; } V3i;
-extern void *data_00ca8920;
+extern P(void) data_00ca8920;
 extern void func_0015f4a0(void *g, S *self, s32 b, s32 c, f32 f, FU y);
 extern void func_0015fa74(void *g, V3i *pos, s32 b, s32 c, f32 f, FU y);
 extern void func_0015f624(void *g, S *self, V3i *pos, s32 c, f32 f);

@@ -1,9 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00a44024(s32 arg0);
 s32 func_0029eddc(s32, s32, s32, s32, s32, s32, s32);
 extern s32 data_00c1bc58;
 
+typedef s32 VFn1(void *);
 void release_00617188(s32 arg0) {
     s32 temp_r0_2;
     void **temp_r0;
@@ -11,16 +13,16 @@ void release_00617188(s32 arg0) {
     
 
     
-    temp_r0 = (*(void ***)((u8 *)(((u8 *)((u8 *) (arg0 + 0x4000)))) + 0x6F0));
+    temp_r0 = LDP(void *, (u8 *)((u8 *) (arg0 + 0x4000)), 0x6F0);
     if (temp_r0 != NULL) {
-        (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
-        (*(void ***)((u8 *)(((u8 *)((u8 *) (arg0 + 0x4000)))) + 0x6F0)) = NULL;
+        VCALL(temp_r0, 0x1, VFn1)(temp_r0);
+        LDP(void *, (u8 *)((u8 *) (arg0 + 0x4000)), 0x6F0) = NULL;
     }
     
-    temp_r0_2 = (*(s32 *)((u8 *)(((u8 *)((u8 *) (arg0 + 0x4400)))) + 0x2EC));
+    temp_r0_2 = LD(s32, (u8 *)((u8 *) (arg0 + 0x4400)), 0x2EC);
     if (temp_r0_2 != 0) {
         func_00a44024(temp_r0_2);
-        (*(s32 *)((u8 *)(((u8 *)((u8 *) (arg0 + 0x4400)))) + 0x2EC)) = 0;
+        LD(s32, (u8 *)((u8 *) (arg0 + 0x4400)), 0x2EC) = 0;
     }
 }
 

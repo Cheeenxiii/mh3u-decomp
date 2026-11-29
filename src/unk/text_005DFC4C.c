@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 func_0058e194(u8 *);
 u16 isValidItemId(s32, u16);
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 
 u16 func_005dfc4c(s32 arg0, u8 *arg1) {
     u16 var_r0;

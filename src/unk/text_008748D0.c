@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void clearFlags_009935a4(u8 *arg0);
 void func_0053f9f0(u8 *arg0);
@@ -10,14 +11,14 @@ void func_0098cacc(u8 *arg0);
 s32 updateFrameTime_00591650(u8 *arg0);
 s32 func_00873380(s32);
 extern s32 data_00c9f398;
-extern u8 *data_00c9f39c;
-extern u8 *data_00c9f3a4;
-extern u8 *data_00ca8794;
-extern u8 *data_00ca87d8;
-extern u8 *data_00ca8944;
+extern P(u8) data_00c9f39c;
+extern P(u8) data_00c9f3a4;
+extern P(u8) data_00ca8794;
+extern P(u8) data_00ca87d8;
+extern P(u8) data_00ca8944;
 extern s32 data_00ca894c;
-extern u8 *data_00ca8960;
-extern u8 *data_00ca8980;
+extern P(u8) data_00ca8960;
+extern P(u8) data_00ca8980;
 
 s32 func_008748d0(s32 arg0) {
     s32 temp_r0;
@@ -26,7 +27,7 @@ s32 func_008748d0(s32 arg0) {
         func_009687b0(data_00ca894c);
     }
     if (data_00ca8794 != NULL) {
-        temp_r0 = (*(s32 *)((u8 *)(data_00ca8794) + 0x14));
+        temp_r0 = LD(s32, data_00ca8794, 0x14);
         if (temp_r0 != 0) {
             func_008674b8(temp_r0);
         }

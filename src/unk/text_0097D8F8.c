@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -30,11 +31,11 @@ s32 func_0097d960(u8 *arg0) {
     s32 temp_r1_2;
     u8 *temp_r1;
 
-    temp_r1 = (*(void **)((u8 *)(arg0) + 0x4C));
+    temp_r1 = LDP(void, arg0, 0x4C);
     if (temp_r1 != NULL) {
-        temp_r1_2 = (*(s32 *)((u8 *)(temp_r1) + 4)) & 7;
+        temp_r1_2 = LD(s32, temp_r1, 4) & 7;
         if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
-            (*(void **)((u8 *)(arg0) + 0x4C)) = NULL;
+            LDP(void, arg0, 0x4C) = NULL;
             goto block_5;
         }
         return 1;
@@ -43,18 +44,19 @@ block_5:
     return 0;
 }
 
+typedef s32 VFn10(u8 *);
 void clearTarget_0097d994(u8 *arg0) {
     s32 temp_r1;
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0x4C));
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0xC)) & ~0x04000000);
+    temp_r0 = LDP(void, arg0, 0x4C);
+    LD(s32, arg0, 0xC) = (s32) (LD(s32, arg0, 0xC) & ~0x04000000);
     if (temp_r0 != NULL) {
-        temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 4)) & 7;
+        temp_r1 = LD(s32, temp_r0, 4) & 7;
         if ((temp_r1 != 2) && (temp_r1 != 1)) {
             return;
         }
-        (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(temp_r0) + 0))) + 0x40))(temp_r0);
-        (*(void **)((u8 *)(arg0) + 0x4C)) = NULL;
+        VCALL(temp_r0, 0x10, VFn10)(temp_r0);
+        LDP(void, arg0, 0x4C) = NULL;
     }
 }

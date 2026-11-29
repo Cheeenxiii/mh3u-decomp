@@ -1,11 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8;
 typedef struct { u8 pad[0x70]; u32 fl; } Obj;
 typedef struct Child Child;
-typedef struct { void *pad[23]; void (*f5c)(Child *); } Vt;
-struct Child { Vt *vt; };
-typedef struct { s32 f0, f4; Obj *o8, *oc, *o10; s32 f14, f18; Obj *o1c, *o20; Child *c[2]; } Self;
+typedef void FnF5c(Child *);
+typedef struct { P(void) pad[23]; FPTR(FnF5c) f5c; } Vt;
+struct Child { P(Vt) vt; };
+typedef struct { s32 f0, f4; Obj *o8, *oc, *o10; s32 f14, f18; Obj *o1c, *o20; P(Child) c[2]; } Self;
 static __inline void off(Obj *o) { o->fl &= ~1; }
 
 void disableObjects(Self *self)
@@ -21,7 +23,7 @@ void disableObjects(Self *self)
         }
     }
     for (i = 0; i < 2; i++) {
-        if (self->c[i]) self->c[i]->vt->f5c(self->c[i]);
+        if (self->c[i]) CALL_FPTR(self->c[i]->vt->f5c)(self->c[i]);
     }
 }
 

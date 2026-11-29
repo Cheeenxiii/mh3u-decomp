@@ -1,12 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
 struct AllocatorVtbl {
-    void *slot[9];
-    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+    P(void) slot[9];
+    FPTR(FnAlloc) alloc;
 };
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI cEffectUnitGenerator_DTI;
@@ -15,7 +17,7 @@ extern s32 data_00beb900;
 void *func_0043e5cc(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&cEffectUnitGenerator_DTI);
-    return a->vt->alloc(a, size, align, cEffectUnitGenerator_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, cEffectUnitGenerator_DTI.tag);
 }
 
 s8 func_0043e604(u32 arg0, s32 arg1, s32 arg2) {
@@ -28,9 +30,9 @@ s8 func_0043e604(u32 arg0, s32 arg1, s32 arg2) {
         if (temp_r0 != 0) {
             temp_r0_2 = (u8 *)temp_r0 + (arg1 * 2);
             if (arg2 == 0) {
-                var_r0 = (*(s8 *)((u8 *)(temp_r0_2) + 0));
+                var_r0 = LD(s8, temp_r0_2, 0);
             } else {
-                var_r0 = (*(s8 *)((u8 *)(temp_r0_2) + 1));
+                var_r0 = LD(s8, temp_r0_2, 1);
             }
             return var_r0;
         }
@@ -39,5 +41,5 @@ s8 func_0043e604(u32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0043e63c(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) ((0xFFFF & (arg1 * 0x10)) | ((*(s32 *)((u8 *)(arg0) + 0xC)) & ~0xF000 & ~0xFF0));
+    LD(s32, arg0, 0xC) = (s32) ((0xFFFF & (arg1 * 0x10)) | (LD(s32, arg0, 0xC) & ~0xF000 & ~0xFF0));
 }

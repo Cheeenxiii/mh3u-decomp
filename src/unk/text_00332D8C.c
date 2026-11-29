@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32; typedef unsigned short u16; typedef short s16;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { f32 x, y, z; } F3;
 typedef struct { u8 pad[0x3c]; u8 f3c; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } Pl;
+typedef struct { u8 pad[0xd5c]; P(D) d; } Pl;
 typedef struct { u8 pad[8]; u16 f8; u16 fa; s16 fc; u8 fe; u8 ff; u16 f10; u8 p12[2]; F3 a, b, c; u16 f38; u16 f3a; } Self;
 extern s32 func_0084463c(Pl *);
 extern s32 spawnEffect_00333a00(s32, s32, Pl *, s32, V3 *, V3 *, V3 *, s32, s32, s32, s32, s32, s32, s32);

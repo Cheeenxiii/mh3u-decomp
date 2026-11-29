@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef union { f32 f; u32 u; } FU;
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 extern void *func_009e0584(u32 size, u32 align);
 extern void *init_009e04b4(void *m);
 extern void func_009dfb68(void *p, s32 a, s32 b, s32 c, f32 x, FU y);

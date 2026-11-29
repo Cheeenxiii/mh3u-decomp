@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[0x78]; struct { u8 d[0x148]; } e[1]; } Self;
 typedef struct { u8 head[0x40]; u8 body[0xb8]; } Buf;
-extern void *data_00c17a08; extern void *data_00c43360; extern void *data_00c179d0;
+extern P(void) data_00c17a08; extern void *data_00c43360; extern void *data_00c179d0;
 extern s32 func_004155f8(void *g);
 extern void rGUI_zeroMemory(void *p, u32 n);
 extern void rGUI_copyMemory(void *d, const void *s, u32 n);

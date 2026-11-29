@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00cb90ec;
 
 u8 func_004e433c(void) {
-    return (*(u8 *)((u8 *)((*(void **)((u8 *)(&data_00cb90ec) + 0xC))) + 8));
+    return (LD(u8, LDP(void, &data_00cb90ec, 0xC), 8));
 }

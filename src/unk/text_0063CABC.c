@@ -1,5 +1,6 @@
 #include "types.h"
-extern void *data_00ca898c;
+#include "ptr.h"
+extern P(void) data_00ca898c;
 extern void *func_009d3bf0(u32 size, u32 align);
 extern void *func_009d3b5c(void *m);
 extern void setupActionState(void *p, s32 a, s32 b, s32 c, s32 d, s32 e);

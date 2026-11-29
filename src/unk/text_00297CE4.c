@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct {
     u8 pad[0x70];
@@ -7,7 +8,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[4];
-    Inner *p;
+    P(Inner) p;
 } Outer;
 
 void clearFlags_00297ce4(Outer *o)

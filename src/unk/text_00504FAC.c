@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 svcSendSyncRequest_65();
 s32 lock_004ed90c();
@@ -11,7 +12,7 @@ extern void func_00107760(u32 result, const char *file, s32 line, const char *fm
 extern void svcBreak(s32 reason);
 
 void func_00504fac(void) {
-    if ((*(u8 *)((u8 *)(&data_00cb8f88) + 1)) == 0) {
+    if (LD(u8, &data_00cb8f88, 1) == 0) {
         return;
     }
     func_005044f8();

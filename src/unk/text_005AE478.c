@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_00261564.cpp
 typedef struct S_261564 S_261564;
@@ -9,5 +10,5 @@ void func_005ae478(S_261564* p) { p->m1C = 0.0f; }
 
 
 void func_005ae488(u8 *arg0) {
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = 0.0f;
+    LD(f32, arg0, 0xC) = 0.0f;
 }

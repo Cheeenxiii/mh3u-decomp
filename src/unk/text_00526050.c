@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x3c]; void *f3f4; } Obj;
+typedef struct Obj { u8 pad[0x3c]; P(void) f3f4; } Obj;
 extern void func_0052d6b8(void *p);
 s32 func_0051b87c(s32, s32);
 

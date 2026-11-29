@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 pad[0xee]; u8 fee; } G;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void *func_001c0700(u32 size, u32 align);
 extern void *func_001c0688(void *m);
 extern void func_001c05e4(void *p, void *a, u32 b, s32 c, f32 x, f32 y);

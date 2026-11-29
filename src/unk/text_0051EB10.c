@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[0x70]; u32 f70; } Obj;
-typedef struct { u8 pad[8]; Obj *f8; Obj *fc; Obj *f10; u8 p2[8]; Obj *f1c; Obj *f20; u8 p3[0x14]; u32 f38; u32 f3c; } Self;
+typedef struct { u8 pad[8]; P(Obj) f8; P(Obj) fc; P(Obj) f10; u8 p2[8]; P(Obj) f1c; P(Obj) f20; u8 p3[0x14]; u32 f38; u32 f3c; } Self;
 extern void setState_0051ed50(Self *, u32, u32);
 void updateFlag(Self *self) {
     Obj *o; u32 v;

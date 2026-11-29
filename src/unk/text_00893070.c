@@ -1,13 +1,15 @@
 #include "types.h"
+#include "ptr.h"
 
 /* name: calcRank */
 s32 func_00893008(s32, u8, u16);
 u8 *func_0089537c(s32, u8 *);
 typedef unsigned int u32; typedef int s32;
 typedef struct G G;
-typedef struct { void *pad[35]; s32 (*f8c)(G *, s32, s32); } Vt;
-struct G { Vt *vt; };
-extern G *data_00c406a0;
+typedef s32 FnF8c(G *, s32, s32);
+typedef struct { P(void) pad[35]; FPTR(FnF8c) f8c; } Vt;
+struct G { P(Vt) vt; };
+extern P(G) data_00c406a0;
 
 s32 calcRank(s32 arg0, u8 *arg1, s32 arg2) {
     s32 rank;
@@ -68,5 +70,5 @@ s32 convertWeaponTypeId(void *self, u32 t, s32 x)
     case 18: r = 0x11; break;
     case 19: r = 0x13; break;
     }
-    return data_00c406a0->vt->f8c(data_00c406a0, r, x);
+    return CALL_FPTR(data_00c406a0->vt->f8c)(data_00c406a0, r, x);
 }

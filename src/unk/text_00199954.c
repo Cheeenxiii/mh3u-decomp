@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 findItem(s32, s32, s32);
 s32 func_00a2ff90(u8 *, s32);
@@ -12,6 +13,6 @@ void func_00199954(u8 *arg0, s32 arg1, s32 arg2) {
         func_00a2ff90(arg0, temp_r0);
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00ca8598) + 0));
-    (*(s32 *)((u8 *)(arg0) + 4)) = (s32) (*(s32 *)((u8 *)(&data_00ca8598) + 4));
+    LD(s32, arg0, 0) = (s32) (LD(s32, &data_00ca8598, 0));
+    LD(s32, arg0, 4) = (s32) (LD(s32, &data_00ca8598, 4));
 }

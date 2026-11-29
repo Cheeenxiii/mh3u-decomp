@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct { u8 pad[0x34]; u8 *p; } T;
-typedef struct Obj { u8 pad[0x3c]; void *f3f4; } Obj;
+typedef struct { u8 pad[0x34]; P(u8) p; } T;
+typedef struct Obj { u8 pad[0x3c]; P(void) f3f4; } Obj;
 extern void func_0052d510(void *p);
 
 u8 *func_00525160(T *self)
@@ -20,9 +21,9 @@ void func_00525170(Obj *self)
 u8 *func_00525184(u8 *arg0) {
     u8 *var_r0;
 
-    var_r0 = (*(void **)((u8 *)(arg0) + 0x3C));
+    var_r0 = LDP(void, arg0, 0x3C);
     if (var_r0 != NULL) {
-        var_r0 = (*(void **)((u8 *)(var_r0) + 0xE0));
+        var_r0 = LDP(void, var_r0, 0xE0);
     }
     return var_r0;
 }
@@ -30,9 +31,9 @@ u8 *func_00525184(u8 *arg0) {
 u8 *func_00525194(u8 *arg0) {
     u8 *var_r0;
 
-    var_r0 = (*(void **)((u8 *)(arg0) + 0x3C));
+    var_r0 = LDP(void, arg0, 0x3C);
     if (var_r0 != NULL) {
-        var_r0 = (*(void **)((u8 *)(var_r0) + 0x98));
+        var_r0 = LDP(void, var_r0, 0x98);
     }
     return var_r0;
 }
@@ -40,9 +41,9 @@ u8 *func_00525194(u8 *arg0) {
 u8 *func_005251a4(u8 *arg0) {
     u8 *var_r0;
 
-    var_r0 = (*(void **)((u8 *)(arg0) + 0x3C));
+    var_r0 = LDP(void, arg0, 0x3C);
     if (var_r0 != NULL) {
-        var_r0 = (*(void **)((u8 *)(var_r0) + 0xB4));
+        var_r0 = LDP(void, var_r0, 0xB4);
     }
     return var_r0;
 }

@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef int s32;
 typedef float f32;
-typedef struct Node { f32 a[8]; f32 b[4]; struct Node *prev; struct Node *next; } Node;
-typedef struct { void *vt; Node *head; } S;
+typedef struct Node { f32 a[8]; f32 b[4]; P(struct Node) prev; P(struct Node) next; } Node;
+typedef struct { P(void) vt; P(Node) head; } S;
 typedef struct { f32 a[8]; f32 b[4]; } Data;
 extern Node *MtPropertyList_newElement(S *);
 

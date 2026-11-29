@@ -1,14 +1,15 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef float f32; typedef short s16; typedef signed char s8;
 typedef struct { s32 a, b; } Pr;
 typedef struct { u8 pad[0xdb]; u8 fdb; u8 padc[0xf7 - 0xdc]; u8 ff7; u8 ff8; u8 ff9; u8 ffa; u8 padb[0x114 - 0xfb]; f32 f114; u8 pad2[0x381 - 0x118]; u8 f381; u8 pad3[0x3ac - 0x382]; f32 f3ac; f32 f3b0; s16 f3b4; s16 f3b6; u8 pad4[0x7f8 - 0x3b8]; Pr q; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } Self;
+typedef struct { u8 pad[0x1a48]; P(P) p; } Self;
 typedef struct { s8 a, b; } E;
 typedef struct { u8 pad[2]; E e[3]; } H;
-typedef struct { u8 pad[0x54]; H *f54; } T;
+typedef struct { u8 pad[0x54]; P(H) f54; } T;
 typedef struct { u8 pad[0x4044]; s32 mode; } G;
-extern G *data_00c1bff8;
+extern P(G) data_00c1bff8;
 extern T *func_0084d3d0(Self *);
 
 static __inline s32 idx(void)
@@ -50,5 +51,5 @@ s32 func_00852450(Self *self, u32 a)
 }
 
 void func_00852590(s32 arg0) {
-    (*(s8 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x25A)) = 1;
+    LD(s8, LDP(void, arg0 + 0x1800, 0x248), 0x25A) = 1;
 }

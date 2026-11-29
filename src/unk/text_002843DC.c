@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct { u8 pad[0x74]; void *p[4]; } S;
+#include "ptr.h"
+typedef struct { u8 pad[0x74]; P(void) p[4]; } S;
 extern void func_0022d080(S *);
 extern __weak void release_0022d104(S *);
 void clearPointer(S *self, void *v)

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0056A1FC.cpp
 typedef struct S0_56A1FC S0_56A1FC;
@@ -10,5 +11,5 @@ u32 func_00a2d6ac(S0_56A1FC* p) { return p->m44; }
 
 
 s32 func_00a2d6b4(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0x60));
+    return (LD(s32, arg0, 0x60));
 }

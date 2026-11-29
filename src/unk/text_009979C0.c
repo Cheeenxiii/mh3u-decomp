@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef int s32; typedef unsigned int u32; typedef short s16; typedef unsigned short u16;
 typedef struct { s16 id; u16 f2; s8 f4; u8 f5; s16 f6; s16 f8; } E;
-typedef struct { u8 pad[0xa]; u8 fa; u8 fb; u8 fc; u8 fd; u8 fe; u8 ff; E *f10; } Sub;
+typedef struct { u8 pad[0xa]; u8 fa; u8 fb; u8 fc; u8 fd; u8 fe; u8 ff; P(E) f10; } Sub;
 typedef struct { u8 pad[0x14]; Sub sub; } Self;
 typedef struct { u8 pad[0x28]; u8 f28; } G;
-extern G *data_00c3b978;
-extern E *data_00c42fc8[];
-extern void *data_00c43360;
+extern P(G) data_00c3b978;
+extern P(E) data_00c42fc8[];
+extern P(void) data_00c43360;
 extern s32 func_00590ebc(G *);
 extern s32 func_0058e1e0(G *, s32);
 extern s32 isFlag(void *, s32);

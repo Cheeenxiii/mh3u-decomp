@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32; typedef unsigned long long u64;
 typedef union { f32 f; u32 u; } FU;
 typedef struct { u8 pad[0xee]; u8 fee; } G;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void *func_001b5148(u32 size, u32 align);
 extern void *func_001b50e0(void *m);
 extern void func_001b4dc4(void *p, void *a, s32 b, s32 c, f32 x, FU y);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 memcpy(s32, s32, s32);
 s32 func_0010b828(void);
@@ -9,8 +10,8 @@ s32 func_005005d0(u8 *arg0, s32 arg1, s32 arg2) {
 
     var_r0 = func_0010b828();
     if (var_r0 != 0) {
-        temp_r5 = (*(s32 **)((u8 *)((arg0 + (((*(u16 *)((u8 *)(arg0) + 0x131A)) & 1) * 0x60) + (arg1 * 4))) + 0x10B0));
-        memcpy((*(s32 *)((u8 *)((arg0 + ((*(u16 *)((u8 *)(arg0) + 0x131E)) * 0x60) + (arg1 * 4))) + 0x1230)), arg2, 0x20);
+        temp_r5 = LDP(s32, arg0 + ((LD(u16, arg0, 0x131A) & 1) * 0x60) + (arg1 * 4), 0x10B0);
+        memcpy(LD(s32, arg0 + (LD(u16, arg0, 0x131E) * 0x60) + (arg1 * 4), 0x1230), arg2, 0x20);
         var_r0 = *temp_r5 | 4;
         *temp_r5 = var_r0;
         var_r0 = 1;
@@ -21,18 +22,18 @@ s32 func_005005d0(u8 *arg0, s32 arg1, s32 arg2) {
 void func_00500644(u8 *arg0, s16 arg1) {
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)((arg0 + ((*(u16 *)((u8 *)(arg0) + 0x131E)) * 4))) + 0x10A0));
-    (*(s16 *)((u8 *)(temp_r0) + 0x10)) = arg1;
-    (*(s32 *)((u8 *)(temp_r0) + 0)) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 0)) | 0x8000);
+    temp_r0 = LDP(void, arg0 + (LD(u16, arg0, 0x131E) * 4), 0x10A0);
+    LD(s16, temp_r0, 0x10) = arg1;
+    LD(s32, temp_r0, 0) = (s32) (LD(s32, temp_r0, 0) | 0x8000);
 }
 
 s32 func_00500670(u8 *arg0, s16 arg1) {
     u8 *temp_r0;
 
     if (func_0010b828() != 0) {
-        temp_r0 = *(void **)((u8 *)((arg0 + ((*(u16 *)((u8 *)(arg0) + 0x131E)) * 4))) + 0x10A0);
-        *(s16 *)((u8 *)(temp_r0) + 0x1A) = arg1;
-        *(s32 *)((u8 *)(temp_r0) + 0) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 0)) | 0x10000000);
+        temp_r0 = LDP(void, arg0 + (LD(u16, arg0, 0x131E) * 4), 0x10A0);
+        LD(s16, temp_r0, 0x1A) = arg1;
+        LD(s32, temp_r0, 0) = (s32) (LD(s32, temp_r0, 0) | 0x10000000);
         return 1;
     }
     return 0;

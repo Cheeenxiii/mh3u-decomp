@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_005f5fd4(s32 arg0) {
-    return (*(s32 *)((u8 *)((arg0 + 0x7400)) + 0x1EC));
+    return (LD(s32, arg0 + 0x7400, 0x1EC));
 }
 
 void func_005f5fe4(s32 arg0, s32 arg1) {
@@ -18,5 +19,5 @@ void func_005f5fe4(s32 arg0, s32 arg1) {
     } else {
         var_r1 = 1;
     }
-    (*(s32 *)((u8 *)((arg0 + 0x7000)) + 0x5F0)) = var_r1;
+    LD(s32, arg0 + 0x7000, 0x5F0) = var_r1;
 }

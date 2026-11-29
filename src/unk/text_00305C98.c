@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_00306e64(s32, u8 *);
 s32 func_00307f80(s32, u8 *);
 s32 func_0030877c(s32, u8 *);
-extern u8 *data_00c406c0;
+extern P(u8) data_00c406c0;
 
 void updateState_00305c98(s32 arg0) {
     u8 temp_r1;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 removeEntry_00524210(s32, s32);
 void func_00525654(u8 *);
@@ -17,5 +18,5 @@ void func_0060e210(s32 arg0) {
     removeEntry_00524210(data_00c406a0, 0x8E);
     resetGame(arg0);
     func_00525654((u8 *)data_00c406a0);
-    *(s8 *)((u8 *)(arg0 + 0x4600) + 0xE1) = 0;
+    LD(s8, arg0 + 0x4600, 0xE1) = 0;
 }

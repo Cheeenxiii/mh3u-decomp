@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void *data_00c9f39c;
+extern P(void) data_00c9f39c;
 extern void sCec_release(void *self);
 
 void func_009720d8(void)

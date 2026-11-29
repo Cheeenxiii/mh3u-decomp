@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void uDrawIDGUI_setVisible(u8 *self, s32 arg1);
 void func_009a7518(s32 arg0, s32 arg1) {
@@ -11,7 +12,7 @@ void func_009a7518(s32 arg0, s32 arg1) {
 
     var_r4 = 0;
 loop_1:
-    temp_r0 = (*(u8 **)((u8 *)((arg0 + (var_r4 * 4))) + 0x2D8));
+    temp_r0 = LDP(u8, arg0 + (var_r4 * 4), 0x2D8);
     if (temp_r0 != NULL) {
         uDrawIDGUI_setVisible(temp_r0, 0);
     }
@@ -21,7 +22,7 @@ loop_1:
     }
     var_r4_2 = 0;
 loop_6:
-    temp_r0_2 = (*(u8 **)((u8 *)((arg0 + (var_r4_2 * 4))) + 0x308));
+    temp_r0_2 = LDP(u8, arg0 + (var_r4_2 * 4), 0x308);
     if (temp_r0_2 != NULL) {
         uDrawIDGUI_setVisible(temp_r0_2, 0);
     }
@@ -31,7 +32,7 @@ loop_6:
     }
     var_r4_3 = 0;
     do {
-        temp_r0_3 = (*(u8 **)((u8 *)((arg0 + (var_r4_3 * 4))) + 0x328));
+        temp_r0_3 = LDP(u8, arg0 + (var_r4_3 * 4), 0x328);
         if (temp_r0_3 != NULL) {
             uDrawIDGUI_setVisible(temp_r0_3, 0);
         }

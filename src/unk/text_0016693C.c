@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef struct { char pad[0xee]; unsigned char cur; } G;
 typedef union { float f; unsigned u; } FU;
-extern G *data_00c42554;
-extern void *data_00ca898c;
+extern P(G) data_00c42554;
+extern P(void) data_00ca898c;
 extern void sUnit_addBottom(void *mgr, int k, void *p, unsigned long long f);
 
 extern void *func_001c982c(int size, int align);

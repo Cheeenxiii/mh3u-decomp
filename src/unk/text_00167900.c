@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 *func_005a060c(u8 *, u32);
-extern u8 *data_00ca898c;
+extern P(u8) data_00ca898c;
 
 void func_00167900(void) {
     u32 i;

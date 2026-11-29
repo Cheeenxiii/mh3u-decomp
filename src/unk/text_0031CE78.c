@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00beb670;
 s32 setQuestState(s32, s32, s32);
@@ -10,7 +11,7 @@ void func_0031ce78(s32 arg0) {
     if (data_00beb670 != 0) {
         temp_r1 = (u8 *) (data_00beb670 + 4);
         if (temp_r1 != NULL) {
-            (*(u8 *)((u8 *)(temp_r1) + 0x5C)) = (u8) ((*(u8 *)((u8 *)(temp_r1) + 0x5C)) | (1 << arg0));
+            LD(u8, temp_r1, 0x5C) = (u8) (LD(u8, temp_r1, 0x5C) | (1 << arg0));
         }
     }
 }

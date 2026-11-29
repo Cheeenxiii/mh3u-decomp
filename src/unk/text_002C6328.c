@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; s32 f4; } Obj;
-extern void *MtDtiSelecter_vftable;
+typedef struct Obj { P(void) vt; s32 f4; } Obj;
+extern P(void) MtDtiSelecter_vftable;
 
 void func_002c6328(void)
 {

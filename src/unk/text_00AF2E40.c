@@ -1,9 +1,10 @@
+#include "ptr.h"
 typedef int s32;
 typedef struct { s32 ref; s32 len; } Str;
-typedef struct { Str *p; } MtString;
+typedef struct { P(Str) p; } MtString;
 typedef struct Node { s32 color; struct Node *parent, *left, *right; MtString key; } Node;
-typedef struct { char pad[0x10]; Node *head; } T;
-typedef struct { Node *n; } It;
+typedef struct { char pad[0x10]; P(Node) head; } T;
+typedef struct { P(Node) n; } It;
 extern s32 compareData(const MtString *, Str *, Str *);
 static __inline s32 cmp(const MtString *a, const MtString *b)
 {

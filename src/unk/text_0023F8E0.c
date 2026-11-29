@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 struct unk_struct {
     u8 pad0[4];
@@ -16,7 +17,7 @@ void func_0023f8e0(struct unk_struct *a, struct unk_struct *b, u8 c, u32 d)
 }
 
 void func_0023f8f4(u8 *arg0) {
-    (*(f32 *)((u8 *)(arg0) + 0xC)) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x1C)) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x2C)) = 0.0f;
+    LD(f32, arg0, 0xC) = 0.0f;
+    LD(f32, arg0, 0x1C) = 0.0f;
+    LD(f32, arg0, 0x2C) = 0.0f;
 }

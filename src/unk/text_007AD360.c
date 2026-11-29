@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct { u8 pad[0x38]; f32 f38[4]; u8 p1[0x3c]; s32 f84; u8 p2[0x1d8]; f32 f260; f32 f264; f32 f268; u8 p3[0x1c]; f32 f288[4]; } P;
-typedef struct { u8 pad[0x1a48]; P *p; u8 p2[0x42c]; s32 f1e78; u8 p3[0x18]; u8 f1e94; u8 p4[0x5f]; f32 f1ef4; } Self;
+typedef struct { u8 pad[0x1a48]; P(P) p; u8 p2[0x42c]; s32 f1e78; u8 p3[0x18]; u8 f1e94; u8 p4[0x5f]; f32 f1ef4; } Self;
 extern s32 calcAngle_00584cd8(f32 *, f32 *);
 extern void func_00839968(Self *);
 void calcShakeOffset_007ad360(Self *self, s32 flip) {

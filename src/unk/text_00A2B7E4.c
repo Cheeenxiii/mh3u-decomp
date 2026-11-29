@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DDD8.cpp
 typedef struct S0_57DDD8 S0_57DDD8;
@@ -15,6 +16,6 @@ extern s32 data_00b71270;
 void func_00a2b7ec(u8 *arg0) {
     struct { s32 a, b; } sp0;
 
-    *setRange((void *)&sp0, (*(s32 *)((u8 *)(arg0) + 4)), 0) = &data_00b71270;
+    *setRange((void *)&sp0, LD(s32, arg0, 4), 0) = &data_00b71270;
     func_00a2b6a8((void *)&sp0);
 }

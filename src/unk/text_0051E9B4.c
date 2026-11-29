@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { s32 f0, f4, f8, fc; } R;
-typedef struct { u8 pad[0xf4]; R *r; } O;
-typedef struct { s32 f0, f4; O *o8; O *oc; O *o10; void *f14; union { f32 f; void *p; } f18; f32 f1c, f20; s32 f24, f28, f2c, f30; u32 f34; } S;
+typedef struct { u8 pad[0xf4]; P(R) r; } O;
+typedef struct { s32 f0, f4; P(O) o8; P(O) oc; P(O) o10; P(void) f14; union { f32 f; P(void) p; } f18; f32 f1c, f20; s32 f24, f28, f2c, f30; u32 f34; } S;
 extern void uIDCockpitItem_setId(void *, s32, s32);
 static __softfp void body(S *self, O *a, O *b, O *c, void *d, f32 x, f32 y, f32 z)
 {

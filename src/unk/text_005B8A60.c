@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned int u32;
 typedef struct { u32 f0; u32 st; } E;
-typedef struct { u32 pad[5]; E *e[2]; } S;
+typedef struct { u32 pad[5]; P(E) e[2]; } S;
 u32 func_005b8a60(S *s)
 {
     u32 n = 0;

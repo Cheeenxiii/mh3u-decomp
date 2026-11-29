@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 clear_005c220c(s32, u8 *);
 s32 applyPlayerParam(s32, u8 *);
-extern u8 *data_00c42554;
+extern P(u8) data_00c42554;
 
 void func_005c54a4(s32 arg0) {
     u32 var_r5;

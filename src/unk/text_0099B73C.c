@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 u32 calcIndexFromId();
 
@@ -15,6 +16,6 @@ void setFlagBit_0099b73c(u8 *arg0) {
     if (temp_r1 >= 0x10U) {
         return;
     }
-    temp_r0_2 = (u8 *)((*(s32 *)((u8 *)(arg0) + 0x14)) + (temp_r1 * 4));
-    (*(s32 *)((u8 *)(temp_r0_2) + 0x6C00 + 0x274)) = (s32) ((1 << (temp_r0 & 0x1F)) | (*(s32 *)((u8 *)(temp_r0_2) + 0x6C00 + 0x274)));
+    temp_r0_2 = (u8 *)(LD(s32, arg0, 0x14) + (temp_r1 * 4));
+    LD(s32, temp_r0_2, 0x6C00 + 0x274) = (s32) ((1 << (temp_r0 & 0x1F)) | LD(s32, temp_r0_2, 0x6C00 + 0x274));
 }

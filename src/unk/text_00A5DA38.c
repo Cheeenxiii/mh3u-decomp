@@ -1,12 +1,13 @@
 #include "types.h"
-typedef struct MtDTI { void *vt; } MtDTI;
+#include "ptr.h"
+typedef struct MtDTI { P(void) vt; } MtDTI;
 extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_0086f188(void *);
 extern u8 data_00c9c700;
 extern MtDTI data_00d58658, cUnit_DTI;
-extern void *data_00b752c8;
+extern P(void) data_00b752c8;
 extern u8 svcExitProcess;
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
 {

@@ -1,8 +1,9 @@
+#include "ptr.h"
 
 
 typedef unsigned int u32; typedef unsigned char u8; typedef int s32;
-typedef struct N { u32 type:8; u32 flags:8; u32 rest:16; u8 p[8]; struct N *next; } N;
-typedef struct { u8 pad[0xdc]; N *list; u8 p[0x24]; s32 f104; } Self;
+typedef struct N { u32 type:8; u32 flags:8; u32 rest:16; u8 p[8]; P(struct N) next; } N;
+typedef struct { u8 pad[0xdc]; P(N) list; u8 p[0x24]; s32 f104; } Self;
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_00416FAC.cpp
 typedef struct S0_416FAC S0_416FAC;
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00998b94(void *self, s32 arg1, u32 arg2, s32 arg3) {
     s16 temp_r1;
@@ -11,11 +12,11 @@ void func_00998b94(void *self, s32 arg1, u32 arg2, s32 arg3) {
         return;
     }
     temp_r0 = (u8 *)(arg1 + (arg2 * 4));
-    temp_r1 = (*(s16 *)((u8 *)(temp_r0) + 2));
+    temp_r1 = LD(s16, temp_r0, 2);
     if ((s32) temp_r1 <= (s32) (0 - arg3)) {
-        (*(s16 *)((u8 *)(temp_r0) + 0)) = 0;
-        (*(s16 *)((u8 *)(temp_r0) + 2)) = 0;
+        LD(s16, temp_r0, 0) = 0;
+        LD(s16, temp_r0, 2) = 0;
     } else {
-        (*(s16 *)((u8 *)(temp_r0) + 2)) = temp_r1 + arg3;
+        LD(s16, temp_r0, 2) = temp_r1 + arg3;
     }
 }

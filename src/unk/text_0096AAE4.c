@@ -1,14 +1,15 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void func_0096060c(void *a, void *b, void *c, void *d, void *l, s32 e, s32 n, s32 x, s32 y, s32 z);
-typedef struct Obj { u8 pad[0x99a0]; void *res; } Obj;
+typedef struct Obj { u8 pad[0x99a0]; P(void) res; } Obj;
 extern void func_0097e030(void *p);
 extern void func_0097dff4(void *p);
 static __inline void addRef(void *q) { if (q) func_0097dff4(q); }
 void func_00965e04(void *a, void *b, void *c, void *d, f32 x, s32 e);
 typedef union { f32 f; s32 i; } FI;
 typedef struct { FI a; FI x, y, z; s32 e; } L5;
-typedef struct { L5 *l; s32 e; } TH;
+typedef struct { P(L5) l; s32 e; } TH;
 extern f32 func_00a46360(f32, f32);
 extern void func_00965728(void *a, void *b, void *c, void *d, L5 *l, s32 e, s32 n, s32 x, s32 y, s32 z);
 static __inline f32 conv(f32 x) { if (x <= -96.0f) return 0.0f; return func_00a46360(10.0f, x * 0.05f); }

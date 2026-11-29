@@ -1,6 +1,7 @@
 #include "types.h"
-typedef struct Obj { void *vt; s32 f4; } Obj;
-extern void *data_00b75a0c;
+#include "ptr.h"
+typedef struct Obj { P(void) vt; s32 f4; } Obj;
+extern P(void) data_00b75a0c;
 
 
 Obj *func_0093eba8(Obj *self)

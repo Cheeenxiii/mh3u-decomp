@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct { s32 f0; u32 size; s32 f8; s32 fc; s32 f10; u32 used; s32 f18; u8 *cur; s32 f20; u32 base; u32 idx; s32 f2c; u32 f30; } M;
-typedef struct { u8 pad[0x40]; M *m; } G0;
-typedef struct { u8 pad[0x6bdc]; u8 *start; } G1;
-typedef struct { s32 f0, f4; u8 *p; u32 cnt; u32 idx; u32 base; } Out;
-extern G0 *data_00ca8940;
-extern G1 *data_00ca8944;
+typedef struct { s32 f0; u32 size; s32 f8; s32 fc; s32 f10; u32 used; s32 f18; P(u8) cur; s32 f20; u32 base; u32 idx; s32 f2c; u32 f30; } M;
+typedef struct { u8 pad[0x40]; P(M) m; } G0;
+typedef struct { u8 pad[0x6bdc]; P(u8) start; } G1;
+typedef struct { s32 f0, f4; P(u8) p; u32 cnt; u32 idx; u32 base; } Out;
+extern P(G0) data_00ca8940;
+extern P(G1) data_00ca8944;
 extern u8 *readRingBuffer_0098cc8c(G1 *g, s32 a, u32 *sz);
 extern s32 cPrimBuffer_vftable;
 
@@ -49,10 +50,10 @@ void func_0024c264(void)
 }
 
 void init_0024c268(u8 *arg0) {
-    (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 0)) = &cPrimBuffer_vftable;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
+    LD(s32, arg0, 4) = 0;
+    LDP(s32, arg0, 0) = &cPrimBuffer_vftable;
+    LD(s32, arg0, 8) = 0;
+    LD(s32, arg0, 0xC) = 0;
+    LD(s32, arg0, 0x10) = 0;
+    LD(s32, arg0, 0x14) = 0;
 }

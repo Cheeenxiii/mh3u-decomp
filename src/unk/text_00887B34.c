@@ -1,5 +1,6 @@
 /* name: clearSoundHandles */
 #include "types.h"
+#include "ptr.h"
 
 void func_0097e030(s32 arg0);
 extern s32 data_00c39f90;
@@ -14,13 +15,13 @@ void releaseAll_00887b34(void) {
     var_r5 = 0;
     var_r4 = (u8 *)data_00c39f90 + 0x50;
     do {
-        if ((*(s32 *)((u8 *)(var_r4) + 0x18)) != 0) {
-            func_0097e030(*(s32 *)((u8 *)(var_r4) + 0x18));
-            (*(s32 *)((u8 *)(var_r4) + 0x18)) = 0;
+        if (LD(s32, var_r4, 0x18) != 0) {
+            func_0097e030(LD(s32, var_r4, 0x18));
+            LD(s32, var_r4, 0x18) = 0;
         }
-        if ((*(s32 *)((u8 *)(var_r4) + 0x1C)) != 0) {
-            func_0097e030(*(s32 *)((u8 *)(var_r4) + 0x1C));
-            (*(s32 *)((u8 *)(var_r4) + 0x1C)) = 0;
+        if (LD(s32, var_r4, 0x1C) != 0) {
+            func_0097e030(LD(s32, var_r4, 0x1C));
+            LD(s32, var_r4, 0x1C) = 0;
         }
         var_r5 += 1;
         var_r4 += 0x20;

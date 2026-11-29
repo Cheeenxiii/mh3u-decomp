@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned int u32; typedef unsigned char u8; typedef int s32;
 typedef struct { u8 byte; u8 bit; } E;
@@ -37,7 +38,7 @@ u8 func_00644728(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return 0U;
     }
-    return (*(u8 *)((u8 *)((arg0 + (var_r3 * 5) + arg2 + 0x2800)) + 0x3A8));
+    return (LD(u8, arg0 + (var_r3 * 5) + arg2 + 0x2800, 0x3A8));
 }
 
 void func_0064477c(void) {
@@ -55,7 +56,7 @@ void func_00644790(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
         goto block_8;
     case 6:
 block_8:
-        (*(s8 *)((u8 *)((arg0 + (var_ip * 5) + arg2 + 0x2800)) + 0x3A8)) = arg3;
+        LD(s8, arg0 + (var_ip * 5) + arg2 + 0x2800, 0x3A8) = arg3;
         return;
     case 8:
         var_ip = 2;

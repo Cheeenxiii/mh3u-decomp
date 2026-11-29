@@ -1,13 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
 void clearSlot(s32 arg0, s32 arg1) {
     s32 var_r2;
 
     var_r2 = 0;
 loop_1:
-    if ((*(s32 *)((u8 *)((arg0 + (var_r2 * 4))) + 0x8D4)) == arg1) {
-        (*(s32 *)((u8 *)((arg0 + (var_r2 * 4))) + 0x8D4)) = 0;
-        (*(s8 *)((u8 *)((arg0 + var_r2)) + 0x914)) = 0;
+    if (LD(s32, arg0 + (var_r2 * 4), 0x8D4) == arg1) {
+        LD(s32, arg0 + (var_r2 * 4), 0x8D4) = 0;
+        LD(s8, arg0 + var_r2, 0x914) = 0;
         return;
     }
     var_r2 += 1;

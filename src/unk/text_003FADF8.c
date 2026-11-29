@@ -1,7 +1,8 @@
 #include "types.h"
-typedef struct Obj { void *vt; } Obj;
+#include "ptr.h"
+typedef struct Obj { P(void) vt; } Obj;
 extern Obj *cUnit_ctor(Obj *self);
-extern void *uSysIDGalleryMenu_vftable;
+extern P(void) uSysIDGalleryMenu_vftable;
 Obj *func_003fadf8(Obj *self)
 {
     Obj *p = cUnit_ctor(self);

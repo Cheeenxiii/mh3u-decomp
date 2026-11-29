@@ -1,9 +1,10 @@
 #include "types.h"
-typedef struct P { u8 pad[0x3c]; void *f3c; u8 pad2[0x350 - 0x40]; u16 ids[5]; u8 pad3[0x36e - 0x35a]; u8 slot[5]; } P;
-typedef struct Sub { P *p; } Sub;
+#include "ptr.h"
+typedef struct P { u8 pad[0x3c]; P(void) f3c; u8 pad2[0x350 - 0x40]; u16 ids[5]; u8 pad3[0x36e - 0x35a]; u8 slot[5]; } P;
+typedef struct Sub { P(P) p; } Sub;
 typedef struct Self { u8 pad[0xaf98]; Sub sub; } Self;
 typedef struct G { u8 pad[0x191]; u8 f191; } G;
-extern G *data_00c3b978;
+extern P(G) data_00c3b978;
 static __inline P *getP(Sub *s) { return s->p; }
 s32 findItemSlotIndex(Self *self, u32 id)
 {

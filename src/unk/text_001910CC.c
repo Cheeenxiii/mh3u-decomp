@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void **MtDTI_allocator(s32 *);
 s32 release_00638188(s32);
@@ -11,13 +12,14 @@ extern s32 sFreeQuest_DTI;
 u8 func_001910cc(s32 arg0) {
     u8 var_r0;
 
-    var_r0 = (*(u8 *)((u8 *)(((*(s32 *)((u8 *)((arg0 + 0x8000)) + 0x6C0)) + 0x8600)) + 0x9E));
+    var_r0 = LD(u8, LD(s32, arg0 + 0x8000, 0x6C0) + 0x8600, 0x9E);
     if (var_r0 != 0) {
         var_r0 = 1;
     }
     return var_r0;
 }
 
+typedef s32 VFnB(void **, s32);
 void func_001910f0(s32 arg0) {
     void **temp_r0;
     u8 *temp_r4;
@@ -34,7 +36,7 @@ void func_001910f0(s32 arg0) {
     temp_r4 += 0x2C8;
     if ((*(s32 *)temp_r4) != 0) {
         temp_r0 = MtDTI_allocator(&sFreeQuest_DTI);
-        (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, (*(s32 *)temp_r4));
+        VCALL(temp_r0, 0xB, VFnB)(temp_r0, (*(s32 *)temp_r4));
         (*(s32 *)temp_r4) = 0;
     }
     release_00638188(data_00c409d0);

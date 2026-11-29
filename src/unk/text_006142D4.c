@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void *data_00c406a0;
+extern P(void) data_00c406a0;
 extern void func_00528284(void *self);
 
 void func_006142d4(void)
@@ -9,5 +10,5 @@ void func_006142d4(void)
 }
 
 s16 func_006142e4(s32 arg0, u8 *arg1) {
-    return (s16) ((*(u16 *)((u8 *)(arg1) + 0x18)) + ((*(u8 *)((u8 *)(arg1) + 0x1A)) * 8));
+    return (s16) (LD(u16, arg1, 0x18) + (LD(u8, arg1, 0x1A) * 8));
 }

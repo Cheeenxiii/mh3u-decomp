@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_0093755c(void *arg0, f32 arg1)
 {
@@ -13,8 +14,8 @@ void func_0093755c(void *arg0, f32 arg1)
 }
 
 void func_00937580(u8 *arg0, f32 farg0) {
-    if ((*(f32 *)((u8 *)(arg0) + 0x58)) != farg0) {
-        (*(f32 *)((u8 *)(arg0) + 0x58)) = farg0;
-        (*(s8 *)((u8 *)(arg0) + 0x7C)) = 1;
+    if (LD(f32, arg0, 0x58) != farg0) {
+        LD(f32, arg0, 0x58) = farg0;
+        LD(s8, arg0, 0x7C) = 1;
     }
 }

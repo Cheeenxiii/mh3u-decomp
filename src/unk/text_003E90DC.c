@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef int s32; typedef float f32;
-typedef struct { void *vt; s32 f4; } S;
+typedef struct { P(void) vt; s32 f4; } S;
 typedef struct { s32 pad[3]; s32 fc; } N;
-extern void *cStateMachineBase_StateBase_DTI;
+extern P(void) cStateMachineBase_StateBase_DTI;
 extern void *findCrc32Entry(void *t, s32 *key);
 extern N *findNodeById_0093983c(void *e, void *dti);
 extern void removeObject_003e8d84(S *self, N *n, f32 x);

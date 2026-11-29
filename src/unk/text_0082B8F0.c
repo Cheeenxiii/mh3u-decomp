@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct { u8 pad[0x3c]; f32 cur; u8 p2[0x28c-0x40]; f32 tgt; } P;
-typedef struct { u8 pad[0x14]; f32 dt; u8 p2[0x1a48-0x18]; P *p; } Self;
+typedef struct { u8 pad[0x14]; f32 dt; u8 p2[0x1a48-0x18]; P(P) p; } Self;
 void updateInterpolate(Self *self, f32 step) {
     P **pp = &self->p;
     P *p = self->p;

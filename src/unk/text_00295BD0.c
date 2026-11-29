@@ -1,7 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Obj { u8 pad[0x70]; u32 flags; } Obj;
 
+typedef s32 VFnA(u8 *, f32);
 void func_00295bd0(u8 *arg0, f32 farg0) {
     s32 temp_r0;
     s32 var_r5;
@@ -17,7 +19,7 @@ block_1:
         goto block_17;
     }
 loop_2:
-    temp_r0 = (*(s32 *)((u8 *)(var_r4) + 0x70));
+    temp_r0 = LD(s32, var_r4, 0x70);
     if (!(temp_r0 & 8)) {
         goto block_5;
     }
@@ -31,18 +33,18 @@ block_6:
     if (!(temp_r0 & 0x20)) {
         goto block_9;
     }
-    if ((*(s32 *)((u8 *)(var_r4) + 0x8C)) == 0) {
+    if (LD(s32, var_r4, 0x8C) == 0) {
         goto block_9;
     }
     goto block_10;
 block_9:
-    (*(s32 (**)(u8 *, f32))((u8 *)((*(void **)((u8 *)(var_r4) + 0))) + 0x28))(var_r4, farg0);
-    (*(s32 *)((u8 *)(var_r4) + 0x70)) = (s32) ((*(s32 *)((u8 *)(var_r4) + 0x70)) | 0x80000);
+    VCALL(var_r4, 0xA, VFnA)(var_r4, farg0);
+    LD(s32, var_r4, 0x70) = (s32) (LD(s32, var_r4, 0x70) | 0x80000);
 block_10:
-    if (!((*(s32 *)((u8 *)(var_r4) + 0x70)) & 0x80000)) {
+    if (!(LD(s32, var_r4, 0x70) & 0x80000)) {
         goto block_13;
     }
-    var_r0 = (*(void **)((u8 *)(var_r4) + 0x80));
+    var_r0 = LDP(void, var_r4, 0x80);
     if (var_r0 == NULL) {
         goto block_13;
     }
@@ -56,19 +58,19 @@ block_15:
         goto block_1;
     }
 block_16:
-    (*(s32 *)((u8 *)(arg0) + 0x70)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x70)) & ~0x80000);
+    LD(s32, arg0, 0x70) = (s32) (LD(s32, arg0, 0x70) & ~0x80000);
     return;
 block_17:
-    var_r0 = (*(void **)((u8 *)(var_r4) + 0x84));
+    var_r0 = LDP(void, var_r4, 0x84);
     if (var_r0 != NULL) { } else {
         goto block_19;
     }
     var_r5 = 0;
-    (*(s32 *)((u8 *)(var_r4) + 0x70)) = (s32) ((*(s32 *)((u8 *)(var_r4) + 0x70)) & ~0x80000);
+    LD(s32, var_r4, 0x70) = (s32) (LD(s32, var_r4, 0x70) & ~0x80000);
     goto block_14;
 block_19:
-    (*(s32 *)((u8 *)(var_r4) + 0x70)) = (s32) ((*(s32 *)((u8 *)(var_r4) + 0x70)) & ~0x80000);
-    var_r4 = (*(void **)((u8 *)(var_r4) + 0x88));
+    LD(s32, var_r4, 0x70) = (s32) (LD(s32, var_r4, 0x70) & ~0x80000);
+    var_r4 = LDP(void, var_r4, 0x88);
     if (var_r4 == NULL) {
         goto block_21;
     }

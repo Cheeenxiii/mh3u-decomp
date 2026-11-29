@@ -1,4 +1,5 @@
-typedef struct Node { void *f0; char *name; struct Node *next; struct Node *child; } Node;
+#include "ptr.h"
+typedef struct Node { P(void) f0; P(char) name; P(struct Node) next; P(struct Node) child; } Node;
 extern int func_001056f0(const char *a, const char *b);
 extern Node *findNode_0010a834(Node *n, const char *name);
 static __inline Node *findIn(const char *name, Node *n)

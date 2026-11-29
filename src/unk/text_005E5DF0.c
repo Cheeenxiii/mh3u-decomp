@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef struct { u8 pad[0x18]; u8 sub[0x188]; u8 f1a0[4]; } G;
 typedef struct { u8 pad[0x2b]; s8 f2b; u8 f2c; u8 f2d; } M;
-extern G *data_00c43360; extern M *data_00c40728; extern M *data_00c3b978; extern void *data_00c40738; extern void *data_00c41b30;
+extern P(G) data_00c43360; extern M *data_00c40728; extern M *data_00c3b978; extern void *data_00c40738; extern void *data_00c41b30;
 extern s32 func_00999bd4(G *, void *); extern void *func_00999c04(G *, void *); extern s32 findValue(G *, u32, void *, s32);
 extern s32 func_00999738(G *, void *); extern s32 func_0099a9f4(G *, u32, void *, s32); extern s32 func_009987ac(G *, void *);
 extern s32 func_0099a0f8(G *, s32); extern void *func_0099a108(G *, void *, s32);

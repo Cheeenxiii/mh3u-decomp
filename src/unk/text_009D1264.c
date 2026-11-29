@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned char u8; typedef unsigned int u32;
 typedef struct { u8 pad[0xee]; u8 fee; } G;
-typedef struct { u8 pad[8]; u8 f8; u8 p9[7]; void *o; u8 p14[0x1c]; u8 f30[4]; } Q;
-typedef struct { u8 pad[0x30]; Q *q; } Self;
-extern G *data_00c42554;
+typedef struct { u8 pad[8]; u8 f8; u8 p9[7]; P(void) o; u8 p14[0x1c]; u8 f30[4]; } Q;
+typedef struct { u8 pad[0x30]; P(Q) q; } Self;
+extern P(G) data_00c42554;
 extern void func_00829950(void *, s32, void *, s32);
 extern s32 func_002d2078(void *);
 void sendMessage(Self *self, u32 msg) {

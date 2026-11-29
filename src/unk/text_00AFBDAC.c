@@ -1,16 +1,18 @@
+#include "ptr.h"
 typedef int s32;
 typedef struct Obj Obj;
-typedef struct { void *f0; void (*dtor)(Obj *); } VT;
-struct Obj { VT *vt; };
-typedef struct { void *vt; Obj *a; Obj *b; } S;
-extern void *data_00b75934;
+typedef void FnDtor(Obj *);
+typedef struct { P(void) f0; FPTR(FnDtor) dtor; } VT;
+struct Obj { P(VT) vt; };
+typedef struct { P(void) vt; P(Obj) a; P(Obj) b; } S;
+extern P(void) data_00b75934;
 extern void func_0094c7ec(S *self);
 static void body(S *self, Obj *a, void *v)
 {
     Obj *z = 0;
     self->vt = v;
-    if (a) { a->vt->dtor(a); self->a = z; }
-    if (self->b) { self->b->vt->dtor(self->b); self->b = z; }
+    if (a) { CALL_FPTR(a->vt->dtor)(a); self->a = z; }
+    if (self->b) { CALL_FPTR(self->b->vt->dtor)(self->b); self->b = z; }
     func_0094c7ec(self);
 }
 void release_00afbdac(S *self)

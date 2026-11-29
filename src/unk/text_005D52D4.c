@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 extern s32 isValidItemId(void *self, u32 id);
 
 s16 func_005d52d4(s32 arg0, u8 *arg1) {
-    return (s16) (((*(u16 *)((u8 *)(arg1) + 8)) * 9) + (*(s8 *)((u8 *)(arg1) + 4)));
+    return (s16) ((LD(u16, arg1, 8) * 9) + LD(s8, arg1, 4));
 }
 
 u32 func_005d52ec(void *self, s32 kind) {

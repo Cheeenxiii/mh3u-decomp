@@ -1,5 +1,6 @@
 /* name: setupFromParam */
 #include "types.h"
+#include "ptr.h"
 #include "game/uPlayer.h"
 
 s32 func_008ef514(uPlayer *, s32);
@@ -22,9 +23,9 @@ void uPlayer_setupFromParam(uPlayer *this, u8 *param) {
     uPlayer_setEmSetRequest(this, param + 0x48);
     uPlayer_setEmSetRequest(this, param + 0x58);
     uPlayer_setEmSetRequest(this, param + 0x68);
-    uPlayer_setMotionFlag(this, 6, *(u8 *)((u8 *)this->base.mBillboard + 0x435), 0);
+    uPlayer_setMotionFlag(this, 6, LD(u8, this->base.mBillboard, 0x435), 0);
     uVar2 = 0;
-    uVar1 = *(u8 *)((u8 *)this->base.mBillboard + 0x434);
+    uVar1 = LD(u8, this->base.mBillboard, 0x434);
     uPlayer_setMotionFlag(this, 5, uVar1, 0);
     if (param[0x28] == 0) {
         return;

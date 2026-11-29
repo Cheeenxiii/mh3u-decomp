@@ -1,12 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002d2308(s32, s32, s32, s32);
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32;
 typedef struct { u8 pad[0xee]; u8 fee; } G;
 typedef struct { s32 f0; f32 f4; } Self;
 typedef struct { u8 buf[0x1c]; f32 d; } R;
-extern G *data_00c42554;
-extern void *data_00c40648;
+extern P(G) data_00c42554;
+extern P(void) data_00c40648;
 extern u8 func_00a345ec(G *);
 extern s32 func_0095b9a0(void *, Self *, u8, R *, f32 *, s32, s32, f32 *, f32 *);
 s32 func_002d2174(s32, s32, s32, s32);

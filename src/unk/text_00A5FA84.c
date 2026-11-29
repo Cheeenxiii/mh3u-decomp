@@ -1,13 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
-extern s32 *data_00ca8780;
+extern P(s32) data_00ca8780;
 extern s32 data_00d696a8;
-typedef struct MtDTI { void *vt; } MtDTI;
+typedef struct MtDTI { P(void) vt; } MtDTI;
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_0093a92c(void *);
 extern MtDTI MtThread_DTI, data_00d6d7f4;
-extern void *data_00b75794;
+extern P(void) data_00b75794;
 extern u8 svcExitProcess;
 
 void sti_00a5fa84(void) {

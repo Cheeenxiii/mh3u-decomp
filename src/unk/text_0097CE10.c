@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
-extern void *cAIObject_vftable;
+typedef struct Obj { P(void) vt; } Obj;
+extern P(void) cAIObject_vftable;
 
 void func_0097ce10(void)
 {

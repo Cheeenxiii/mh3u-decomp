@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern u8 data_00cb62f4[];
 extern s8 data_00ca8bf8[];
@@ -14,11 +15,12 @@ s32 func_001040d4(void)
     return data_00ca8bf8[1];
 }
 
+typedef s32 FnField40(s32);
 void func_001040e4(void) {
-    if ((*(s32 (**)(s32))((u8 *)(&data_00ca8cf8) + 0x40)) != NULL) {
-        (*(s32 (**)(s32))((u8 *)(&data_00ca8cf8) + 0x40))((*(s32 *)((u8 *)(&data_00ca8cf8) + 0x80)));
+    if (CALL_FPTR(LD(FPTR(FnField40), &data_00ca8cf8, 0x40)) != NULL) {
+        CALL_FPTR(LD(FPTR(FnField40), &data_00ca8cf8, 0x40))(LD(s32, &data_00ca8cf8, 0x80));
     }
-    if ((*(s32 (**)(s32))((u8 *)(&data_00ca8cf8) + 0x44)) != NULL) {
-        (*(s32 (**)(s32))((u8 *)(&data_00ca8cf8) + 0x44))((*(s32 *)((u8 *)(&data_00ca8cf8) + 0x84)));
+    if (CALL_FPTR(LD(FPTR(FnField40), &data_00ca8cf8, 0x44)) != NULL) {
+        CALL_FPTR(LD(FPTR(FnField40), &data_00ca8cf8, 0x44))(LD(s32, &data_00ca8cf8, 0x84));
     }
 }

@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct T { u8 a, b; } T;
 extern T data_00b9b4bc[];
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8;
-extern u8 *data_00c43360;
+extern P(u8) data_00c43360;
 extern s32 func_00999738(void *, void *);
 extern void func_0099aa60(void *, s32, void *, s32);
 extern void func_0099d4e4(void *, void *, s32);

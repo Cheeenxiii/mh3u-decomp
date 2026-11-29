@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uGameCamera_resetCameraState_0026d608(s32);
 void func_0097e030(s32);
 extern s32 data_00cbf3a8;
 typedef struct Sub { u8 p[0x708]; u16 f708; } Sub;
 typedef struct Own { u8 p[0x44]; f32 f44; u8 p2[0x190]; Sub s; } Own;
-typedef struct A { u8 p[0x14]; Own *f14; } A;
+typedef struct A { u8 p[0x14]; P(Own) f14; } A;
 static __inline Sub *sub(A *self) { return self->f14 ? &self->f14->s : 0; }
 
 void clearItems_00256810(u8 *arg0) {

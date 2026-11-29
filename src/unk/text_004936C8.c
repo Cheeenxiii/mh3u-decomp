@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef unsigned int u32;
-typedef struct { char pad[0x2d4]; void *txt[10]; void *msg; } S;
+typedef struct { char pad[0x2d4]; P(void) txt[10]; P(void) msg; } S;
 extern void uDrawIDGUI_setVisible(void *o, int on);
 extern u32 strlen_00105564(const char *s);
 extern void func_00323098(void *o, const char *s, u32 n);

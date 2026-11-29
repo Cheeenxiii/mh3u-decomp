@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c179c0;
+extern P(u8) data_00c179c0;
 
 void func_005f73e8(u8 *arg0) {
     u8 *p;

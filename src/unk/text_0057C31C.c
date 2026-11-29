@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) (*(type *)&(expr))
 #define M2C_ERROR(desc) 0
@@ -15,8 +16,8 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 typedef long long M2C_UNK64;
 u8 *func_0057ab30();                              /* extern */
-extern u32 *data_00c43360;
-extern void **data_00c406a0;
+extern P(u32) data_00c43360;
+extern P(void *) data_00c406a0;
 
 s8 func_0057c31c(void *self, s32 arg1) {
     s32 var_r1;
@@ -60,13 +61,14 @@ void func_0057c370(u32 r0, u32 r1)
     }
 }
 
+typedef s32 VFn24(void **, s32, s32);
 void func_0057c3b8(u8 *arg0) {
-    (*(s8 *)((u8 *)(arg0) + 0x1E)) = 8;
-    (*(s16 *)((u8 *)(arg0) + 0x2A)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0x1E8)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0x1E9)) = 0;
-    (*(s16 *)((u8 *)(arg0) + 0x1EA)) = 0;
-    (*(s16 *)((u8 *)(arg0) + 0x1EC)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x1E4)) = 0;
-    (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x90))(data_00c406a0, 1, 5);
+    LD(s8, arg0, 0x1E) = 8;
+    LD(s16, arg0, 0x2A) = 0;
+    LD(s8, arg0, 0x1E8) = 0;
+    LD(s8, arg0, 0x1E9) = 0;
+    LD(s16, arg0, 0x1EA) = 0;
+    LD(s16, arg0, 0x1EC) = 0;
+    LD(s32, arg0, 0x1E4) = 0;
+    VCALL(data_00c406a0, 0x24, VFn24)(data_00c406a0, 1, 5);
 }

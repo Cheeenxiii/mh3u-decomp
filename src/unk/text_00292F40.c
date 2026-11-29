@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct { f32 v; } F;
 typedef struct { F x, y, z, w; } V4;
@@ -16,5 +17,5 @@ void clampValues(S *self, const V4 *v)
 }
 
 void func_00292fcc(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0x90)) = (s32) ((0xF0 & (arg1 * 0x10)) | ((*(s32 *)((u8 *)(arg0) + 0x90)) & ~0xF0));
+    LD(s32, arg0, 0x90) = (s32) ((0xF0 & (arg1 * 0x10)) | (LD(s32, arg0, 0x90) & ~0xF0));
 }

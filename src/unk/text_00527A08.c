@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 pad[0x15c]; s32 f15c; } R;
-typedef struct { u8 pad[0x58]; R *r; } Q;
-typedef struct { u8 pad[0x28]; Q *q; } S;
+typedef struct { u8 pad[0x58]; P(R) r; } Q;
+typedef struct { u8 pad[0x28]; P(Q) q; } S;
 typedef struct { u8 pad[0x18]; u8 f18; u8 pad2[5]; u8 f1e; u8 pad3[0x2c4 - 0x1f]; s32 f2c4; } Sub;
-extern u8 *data_00c40728;
+extern P(u8) data_00c40728;
 static __inline R *get(S *self) { void *r = self->q; if (r) r = ((Q *)r)->r; return r; }
 void func_00527a08(S *self, s32 a, s32 b)
 {

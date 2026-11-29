@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef int s32; typedef float f32;
-typedef struct { void *vt; s32 id; } R;
-extern void *data_00c39f90; extern void *data_00beb6d0; extern char data_00b52fb8[];
+typedef struct { P(void) vt; s32 id; } R;
+extern P(void) data_00c39f90; extern void *data_00beb6d0; extern char data_00b52fb8[];
 extern s32 func_00886f0c(void *);
 extern void func_00888db4(R *, void *, s32, s32, f32, f32, s32, s32);
 

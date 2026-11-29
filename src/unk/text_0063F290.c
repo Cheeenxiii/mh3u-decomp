@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern void *data_00ca898c;
+extern P(void) data_00ca898c;
 extern void *func_009c06c4(u32 size, u32 align);
 extern void *init_009c0640(void *m);
 extern __softfp void func_009bf2ec(void *p, s32 a, s32 b, s32 c, f32 x, f32 y, f32 z);

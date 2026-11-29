@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct G { u8 pad[0x60]; void *f60; } G;
+typedef struct G { u8 pad[0x60]; P(void) f60; } G;
 typedef struct S { u8 pad[0x14]; s32 f14; u8 pad2[0x10c]; s32 f124; } S;
-extern G *data_00c179f8;
+extern P(G) data_00c179f8;
 extern __softfp void func_0094a690(void *o, s32 a, s32 b, s32 c, f32 x, f32 y);
 s8 func_0041561c(s32, s8 *, s32, s32);
 

@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00cc0298;
 
 void setStageId(u8 *arg0, u8 *arg1) {

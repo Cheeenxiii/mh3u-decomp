@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef unsigned int u32; typedef unsigned char u8; typedef int s32;
-typedef struct { void *vt; s32 id; } Key;
+typedef struct { P(void) vt; s32 id; } Key;
 typedef struct { s32 a; s32 id; } E;
 typedef struct { u8 pad[0x78c0]; E e; } W;
 typedef struct Self Self;

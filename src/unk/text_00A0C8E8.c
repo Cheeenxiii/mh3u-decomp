@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 u32 func_00a0c8e8(u8 *arg0) {
-    return (u32) ((*(s32 *)((u8 *)(arg0) + 0xF0)) & 0x80) >> 7;
+    return (u32) (LD(s32, arg0, 0xF0) & 0x80) >> 7;
 }
 
 u32 func_00a0c8f8(u8 *arg0) {
-    return (u32) ((*(s32 *)((u8 *)(arg0) + 0xF0)) & 0x40) >> 6;
+    return (u32) (LD(s32, arg0, 0xF0) & 0x40) >> 6;
 }
 
 s32 func_00a0c908(u8 *arg0) {

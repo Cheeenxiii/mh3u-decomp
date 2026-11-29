@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DCC4.cpp
 typedef struct S0_57DCC4 S0_57DCC4;
@@ -10,23 +11,25 @@ u32 func_00484c94(S0_57DCC4* p) { return p->mC; }
 s32 func_0048524c(u8 *, u8);
 
 
+typedef s32 VFn1(void *);
 void setTarget_00484c9c(u8 *arg0, void **arg1) {
     void **temp_r0;
 
-    temp_r0 = (*(void ***)((u8 *)(arg0) + 0xC));
+    temp_r0 = LDP(void *, arg0, 0xC);
     if (temp_r0 != arg1) {
         if (temp_r0 != NULL) {
-            (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
-            (*(void ***)((u8 *)(arg0) + 0xC)) = NULL;
+            VCALL(temp_r0, 0x1, VFn1)(temp_r0);
+            LDP(void *, arg0, 0xC) = NULL;
         }
-        (*(void ***)((u8 *)(arg0) + 0xC)) = arg1;
+        LDP(void *, arg0, 0xC) = arg1;
     }
 }
 
+typedef s32 VFnC(void **, u8 *);
 void func_00484cd8(u8 *arg0, u8 *arg1) {
     void **temp_r0;
 
-    func_0048524c(arg0, (u8) (*(s32 *)((u8 *)(arg1) + 4)));
-    temp_r0 = (*(void ***)((u8 *)(arg0) + 0xC));
-    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0) + 0x30))(temp_r0, arg1);
+    func_0048524c(arg0, (u8) (LD(s32, arg1, 4)));
+    temp_r0 = LDP(void *, arg0, 0xC);
+    VCALL(temp_r0, 0xC, VFnC)(temp_r0, arg1);
 }

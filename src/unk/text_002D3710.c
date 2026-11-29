@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void func_002d2174(s32 a, s32 b, void *c, s32 d);
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ typedef struct Res
 } Res;
 extern void func_002d2308(Res *r, s32 a, s32 b, s32 c);
 typedef struct { u64 a; } R;
-extern void *data_00beb6d0;
+extern P(void) data_00beb6d0;
 extern __weak void func_00888d38(R *, void *, s32, s32, f32, f32, s32, void *, s32);
 
 void func_002d3710(void *p)

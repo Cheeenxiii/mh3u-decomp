@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { void *vt; } Obj;
+typedef struct Obj { P(void) vt; } Obj;
 extern Obj *init_00974018(Obj *self);
-extern void *uIDArenaBackGround_vftable;
+extern P(void) uIDArenaBackGround_vftable;
 
 void func_00417844(void)
 {

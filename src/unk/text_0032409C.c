@@ -1,23 +1,24 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_0032409c(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xF0)) = arg1;
+    LD(s32, arg0, 0xF0) = arg1;
 }
 
 void func_003240a4(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xF4)) = arg1;
+    LD(s32, arg0, 0xF4) = arg1;
 }
 
 void func_003240ac(u8 *arg0, s16 arg1) {
-    (*(s16 *)((u8 *)(arg0) + 0xEE)) = arg1;
+    LD(s16, arg0, 0xEE) = arg1;
 }
 
 void func_003240b4(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xE8)) = (s32) ((0x300 & (arg1 << 8)) | ((*(s32 *)((u8 *)(arg0) + 0xE8)) & ~0x300));
+    LD(s32, arg0, 0xE8) = (s32) ((0x300 & (arg1 << 8)) | (LD(s32, arg0, 0xE8) & ~0x300));
 }
 
 void func_003240d0(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xE8)) = (s32) ((0xC00 & (arg1 << 0xA)) | ((*(s32 *)((u8 *)(arg0) + 0xE8)) & ~0xC00));
+    LD(s32, arg0, 0xE8) = (s32) ((0xC00 & (arg1 << 0xA)) | (LD(s32, arg0, 0xE8) & ~0xC00));
 }
 
 void func_003240ec(u8 *r0, u32 r1)
@@ -38,5 +39,5 @@ void func_003240ec(u8 *r0, u32 r1)
 }
 
 void func_00324114(u8 *arg0, s32 arg1) {
-    (*(s32 *)((u8 *)(arg0) + 0xE8)) = (s32) ((0x30000 & (arg1 << 0x10)) | ((*(s32 *)((u8 *)(arg0) + 0xE8)) & ~0x30000));
+    LD(s32, arg0, 0xE8) = (s32) ((0x30000 & (arg1 << 0x10)) | (LD(s32, arg0, 0xE8) & ~0x30000));
 }

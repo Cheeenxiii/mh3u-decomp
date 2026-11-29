@@ -1,6 +1,7 @@
+#include "ptr.h"
 
 
-typedef struct { char pad[0x1cc]; void *a[0x40]; void *b[0x40]; } T;
+typedef struct { char pad[0x1cc]; P(void) a[0x40]; P(void) b[0x40]; } T;
 extern void func_0097e030(void *p);
 
 void releaseEntries(T *self) {

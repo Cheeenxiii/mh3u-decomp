@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void func_00260914();
 s32 forEach(s32, void (*)(), s32, s32);
@@ -15,5 +16,5 @@ s32 func_002608cc(s32 arg0) {
 }
 
 s32 func_002608f4(u8 *arg0) {
-    return (*(s32 *)((u8 *)(arg0) + 0x30));
+    return (LD(s32, arg0, 0x30));
 }

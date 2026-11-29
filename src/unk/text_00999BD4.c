@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_009987ac();
 u8 * func_00999c04(u8 *self, u8 *arg1);
@@ -11,5 +12,5 @@ s32 func_00999bd4(void) {
 }
 
 s16 func_00999bec(u8 *arg0, u8 *arg1, s32 arg2) {
-    return (*(s16 *)((u8 *)((func_00999c04(arg0, arg1) + (arg2 * 4))) + 2));
+    return (LD(s16, func_00999c04(arg0, arg1) + (arg2 * 4), 2));
 }

@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_00a3e994(s32 arg0, s32 arg1);
 s32 func_00a3e9e8(u8 *self);
-extern u8 *data_00ca8950;
+extern P(u8) data_00ca8950;
 
 void func_00133a4c(void) {
     struct { s32 a, b, c; } sp0;

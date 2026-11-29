@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef unsigned int u32; typedef unsigned char u8; typedef int s32;
-typedef struct { u8 *buf; s32 cap; s32 n; u8 data[0x40]; } B;
-typedef struct { void *vt; u8 pad[0x20]; B b; } Self;
+typedef struct { P(u8) buf; s32 cap; s32 n; u8 data[0x40]; } B;
+typedef struct { P(void) vt; u8 pad[0x20]; B b; } Self;
 extern u8 data_00b52e10[];
 extern Self *func_0022d354(Self *);
 extern void clearMemory(void *, s32);

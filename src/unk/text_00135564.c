@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct { u8 pad[0x24]; u8 *buf; u32 size; u32 pos; } S;
+typedef struct { u8 pad[0x24]; P(u8) buf; u32 size; u32 pos; } S;
 extern u32 swapEndian32(u32);
 extern u16 swap16_00319a14(u32);
 extern void *memcpy(void *, const void *, unsigned int);

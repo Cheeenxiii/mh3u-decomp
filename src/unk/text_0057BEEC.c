@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct Item { u8 type; u8 flags; u8 pad[14]; } Item;
 typedef struct Box { u8 pad[0x1128]; Item items[1]; } Box;
 typedef struct G { u8 pad[0x18]; Box box; } G;
-extern G *data_00c43360;
+extern P(G) data_00c43360;
 static __inline void setFlag(Box *b, s32 i, s32 on)
 {
     u8 t = b->items[i].type;

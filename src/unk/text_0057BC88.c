@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void func_0057c0b4(int param_1, int *param_2, u32 param_3, int *param_4, int param_5);
 typedef struct Item { u8 type; u8 flags; u8 pad[14]; } Item;
 typedef struct Box { u8 pad[0x1128]; Item items[64]; } Box;
 typedef struct G { u8 pad[0x18]; Box box; } G;
-extern G *data_00c43360;
+extern P(G) data_00c43360;
 typedef int s32; typedef float f32; typedef unsigned char u8;
 typedef struct { f32 x, y; s32 z; } T;
 extern __softfp void func_0057bfa8(void *, s32, s32, s32, T);

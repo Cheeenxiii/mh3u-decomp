@@ -1,8 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct T T;
-struct TV { void *s[28]; void (*f70)(T *, s32); };
-struct T { struct TV *vt; struct { u32 a : 14; u32 b14 : 1; u32 c : 1; u32 st : 10; u32 hi : 6; } b; };
+typedef void FnF70(T *, s32);
+struct TV { P(void) s[28]; FPTR(FnF70) f70; };
+struct T { P(struct TV) vt; struct { u32 a : 14; u32 b14 : 1; u32 c : 1; u32 st : 10; u32 hi : 6; } b; };
 extern void updateState_0054937c(T *self, f32 a);
 extern void func_00535fa8(T *self, s32 a, s32 b);
 extern void *findEntryIndex_00a2dd74(void *self, s32 a);
@@ -27,5 +29,5 @@ void setupAlphaBlend(T *self)
     setPositionIfChanged(func_00a2dd50(self, 5, 1), &v);
     self->b.st = 2;
     setB14(self, 1);
-    self->vt->f70(self, 1);
+    CALL_FPTR(self->vt->f70)(self, 1);
 }

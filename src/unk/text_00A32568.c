@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct Obj { u8 pad[0x4]; void **tbl; } Obj;
+typedef struct Obj { u8 pad[0x4]; P(void *) tbl; } Obj;
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DDD8.cpp
 typedef struct S0_57DDD8 S0_57DDD8;
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;

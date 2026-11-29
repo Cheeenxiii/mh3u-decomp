@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct P { u8 pad[0xdf]; u8 fdf; u8 fe0; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
+typedef struct S { u8 pad[0x1a48]; P(P) p; } S;
 static __inline s32 is(S *self, s32 a, s32 b) { return self->p->fdf == a && self->p->fe0 == b; }
 s32 func_0083cbc0(s32 arg0, s32 arg1);
 
@@ -46,13 +47,13 @@ void addItemCount(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
     if (arg3 == 0) {
         return;
     }
-    temp_r0 = (*(u8 *)((u8 *)((u8 *) func_0083cbc0(arg0, arg2)) + 8));
+    temp_r0 = LD(u8, (u8 *) func_0083cbc0(arg0, arg2), 8);
     if (temp_r0 != 0) {
-        temp_r1 = (*(void **)((u8 *)((arg0 + 0x1800)) + 0x248));
+        temp_r1 = LDP(void, arg0 + 0x1800, 0x248);
         var_r0 = (s16) (s32) ((f32) temp_r0 * (f32) arg3 * 0.01f);
         if ((s32) var_r0 <= 0) {
             var_r0 = 1;
         }
-        (*(u16 *)((u8 *)(temp_r1) + 0x87C)) = (u16) (var_r0 + (*(u16 *)((u8 *)(temp_r1) + 0x87C)));
+        LD(u16, temp_r1, 0x87C) = (u16) (var_r0 + LD(u16, temp_r1, 0x87C));
     }
 }

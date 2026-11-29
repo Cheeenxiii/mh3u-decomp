@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct Node { struct Node *l, *p, *first; } Node;
 typedef struct { char pad[0x28]; u32 f28; volatile u8 type; } CS;
-typedef struct { char pad0[0x24]; CS cs; char tree[0x10]; Node *head; s32 count; } S;
-typedef struct { void *vt; u8 own; CS *cs; } Lock;
-typedef struct { Node *n; } It;
+typedef struct { char pad0[0x24]; CS cs; char tree[0x10]; P(Node) head; s32 count; } S;
+typedef struct { P(void) vt; u8 own; P(CS) cs; } Lock;
+typedef struct { P(Node) n; } It;
 extern char data_00b71174[];
 extern u32 data_00cb9094;
 extern void releaseRef(CS *);

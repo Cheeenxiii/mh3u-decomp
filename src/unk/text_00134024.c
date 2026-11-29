@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 extern u32 DAT_00c72c28;
 typedef struct In { u8 pad[0x48]; u32 f48; } In;
-typedef struct Obj { In *p; } Obj;
+typedef struct Obj { P(In) p; } Obj;
 extern u32 DAT_00c441c8;
 
 void func_00134024(u32 param_1)
