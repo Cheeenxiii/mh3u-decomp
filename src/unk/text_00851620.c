@@ -12,3 +12,9 @@ void func_00851620(void *self)
     func_00846024(self, 8, 128);
 }
 
+s32 func_0085164c(s32 arg0) {
+    if ((*(f32 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0x7F4)) > 0.0f) {
+        return 1;
+    }
+    return 0;
+}

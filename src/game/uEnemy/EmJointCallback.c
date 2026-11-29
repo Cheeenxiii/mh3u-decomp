@@ -2,8 +2,8 @@
 #include "game/uEnemy/EmJointCallback.h"
 
 u8 *func_00855b90(s32 arg0);
-
 /* name: updateJointCallback */
+
 void uEnemy_EmJointCallback_vf14(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 temp_r1;
     u32 temp_r5;
@@ -44,5 +44,20 @@ void uEnemy_EmJointCallback_vf14(u8 *arg0, u8 *arg1, s32 arg2) {
                 } while (*(s32 *)var_r4 != -1);
             }
         }
+    }
+}
+
+void func_008363d4(u8 *self, s32 arg1) {
+    s32 temp_r2_2;
+    u8 *temp_r2;
+
+    temp_r2 = (*(void **)((u8 *)(self) + 4));
+    if (temp_r2 != NULL) {
+        temp_r2_2 = (*(s32 *)((u8 *)(temp_r2) + 4)) & 7;
+        if ((temp_r2_2 != 2) && (temp_r2_2 != 1)) {
+            (*(void **)((u8 *)(self) + 4)) = NULL;
+            return;
+        }
+        (*(s32 (**)(u8 *, s32))((u8 *)((*(void **)((u8 *)(self) + 0))) + 0x54))(self, arg1);
     }
 }
