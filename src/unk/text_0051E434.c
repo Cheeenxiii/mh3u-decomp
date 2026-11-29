@@ -70,3 +70,61 @@ void setTarget_0051e51c(s32 arg0, u8 *arg1) {
         updateColors(temp_r0, 0);
     }
 }
+
+void setVisible_0051e584(u8 *arg0, s32 arg1) {
+    s32 temp_r1;
+    s32 temp_r3;
+    s32 temp_r3_2;
+    s32 temp_r3_3;
+    s32 var_r1;
+    s32 var_r3;
+    s32 var_r3_2;
+    s32 var_r3_3;
+    u8 *temp_r0;
+    u8 *temp_r2;
+    u8 *temp_r2_2;
+    u8 *temp_r2_3;
+
+    if ((*(s32 *)((u8 *)(arg0) + 0xD4)) != 0) {
+        temp_r2 = (*(void **)((u8 *)(arg0) + 0xD8));
+        if (temp_r2 != NULL) {
+            temp_r3 = (*(s32 *)((u8 *)(temp_r2) + 0x70));
+            if (arg1 != 0) {
+                var_r3 = temp_r3 | 1;
+            } else {
+                var_r3 = temp_r3 & ~1;
+            }
+            (*(s32 *)((u8 *)(temp_r2) + 0x70)) = var_r3;
+        }
+        temp_r2_2 = (*(void **)((u8 *)(arg0) + 0xDC));
+        if (temp_r2_2 != NULL) {
+            temp_r3_2 = (*(s32 *)((u8 *)(temp_r2_2) + 0x70));
+            if (arg1 != 0) {
+                var_r3_2 = temp_r3_2 | 1;
+            } else {
+                var_r3_2 = temp_r3_2 & ~1;
+            }
+            (*(s32 *)((u8 *)(temp_r2_2) + 0x70)) = var_r3_2;
+        }
+        temp_r2_3 = (*(void **)((u8 *)(arg0) + 0xE8));
+        if (temp_r2_3 != NULL) {
+            temp_r3_3 = (*(s32 *)((u8 *)(temp_r2_3) + 0x70));
+            if (arg1 != 0) {
+                var_r3_3 = temp_r3_3 | 1;
+            } else {
+                var_r3_3 = temp_r3_3 & ~1;
+            }
+            (*(s32 *)((u8 *)(temp_r2_3) + 0x70)) = var_r3_3;
+        }
+        temp_r0 = (*(void **)((u8 *)(arg0) + 0xEC));
+        if (temp_r0 != NULL) {
+            temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 0x70));
+            if (arg1 != 0) {
+                var_r1 = temp_r1 | 1;
+            } else {
+                var_r1 = temp_r1 & ~1;
+            }
+            (*(s32 *)((u8 *)(temp_r0) + 0x70)) = var_r1;
+        }
+    }
+}

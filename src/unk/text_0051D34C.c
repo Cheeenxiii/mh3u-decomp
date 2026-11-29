@@ -31,3 +31,40 @@ s32 func_0051d390(void **arg0, s32 arg1) {
     }
     return arg1;
 }
+
+void func_0051d3e8(u8 *arg0, s32 arg1) {
+    s32 temp_r1;
+    s32 var_r1;
+    u8 *temp_r0;
+
+    temp_r0 = (*(void **)((u8 *)(arg0) + 0xC));
+    if (temp_r0 != NULL) {
+        temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 0x70));
+        if (arg1 != 0) {
+            var_r1 = temp_r1 | 1;
+        } else {
+            var_r1 = temp_r1 & ~1;
+        }
+        (*(s32 *)((u8 *)(temp_r0) + 0x70)) = var_r1;
+    }
+}
+
+void activate(void *p)
+{
+    u8 *q;
+    u32 v;
+
+    q = *(u8 **)((u8 *)p + 0xc);
+    if (q == 0) {
+        return;
+    }
+    v = *(u32 *)((u8 *)p + 4);
+    if (v & 4) {
+        return;
+    }
+    *(u16 *)(q + 0x78) = 1;
+    v = *(u32 *)((u8 *)p + 4);
+    v &= ~2;
+    v |= 1;
+    *(u32 *)((u8 *)p + 4) = v;
+}

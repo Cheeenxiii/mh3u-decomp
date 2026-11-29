@@ -1,19 +1,16 @@
-#include "game/uIDPanel.h"
+#include "types.h"
 
-u32 uIDPanel_vf68(uIDPanel *this)
-{
-    u16 *p;
-    u16 value;
+void func_00292e44(u8 *self, f32 farg0);
+void func_00292e68(u8 *arg0, f32 farg0);
+extern f32 data_00c9f280;
 
-    p = (u16 *)((u8 *)this + 0x200);
-    value = p[0x45] + 1;
-    p[0x45] = value;
-    if (value >= 0x1000) {
-        p[0x45] = 0xFFF;
-        *(u32 *)((u8 *)this + 0x284) |= 8;
+void uIDPanel_setOffsetPos(u8 *arg0, u8 *arg1) {
+    u8 *temp_r0;
+
+    temp_r0 = (*(u8 **)((u8 *)(arg0) + 0x190));
+    if (temp_r0 != NULL) {
+        (*(f32 *)((u8 *)(arg0) + 0x1CC)) = (f32) (*(f32 *)((u8 *)(arg1) + 4));
+        func_00292e44(temp_r0, (*(f32 *)((u8 *)(arg1) + 0)));
+        func_00292e68((*(u8 **)((u8 *)(arg0) + 0x190)), (*(f32 *)((u8 *)(arg0) + 0x1CC)) + data_00c9f280);
     }
-    if (func_0051d214() == 0) {
-        *(u32 *)((u8 *)this + 0x280) = 5;
-    }
-    return 0;
 }
