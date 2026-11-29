@@ -113,7 +113,7 @@ enum LtRecordType {
     LT_REC_DRAW = 0, LT_REC_DRAW_INDEXED = 1, LT_REC_CLEAR = 4, LT_REC_COPY_TO_TEXTURE = 5,
     LT_REC_CALL = 6, LT_REC_NOP = 8, LT_REC_DISPLAY_OUTPUT = 10, LT_REC_STEREO = 11,
     LT_REC_TRANSFER = 12, LT_REC_REPLAY = 13
-    /* 2, 3 (instanced), 7 (query), 9: PC-only ids, fatal here */
+    /* 2, 3 (instanced), 7 (query), 9: ids of other platforms, fatal here */
 };
 
 /* ---- Shader block (record +0x0C; applyShaderState 0x98ACC4) ---- */

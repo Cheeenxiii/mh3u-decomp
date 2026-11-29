@@ -226,7 +226,9 @@ nonmatching/aHarborGuild_vf8.c	0	0x0028F75C	0x0028F894	equivalent
 nonmatching/func_002910c0.c	0	0x002910C0	0x00291140	equivalent
 nonmatching/func_00297b04.c	0	0x00297B04	0x00297B34	equivalent
 nonmatching/func_00297b38.c	0	0x00297B38	0x00297B78	equivalent
+nonmatching/isInArea.c	0	0x00297B7C	0x00297CB0	equivalent
 nonmatching/func_00297d0c.c	0	0x00297D0C	0x00297D94	untested
+nonmatching/isPointInRect.c	0	0x00297E6C	0x00297FC4	equivalent
 nonmatching/func_00297ff4.c	0	0x00297FF4	0x00298058	equivalent
 nonmatching/func_00298060.c	0	0x00298060	0x00298094	untested
 nonmatching/func_00298530.c	0	0x00298530	0x0029856C	equivalent
@@ -728,6 +730,7 @@ nonmatching/uScrollCollisionGeometryGroupModel_vf10.c	0	0x0051A56C	0x0051A5D0	eq
 nonmatching/setModel_0051a664.c	0	0x0051A660	0x0051A6A8	equivalent
 nonmatching/func_0051ba2c.c	0	0x0051BA2C	0x0051BA9C	equivalent
 nonmatching/func_0051ca94.c	0	0x0051CA94	0x0051CAE8	untested
+nonmatching/cTouchManager_update.c	0	0x0051CB68	0x0051D108	equivalent
 nonmatching/func_0051d940.c	0	0x0051D940	0x0051D9C0	equivalent
 nonmatching/sID_vf35.c	0	0x00522A14	0x00522A84	equivalent
 nonmatching/func_0052472c.c	0	0x0052472C	0x00524774	untested
@@ -743,6 +746,7 @@ nonmatching/func_005311d0.c	0	0x005311D0	0x0053122C	equivalent
 nonmatching/clearEntries_00532b28.c	0	0x00532B28	0x00532B7C	equivalent
 nonmatching/toggleFlag_0053467c.c	0	0x0053467C	0x005346A4	equivalent
 nonmatching/func_00535820.c	0	0x00535820	0x00535860	equivalent
+nonmatching/cGUIObj_getScreenRect.c	0	0x005359E4	0x00535AF8	equivalent
 nonmatching/uID_vf53.c	0	0x005368EC	0x00536934	equivalent
 nonmatching/uIDPanel_vf9.c	0	0x00536FE8	0x00537044	equivalent
 nonmatching/func_005376f0.c	0	0x005376F0	0x00537740	equivalent
@@ -761,6 +765,7 @@ nonmatching/pop_0053ff8c.c	0	0x0053FF8C	0x0053FFD4	equivalent
 nonmatching/func_00541900.c	0	0x00541900	0x0054196C	equivalent
 nonmatching/uMovie_Player_AsyncReader_update_0054243c.c	0	0x0054243C	0x005424FC	untested
 nonmatching/init_005431b8.c	0	0x005431B4	0x0054321C	equivalent
+nonmatching/sPad_vf7.c	0	0x00543270	0x00543354	equivalent
 nonmatching/uFog_dtor.c	0	0x00547F30	0x00547F78	equivalent
 nonmatching/uGUI_vf38.c	0	0x00548F40	0x00548FB8	equivalent
 nonmatching/uGUI_vf49.c	0	0x00549164	0x005491C0	equivalent
@@ -1126,11 +1131,15 @@ nonmatching/updateFade_00875748.c	0	0x00875748	0x0087581C	equivalent
 nonmatching/lerpColor_00875f34.c	0	0x00875F34	0x00875FB8	equivalent
 nonmatching/func_00876b70.c	0	0x00876B70	0x00876BEC	equivalent
 nonmatching/rGrass2_dtor.c	0	0x0087E738	0x0087E7D4	equivalent
+nonmatching/updateInputState_0087e7e0.c	0	0x0087E7E0	0x0087E9D0	equivalent
 nonmatching/sAppPad_AppPad_vf14.c	0	0x0087F434	0x0087F498	equivalent
 nonmatching/createThread_0087f49c.c	0	0x0087F49C	0x0087F508	equivalent
+nonmatching/sCamera_Viewport_updateRegion.c	0	0x00881478	0x008816AC	equivalent
 nonmatching/sEffect_setEffectFpsEnable.c	0	0x00884A1C	0x00884A3C	untested
 nonmatching/func_00884a3c.c	0	0x00884A3C	0x00884A6C	equivalent
 nonmatching/sEffect_dtor_0088508c.c	0	0x0088508C	0x008850E8	equivalent
+nonmatching/sEvDemo_update.c	0	0x008850F4	0x00885570	equivalent
+nonmatching/sEvDemo_updateRequest.c	0	0x0088594C	0x00885B5C	equivalent
 nonmatching/func_00887e7c.c	0	0x00887E7C	0x00887EDC	equivalent
 nonmatching/func_00889f00.c	0	0x00889F00	0x00889F24	equivalent
 nonmatching/func_0088bdbc.c	0	0x0088BDBC	0x0088BE6C	equivalent
@@ -1291,11 +1300,15 @@ nonmatching/func_0097e0c8.c	0	0x0097E0C4	0x0097E0FC	equivalent
 nonmatching/incrementCounter_0098209c.c	0	0x0098209C	0x009820C8	equivalent
 nonmatching/func_009873c8.c	0	0x009873C8	0x00987418	equivalent
 nonmatching/sHitCheck_vf7.c	0	0x00988164	0x009881AC	equivalent
+nonmatching/sLtRender_applyVertexInput.c	0	0x009898DC	0x00989AE8	equivalent
 nonmatching/func_00989b04.c	0	0x00989B04	0x00989B70	equivalent
 nonmatching/MtThread_start_00989bcc.c	0	0x00989BC8	0x00989BF8	equivalent
 nonmatching/pushElement_00989bfc.c	0	0x00989BFC	0x00989C44	equivalent
+nonmatching/sLtRender_bindRenderTarget.c	0	0x0098BC90	0x0098C178	equivalent
 nonmatching/sLtRender_isDisplayActive.c	0	0x0098C584	0x0098C5E0	equivalent
 nonmatching/func_0098cd54.c	0	0x0098CD54	0x0098CD8C	equivalent
+nonmatching/sLtRender_vf7.c	0	0x0098E2F4	0x0098E768	equivalent
+nonmatching/sLtRender_render.c	0	0x0098E8CC	0x0098FB78	equivalent
 nonmatching/sResource_addResource.c	0	0x00991F1C	0x00991FA4	equivalent
 nonmatching/checkThreadId.c	0	0x009934A0	0x0099350C	equivalent
 nonmatching/func_009936c0.c	0	0x009936C0	0x009936E8	equivalent

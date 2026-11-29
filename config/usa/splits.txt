@@ -4822,6 +4822,9 @@ nonmatching/func_00297b04.c:
 nonmatching/func_00297b38.c:
 	.text       start:0x00297B38 end:0x00297B78
 
+nonmatching/isInArea.c:
+	.text       start:0x00297B7C end:0x00297CB0
+
 unk/text_00297CBC.c:
 	.text       start:0x00297CBC end:0x00297CE4
 
@@ -4833,6 +4836,9 @@ nonmatching/func_00297d0c.c:
 
 unk/text_00297D94.c:
 	.text       start:0x00297D94 end:0x00297D98
+
+nonmatching/isPointInRect.c:
+	.text       start:0x00297E6C end:0x00297FC4
 
 unk/text_00297FC4.c:
 	.text       start:0x00297FC4 end:0x00297FF4
@@ -14383,6 +14389,9 @@ nonmatching/func_0051ca94.c:
 unk/text_0051CAE8.c:
 	.text       start:0x0051CAE8 end:0x0051CB0C
 
+nonmatching/cTouchManager_update.c:
+	.text       start:0x0051CB68 end:0x0051D108
+
 unk/text_0051D1F8.c:
 	.text       start:0x0051D1F8 end:0x0051D1FC
 
@@ -15250,6 +15259,9 @@ unk/text_005359B8.c:
 game/uID_005359D4.c:
 	.text       start:0x005359D4 end:0x005359E4
 
+nonmatching/cGUIObj_getScreenRect.c:
+	.text       start:0x005359E4 end:0x00535AF8
+
 game/uID_00535B08.c:
 	.text       start:0x00535B08 end:0x00535B0C
 
@@ -15693,6 +15705,9 @@ nonmatching/init_005431b8.c:
 
 game/sPad/Pad.c:
 	.text       start:0x00543224 end:0x00543270
+
+nonmatching/sPad_vf7.c:
+	.text       start:0x00543270 end:0x00543354
 
 unk/text_00543448.c:
 	.text       start:0x00543448 end:0x0054344C
@@ -21838,6 +21853,9 @@ unk/text_0087D5C8.c:
 nonmatching/rGrass2_dtor.c:
 	.text       start:0x0087E738 end:0x0087E7D4
 
+nonmatching/updateInputState_0087e7e0.c:
+	.text       start:0x0087E7E0 end:0x0087E9D0
+
 unk/text_0087F1BC.c:
 	.text       start:0x0087F1BC end:0x0087F1F8
 
@@ -21879,6 +21897,9 @@ unk/text_0087F8E0.c:
 
 unk/text_0088136C.c:
 	.text       start:0x0088136C end:0x00881370
+
+nonmatching/sCamera_Viewport_updateRegion.c:
+	.text       start:0x00881478 end:0x008816AC
 
 unk/text_00881D38.c:
 	.text       start:0x00881D38 end:0x00881D3C
@@ -21940,11 +21961,17 @@ game/sEffect.c:
 nonmatching/sEffect_dtor_0088508c.c:
 	.text       start:0x0088508C end:0x008850E8
 
+nonmatching/sEvDemo_update.c:
+	.text       start:0x008850F4 end:0x00885570
+
 unk/text_00885570.c:
 	.text       start:0x00885570 end:0x008855E8
 
 unk/text_008858D0.c:
 	.text       start:0x008858D0 end:0x0088594C
+
+nonmatching/sEvDemo_updateRequest.c:
+	.text       start:0x0088594C end:0x00885B5C
 
 unk/text_008861C0.c:
 	.text       start:0x008861C0 end:0x008861CC
@@ -24892,6 +24919,9 @@ unk/text_00989098.c:
 unk/text_009896D0.c:
 	.text       start:0x009896D0 end:0x009898DC
 
+nonmatching/sLtRender_applyVertexInput.c:
+	.text       start:0x009898DC end:0x00989AE8
+
 unk/text_00989B00.c:
 	.text       start:0x00989B00 end:0x00989B04
 
@@ -24915,6 +24945,9 @@ unk/text_00989D0C.c:
 
 unk/text_0098ACA4.c:
 	.text       start:0x0098ACA4 end:0x0098ACC4
+
+nonmatching/sLtRender_bindRenderTarget.c:
+	.text       start:0x0098BC90 end:0x0098C178
 
 unk/text_0098C194.c:
 	.text       start:0x0098C194 end:0x0098C1B4
@@ -24949,11 +24982,17 @@ unk/text_0098E020.c:
 game/sLtRender.c:
 	.text       start:0x0098E064 end:0x0098E080
 
+nonmatching/sLtRender_vf7.c:
+	.text       start:0x0098E2F4 end:0x0098E768
+
 unk/text_0098E78C.c:
 	.text       start:0x0098E78C end:0x0098E790
 
 game/sLtRender_0098E8AC.c:
 	.text       start:0x0098E8AC end:0x0098E8CC
+
+nonmatching/sLtRender_render.c:
+	.text       start:0x0098E8CC end:0x0098FB78
 
 unk/text_0098FB78.c:
 	.text       start:0x0098FB78 end:0x0098FBB8
