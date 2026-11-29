@@ -8197,9 +8197,6 @@ unk/text_003D10BC.c:
 game/uIDLobbyFarmRoot.c:
 	.text       start:0x003D12C0 end:0x003D12C4
 
-nonmatching/uIDLobbyFarmRoot_vf16.c:
-	.text       start:0x003D1734 end:0x003D19C0
-
 unk/text_003D1B04.c:
 	.text       start:0x003D1B04 end:0x003D1B08
 
@@ -10398,9 +10395,6 @@ nonmatching/func_0045f23c.c:
 
 game/uIDLobbyGuildCardMenu_0045F4C4.c:
 	.text       start:0x0045F4C4 end:0x0045F4F8
-
-nonmatching/uIDLobbyGuildCardMenu_updateMenuState.c:
-	.text       start:0x0045F4F8 end:0x0045F714
 
 game/uIDLobbyGuildCardMenu_0045F7DC.c:
 	.text       start:0x0045F7DC end:0x0045F808
@@ -15094,6 +15088,9 @@ nonmatching/updateMaxEntry.c:
 unk/text_005BCA84.c:
 	.text       start:0x005BCA84 end:0x005BCA94
 
+unk/text_005BD0F0.c:
+	.text       start:0x005BD0F0 end:0x005BD330
+
 nonmatching/func_005bd81c.c:
 	.text       start:0x005BD81C end:0x005BD840
 
@@ -16555,6 +16552,9 @@ unk/text_006A4DA4.c:
 game/uEm025_006A7648.c:
 	.text       start:0x006A7648 end:0x006A7684
 
+game/uEm025_006A7AF4.c:
+	.text       start:0x006A7AF4 end:0x006A7D3C
+
 nonmatching/uEm004_vf66.c:
 	.text       start:0x006A9714 end:0x006A9798
 
@@ -17064,9 +17064,6 @@ unk/text_00775DFC.c:
 
 game/uEm025_00776340.c:
 	.text       start:0x00776340 end:0x00776358
-
-nonmatching/uEm019_updateState.c:
-	.text       start:0x0077D2F0 end:0x0077D3DC
 
 unk/text_0077D584.c:
 	.text       start:0x0077D584 end:0x0077D5BC
@@ -17628,6 +17625,9 @@ game/uEm034_0082B7DC.c:
 
 unk/text_0082B838.c:
 	.text       start:0x0082B838 end:0x0082B8F0
+
+unk/text_0082B8F0.c:
+	.text       start:0x0082B8F0 end:0x0082B9A8
 
 game/uEm003_0082B9A8.c:
 	.text       start:0x0082B9A8 end:0x0082B9E0
@@ -18199,6 +18199,9 @@ unk/text_008586EC.c:
 game/uEnemy_00858FBC.c:
 	.text       start:0x00858FBC end:0x00858FE8
 
+game/uEnemy_00858FE8.c:
+	.text       start:0x00858FE8 end:0x008591BC
+
 game/uLight.c:
 	.text       start:0x00859AD4 end:0x00859AE4
 
@@ -18417,6 +18420,9 @@ nonmatching/uCharacter_dtor_00870cdc.c:
 
 unk/text_00870D48.c:
 	.text       start:0x00870D48 end:0x00870D80
+
+unk/text_0087100C.c:
+	.text       start:0x0087100C end:0x008710C0
 
 unk/text_00871214.c:
 	.text       start:0x00871214 end:0x00871264
@@ -18841,8 +18847,8 @@ unk/text_008929B4.c:
 unk/text_00892B24.c:
 	.text       start:0x00892B24 end:0x00892B4C
 
-unk/text_00892E5C.c:
-	.text       start:0x00892E5C end:0x00892E84
+unk/text_00892DC4.c:
+	.text       start:0x00892DC4 end:0x00892E84
 
 unk/text_00893C48.c:
 	.text       start:0x00893C48 end:0x00893C70
@@ -19219,9 +19225,6 @@ nonmatching/func_008dfc74.c:
 nonmatching/func_008dfcb4.c:
 	.text       start:0x008DFCB4 end:0x008DFD0C
 
-nonmatching/func_008e0dfc.c:
-	.text       start:0x008E0DFC end:0x008E0F20
-
 unk/text_008E17E0.c:
 	.text       start:0x008E17E0 end:0x008E1890
 
@@ -19290,6 +19293,9 @@ nonmatching/func_008f0d20.c:
 
 game/uPlayerPreview_008F156C.c:
 	.text       start:0x008F156C end:0x008F161C
+
+game/uPlayer_008F26FC.c:
+	.text       start:0x008F26FC end:0x008F2878
 
 unk/text_008F2AF4.c:
 	.text       start:0x008F2AF4 end:0x008F2B08
@@ -20013,6 +20019,9 @@ engine/nNetwork/SearchFilterListPtr.c:
 
 nonmatching/func_00947174.c:
 	.text       start:0x00947170 end:0x0094719C
+
+unk/text_009473D0.c:
+	.text       start:0x009473D0 end:0x0094744C
 
 unk/text_009474D4.c:
 	.text       start:0x009474D4 end:0x00947514
@@ -21253,9 +21262,6 @@ nonmatching/showErrorMessage.c:
 nonmatching/sSaveData_checkSaveData.c:
 	.text       start:0x00996348 end:0x009963A8
 
-nonmatching/sSaveData_load_009965bc.c:
-	.text       start:0x009965BC end:0x009966C8
-
 game/sSaveData_009967C4.c:
 	.text       start:0x009967C4 end:0x0099680C
 
@@ -21294,6 +21300,9 @@ unk/text_009974E4.c:
 
 game/sTutorial.c:
 	.text       start:0x009979BC end:0x009979C0
+
+unk/text_009979C0.c:
+	.text       start:0x009979C0 end:0x00997AF0
 
 nonmatching/func_00997af0.c:
 	.text       start:0x00997AF0 end:0x00997B18
@@ -21447,6 +21456,9 @@ unk/text_0099B73C.c:
 
 unk/text_0099B7D8.c:
 	.text       start:0x0099B7D8 end:0x0099B810
+
+unk/text_0099B888.c:
+	.text       start:0x0099B888 end:0x0099B8B4
 
 nonmatching/countFreeSlots.c:
 	.text       start:0x0099BD44 end:0x0099BD9C

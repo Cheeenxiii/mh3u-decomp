@@ -706,7 +706,6 @@ nonmatching/init_003cf290.c	0	0x003CF290	0x003CF300
 nonmatching/uIDCommonMixlist_vf58.c	0	0x003D06A0	0x003D083C
 nonmatching/uIDMakeCharacter_createEffect.c	0	0x003D0F68	0x003D0FCC
 nonmatching/uIDContinuePlate_vf58.c	0	0x003D0FD8	0x003D1020
-nonmatching/uIDLobbyFarmRoot_vf16.c	0	0x003D1734	0x003D19C0
 nonmatching/uIDLobbyMyhMyset_dtor.c	0	0x003D47C4	0x003D4824
 nonmatching/uIDMakeCharacter_setCharacterParam.c	0	0x003D4DF0	0x003D4E44
 nonmatching/uIDMakeCharacter_updateAngle.c	0	0x003D4E4C	0x003D4EA0
@@ -849,7 +848,6 @@ nonmatching/uIDLobbyGuildCardEdit_vf58.c	0	0x0045BE74	0x0045C08C
 nonmatching/func_0045ea0c.c	0	0x0045EA0C	0x0045EA6C
 nonmatching/func_0045ed5c.c	0	0x0045ED5C	0x0045EDB0
 nonmatching/func_0045f23c.c	0	0x0045F23C	0x0045F2C0
-nonmatching/uIDLobbyGuildCardMenu_updateMenuState.c	0	0x0045F4F8	0x0045F714
 nonmatching/func_0046197c.c	0	0x0046197C	0x004619F4
 nonmatching/func_00461b08.c	0	0x00461B08	0x00461B60
 nonmatching/func_00462b38.c	0	0x00462B38	0x00462B98
@@ -1533,7 +1531,6 @@ nonmatching/func_00763f10.c	0	0x00763F0C	0x00763F4C
 nonmatching/func_00769d74.c	0	0x00769D74	0x00769DA4
 nonmatching/uEm025_vf72.c	0	0x00775318	0x00775364
 nonmatching/uEm025_vf16.c	0	0x00775DA4	0x00775DF4
-nonmatching/uEm019_updateState.c	0	0x0077D2F0	0x0077D3DC
 nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
 nonmatching/uEm027_vf46.c	0	0x00785324	0x00785368
 nonmatching/uEm027_vf6.c	0	0x00785524	0x00785568
@@ -1736,7 +1733,6 @@ nonmatching/func_008d5ae4.c	0	0x008D5AE4	0x008D5B14
 nonmatching/func_008d8228.c	0	0x008D8228	0x008D82A0
 nonmatching/func_008dfc74.c	0	0x008DFC74	0x008DFCB4
 nonmatching/func_008dfcb4.c	0	0x008DFCB4	0x008DFD0C
-nonmatching/func_008e0dfc.c	0	0x008E0DFC	0x008E0F20
 nonmatching/uPlayer_calcMoveDirection.c	0	0x008EAE10	0x008EAF08
 nonmatching/func_008ec0c8.c	0	0x008EC0C8	0x008EC14C
 nonmatching/func_008ed524.c	0	0x008ED524	0x008ED54C
@@ -1940,7 +1936,6 @@ nonmatching/func_00995f84.c	0	0x00995F84	0x009960A4
 nonmatching/func_00996154.c	0	0x00996154	0x009961CC
 nonmatching/showErrorMessage.c	0	0x009961CC	0x00996250
 nonmatching/sSaveData_checkSaveData.c	0	0x00996348	0x009963A8
-nonmatching/sSaveData_load_009965bc.c	0	0x009965BC	0x009966C8
 nonmatching/sSaveData_checkThreadId.c	0	0x009968CC	0x00996930
 nonmatching/func_00996934.c	0	0x00996934	0x00996974
 nonmatching/sSaveData_vf0.c	0	0x009973D4	0x0099740C
