@@ -1,11 +1,10 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 #include "game/uEm007.h"
 
 s32 uEnemy_vf38();
 
 void uEm007_vf38(s32 arg0, u8 *arg1) {
-    s16 var_r0;
+    s32 var_r0;
     u16 temp_r1;
 
     uEnemy_vf38();

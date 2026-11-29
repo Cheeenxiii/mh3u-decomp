@@ -1,6 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void uIDLobbyPost_sendLobbyPostData(void)
+void uEm066_initByType(void)
 {
 }

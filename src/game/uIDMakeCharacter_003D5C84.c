@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
 extern void func_00194e00(s32 *, s32);
@@ -11,7 +10,7 @@ void uIDMakeCharacter_setVisible(s32 *arg0, s32 arg1)
     s32 flag;
 
     temp = (s32 *)arg0[0xa04 / 4];
-    if (temp == 0) {
+    if (temp != 0) { } else {
         return;
     }
     func_00194e00(temp, 0);
