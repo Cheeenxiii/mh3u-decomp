@@ -169,7 +169,10 @@ def main():
     if not args.no_context:
         context = U.ROOT / "build" / "m2c_context.h"
         protos = prototypes()
-        context.write_text((U.ROOT / "include" / "types.h").read_text() + "\n" + "\n".join(protos.values()) + "\n")
+        # m2c rejects preprocessor lines (it then silently drafts without any context): drop them
+        types = "\n".join(l for l in (U.ROOT / "include" / "types.h").read_text().splitlines()
+                           if not l.lstrip().startswith("#"))
+        context.write_text(types + "\n" + "\n".join(protos.values()) + "\n")
         print(f"{len(protos)} prototypes given to m2c")
     todo = [(s.address, U.refs(s.address, s.size)[1], args.m2c, context and str(context)) for s in todo]
     print(f"{len(todo)} functions to try")
