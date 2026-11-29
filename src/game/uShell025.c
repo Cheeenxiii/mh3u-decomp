@@ -1,18 +1,19 @@
 #include "types.h"
-typedef struct V3 { f32 x, y, z, w; } V3;
-typedef struct D { u8 p[0x10]; void *model; u8 q[0x1c]; f32 x, y, z; u8 r[0x64]; f32 fa0; } D;
-typedef struct S { u8 p[0x30]; D *d; } S;
-extern void uEnemy_getTargetPos(void *m, s32 j, V3 *out);
-
-
-void uShell025_updatePosition(S *self) {
-    V3 a, b;
-    void *m = self->d->model;
-    a.w = 0.0f;
-    b.w = 0.0f;
-    uEnemy_getTargetPos(m, 8, &a);
-    uEnemy_getTargetPos(m, 12, &b);
-    self->d->x = (a.x + b.x) * 0.5f;
-    self->d->y = (a.y + b.y) * 0.5f + self->d->fa0 * 20.0f;
-    self->d->z = (a.z + b.z) * 0.5f;
+typedef struct { u8 pad[0xa]; u8 fa; u8 pad2[0x29]; f32 f34; } D;
+typedef struct { u8 pad[0x30]; D *d; } S;
+extern void *data_00c42554;
+extern s32 func_00a345ec(void *);
+extern s32 isFlagSet_00642a80(void *);
+s32 func_0086ec28(S *self)
+{
+    D *d = self->d; f32 v = d->f34;
+    f32 z = 0.0f;
+    if (v < z) {
+        if (d->fa & 4) {
+            if (func_00a345ec(data_00c42554)) return 1;
+        } else if (d->fa & 2) {
+            if (isFlagSet_00642a80(data_00c42554)) return 1;
+        }
+    }
+    return 0;
 }
