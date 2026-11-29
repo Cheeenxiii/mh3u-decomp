@@ -143,6 +143,7 @@ nonmatching/destroyArray.c	0	0x0018D788	0x0018D7B8
 nonmatching/func_0018dd0c.c	0	0x0018DD0C	0x0018DD7C
 nonmatching/releaseObjects_0018e590.c	0	0x0018E590	0x0018E614
 nonmatching/checkAnyMatch.c	0	0x0018EDBC	0x0018EE1C
+nonmatching/sCollision_SbcObject_vf4.c	0	0x0018F2FC	0x0018F638
 nonmatching/func_00191220.c	0	0x00191220	0x00191284
 nonmatching/func_0019304c.c	0	0x0019304C	0x001930C0
 nonmatching/sMH3GMovie_stopMovie.c	0	0x001932C8	0x0019337C
@@ -250,7 +251,6 @@ nonmatching/func_0024bf84.c	0	0x0024BF84	0x0024BFEC
 nonmatching/func_0024c55c.c	0	0x0024C55C	0x0024C5A4
 nonmatching/func_00252440.c	0	0x00252440	0x002524B8
 nonmatching/cRemoteCall_vf7.c	0	0x00252C58	0x00252CA0
-nonmatching/cRemoteCall_vf6.c	0	0x00252EE8	0x00252F34
 nonmatching/rDemoCamera_DemoCameraKeyData_vf4.c	0	0x00254108	0x0025423C
 nonmatching/rDemoCamera_vf11.c	0	0x002542C4	0x002543A0
 nonmatching/initDemoCamera.c	0	0x00254418	0x00254448
@@ -1069,7 +1069,6 @@ nonmatching/sID_vf28.c	0	0x00525BE0	0x00525CA4
 nonmatching/func_0052608c.c	0	0x0052608C	0x005260E4
 nonmatching/releaseAll_0052674c.c	0	0x0052674C	0x005267C8
 nonmatching/func_005268f8.c	0	0x005268F8	0x0052697C
-nonmatching/func_00526e74.c	0	0x00526E74	0x00526EAC
 nonmatching/func_00527bd0.c	0	0x00527BD0	0x00527C38
 nonmatching/func_00528220.c	0	0x00528220	0x00528270
 nonmatching/func_005282dc.c	0	0x005282DC	0x00528340
@@ -1325,6 +1324,7 @@ nonmatching/func_006309a8.c	0	0x006309A8	0x00630AB8
 nonmatching/func_006314d0.c	0	0x006314D0	0x00631510
 nonmatching/consumeItem_006322c0.c	0	0x006322C0	0x00632338
 nonmatching/func_00632390.c	0	0x00632390	0x006323E8
+nonmatching/func_00633c00.c	0	0x00633C00	0x00633CCC
 nonmatching/func_00636c58.c	0	0x00636C58	0x00636CBC
 nonmatching/clearFlag_0063b9b0.c	0	0x0063B9B0	0x0063BA04
 nonmatching/removeEntryById.c	0	0x0063C52C	0x0063C5A0
@@ -1438,13 +1438,12 @@ nonmatching/func_0074fb14.c	0	0x0074FB14	0x0074FB78
 nonmatching/uEm022_vf45.c	0	0x007553D4	0x00755448
 nonmatching/uEm023_vf46.c	0	0x0075CAA8	0x0075CB0C
 nonmatching/init_0075fa60.c	0	0x0075FA60	0x0075FA9C
-nonmatching/uEm024_vf37.c	0	0x00761CAC	0x00761D40
 nonmatching/func_00763f10.c	0	0x00763F0C	0x00763F4C
+nonmatching/func_00765064.c	0	0x00765064	0x0076518C
 nonmatching/func_00769d74.c	0	0x00769D74	0x00769DA4
 nonmatching/uEm025_vf55.c	0	0x00774068	0x0077410C
 nonmatching/uEm025_vf72.c	0	0x00775318	0x00775364
 nonmatching/func_00779214.c	0	0x00779214	0x00779354
-nonmatching/uEm026_vf49.c	0	0x0077DD78	0x0077DE68
 nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
 nonmatching/func_0077eb54.c	0	0x0077EB54	0x0077EC00
 nonmatching/func_0077f104.c	0	0x0077F104	0x0077F238
@@ -1506,7 +1505,6 @@ nonmatching/uEm075_vf48.c	0	0x0081981C	0x0081988C
 nonmatching/uEm075_vf57.c	0	0x0081B2A8	0x0081B2EC
 nonmatching/uEm075_updateState.c	0	0x00826814	0x00826964
 nonmatching/func_00826968.c	0	0x00826968	0x00826998
-nonmatching/clearFlag_0082c1c4.c	0	0x0082C1C4	0x0082C200
 nonmatching/func_0082c580.c	0	0x0082C580	0x0082C650
 nonmatching/func_0082fcb8.c	0	0x0082FCB8	0x0082FD20
 nonmatching/func_00830f28.c	0	0x00830F28	0x00830F78
@@ -1818,7 +1816,6 @@ nonmatching/isInArea_00976f88.c	0	0x00976F88	0x00976FE8
 nonmatching/uIDPanelButton_vf53.c	0	0x00977044	0x00977078
 nonmatching/uIDPanel_vf53.c	0	0x00977078	0x0097709C
 nonmatching/func_009779b8.c	0	0x009779B8	0x00977CD0
-nonmatching/uQnpc002_updateState_00978310.c	0	0x00978310	0x00978508
 nonmatching/uQnpc002_vf9.c	0	0x0097A418	0x0097A598
 nonmatching/checkSjisString.c	0	0x0097B610	0x0097B900
 nonmatching/func_0097b900.c	0	0x0097B900	0x0097B94C
@@ -2063,7 +2060,6 @@ nonmatching/cGUIFontFilterGradationOverlay_createInstance.c	0	0x00A2BA18	0x00A2B
 nonmatching/cMenuPage_createInstance.c	0	0x00A2C354	0x00A2C3D8
 nonmatching/rAI_createInstance.c	0	0x00A2C4F4	0x00A2C550
 nonmatching/func_00a2cd7c.c	0	0x00A2CD74	0x00A2CDA0
-nonmatching/findEntryById_00a2d43c.c	0	0x00A2D43C	0x00A2D480
 nonmatching/rGUI_vf19.c	0	0x00A2D480	0x00A2D4EC
 nonmatching/findItem_00a2d874.c	0	0x00A2D874	0x00A2D8D0
 nonmatching/sPad_ExtraPadSearchThread_createInstance.c	0	0x00A2D9D4	0x00A2DA58
