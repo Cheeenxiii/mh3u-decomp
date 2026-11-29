@@ -29,7 +29,6 @@ nonmatching/func_00107504.c	0	0x00107504	0x00107574
 nonmatching/callPendingCallback.c	0	0x00107ECC	0x00107F08
 nonmatching/nDraw_VramAllocator_popFreeBlock.c	0	0x00108604	0x00108630
 nonmatching/func_00108b10.c	0	0x00108B10	0x00108B7C
-nonmatching/reportError.c	0	0x001096CC	0x00109710
 nonmatching/svcSendSyncRequest_140.c	0	0x00109BA8	0x00109BE4
 nonmatching/func_00109ef0.c	0	0x00109EF0	0x00109F54
 nonmatching/func_00109f60.c	0	0x00109F60	0x00109FA8
@@ -975,7 +974,6 @@ nonmatching/func_004ed55c.c	0	0x004ED55C	0x004ED580
 nonmatching/func_004ed7e4.c	0	0x004ED7E4	0x004ED810
 nonmatching/func_004eddb0.c	0	0x004EDDB0	0x004EDDE0
 nonmatching/reportError_004edde0.c	0	0x004EDDE0	0x004EDE10
-nonmatching/func_004eea58.c	0	0x004EEA58	0x004EEA90
 nonmatching/func_004eea90.c	0	0x004EEA90	0x004EEABC
 nonmatching/func_004ef57c.c	0	0x004EF57C	0x004EF5DC
 nonmatching/func_004ef5f0.c	0	0x004EF5F0	0x004EF668
@@ -1521,7 +1519,6 @@ nonmatching/func_0070d1d8.c	0	0x0070D1D8	0x0070D314
 nonmatching/func_0071145c.c	0	0x0071145C	0x007115C0
 nonmatching/func_0071779c.c	0	0x0071779C	0x00717808
 nonmatching/func_00719cf0.c	0	0x00719CF0	0x00719D8C
-nonmatching/uEm017_vf6.c	0	0x0072758C	0x0072760C
 nonmatching/uEm019_vf49.c	0	0x00738298	0x0073853C
 nonmatching/uEm020_vf45.c	0	0x0074C0C4	0x0074C108
 nonmatching/uEm022_vf45.c	0	0x007553D4	0x00755448
@@ -2523,6 +2520,5 @@ nonmatching/insertNode_00af79c4.c	0	0x00AF79C4	0x00AF7D44
 nonmatching/nNetwork_SessionListener_dtor.c	0	0x00AFB91C	0x00AFB988
 nonmatching/func_00afc260.c	0	0x00AFC260	0x00AFC288
 nonmatching/setPosition_00afc288.c	0	0x00AFC288	0x00AFC2B0
-nonmatching/isInRange_00afcbe8.c	0	0x00AFCBE8	0x00AFCC6C
 nonmatching/advanceIterator.c	0	0x00AFD480	0x00AFD5B4
 nonmatching/func_00afe278.c	0	0x00AFE278	0x00AFE2B0

@@ -169,8 +169,8 @@ nonmatching/func_00108b10.c:
 unk/text_0010959C.c:
 	.text       start:0x0010959C end:0x001095A4
 
-nonmatching/reportError.c:
-	.text       start:0x001096CC end:0x00109710
+unk/reportError.c:
+	.text       start:0x001096CC end:0x00109718
 
 nonmatching/svcSendSyncRequest_140.c:
 	.text       start:0x00109BA8 end:0x00109BE4
@@ -11761,7 +11761,7 @@ unk/text_004EE580.c:
 unk/text_004EE92C.c:
 	.text       start:0x004EE92C end:0x004EE944
 
-nonmatching/func_004eea58.c:
+unk/func_004eea58.c:
 	.text       start:0x004EEA58 end:0x004EEA90
 
 nonmatching/func_004eea90.c:
@@ -16924,7 +16924,7 @@ game/uEm017_0072534C.c:
 unk/text_00727588.c:
 	.text       start:0x00727588 end:0x0072758C
 
-nonmatching/uEm017_vf6.c:
+game/uEm017_0072758C.c:
 	.text       start:0x0072758C end:0x0072760C
 
 unk/text_0072779C.c:
@@ -25157,8 +25157,11 @@ nonmatching/func_00afc260.c:
 nonmatching/setPosition_00afc288.c:
 	.text       start:0x00AFC288 end:0x00AFC2B0
 
-nonmatching/isInRange_00afcbe8.c:
+unk/isInRange_00afcbe8.c:
 	.text       start:0x00AFCBE8 end:0x00AFCC6C
+
+unk/contains_00afcc6c.c:
+	.text       start:0x00AFCC6C end:0x00AFCCF0
 
 nonmatching/advanceIterator.c:
 	.text       start:0x00AFD480 end:0x00AFD5B4
