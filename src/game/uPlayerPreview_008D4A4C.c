@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct P { u8 p[0xd5c]; u8 *d; } P;
+#include "ptr.h"
+typedef struct P { u8 p[0xd5c]; P(u8) d; } P;
 extern u8 data_00c930e8[], data_00c930f8[];
 extern __weak void uPlayerPreview_updatePreviewDraw(P *self, void *a, void *b, u16 v, void *c, u32 fl);
 void uPlayerPreview_setMotionBlend(P *self, s32 v, s32 mode) {

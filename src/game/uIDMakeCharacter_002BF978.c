@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct S { u8 pad[0x264]; s32 v; u8 pad2[0x170f4 - 0x268]; void *of4; void *of8; } S;
+#include "ptr.h"
+typedef struct S { u8 pad[0x264]; s32 v; u8 pad2[0x170f4 - 0x268]; P(void) of4; P(void) of8; } S;
 extern void func_003de718(void *o);
 extern void func_003de678(void *o);
 extern void func_003de7e0(void *o);

@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct P { u8 pad[0x38]; f32 f38; f32 f3c; f32 f40; u8 pad2[0x260 - 0x44]; f32 f260; f32 f264; f32 f268; } P;
-typedef struct S { u8 pad[0x14]; f32 dt; u8 pad2[0x1a48 - 0x18]; P *p; } S;
+typedef struct S { u8 pad[0x14]; f32 dt; u8 pad2[0x1a48 - 0x18]; P(P) p; } S;
 extern s32 uEm066_calcHormRate(S *, s32, f32 *);
 extern void func_00839968(S *);
 extern void uEm041_rotatePos(f32 *, u32);

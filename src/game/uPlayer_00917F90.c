@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_008b075c(u8 *arg0, s32 arg1);
 s16 uPlayer_calcJointIndex(u8 *arg0, s16 arg1, s32 arg2, s8 *arg3) {
@@ -29,8 +30,8 @@ s16 uPlayer_calcJointIndex(u8 *arg0, s16 arg1, s32 arg2, s8 *arg3) {
         *arg3 = 2;
         var_r4 = (s16) (var_r4 - 0xF);
     }
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));
-    temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 0xD60));
+    temp_r0 = LDP(void, arg0, 0xD5C);
+    temp_r1 = LD(s32, temp_r0, 0xD60);
     if (temp_r1 & 0x100000) {
         if (temp_r1 & 0x04000000) {
             var_r1 = var_r4 + 0x14;
@@ -39,7 +40,7 @@ s16 uPlayer_calcJointIndex(u8 *arg0, s16 arg1, s32 arg2, s8 *arg3) {
         }
         var_r4 = (s16) var_r1;
     }
-    if ((*(s32 *)((u8 *)(temp_r0) + 0x700)) & 0x02000000) {
+    if (LD(s32, temp_r0, 0x700) & 0x02000000) {
         if (func_008b075c(arg0, 0xF9) != 0) {
             var_r0 = var_r4 + 0xA;
             goto block_21;
@@ -50,7 +51,7 @@ block_21:
             var_r4 = (s16) var_r0;
         }
     }
-    if ((*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x700)) & 0x400000) {
+    if (LD(s32, LDP(void, arg0, 0xD5C), 0x700) & 0x400000) {
         if (func_008b075c(arg0, 0xD9) != 0) {
             var_r0_2 = var_r4 + 0x1E;
             goto block_26;

@@ -1,5 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 
+typedef void FnVf38(struct rGeometry2_cGeometry *);
 struct rGeometry2_cGeometry {
     u8 pad0[4];
     u8 Active;              /* +0x4 */
@@ -11,7 +13,7 @@ struct rGeometry2_cGeometry {
     u8 mJointNo1;           /* +0x36 */
     u8 Scale;               /* +0x37 */
     u8 pad38[4];
-    void (*vf38)(struct rGeometry2_cGeometry *); /* +0x38 */
+    FPTR(FnVf38) vf38; /* +0x38 */
 };
 
 extern void rGeometry2_cGeometry_updateGeometryAABB(struct rGeometry2_cGeometry *self);

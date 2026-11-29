@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 * func_0029f16c(s32 arg0, s32 arg1);
 extern s32 data_00b6d400;
@@ -10,8 +11,8 @@ void func_00a0f908(void) {
     if (temp_r0 == NULL) {
         return;
     }
-    (*(s32 *)((u8 *)(temp_r0) + 4)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b6d400;
-    (*(s32 *)((u8 *)(temp_r0) + 8)) = 0;
-    (*(s32 *)((u8 *)(temp_r0) + 0xC)) = 0;
+    LD(s32, temp_r0, 4) = 0;
+    LDP(s32, temp_r0, 0) = &data_00b6d400;
+    LD(s32, temp_r0, 8) = 0;
+    LD(s32, temp_r0, 0xC) = 0;
 }

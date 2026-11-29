@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
-typedef struct { void *vt; union { struct { u32 state:3; u32 a:11; u32 vis:1; u32 rest:17; } b; u32 flags; } u; } U;
-typedef struct { u8 pad[0x5dc]; s32 f5dc; U *it[7]; } S;
+typedef struct { P(void) vt; union { struct { u32 state:3; u32 a:11; u32 vis:1; u32 rest:17; } b; u32 flags; } u; } U;
+typedef struct { u8 pad[0x5dc]; s32 f5dc; P(U) it[7]; } S;
 #if 3 == 1
 #define H(i) { U *u = self->it[i]; if (u) { if (u->u.b.state == 2 || u->u.b.state == 1) u->u.b.vis = 0; else self->it[i] = 0; } }
 #elif 3 == 2

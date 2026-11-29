@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct P { u8 pad[0x3c]; f32 f3c; } P;
-typedef struct E { u8 pad[0x1a48]; P *p; } E;
+typedef struct E { u8 pad[0x1a48]; P(P) p; } E;
 extern void func_00852324(E *self);
 extern void func_00844124(E *self);
-typedef struct Obj { u8 pad[0x1ee0]; void *arr[0x20]; } Obj;
+typedef struct Obj { u8 pad[0x1ee0]; P(void) arr[0x20]; } Obj;
 extern void func_0097e030(void *p);
 
 void uEm002_vf58(E *self, u8 *a, u8 *b)

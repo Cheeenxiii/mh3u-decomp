@@ -1,6 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
+typedef s32 VFnC(void **);
 void sRemoteProcedure_vf6(void **arg0) {
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x30))(arg0);
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x2C))(arg0);
+    VCALL(arg0, 0xC, VFnC)(arg0);
+    VCALL(arg0, 0xB, VFnC)(arg0);
 }

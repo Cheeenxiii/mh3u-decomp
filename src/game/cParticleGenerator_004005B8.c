@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 cParticleGenerator_spawnParticle_00411608(u8 *);
 s32 cParticleGenerator_updateParticles(u8 *);
@@ -22,9 +23,9 @@ s32 cParticleGenerator_vf24(u8 *arg0) {
     u32 temp_r0_2;
     u32 temp_r0_3;
 
-    (*(s16 *)((u8 *)(arg0) + 0xCA)) = 0;
-    if (((*(s32 *)((u8 *)(arg0) + 0xC)) & 4) && ((*(s32 *)((u8 *)(arg0) + 0xA8)) != 0)) {
-        temp_r0_2 = (u32) ((*(s32 *)((u8 *)(arg0) + 0x3C)) << 8) >> 0x1C;
+    LD(s16, arg0, 0xCA) = 0;
+    if ((LD(s32, arg0, 0xC) & 4) && (LD(s32, arg0, 0xA8) != 0)) {
+        temp_r0_2 = (u32) (LD(s32, arg0, 0x3C) << 8) >> 0x1C;
         switch (temp_r0_2) {                        /* switch 1 */
         default:                                    /* switch 1 */
             break;
@@ -65,11 +66,11 @@ s32 cParticleGenerator_vf24(u8 *arg0) {
             func_00411680(arg0);
             break;
         }
-        temp_r0 = (*(s32 *)((u8 *)(arg0) + 0xA8));
+        temp_r0 = LD(s32, arg0, 0xA8);
         if (temp_r0 == 0) {
             return temp_r0;
         }
-        temp_r0_3 = (u32) ((*(s32 *)((u8 *)(arg0) + 0x3C)) << 0x10) >> 0x1C;
+        temp_r0_3 = (u32) (LD(s32, arg0, 0x3C) << 0x10) >> 0x1C;
         switch (temp_r0_3) {                        /* switch 2 */
         default:                                    /* switch 2 */
             break;
@@ -86,7 +87,7 @@ s32 cParticleGenerator_vf24(u8 *arg0) {
             func_00411a1c(arg0);
             break;
         }
-        var_r0 = (*(s32 *)((u8 *)(arg0) + 0xA8));
+        var_r0 = LD(s32, arg0, 0xA8);
         if (var_r0 != 0) {
             var_r0 = 1;
         }

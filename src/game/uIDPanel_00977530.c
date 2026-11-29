@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef unsigned short u16;
-typedef struct { void *vt; u8 pad[0x1e4]; u8 panel[0x94]; u8 b27c; u8 p2[3]; s32 f280; u32 lo:4; u32 rest:28; u16 h288, h28a, h28c; } Self;
+typedef struct { P(void) vt; u8 pad[0x1e4]; u8 panel[0x94]; u8 b27c; u8 p2[3]; s32 f280; u32 lo:4; u32 rest:28; u16 h288, h28a, h28c; } Self;
 extern u8 data_00b690e4[];
-extern void *data_00c406a0;
+extern P(void) data_00c406a0;
 extern void clearIfEqual(void *, void *);
 extern u8 *nID_cPanel_dtor_0051e0a4(void *);
 extern Self *uID_dtor_005375f0(Self *);

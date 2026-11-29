@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_008338b0(s32 arg0);
 s32 func_008122d8(u8 *self, s32 arg1) {
     s32 var_r0;
 
     if (arg1 != 0) goto vg1; vg1b:;
-    if ((*(u8 *)((u8 *)((*(void **)((u8 *)((self + 0x1800)) + 0x248))) + 0xDC)) != 4) {
+    if (LD(u8, LDP(void, self + 0x1800, 0x248), 0xDC) != 4) {
 block_4:
         var_r0 = 0;
         return var_r0;

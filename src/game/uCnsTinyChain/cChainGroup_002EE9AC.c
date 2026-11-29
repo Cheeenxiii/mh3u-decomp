@@ -1,5 +1,6 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_002ee9ac(u8 *self) {
-    (*(s32 *)((u8 *)(self) + 0x60)) = (s32) (*(s32 *)((u8 *)(self) + 0x10));
+    LD(s32, self, 0x60) = (s32) (LD(s32, self, 0x10));
 }

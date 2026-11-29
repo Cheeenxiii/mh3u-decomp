@@ -1,6 +1,7 @@
 #include "types.h"
-typedef struct Obj { void *vt; } Obj;
-extern void *uIDStartMenuCI_vftable;
+#include "ptr.h"
+typedef struct Obj { P(void) vt; } Obj;
+extern P(void) uIDStartMenuCI_vftable;
 extern Obj *func_003a2858(s32, s32);
 extern Obj *init_001f56e4(Obj *self);
 Obj *func_00a17584(void)

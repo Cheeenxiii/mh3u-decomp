@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void uIDLobbyFarmFarm1_clearFlags(u8 *arg0) {
     s32 var_r1;
@@ -11,28 +12,28 @@ void uIDLobbyFarmFarm1_clearFlags(u8 *arg0) {
 
     var_r1 = 0;
     do {
-        temp_r2 = (*(void **)((u8 *)((arg0 + (var_r1 * 4))) + 0x1EC));
+        temp_r2 = LDP(void, arg0 + (var_r1 * 4), 0x1EC);
         if (temp_r2 != NULL) {
-            (*(s32 *)((u8 *)(temp_r2) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r2) + 0x70)) & ~1);
+            LD(s32, temp_r2, 0x70) = (s32) (LD(s32, temp_r2, 0x70) & ~1);
         }
         var_r1 += 1;
     } while (var_r1 < 0xF);
-    temp_r1 = (*(void **)((u8 *)(arg0) + 0x22C));
+    temp_r1 = LDP(void, arg0, 0x22C);
     if (temp_r1 != NULL) {
-        (*(s32 *)((u8 *)(temp_r1) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r1) + 0x70)) & ~1);
+        LD(s32, temp_r1, 0x70) = (s32) (LD(s32, temp_r1, 0x70) & ~1);
     }
-    temp_r1_2 = (*(void **)((u8 *)(arg0) + 0x230));
+    temp_r1_2 = LDP(void, arg0, 0x230);
     if (temp_r1_2 != NULL) {
-        (*(s32 *)((u8 *)(temp_r1_2) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r1_2) + 0x70)) & ~1);
+        LD(s32, temp_r1_2, 0x70) = (s32) (LD(s32, temp_r1_2, 0x70) & ~1);
     }
-    temp_r1_3 = (*(void **)((u8 *)(arg0) + 0x234));
+    temp_r1_3 = LDP(void, arg0, 0x234);
     if (temp_r1_3 != NULL) {
-        (*(s32 *)((u8 *)(temp_r1_3) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r1_3) + 0x70)) & ~1);
+        LD(s32, temp_r1_3, 0x70) = (s32) (LD(s32, temp_r1_3, 0x70) & ~1);
     }
-    temp_r1_4 = (*(void **)((u8 *)(arg0) + 0x258));
+    temp_r1_4 = LDP(void, arg0, 0x258);
     if (temp_r1_4 != NULL) {
-        (*(s32 *)((u8 *)(temp_r1_4) + 4)) = (s32) ((*(s32 *)((u8 *)(temp_r1_4) + 4)) & ~0x4000);
+        LD(s32, temp_r1_4, 4) = (s32) (LD(s32, temp_r1_4, 4) & ~0x4000);
     }
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0x238));
-    (*(s32 *)((u8 *)(temp_r0) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 0x70)) & ~1);
+    temp_r0 = LDP(void, arg0, 0x238);
+    LD(s32, temp_r0, 0x70) = (s32) (LD(s32, temp_r0, 0x70) & ~1);
 }

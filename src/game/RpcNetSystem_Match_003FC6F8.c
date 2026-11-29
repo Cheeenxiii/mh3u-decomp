@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef struct { int w[10]; } Wr;
-typedef struct { void *vt; int f4; u8 b8; char pad[7]; u64 v; } S;
+typedef struct { P(void) vt; int f4; u8 b8; char pad[7]; u64 v; } S;
 extern void init_009474d4(Wr *w, void *dst);
 extern void writeBits_009471a4(Wr *w, int v, int n);
 extern void updateBits(Wr *w, u64 v, int n);

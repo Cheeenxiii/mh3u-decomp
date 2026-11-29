@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0097e030();
 s32 removeElement_0063be7c(s32, u8 *);
@@ -7,11 +8,11 @@ extern s32 data_00b679bc;
 extern s32 data_00ca8984;
 
 void uPointLight_dtor_00280ec8(u8 *arg0_in) { u8 * arg0 = arg0_in;
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b679bc;
+    LDP(s32, arg0, 0) = &data_00b679bc;
     removeElement_0063be7c(data_00ca8984, arg0);
-    if ((*(s32 *)((u8 *)(arg0) + 0xD8)) != 0) {
+    if (LD(s32, arg0, 0xD8) != 0) {
         func_0097e030();
-        (*(s32 *)((u8 *)(arg0) + 0xD8)) = 0;
+        LD(s32, arg0, 0xD8) = 0;
     }
     uFilter_dtor_00565098(arg0);
 }

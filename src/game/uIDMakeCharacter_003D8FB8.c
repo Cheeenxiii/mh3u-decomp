@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct T { s32 v[10]; } T;
-typedef struct S { u8 pad[0x5bc]; s32 f5bc; u8 pad2[0xc]; s32 f5cc; u8 pad3[0x438]; void *fa08; } S;
+typedef struct S { u8 pad[0x5bc]; s32 f5bc; u8 pad2[0xc]; s32 f5cc; u8 pad3[0x438]; P(void) fa08; } S;
 extern T data_00b09734;
 extern void rGUI_copyMemory(void *d, const void *s, u32 n);
 extern void func_00480088(void *p, s32 a);

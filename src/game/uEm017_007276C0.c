@@ -1,4 +1,5 @@
 #include "game/uEm017.h"
+#include "ptr.h"
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
@@ -8,6 +9,7 @@ extern s32 data_00b65244;
 extern s32 uEm017_DTI;
 
 /* name: uEm017_dtor */
+typedef s32 VFnB(void **, s32);
 void uEm017_dtor(s32 **arg0) {
     s32 temp_r4_3;
     u32 var_r4;
@@ -51,5 +53,5 @@ void uEm017_dtor(s32 **arg0) {
     }
     temp_r4_3 = uEnemy_dtor_00858fe8(self);
     temp_r0 = MtDTI_allocator(&uEm017_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4_3);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, temp_r4_3);
 }

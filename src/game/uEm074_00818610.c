@@ -1,4 +1,5 @@
 #include "game/uEm074.h"
+#include "ptr.h"
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
@@ -8,6 +9,7 @@ extern s32 data_00b6747c;
 extern s32 uEm074_DTI;
 
 /* destructor */
+typedef s32 VFnB(void **, s32);
 void uEm074_dtor(u8 *arg0) {
     u32 i;
     s32 val;
@@ -39,5 +41,5 @@ void uEm074_dtor(u8 *arg0) {
     }
     ret = uEnemy_dtor_00858fe8(arg0);
     dti = MtDTI_allocator(&uEm074_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*dti) + 0x2C))(dti, ret);
+    VCALL(dti, 0xB, VFnB)(dti, ret);
 }

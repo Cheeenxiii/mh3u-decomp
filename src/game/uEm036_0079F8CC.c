@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0097e030();
 
 u8 func_0079f8cc(s32 arg0) {
     u8 var_r0;
 
-    var_r0 = (*(u8 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0xdc));
+    var_r0 = LD(u8, LDP(void, arg0 + 0x1800, 0x248), 0xdc);
     if (var_r0 != 1) {
         var_r0 = 0;
     }
@@ -18,9 +19,9 @@ void uEm036_vf46(u8 *arg0) {
     u8 *temp_r5_2;
     s32 zero = 0;
 
-    if ((*(s32 *)((u8 *)(arg0) + 0x1E80)) != 0) {
+    if (LD(s32, arg0, 0x1E80) != 0) {
         func_0097e030();
-        (*(s32 *)((u8 *)(arg0) + 0x1E80)) = 0;
+        LD(s32, arg0, 0x1E80) = 0;
     }
     temp_r5 = arg0 + 0x1C00;
     temp_r5 = temp_r5 + 0x284;

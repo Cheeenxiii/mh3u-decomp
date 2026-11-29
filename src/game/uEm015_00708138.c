@@ -1,5 +1,6 @@
 // armcc build 791, flag set 0 (jump table: masked match; symbol size should be 0x1c8, not 0x184)
 #include "types.h"
+#include "ptr.h"
 
 typedef struct { u8 pad[3]; u8 f3; u8 pad4[0x3c - 4]; f32 f3c; u8 pad40[0x124 - 0x40]; f32 f124; u8 pad128[0x28c - 0x128]; f32 f28c; } P;
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
 } S;
 typedef struct {
     u8 pad[0x1a48];
-    P *p;
+    P(P) p;
     u8 pad1a4c[0x1e70 - 0x1a4c];
     S s;
 } Em;

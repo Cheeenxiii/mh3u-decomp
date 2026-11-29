@@ -1,11 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 extern void *uMaterialControl_dtor_003e2e8c(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 uMaterialVjobSetColor_DTI;
@@ -15,11 +17,12 @@ void uMaterialVjobSetColor_dtor(void *self)
 {
     void *p = uMaterialControl_dtor_003e2e8c(self);
     Allocator *a = MtDTI_allocator(&uMaterialVjobSetColor_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }
 
+typedef s32 FnField4(s32);
 void func_0046c03c(u8 *self, s32 arg1) {
     if (arg1 != 0) {
-        (*(s32 (**)(s32))((u8 *)(&data_00ca8bb4) + 4))(arg1);
+        CALL_FPTR(LD(FPTR(FnField4), &data_00ca8bb4, 4))(arg1);
     }
 }

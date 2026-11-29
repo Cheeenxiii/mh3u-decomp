@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct P { u8 pad[0x7f4]; s16 lim[1]; } P;
-typedef struct Self { u8 pad[0xd5c]; P *p; } Self;
+typedef struct Self { u8 pad[0xd5c]; P(P) p; } Self;
 static __inline s16 mx(s16 x, s16 y) { if (x < y) return y; return x; }
 static __inline s16 mx2(s16 x, s16 y) { return x < y ? y : x; }
 static __inline s16 mx3(s16 y, s16 x) { if (x < y) return y; return x; }

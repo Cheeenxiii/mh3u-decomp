@@ -1,13 +1,14 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c406a0;
+extern P(u8) data_00c406a0;
 
 s32 func_0038da80(void) {
     s32 var_r0;
     u8 temp_r1;
 
     var_r0 = 0;
-    temp_r1 = (*(u8 *)((u8 *)(data_00c406a0) + 0x30C));
+    temp_r1 = LD(u8, data_00c406a0, 0x30C);
     switch (temp_r1) {
     case 3:
     case 28:

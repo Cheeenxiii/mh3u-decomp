@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_001056f0(s32, s32);
 
@@ -19,7 +20,7 @@ loop_4:
                 }
                 goto loop_4;
             }
-            return (*(s32 *)((u8 *)(var_r4) + 4));
+            return (LD(s32, var_r4, 4));
         }
     }
     return -1;

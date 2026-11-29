@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned short u16; typedef short s16; typedef unsigned int u32;
 typedef struct { u8 pad[0x4d0]; struct { u16 id; s16 n; } t[0x1b]; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } Self;
+typedef struct { u8 pad[0xd5c]; P(D) d; } Self;
 extern u8 *func_0057ab4c(u32);
 static __inline s32 ok(Self *self, u16 i) {
     if (self->d->t[i].n > 0) {

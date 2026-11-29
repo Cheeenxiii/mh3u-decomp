@@ -1,8 +1,9 @@
 // flag set 0 (jump table: masked match)
 #include "types.h"
+#include "ptr.h"
 
 typedef struct { u8 pad[5]; u8 step; u8 pad6[0xe0 - 6]; u8 fe0; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } Em;
+typedef struct { u8 pad[0x1a48]; P(P) p; } Em;
 
 s32 func_0083cbf4(Em *self);
 void func_00809e7c(Em *self);

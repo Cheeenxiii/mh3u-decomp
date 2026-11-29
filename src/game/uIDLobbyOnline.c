@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 updateState_00385f18(u8 *);
 s32 func_005d36c8(s32);
@@ -9,6 +10,6 @@ void uIDLobbyOnline_vf59(u8 *arg0) {
         updateState_00385f18(arg0);
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x22C)) = 0;
-    (*(s8 *)((u8 *)(arg0) + 0x618)) = 0;
+    LD(s32, arg0, 0x22C) = 0;
+    LD(s8, arg0, 0x618) = 0;
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 aAppAreaBase_vf9();
 s32 removeEntry_0029ee84(s32, s32, s32);
@@ -12,11 +13,12 @@ extern s32 data_00c406a0;
 extern s32 data_00c42554;
 extern s32 data_00ca898c;
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 extern void *aAppAreaBase_dtor_0055b000(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 aBoot_DTI;
@@ -35,5 +37,5 @@ void aBoot_dtor(void *self)
 {
     void *p = aAppAreaBase_dtor_0055b000(self);
     Allocator *a = MtDTI_allocator(&aBoot_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

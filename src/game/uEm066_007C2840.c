@@ -1,5 +1,6 @@
 /* name: calcMoveModeByDistance */
 #include "game/uEm066.h"
+#include "ptr.h"
 
 s32 uEm066_calcMoveModeByDistance(void *self, u32 mode)
 {
@@ -9,9 +10,9 @@ s32 uEm066_calcMoveModeByDistance(void *self, u32 mode)
 
     result = 3;
     uEm066_calcHomingPos(self, 0);
-    p = *(uEm066 **)((u8 *)self + 0x1a48);
+    p = LDP(uEm066, self, 0x1a48);
     angle = calcAngle_00584cd8((f32 *)((u8 *)p + 0x38), (f32 *)((u8 *)p + 0x288));
-    angle = (angle - *(u32 *)((u8 *)*(u32 *)((u8 *)self + 0x1a48) + 0x84)) & 0xffff;
+    angle = (angle - LD(u32, LD(u32, self, 0x1a48), 0x84)) & 0xffff;
 
     if (mode == 0 || mode == 1) {
         if (angle < 0x3000 && mode != 0) {

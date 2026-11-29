@@ -1,8 +1,10 @@
+#include "ptr.h"
 typedef unsigned int u32;
 typedef struct Obj Obj;
-struct ObjVt { void *f[11]; void (*vf11)(Obj *); };
-struct Obj { struct ObjVt *vt; };
-typedef struct { char pad[0x40]; u32 count; char pad2[8]; Obj **arr; } Grp;
+typedef void FnVf11(Obj *);
+struct ObjVt { P(void) f[11]; FPTR(FnVf11) vf11; };
+struct Obj { P(struct ObjVt) vt; };
+typedef struct { char pad[0x40]; u32 count; char pad2[8]; P(Obj *) arr; } Grp;
 static __inline Obj *at(Grp *self, u32 i) { Obj *o; if (i < self->count) o = self->arr[i]; else o = 0; return o; }
 void uGeometry2Group_vf11(Grp *self)
 {
@@ -11,7 +13,7 @@ void uGeometry2Group_vf11(Grp *self)
     u32 i = 0;
     while (i < n) {
         Obj *o = at(s, i);
-        if (o) o->vt->vf11(o);
+        if (o) CALL_FPTR(o->vt->vf11)(o);
         i++;
     }
 }

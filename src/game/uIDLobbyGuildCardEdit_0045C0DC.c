@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Fl { u8 d[4]; } Fl;
 typedef struct G { u8 pad[0x74e4]; Fl fl; } G;
-extern G *data_00c43360;
+extern P(G) data_00c43360;
 extern s32 isFlagSet_00998820(G *g, Fl *f, s32 n, s32 i);
 static __inline s32 chk(Fl *f, G *g, s32 i) { return isFlagSet_00998820(g, f, 18, i); }
 s32 uIDLobbyGuildCardEdit_draw(u8 *);
@@ -23,7 +24,7 @@ void uIDLobbyGuildCardEdit_vf53(u8 *arg0) {
 
     uID_vf53();
     uID_vf55(arg0);
-    if ((*(s32 *)((u8 *)(arg0) + 0x238)) != 1) {
+    if (LD(s32, arg0, 0x238) != 1) {
         var_r1 = 0;
     } else {
         var_r1 = 1;

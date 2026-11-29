@@ -1,15 +1,16 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uCharacter_isMotionEnd_00a398d4(u8 *arg0) {
     f32 temp_s0;
     
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));
-    if ((*(u8 *)((u8 *)(temp_r0) + 0x134)) != 0) {
-        temp_s0 = (*(f32 *)((u8 *)(temp_r0) + 0x124));
+    temp_r0 = LDP(void, arg0, 0xD5C);
+    if (LD(u8, temp_r0, 0x134) != 0) {
+        temp_s0 = LD(f32, temp_r0, 0x124);
         
-        if (((temp_s0 - 50.0f) <= ((f32)((*(f32 *)((u8 *)(temp_r0) + 0xDC))))) && (((f32)((*(f32 *)((u8 *)(temp_r0) + 0xDC)))) <= (temp_s0 + 50.0f))) {
+        if (((temp_s0 - 50.0f) <= ((f32)(LD(f32, temp_r0, 0xDC)))) && (((f32)(LD(f32, temp_r0, 0xDC))) <= (temp_s0 + 50.0f))) {
             return 1;
         }
     }

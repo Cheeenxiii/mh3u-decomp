@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEffect003.h"
 
 s32 func_00264100(s32, u8 *, s32);
@@ -15,14 +16,14 @@ void uEffect003_vf9(s32 arg0) {
     var_r4 = 0;
     do {
         temp_r0 = (void *)(arg0 + (var_r4 * 4));
-        temp_r1 = *(void **)((u8 *)temp_r0 + 0xB0);
+        temp_r1 = LDP(void, temp_r0, 0xB0);
         if (temp_r1 != NULL) {
-            temp_r1_2 = (*(s32 *)((u8 *)temp_r1 + 4)) & 7;
+            temp_r1_2 = LD(s32, temp_r1, 4) & 7;
             if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
-                *(void **)((u8 *)temp_r0 + 0xB0) = NULL;
+                LDP(void, temp_r0, 0xB0) = NULL;
             }
         }
-        func_00264100(arg0, *(u8 **)((u8 *)temp_r0 + 0xB0), 0);
+        func_00264100(arg0, LDP(u8, temp_r0, 0xB0), 0);
         var_r4 += 1;
     } while (var_r4 < 3U);
 }

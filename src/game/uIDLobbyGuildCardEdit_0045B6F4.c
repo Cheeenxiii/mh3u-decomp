@@ -1,13 +1,16 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct Obj Obj;
-struct Vt { void *f[8]; void *(*alloc)(Obj *, s32, s32); void *f9[2]; void (*free)(Obj *, void *); void *f12[23]; void *(*vf35)(Obj *, s32, s32); };
-struct Obj { struct Vt *vt; };
+typedef void FnFree(Obj *, void *);
+typedef void *FnAlloc(Obj *, s32, s32);
+struct Vt { P(void) f[8]; FPTR(FnAlloc) alloc; P(void) f9[2]; FPTR(FnFree) free; P(void) f12[23]; FPTR(FnAlloc) vf35; };
+struct Obj { P(struct Vt) vt; };
 typedef struct Str { s32 ref; s32 len; char s[1]; } Str;
-typedef struct G2 { u8 pad[0x18]; Obj *al; } G2;
+typedef struct G2 { u8 pad[0x18]; P(Obj) al; } G2;
 typedef struct S { u8 pad[0x238]; s32 f238; u8 p[4]; s32 mode; s32 f244; s32 cur; u16 idx[8]; } S;
-extern Obj *data_00c406a0;
+extern P(Obj) data_00c406a0;
 extern G2 data_00d69b08;
-extern Obj *data_00ca8780;
+extern P(Obj) data_00ca8780;
 extern char data_00b08174[];
 extern void func_00526a60(Obj *g, void *m, s32 a);
 extern void formatString(char *buf, s32 n, const char *fmt, void *ap);
@@ -16,23 +19,23 @@ extern s32 strlen_00105564(const char *s);
 extern void strcpy_00102d60(char *d, const char *s);
 static __inline void format(Str **self, const char *fmt)
 {
-    char *buf = data_00d69b08.al->vt->alloc(data_00d69b08.al, 0x400, 0x10);
+    char *buf = CALL_FPTR(data_00d69b08.al->vt->alloc)(data_00d69b08.al, 0x400, 0x10);
     s32 len;
     formatString(buf, 0x3ff, fmt, &fmt + 1);
     MtString_dtor(self);
     if (buf && (len = strlen_00105564(buf)) != 0) {
-        Str *p = data_00ca8780->vt->alloc(data_00ca8780, len + 0xc, 0x10);
+        Str *p = CALL_FPTR(data_00ca8780->vt->alloc)(data_00ca8780, len + 0xc, 0x10);
         *self = p;
         { char *d; p->ref = 1; p->len = len; d = p->s; strcpy_00102d60(d, buf); }
     } else {
         *self = 0;
     }
-    data_00d69b08.al->vt->free(data_00d69b08.al, buf);
+    CALL_FPTR(data_00d69b08.al->vt->free)(data_00d69b08.al, buf);
 }
 void uIDLobbyGuildCardEdit_draw(S *self)
 {
     if (self->f238 != 1) {
-        func_00526a60(data_00c406a0, data_00c406a0->vt->vf35(data_00c406a0, 0x8d, 0x5e), 0);
+        func_00526a60(data_00c406a0, CALL_FPTR(data_00c406a0->vt->vf35)(data_00c406a0, 0x8d, 0x5e), 0);
         return;
     }
     {
@@ -69,7 +72,7 @@ void uIDLobbyGuildCardEdit_draw(S *self)
                 if (v >= 0x25) n = 0x15b;
                 break;
             }
-            func_00526a60(data_00c406a0, data_00c406a0->vt->vf35(data_00c406a0, 0x8d, n), 0);
+            func_00526a60(data_00c406a0, CALL_FPTR(data_00c406a0->vt->vf35)(data_00c406a0, 0x8d, n), 0);
         }
         MtString_dtor(&s);
     }

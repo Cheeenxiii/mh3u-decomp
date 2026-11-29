@@ -1,6 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct A A; typedef struct VT { void *p[13]; s32 (*f34)(void *, u8 *, u32); } VT; struct A { VT *vt; VT **strm; u8 *buf; u32 pos; u32 size; u32 cap; };
+typedef s32 FnF34(void *, u8 *, u32);
+typedef struct A A; typedef struct VT { P(void) p[13]; FPTR(FnF34) f34; } VT; struct A { P(VT) vt; P(VT *) strm; P(u8) buf; u32 pos; u32 size; u32 cap; };
 
 extern s32 uSysIDLobby_readData(A *self);
 static __inline u8 rd(A *self)

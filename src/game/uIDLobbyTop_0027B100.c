@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef short s16; typedef int s32;
 typedef struct { u8 pad[0xfc]; s32 ffc; } Item;
-typedef struct { u8 pad[0x6a0]; Item *f6a0; u8 p2[0xa]; s16 f6ae; } Self;
+typedef struct { u8 pad[0x6a0]; P(Item) f6a0; u8 p2[0xa]; s16 f6ae; } Self;
 extern void *findEntryIndex_00a2dd74(Self *, s32);
 extern void uIDCockpitItem_setId(void *, s32, s32);
 static __inline void upd(Self *self, Item *it, s32 id) {

@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct D { u8 p0[0x570]; f32 f570; u8 p1[8]; u8 f57c; u8 p2[0xc3]; f32 f640; } D;
-typedef struct P { u8 p[0xd5c]; D *d; } P;
+typedef struct P { u8 p[0xd5c]; P(D) d; } P;
 extern u16 data_00c823fc[];
 extern u16 data_00c823f0[];
 extern s32 func_00a39894(P *self);

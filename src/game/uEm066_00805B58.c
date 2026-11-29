@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void uEnemy_vf6(void *self);
 typedef struct D { u8 p0[5]; u8 step; } D;
-typedef struct S { u8 p[0x1a48]; D *d; } S;
+typedef struct S { u8 p[0x1a48]; P(D) d; } S;
 extern u8 data_00b10238[];
 extern void updateInterpolate(S *self, f32 f);
 extern s32 func_0082d430(S *self, void *a);
@@ -17,7 +18,7 @@ extern void uEm066_applyDamage(S *self, void *a, s32 b, s32 c, s32 d);
 void uEm066_vf6(void *self)
 {
     uEnemy_vf6(self);
-    *(u32 *)((u8 *)self + 0x15c) = 1;
+    LD(u32, self, 0x15c) = 1;
 }
 
 void uEm066_updateDeath_00805b70(S *self) {

@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct S { u8 pad[0x1e6c]; void *a[0x40]; void *b[3]; u8 p[0x4c]; void *c; } S;
+#include "ptr.h"
+typedef struct S { u8 pad[0x1e6c]; P(void) a[0x40]; P(void) b[3]; u8 p[0x4c]; P(void) c; } S;
 extern void func_0097e030(void *p);
 void uEm066_releaseResources(S *self)
 {

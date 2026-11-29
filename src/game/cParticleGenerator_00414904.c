@@ -1,8 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct A A;
-struct AVt { void *slot[11]; void (*free)(A *, void *); };
-struct A { struct AVt *vt; };
-typedef struct { void *vt; u8 pad[0x88]; s32 f8c; u8 pad2[0x18]; void *fa8; u8 pad3[0x38]; u32 fe4; u8 pad4[0xc0]; void *f1a8; s32 f1ac, f1b0; } S;
+typedef void FnFree(A *, void *);
+struct AVt { P(void) slot[11]; FPTR(FnFree) free; };
+struct A { P(struct AVt) vt; };
+typedef struct { P(void) vt; u8 pad[0x88]; s32 f8c; u8 pad2[0x18]; P(void) fa8; u8 pad3[0x38]; u32 fe4; u8 pad4[0xc0]; P(void) f1a8; s32 f1ac, f1b0; } S;
 extern u8 data_00b5bf50[];
 extern u8 cParticleGenerator_DTI[];
 extern A *MtDTI_allocator(void *);
@@ -17,7 +19,7 @@ S *cParticleGenerator_dtor_00414904(S *self)
     }
     if (self->f1a8) {
         A *a = MtDTI_allocator(cParticleGenerator_DTI);
-        a->vt->free(a, self->f1a8);
+        CALL_FPTR(a->vt->free)(a, self->f1a8);
         self->f1a8 = 0;
         self->f8c = 0;
         self->f1ac = 0;

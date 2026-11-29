@@ -1,12 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_00256a5c(s32);
 s32 func_0058f23c(u8 *, u8, s32, s32);
 void uIDPanelHunter_hidePanel(u8 *);
 
 extern s32 data_00c3b9cc;
-extern u8 *data_00c40728;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c40728;
+extern P(u8) data_00c3b978;
 
 void func_00398508(u8 *arg0, s32 arg1) {
     u8 *var_r5;

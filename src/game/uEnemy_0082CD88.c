@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef int s32;
 typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
-extern void *data_00c3b9cc;
+extern P(void) data_00c3b9cc;
 extern void uModel_getJointPos_00199d04(void *, s32, V4 *);
 extern void func_002576b4(void *, void *, s32, V4 *);
 extern void func_0025712c(void *, void *, s32);

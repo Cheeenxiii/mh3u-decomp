@@ -1,11 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 
 extern void *sLtShader_dtor_00990f14(void *self);
 extern Allocator *MtDTI_allocator(void *key);
@@ -15,5 +17,5 @@ void sLtShader_dtor(void *self)
 {
     void *p = sLtShader_dtor_00990f14(self);
     Allocator *a = MtDTI_allocator(&sLtShader_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

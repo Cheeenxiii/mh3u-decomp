@@ -1,5 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002e9dc0(s32);
 s32 func_0045de58(u8 *);
@@ -8,7 +9,7 @@ s32 func_0045edb4(u8 *, s32, s8, s8);
 s32 uIDLobbyGuildCardMenu_updateMenu(u8 *);
 s32 uIDLobbyGuildCardMenu_updateMenuState(u8 *);
 extern s32 data_00c179d0;
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 extern s32 data_00c406c0;
 
 void uIDLobbyGuildCardMenu_vf59(u8 *arg0) {
@@ -22,9 +23,9 @@ void uIDLobbyGuildCardMenu_vf59(u8 *arg0) {
     var_r4 = 0;
     var_r6 = 0;
     if (temp_r0 != 0) {
-        var_r4 = (*(s8 *)((u8 *)(data_00c3b978) + 0x383));
+        var_r4 = LD(s8, data_00c3b978, 0x383);
         if (var_r4 == 0) {
-            temp_r0_2 = (*(u8 *)((u8 *)((data_00c406c0 + 0x4C00)) + 0x118));
+            temp_r0_2 = LD(u8, data_00c406c0 + 0x4C00, 0x118);
             switch (temp_r0_2) {                    /* switch 1; irregular */
             case 0:                                 /* switch 1 */
             case 1:                                 /* switch 1 */
@@ -36,7 +37,7 @@ void uIDLobbyGuildCardMenu_vf59(u8 *arg0) {
             }
         }
     }
-    temp_r0_3 = (*(u8 *)((u8 *)(arg0) + 0x240));
+    temp_r0_3 = LD(u8, arg0, 0x240);
     switch (temp_r0_3) {                            /* switch 2; irregular */
     default:                                        /* switch 2 */
         func_0045ed5c(arg0, temp_r0, var_r4, var_r6);

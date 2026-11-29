@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct R { s32 a, b; } R;
-typedef struct S { u8 pad[0x24c]; s32 mode; s32 f250; s32 v0; s32 v1; u8 pad2[0x170fc - 0x25c]; void *o0; void *o1; } S;
-extern void *data_00beb6d0;
+typedef struct S { u8 pad[0x24c]; s32 mode; s32 f250; s32 v0; s32 v1; u8 pad2[0x170fc - 0x25c]; P(void) o0; P(void) o1; } S;
+extern P(void) data_00beb6d0;
 extern R func_00888db4(void *g, s32 a, s32 b, f32 x, f32 y, s32 c, s32 d);
 extern void setMotionType(void *o, s32 v);
 extern void func_002d25e8(s32 v);

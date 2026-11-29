@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u16 h0; u16 h2; } E;
-typedef struct { u8 pad[0xd5c]; u8 *d; } Self;
+typedef struct { u8 pad[0xd5c]; P(u8) d; } Self;
 s32 func_0057e268(Self *self, u8 *a, s32 b, u8 *fl, s32 *out)
 {
     u8 *d = self->d;

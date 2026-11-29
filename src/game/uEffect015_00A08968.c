@@ -1,18 +1,20 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uEffect015_DTI;
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&uEffect015_DTI);
-    return a->vt->alloc(a, size, align, uEffect015_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, uEffect015_DTI.tag);
 }
 typedef struct { u8 b[0x58]; } E;
-typedef struct Obj { void *vt; u8 pad[0xa8]; s32 ac; u8 pad2[8]; E e[2]; u8 pad3[0xc8 - 0xb0 - 8]; void *p178; } Obj;
+typedef struct Obj { P(void) vt; u8 pad[0xa8]; s32 ac; u8 pad2[8]; E e[2]; u8 pad3[0xc8 - 0xb0 - 8]; P(void) p178; } Obj;
 extern Obj *func_00264fc4(Obj *);
 extern s32 data_00b4ddf0;
 extern void func_001b29cc(void *);

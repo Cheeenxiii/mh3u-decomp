@@ -1,5 +1,6 @@
 /* name: setBillboardType */
 #include "types.h"
+#include "ptr.h"
 #include "game/uAinpcPreview.h"
 
 u8 func_0066b770(u8 *arg0);
@@ -12,7 +13,7 @@ void func_00648df4(uAinpcPreview *arg0) {
         return;
     }
 
-    billboard = *(u8 *)((u8 *)arg0->base.base.mBillboard + 0x14);
+    billboard = LD(u8, arg0->base.base.mBillboard, 0x14);
 
     switch (billboard) {
     case 2:

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_003ce72c(u8 *arg0, u8 *arg1);
 u8 * func_003ceae8(s32 arg0, s32 arg1);
@@ -12,6 +13,6 @@ u8 *uEffectControl_vf51(u8 *self) {
         var_r5 = initState_003cea68();
     }
     func_003ce72c((u8 *) var_r5, self + 0x328);
-    (*(s32 *)((u8 *)(var_r5) + 0x208)) = (s32) (*(s32 *)((u8 *)(self) + 0x208));
+    LD(s32, var_r5, 0x208) = (s32) (LD(s32, self, 0x208));
     return (u8 *) var_r5;
 }

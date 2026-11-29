@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/cGUIMessageAnalyzer.h"
 
 void **MtDTI_allocator(s32 *);
@@ -8,6 +9,7 @@ extern s32 cGUIMessageAnalyzer_vftable;
 extern s32 data_00ca8924;
 /* name: destroy */
 
+typedef s32 VFnB(void **, cGUIMessageAnalyzer *);
 void cGUIMessageAnalyzer_dtor(cGUIMessageAnalyzer *this) {
     void **temp_r0;
 
@@ -18,7 +20,7 @@ void cGUIMessageAnalyzer_dtor(cGUIMessageAnalyzer *this) {
     collectItemIds(data_00ca8924, (u8 *)this + 0x5C);
     collectItemIds(data_00ca8924, (u8 *)this + 0x3C);
     temp_r0 = MtDTI_allocator(&cGUIMessageAnalyzer_DTI);
-    (*(s32 (**)(void **, cGUIMessageAnalyzer *))((u8 *)(*temp_r0) + 0x2C))(temp_r0, this);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, this);
 }
 
 s32 **cGUIMessageAnalyzer_dtor_00424888(s32 **arg0) {

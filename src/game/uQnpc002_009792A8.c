@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8; typedef float f32;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { V3 v; u8 f10; } T;
 typedef struct { u8 pad[5]; u8 step; u8 p6[2]; f32 f8; u8 pc[0x3b]; u8 f47; u8 p48[0x14]; T f5c; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } S;
+typedef struct { u8 pad[0xd5c]; P(D) d; } S;
 s32 func_00978a00(S *);
 s32 func_00978968(S *);
 s32 func_009bd674(S *);
@@ -17,7 +18,7 @@ void uQnpc002_updateState(S *);
 void uQnpc002_updateState_00978310(S *);
 void func_00978518(S *, s32);
 void uQnpc002_updateState_009786e8(S *);
-extern void *data_00c409d0;
+extern P(void) data_00c409d0;
 static void st(S *self, s32 k) { uQnpc002_setNpcState_009bd480(self, 0, k); }
 static void c3(S *self, D *d, D **pd)
 {

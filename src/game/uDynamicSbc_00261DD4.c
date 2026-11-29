@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct aStaffroll {
     u8 pad0[0x4];
@@ -19,5 +20,5 @@ u32 uDynamicSbc_vf14(aStaffroll *this)
 }
 
 s32 func_00261dec(u8 *self) {
-    return (*(s32 *)((u8 *)(self) + 0x30));
+    return (LD(s32, self, 0x30));
 }

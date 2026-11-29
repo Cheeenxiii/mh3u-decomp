@@ -1,9 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 
 void **MtDTI_allocator(s32 *);
 extern s32 data_00b58c8c;
 extern s32 data_00cba0f0;
 
+typedef s32 VFn1(void **);
+typedef s32 VFnB(void **, u8 *);
 void cSoundLayoutInfo_dtor(u8 *arg0) {
     void **temp_r0;
     void **temp_r1;
@@ -13,9 +16,9 @@ void cSoundLayoutInfo_dtor(u8 *arg0) {
     temp_r1 = *(void ***)(r4 + 4);
     *(s32 **)r4 = &data_00b58c8c;
     if (temp_r1 != NULL) {
-        (*(s32 (**)(void **))((u8 *)(*temp_r1) + 4))(temp_r1);
+        VCALL(temp_r1, 0x1, VFn1)(temp_r1);
         *(void ***)(r4 + 4) = NULL;
     }
     temp_r0 = MtDTI_allocator(&data_00cba0f0);
-    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0) + 0x2C))(temp_r0, r4);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, r4);
 }

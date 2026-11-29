@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00c43360;
 
@@ -14,18 +15,18 @@ void uIDMakeCharacter_initUID(u8 *arg0) {
 
     zero = 0;
     p = (s32 *)data_00c43360;
-    (*(s32 *)((u8 *)(arg0) + 0x5D0)) = zero;
-    (*(s32 *)((u8 *)(arg0) + 0x5D4)) = zero;
+    LD(s32, arg0, 0x5D0) = zero;
+    LD(s32, arg0, 0x5D4) = zero;
     p = (s32 *)((u8 *)((u8 *)p + 0x4000) + 0x1780);
-    (*(s32 *)((u8 *)(arg0) + 0x5DC)) = *p;
+    LD(s32, arg0, 0x5DC) = *p;
 }
 
 void func_003d79d0(u8 *arg0) {
     s32 temp_r1;
 
-    temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x5D8));
+    temp_r1 = LD(s32, arg0, 0x5D8);
     if ((temp_r1 != 0) && (temp_r1 != 1)) {
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x5D0)) = temp_r1;
+    LD(s32, arg0, 0x5D0) = temp_r1;
 }

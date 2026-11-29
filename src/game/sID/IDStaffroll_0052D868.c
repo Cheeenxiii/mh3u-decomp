@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct Self { void *vt; s32 f4; u64 f8; u8 pad[0xe0 - 0x10]; void *e0; } Self;
+#include "ptr.h"
+typedef struct Self { P(void) vt; s32 f4; u64 f8; u8 pad[0xe0 - 0x10]; P(void) e0; } Self;
 extern void sID_IDStaffroll_start(Self *self);
 extern void *func_0041acf4(s32 size, s32 align);
 extern void *init_0041a928(void *m);

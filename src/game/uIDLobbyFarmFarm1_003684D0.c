@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[8]; u32 f8; } A;
-typedef struct { u8 pad[0x3d4]; void *f3d4[2]; } S;
+typedef struct { u8 pad[0x3d4]; P(void) f3d4[2]; } S;
 extern void func_00535c34(S *self, void *p, s32 t, s32 z);
 s32 func_003684d0(S *self, A *a, s32 kind) {
     void *p;

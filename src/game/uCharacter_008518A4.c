@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef float f32; typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef short s16;
 typedef struct { u8 pad[0x8c]; u32 f8c; u8 pad2[0x8b1]; u8 f941; u8 pad3[6]; f32 f948; u8 pad4[0x12]; u8 f95e; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } S;
-typedef struct { u8 pad[0x3c]; s16 *f3c; } R;
+typedef struct { u8 pad[0x1a48]; P(P) p; } S;
+typedef struct { u8 pad[0x3c]; P(s16) f3c; } R;
 extern R *func_0084d3d0(S *self);
 static __inline void setb(u8 *f) { if (!(*f & 1)) *f |= 1; }
 static __inline void setb2(u8 *f) { u8 v = *f; if (!(v & 1)) *f = v | 1; }

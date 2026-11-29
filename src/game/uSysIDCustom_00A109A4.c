@@ -1,19 +1,21 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uSysIDCustom_DTI;
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&uSysIDCustom_DTI);
-    return a->vt->alloc(a, size, align, uSysIDCustom_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, uSysIDCustom_DTI.tag);
 }
-typedef struct Obj { void *vt; u8 pad[0x2c]; u32 f24; } Obj;
+typedef struct Obj { P(void) vt; u8 pad[0x2c]; u32 f24; } Obj;
 extern Obj *cUnit_ctor(void *self);
-extern void *uSysIDCustom_vftable;
+extern P(void) uSysIDCustom_vftable;
 void *uSysIDCustom_createInstance(void)
 {
     Obj *p = opnew(0x38, 0x10);

@@ -1,27 +1,29 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_004e5dac();
 
+typedef s32 VFn1(void *);
 void sCec_release(u8 *arg0) {
     void **temp_r0;
     void **temp_r0_2;
 
-    if ((*(u8 *)((u8 *)(arg0) + 0x2C)) == 0) {
+    if (LD(u8, arg0, 0x2C) == 0) {
         return;
     }
-    temp_r0 = (*(void ***)((u8 *)(arg0) + 0x14));
+    temp_r0 = LDP(void *, arg0, 0x14);
     if (temp_r0 != NULL) {
-        (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
-        (*(void ***)((u8 *)(arg0) + 0x14)) = NULL;
+        VCALL(temp_r0, 0x1, VFn1)(temp_r0);
+        LDP(void *, arg0, 0x14) = NULL;
     }
-    if ((*(u8 *)((u8 *)(arg0) + 0x2D)) != 0) {
+    if (LD(u8, arg0, 0x2D) != 0) {
         func_004e5dac();
-        (*(u8 *)((u8 *)(arg0) + 0x2D)) = 0U;
+        LD(u8, arg0, 0x2D) = 0U;
     }
-    temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x20));
+    temp_r0_2 = LDP(void *, arg0, 0x20);
     if (temp_r0_2 != NULL) {
-        (*(s32 (**)(void *))((u8 *)(*temp_r0_2) + 4))(temp_r0_2);
-        (*(void ***)((u8 *)(arg0) + 0x20)) = NULL;
+        VCALL(temp_r0_2, 0x1, VFn1)(temp_r0_2);
+        LDP(void *, arg0, 0x20) = NULL;
     }
-    (*(u8 *)((u8 *)(arg0) + 0x2C)) = 0U;
+    LD(u8, arg0, 0x2C) = 0U;
 }

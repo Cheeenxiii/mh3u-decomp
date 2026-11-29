@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 /* Layouts from include/game/uCharacter.h and uPlayer.h (uPlayer_pD5C). */
 typedef struct uPlayer_pD5C {
     u8 unk_000[0xB10];
@@ -7,7 +8,7 @@ typedef struct uPlayer_pD5C {
 } uPlayer_pD5C;
 typedef struct uPlayer {
     u8 unk_000[0xD5C];
-    uPlayer_pD5C *mBillboard;
+    P(uPlayer_pD5C) mBillboard;
 } uPlayer;
 static __inline void set2(f32 *p, f32 f)
 {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0043879C.cpp
 typedef struct S0_43879C S0_43879C;
@@ -18,19 +19,19 @@ void func_002f5848(u8 *self, s32 arg1) {
     if (arg1 & 2) {
         var_r2 |= 2;
     }
-    (*(s32 *)((u8 *)(self) + 4)) = (s32) (((*(s32 *)((u8 *)(self) + 4)) & ~0x03000000 & ~0xFF0000) | (0x03FFFFFF & (var_r2 << 0x10)));
+    LD(s32, self, 4) = (s32) ((LD(s32, self, 4) & ~0x03000000 & ~0xFF0000) | (0x03FFFFFF & (var_r2 << 0x10)));
 }
 
 void func_002f587c(u8 *self, s32 arg1, s32 *arg2) {
     u8 *temp_r0;
 
-    temp_r0 = (u8 *)(*(s32 *)((*(s32 *)((u8 *)(self) + 0x64)) + (arg1 * 4)));
+    temp_r0 = (u8 *)(*(s32 *)(LD(s32, self, 0x64) + (arg1 * 4)));
     if (temp_r0 != NULL) {
-        (*(s32 *)((u8 *)(temp_r0) + 0x28)) = (s32) *arg2;
+        LD(s32, temp_r0, 0x28) = (s32) *arg2;
     }
 }
 
 void func_002f5894(u8 *arg0, f32 farg0) {
-    (*(f32 *)((u8 *)(arg0) + 0x70)) = farg0;
+    LD(f32, arg0, 0x70) = farg0;
 }
 

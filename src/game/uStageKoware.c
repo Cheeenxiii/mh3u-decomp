@@ -1,7 +1,9 @@
+#include "ptr.h"
 typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-typedef struct { void *vt; } Obj;
+typedef void FnFree(Alloc *, void *);
+struct AllocVt { P(void) f[11]; FPTR(FnFree) free; };
+struct Alloc { P(struct AllocVt) vt; };
+typedef struct { P(void) vt; } Obj;
 extern char data_00b52970[];
 extern char uStageKoware_DTI[];
 extern Obj *uCharacter_dtor_0019b6fc(Obj *self);
@@ -14,5 +16,5 @@ void uCharacter_dtor_002c5cec(Obj *self)
     self->vt = data_00b52970;
     p = uCharacter_dtor_0019b6fc(self);
     a = MtDTI_allocator(uStageKoware_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

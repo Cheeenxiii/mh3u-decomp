@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8;
-typedef struct { s32 id; void *o; u8 b8; } T;
+typedef struct { s32 id; P(void) o; u8 b8; } T;
 typedef struct { char pad[0x15f4]; T t[0x10]; } S;
-extern void *data_00ca8920;
+extern P(void) data_00ca8920;
 extern void func_00167618(void *, s32);
 void uAinpc_clearTarget(S *self, void *o)
 {

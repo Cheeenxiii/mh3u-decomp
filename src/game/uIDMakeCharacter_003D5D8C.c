@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void *findEntryIndex_00a2dd74(void *, s32);
 extern void uIDCockpitItem_setId(void *, s32, s32);
@@ -21,12 +22,12 @@ void uIDMakeCharacter_updateCharacterFlags(s32 arg0) {
     var_r4 = 0;
     temp_r6 = data_00c43360 + 0x18;
     do {
-        if (!((*(s32 *)((u8 *)((temp_r6 + (var_r4 * 4))) + 0x7000 + 0x3E8)) & 0xFF)) {
-            (*(s32 *)((u8 *)(arg0 + (var_r4 * 4)) + 0x608)) = 0;
+        if (!(LD(s32, temp_r6 + (var_r4 * 4), 0x7000 + 0x3E8) & 0xFF)) {
+            LD(s32, arg0 + (var_r4 * 4), 0x608) = 0;
         } else {
-            (*(s32 *)((u8 *)(arg0 + (var_r4 * 4)) + 0x608)) = 1;
+            LD(s32, arg0 + (var_r4 * 4), 0x608) = 1;
         }
-        func_003d7224(arg0, var_r4, (*(s32 *)((u8 *)(arg0 + (var_r4 * 4)) + 0x608)));
+        func_003d7224(arg0, var_r4, LD(s32, arg0 + (var_r4 * 4), 0x608));
         var_r4 += 1;
     } while (var_r4 < 2);
 }

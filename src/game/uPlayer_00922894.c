@@ -1,5 +1,6 @@
 /* name: updateState */
 #include "types.h"
+#include "ptr.h"
 #include "game/uPlayer.h"
 
 void func_00a39e58(u8 *arg0, s32 arg1);
@@ -19,8 +20,8 @@ void func_00922894(u8 *arg0, s32 arg1) {
     u8 *temp_r0_2;
 
     func_008e7394(arg0, 2);
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));
-    temp_r1 = (*(u8 *)((u8 *)(temp_r0) + 7));
+    temp_r0 = LDP(void, arg0, 0xD5C);
+    temp_r1 = LD(u8, temp_r0, 7);
     switch (temp_r1) {
     case 2:
         if (func_008fb45c(arg0) != 0) {
@@ -30,7 +31,7 @@ void func_00922894(u8 *arg0, s32 arg1) {
         }
         return;
     case 0:
-        (*(u8 *)((u8 *)(temp_r0) + 7)) = 1U;
+        LD(u8, temp_r0, 7) = 1U;
         func_008b3b28(arg0, 0);
         func_008fa314(arg0, 3, 0, 1);
         func_008fa274(arg0);
@@ -43,8 +44,8 @@ void func_00922894(u8 *arg0, s32 arg1) {
         return;
     case 1:
         if (func_008fb45c(arg0) != 0) {
-            temp_r0_2 = (*(void **)((u8 *)(arg0) + 0xD5C));
-            (*(u8 *)((u8 *)(temp_r0_2) + 7)) = (u8) ((*(u8 *)((u8 *)(temp_r0_2) + 7)) + 1);
+            temp_r0_2 = LDP(void, arg0, 0xD5C);
+            LD(u8, temp_r0_2, 7) = (u8) (LD(u8, temp_r0_2, 7) + 1);
             func_008a6254(arg0, 0x102, 4, 0);
             func_008cdacc(arg0, 1);
             return;

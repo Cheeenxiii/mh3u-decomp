@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct P { u8 pad[0xdf]; u8 fdf; u8 pad2[0xe]; u8 fee; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
+typedef struct S { u8 pad[0x1a48]; P(P) p; } S;
 extern void func_008412cc(S *);
 extern void func_00827d54(S *, s32, s32, s32);
 static __inline void set(P **pp, s32 v) { (*pp)->fee = v; }

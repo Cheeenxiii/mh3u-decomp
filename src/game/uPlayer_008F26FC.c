@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 b[16]; } It;
 typedef struct { u8 pad[0x2f0]; It f2f0[6]; u8 pad2[0x3b0 - 0x350]; u8 f3b0[4]; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } S;
+typedef struct { u8 pad[0xd5c]; P(D) d; } S;
 typedef struct { u8 pad[8]; s8 f8, f9, fa, fb, fc; } E;
-extern void *data_00c40738;
+extern P(void) data_00c40738;
 extern s16 uPlayer_getUserParamValue(S *, u32, s32, void *, void *, s32);
 extern E *func_00892ffc(void *, It *);
 extern s32 func_008943fc(void *, It *);

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0052571c(s32);
 s32 func_00527000(s32);
@@ -11,18 +12,18 @@ void uIDCommonCustomRoot_vf59(u8 *arg0) {
     u8 *temp_r1;
     u8 *temp_r1_3;
 
-    temp_r1 = (*(void **)((u8 *)(arg0) + 0x208));
+    temp_r1 = LDP(void, arg0, 0x208);
     if (temp_r1 != NULL) {
-        temp_r1_2 = (*(s32 *)((u8 *)(temp_r1) + 4)) & 7;
+        temp_r1_2 = LD(s32, temp_r1, 4) & 7;
         if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
-            (*(void **)((u8 *)(arg0) + 0x208)) = NULL;
+            LDP(void, arg0, 0x208) = NULL;
         }
     }
-    temp_r1_3 = (*(void **)((u8 *)(arg0) + 0x20C));
+    temp_r1_3 = LDP(void, arg0, 0x20C);
     if (temp_r1_3 != NULL) {
-        temp_r1_4 = (*(s32 *)((u8 *)(temp_r1_3) + 4)) & 7;
+        temp_r1_4 = LD(s32, temp_r1_3, 4) & 7;
         if ((temp_r1_4 != 2) && (temp_r1_4 != 1)) {
-            (*(void **)((u8 *)(arg0) + 0x20C)) = NULL;
+            LDP(void, arg0, 0x20C) = NULL;
         }
     }
     if (isItemId(data_00c406a0 + 0x300, 6) != 0) {

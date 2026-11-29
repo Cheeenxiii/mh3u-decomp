@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *data_00c179f8;
+extern P(u8) data_00c179f8;
 
 void func_0031aff8(u8 *self) {
-    (*(s8 *)((u8 *)(data_00c179f8) + 0x1D0)) = 0xE;
-    (*(s32 *)((u8 *)(data_00c179f8) + 0x1D4)) = 0;
+    LD(s8, data_00c179f8, 0x1D0) = 0xE;
+    LD(s32, data_00c179f8, 0x1D4) = 0;
 }

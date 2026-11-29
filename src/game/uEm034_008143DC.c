@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct V { f32 x, y, z, w; } V;
 typedef struct P { u8 pad[5]; u8 step; u8 pad2[0x38 - 6]; V f38; u8 pad3[0x288 - 0x48]; V f288; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
+typedef struct S { u8 pad[0x1a48]; P(P) p; } S;
 extern V *func_00842634(S *self);
 extern s32 uEnemy_calcHomingPos(S *self, s32 a, s32 b);
 extern s32 func_0083cbf4(S *self);

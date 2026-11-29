@@ -1,7 +1,8 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
 typedef struct { u8 pad[0x83c]; u16 m[16][8]; } P2;
 typedef struct { u8 pad[0x860]; u16 h860[16]; u16 h880; u8 p2[0x1aa]; u8 fa2c; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } S;
+typedef struct { u8 pad[0x1a48]; P(P) p; } S;
 extern s32 uEnemy_getTargetIndex(S *, s32); extern s32 uEnemy_calcDamage(S *, s16, s32, s32);
 extern void func_00844100(S *); extern void func_0084fe88(S *); extern void func_008395ac(S *); extern void func_00851620(S *); extern void func_0083c808(S *); extern void func_0084c6d4(S *); extern void func_00846018(S *);
 static __inline void addDmg(P **pp, s32 a, s32 t, s32 dmg) { ((P2 *)*pp)->m[t][a] += dmg; }

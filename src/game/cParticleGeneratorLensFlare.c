@@ -1,4 +1,5 @@
 #include "game/cParticleGeneratorLensFlare.h"
+#include "ptr.h"
 
 /* name: vf6 */
 void cParticleGeneratorLensFlare_vf6(cParticleGeneratorLensFlare *this, int param_1, int param_2, s16 param_3)
@@ -11,7 +12,7 @@ void cParticleGeneratorLensFlare_vf6(cParticleGeneratorLensFlare *this, int para
         return;
     }
 
-    uVar2 = *(u32 *)(*(u32 *)((char *)this + 0x30) + 0x40) & 0xff;
+    uVar2 = *(u32 *)(LD(u32, this, 0x30) + 0x40) & 0xff;
     if (uVar2 == 0) {
         return;
     }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s8 func_004618b0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_ip_2;
@@ -7,7 +8,7 @@ s8 func_004618b0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     var_r0 = 1;
 loop_1:
-    temp_ip = (*(u8 *)((u8 *)((arg1 + var_r0)) + 0x9A));
+    temp_ip = LD(u8, arg1 + var_r0, 0x9A);
     if ((temp_ip & 0x80) && ((temp_ip & 0x3F) == arg2)) {
         temp_ip_2 = temp_ip & 0x40;
         if (arg3 == 1) { } else {

@@ -1,11 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 
 extern void *sAppSystemBase_dtor(void *self);
 extern Allocator *MtDTI_allocator(void *key);
@@ -15,5 +17,5 @@ void sLobbyNpc_dtor(void *self)
 {
     void *p = sAppSystemBase_dtor(self);
     Allocator *a = MtDTI_allocator(&sLobbyNpc_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

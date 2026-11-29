@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 /* uIDLobbyPost: layout from include/game/uIDLobbyPost.h (field_1EC, field_3A8). */
 typedef struct uIDLobbyPost_p1EC {
@@ -7,7 +8,7 @@ typedef struct uIDLobbyPost_p1EC {
 } uIDLobbyPost_p1EC;
 typedef struct uIDLobbyPost {
     u8 unk_000[0x1EC];
-    uIDLobbyPost_p1EC *field_1EC;
+    P(uIDLobbyPost_p1EC) field_1EC;
     u8 unk_1F0[0x1B8];
     u8 field_3A8;
 } uIDLobbyPost;
@@ -17,8 +18,8 @@ s32 func_002b4850(u8 *arg0, u8 *arg1) {
     u8 temp_r1;
 
     var_r0 = 0;
-    if (((*(u8 *)((u8 *)(arg1) + 0x95)) == 0) && ((*(u8 *)((u8 *)(arg0) + 0x3A8)) != 2)) {
-        temp_r1 = (*(u8 *)((u8 *)(arg1) + 1));
+    if ((LD(u8, arg1, 0x95) == 0) && (LD(u8, arg0, 0x3A8) != 2)) {
+        temp_r1 = LD(u8, arg1, 1);
         switch (temp_r1) {
         case 0:
             return 0;

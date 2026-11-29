@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct {
     u8 pad[0xDE];
@@ -7,7 +8,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x248];
-    UnkStruct *unk248;
+    P(UnkStruct) unk248;
 } UnkStruct2;
 
 void uEm075_setFullPowerFlag(void *arg0, s32 arg1, f32 arg2)
@@ -23,5 +24,5 @@ void uEm075_setFullPowerFlag(void *arg0, s32 arg1, f32 arg2)
         temp_r1 = *(UnkStruct **)temp_r2;
         temp_r1->unkDE = temp_r1->unkDE | 4;
     }
-    *(f32 *)((u8 *)arg0 + 0x1C00 + 0x26C) = arg2;
+    LD(f32, arg0, 0x1C00 + 0x26C) = arg2;
 }

@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef int s32; typedef float f32;
-extern void *data_00c1bc30;
+extern P(void) data_00c1bc30;
 extern s32 func_008b075c(void *, s32);
 extern s32 func_005b9614(void *, s32, void *);
 s32 func_008f3fa4(void *self, s32 v) {

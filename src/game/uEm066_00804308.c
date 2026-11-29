@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct Sub { u8 f0; u8 p0[2]; u8 f3; u8 p1[0xd7]; u8 fdb; } Sub;
-typedef struct Em { void *vt; u32 flags; u8 pad[0xd60 - 8]; Sub s; } Em;
-typedef struct Mgr { u8 pad[0x14]; Em *em[0x20]; } Mgr;
-typedef struct S { u8 pad[0x1a48]; Sub *p; } S;
-extern Mgr *data_00c1bff8;
+typedef struct Em { P(void) vt; u32 flags; u8 pad[0xd60 - 8]; Sub s; } Em;
+typedef struct Mgr { u8 pad[0x14]; P(Em) em[0x20]; } Mgr;
+typedef struct S { u8 pad[0x1a48]; P(Sub) p; } S;
+extern P(Mgr) data_00c1bff8;
 extern s32 func_008586ec(Em *em, s32 a, s32 b);
 static __inline s32 alive(Em *e) { u32 s = e->flags & 7; return s == 2 || s == 1; }
 static __inline Em *get(Mgr *m, u32 i)

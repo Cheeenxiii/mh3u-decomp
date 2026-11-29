@@ -1,5 +1,6 @@
 #include "types.h"
+#include "ptr.h"
 
 void func_0049b5c4(u8 *self) {
-    (*(s32 *)((u8 *)((*(void **)((u8 *)(self) + 4))) + 0x44)) = 7;
+    LD(s32, LDP(void, self, 4), 0x44) = 7;
 }

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/aGalleryMenu.h"
 
 s32 aAppAreaBase_vf9();
@@ -11,11 +12,12 @@ extern s32 data_00c1bc58;
 extern s32 data_00c406a0;
 /* name: updateGalleryMenu */
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 extern void *aAppAreaBase_dtor_0055b000(void *self);
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 aGalleryMenu_DTI;
@@ -34,5 +36,5 @@ void aGalleryMenu_dtor(void *self)
 {
     void *p = aAppAreaBase_dtor_0055b000(self);
     Allocator *a = MtDTI_allocator(&aGalleryMenu_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

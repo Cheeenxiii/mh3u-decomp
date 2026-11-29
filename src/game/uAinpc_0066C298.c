@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uAinpc.h"
 
 s32 func_005ae3e0(u8);
@@ -16,7 +17,7 @@ s32 func_0066c298(uAinpc *arg0, u16 *arg1, u16 *arg2) {
     u8 var_r4;
 
     var_r5 = 0;
-    var_r0 = func_00629b44(data_00c409d0, (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x87B)));
+    var_r0 = func_00629b44(data_00c409d0, LD(u8, LDP(void, arg0, 0xD5C), 0x87B));
     if (var_r0 != 0) {
         if (func_00669588(arg0) == 0) {
             var_r4 = 0;
@@ -27,7 +28,7 @@ s32 func_0066c298(uAinpc *arg0, u16 *arg1, u16 *arg2) {
                 var_r4 += 1;
                 var_r5 = (temp_r0 * temp_r1) + temp_r5;
             } while ((u32) var_r4 < 0x56U);
-            var_r0 = (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x2F8)) + var_r5;
+            var_r0 = LD(u16, LDP(void, arg0, 0xD5C), 0x2F8) + var_r5;
             return var_r0;
         }
         return 0;

@@ -1,11 +1,13 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Allocator Allocator;
+typedef void FnFree(Allocator *self, void *p);
 typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
+    P(void) slots[11];
+    FPTR(FnFree) free;
 } AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+struct Allocator { P(AllocatorVtbl) vt; };
 
 extern void *uModel_dtor_00864fa4(void *self);
 extern Allocator *MtDTI_allocator(void *key);
@@ -15,5 +17,5 @@ void uUiModelBase_vf1(void *self)
 {
     void *p = uModel_dtor_00864fa4(self);
     Allocator *a = MtDTI_allocator(&uUiModelBase_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

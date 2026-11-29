@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct V3 { f32 x, y, z, w; } V3;
 typedef struct D { u8 p0[0xd8]; V3 fd8; u8 p2[0x30]; s32 f118; } D;
-typedef struct P { u8 p[0x14]; f32 dt; u8 p1[0xd5c-0x18]; D *d; } P;
+typedef struct P { u8 p[0x14]; f32 dt; u8 p1[0xd5c-0x18]; P(D) d; } P;
 extern void uEm041_rotatePos(V3 *v, s32 a);
 extern s32 func_001988c0(P *self);
 extern s32 func_008eb3e4(P *self, s32 a, f32 x, f32 y);

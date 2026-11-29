@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 func_008a6254(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_008d82a0(u8 *arg0);
@@ -12,15 +13,15 @@ void func_008bd6f0(u8 *arg0, s32 arg1) {
     u8 *temp_r0_3;
 
     func_008f9574(arg0, 2);
-    temp_r0 = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 7));
+    temp_r0 = LD(u8, LDP(void, arg0, 0xD5C), 7);
     switch (temp_r0) {
     case 1:
         if (func_008fb45c(arg0) != 0) goto vg1; vg1b:;
         return;
     case 0:
         func_008d82a0(arg0);
-        temp_r0_2 = (*(void **)((u8 *)(arg0) + 0xD5C));
-        (*(s32 *)((u8 *)(temp_r0_2) + 0x70)) = (s32) ((*(s32 *)((u8 *)(temp_r0_2) + 0x70)) & ~0x100000);
+        temp_r0_2 = LDP(void, arg0, 0xD5C);
+        LD(s32, temp_r0_2, 0x70) = (s32) (LD(s32, temp_r0_2, 0x70) & ~0x100000);
         if (arg1 == 0) {
             func_008fa314(arg0, 0, 1, 0);
             func_008a6254(arg0, 0x471, 2, 0);
@@ -28,8 +29,8 @@ void func_008bd6f0(u8 *arg0, s32 arg1) {
             func_008fa314(arg0, 3, 1, 0);
             func_008a6254(arg0, 0x4A3, 2, 0);
         }
-        temp_r0_3 = (*(void **)((u8 *)(arg0) + 0xD5C));
-        (*(u8 *)((u8 *)(temp_r0_3) + 7)) = (u8) ((*(u8 *)((u8 *)(temp_r0_3) + 7)) + 1);
+        temp_r0_3 = LDP(void, arg0, 0xD5C);
+        LD(u8, temp_r0_3, 7) = (u8) (LD(u8, temp_r0_3, 7) + 1);
         break;
     }
  return; vg1: { {

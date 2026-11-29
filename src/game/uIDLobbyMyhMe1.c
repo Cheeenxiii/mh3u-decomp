@@ -1,9 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uID_vf54(u8 *);
 
+typedef s32 VFn1C(void **, s32);
 void func_00381518(void **arg0) {
-    (*(s32 (**)(void **, s32))((u8 *)(*arg0) + 0x70))(arg0, 0);
+    VCALL(arg0, 0x1C, VFn1C)(arg0, 0);
 }
 
 void uIDLobbyMyhMe1_vf54(u8 *arg0) {
@@ -16,21 +18,21 @@ void uIDLobbyMyhMe1_vf54(u8 *arg0) {
 
     var_r4 = 0;
     do {
-        temp_r0 = (*(void ***)((u8 *)((arg0 + (var_r4 * 4))) + 0x1E8));
+        temp_r0 = LDP(void *, arg0 + (var_r4 * 4), 0x1E8);
         if (temp_r0 != NULL) {
             fn = ((void (**)())*temp_r0)[0x36];
             fn(temp_r0);
         }
         var_r4 += 1;
     } while (var_r4 < 0xC);
-    temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x248));
+    temp_r0_2 = LDP(void *, arg0, 0x248);
     if (temp_r0_2 != NULL) {
         fn = ((void (**)())*temp_r0_2)[0x36];
         fn(temp_r0_2);
     }
     var_r4_2 = 0;
     do {
-        temp_r0_3 = (*(void ***)((u8 *)((arg0 + (var_r4_2 * 4))) + 0x24C));
+        temp_r0_3 = LDP(void *, arg0 + (var_r4_2 * 4), 0x24C);
         if (temp_r0_3 != NULL) {
             fn = ((void (**)())*temp_r0_3)[0x36];
             fn(temp_r0_3);

@@ -1,11 +1,12 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct {
-    void *vt; u8 pad[0x1a4c]; void *f1a50; u8 pad1[0x14]; void *f1a68; u8 pad2[0x2c]; s32 f1a98; s32 f1a9c; u8 f1aa0[0x190];
+    P(void) vt; u8 pad[0x1a4c]; P(void) f1a50; u8 pad1[0x14]; P(void) f1a68; u8 pad2[0x2c]; s32 f1a98; s32 f1a9c; u8 f1aa0[0x190];
     void *f1c30, *f1c34, *f1c38, *f1c3c, *f1c40, *f1c44, *f1c48, *f1c4c, *f1c50, *f1c54, *f1c58;
 } S;
 extern u8 data_00b6786c[];
-extern void *data_00beb6d0;
-extern void *data_00c40688;
+extern P(void) data_00beb6d0;
+extern P(void) data_00c40688;
 extern void uEnemy_releaseParts(S *);
 extern void func_0088ad88(void *, S *);
 extern void func_0097e030(void *);

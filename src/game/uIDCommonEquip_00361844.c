@@ -1,6 +1,7 @@
+#include "ptr.h"
 typedef unsigned char u8;
 typedef struct { int a, b; } P;
-typedef struct { int s; u8 *e; } T;
+typedef struct { int s; P(u8) e; } T;
 extern int func_005831c8(void *a, int b, int c, int s50, int s54, int s58, int s5c, u8 *e, void *buf);
 extern void func_003619f0(void *self, void *a, void *buf, int d, u8 e);
 void func_00361844(void *self, void *a, int b, int c, int s50, int s54, int s58, int s5c, int d, u8 e)

@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 extern __weak void func_00564810(void *, s32);
 typedef struct { u8 pad[0x170bc]; void *fbc, *fc0; u8 pad2[0x20]; void *fe4, *fe8, *fec, *ff0, *ff4, *ff8; } S;
 typedef struct { u8 pad[0x34]; u32 f34; u8 pad2[0x10]; u32 f48; } G;
-extern G *data_00c1bcb0;
+extern P(G) data_00c1bcb0;
 
 void uIDMakeCharacter_releaseObjects(S *self)
 {

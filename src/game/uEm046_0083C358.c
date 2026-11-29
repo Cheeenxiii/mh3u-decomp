@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned char u8; typedef unsigned int u32; typedef unsigned short u16;
 typedef struct { u8 pad[0x84]; s32 f84; u8 p88[0x806]; u16 f88e; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } Self;
+typedef struct { u8 pad[0x1a48]; P(P) p; } Self;
 typedef struct { u8 a; u8 b; } T;
-typedef struct { u8 pad[0x34]; T *t; } Ty;
+typedef struct { u8 pad[0x34]; P(T) t; } Ty;
 static __inline u8 getB(T *e) { return e->b; }
 extern Ty *uEm046_getEmType(Self *);
 static __inline void turn(Self *self, P **pp, s32 idx, u32 r) {

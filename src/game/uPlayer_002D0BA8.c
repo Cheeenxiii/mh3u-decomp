@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 func_002d2078(void *);
 extern __weak void uPlayer_requestEffect(void *, s32, s32, void *, s32);
@@ -12,7 +13,7 @@ void func_002d0ba8(void *self, void *a)
 void func_002d0be4(u8 *arg0, s32 arg1) {
     s32 var_r1;
 
-    if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x3D)) == 3) {
+    if (LD(u8, LDP(void, arg0, 0xD5C), 0x3D) == 3) {
         var_r1 = 0x12;
     } else {
         var_r1 = 8;

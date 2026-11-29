@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm046.h"
 
 void func_0097e030(s32 arg0);
@@ -28,8 +29,8 @@ void uEm046_vf46(uEm046 *this) {
         var_r4 += 1;
     } while (var_r4 < 4);
 
-    if (*(s32 *)((u8 *)temp_r5 + 0x2080) != 0) {
-        func_0097e030(*(s32 *)((u8 *)temp_r5 + 0x2080));
-        *(s32 *)((u8 *)temp_r5 + 0x2080) = 0;
+    if (LD(s32, temp_r5, 0x2080) != 0) {
+        func_0097e030(LD(s32, temp_r5, 0x2080));
+        LD(s32, temp_r5, 0x2080) = 0;
     }
 }

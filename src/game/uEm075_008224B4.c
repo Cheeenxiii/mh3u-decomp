@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void uEnemy_vf6(void *self);
 
 void uEm075_vf6(void *self)
 {
     uEnemy_vf6(self);
-    *(s32 *)((u8 *)self + 0x15c) = 2;
+    LD(s32, self, 0x15c) = 2;
 }

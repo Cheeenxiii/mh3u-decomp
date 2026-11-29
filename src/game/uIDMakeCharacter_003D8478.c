@@ -1,9 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct O O;
-struct O { struct OVt *vt; };
-struct OVt { void *f[0x17]; void (*vf5c)(O *self); };
-typedef struct S { u8 pad[0xa08]; void *fa08; } S;
-extern void *data_00c406a0;
+struct O { P(struct OVt) vt; };
+typedef void FnVf5c(O *self);
+struct OVt { P(void) f[0x17]; FPTR(FnVf5c) vf5c; };
+typedef struct S { u8 pad[0xa08]; P(void) fa08; } S;
+extern P(void) data_00c406a0;
 extern s32 data_00b093dc[10];
 extern void updateState_0054937c(S *self, f32 t);
 extern void *func_005267cc(void *g);
@@ -27,7 +29,7 @@ void uIDMakeCharacter_vf58(S *self)
         O *o = func_003e522c(e, 4);
         char *s = func_0087c3b8(i);
         uDrawIDGUI_setVisible(o, 1);
-        if (s == 0) o->vt->vf5c(o);
+        if (s == 0) CALL_FPTR(o->vt->vf5c)(o);
         else func_00323098(o, s, strlen_00105564(s));
     }
     uIDMakeCharacter_initCharacter_003de428(self);

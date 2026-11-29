@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 isBelowThreshold(s32);
 s32 uAppInfiniteLight_setupLightParam(u8 *);
@@ -15,7 +16,7 @@ void uAppInfiniteLight_vf9(u8 *arg0) {
     } else {
         var_r0 = 0;
     }
-    if ((*(s8 *)((u8 *)(arg0) + 0x184)) != var_r0) {
+    if (LD(s8, arg0, 0x184) != var_r0) {
         uAppInfiniteLight_setupLightParam(arg0);
     }
     uLight_vf9(arg0);

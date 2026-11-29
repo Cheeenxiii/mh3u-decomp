@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
 s32 func_003937dc(s32 arg0, s32 arg1);
@@ -9,11 +10,11 @@ void func_00392438(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 temp_r5;
     u8 *temp_r0;
 
-    temp_r0 = (*(void **)((u8 *)((arg0 + (arg1 * 4))) + 0x298));
+    temp_r0 = LDP(void, arg0 + (arg1 * 4), 0x298);
     if (temp_r0 != NULL) {
-        temp_r0_2 = findEntryIndex_00a2dd74(arg0, (*(s32 *)((u8 *)(temp_r0) + 0xFC)));
+        temp_r0_2 = findEntryIndex_00a2dd74(arg0, LD(s32, temp_r0, 0xFC));
         if (temp_r0_2 != NULL) {
-            temp_r5 = (*(u8 *)((u8 *)(&arg0[arg1]) + 0x578));
+            temp_r5 = LD(u8, &arg0[arg1], 0x578);
             temp_r0_3 = func_003937dc((s32) arg0, (s32) temp_r5);
             if (temp_r5 == 1) {
                 if (arg2 != 2) goto vg4; vg4b:;

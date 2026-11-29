@@ -1,12 +1,14 @@
+#include "ptr.h"
 typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
+typedef void FnFree(Alloc *, void *);
+struct AllocVt { P(void) f[11]; FPTR(FnFree) free; };
+struct Alloc { P(struct AllocVt) vt; };
 extern Alloc *MtDTI_allocator(void *dti);
 typedef struct N N;
-struct N { void (**vt)(N *); char pad[0x7c]; N *next; };
-typedef struct { void *vt; char pad[0x78]; N *head; char p2[0x54]; unsigned d4; } Obj;
+struct N { void (**vt)(N *); char pad[0x7c]; P(N) next; };
+typedef struct { P(void) vt; char pad[0x78]; P(N) head; char p2[0x54]; unsigned d4; } Obj;
 extern char data_00b55184[];
-extern void *data_00ca8924;
+extern P(void) data_00ca8924;
 extern char cGUIObject_vftable[];
 extern char cGUIObjTexture_DTI[];
 extern void addIndex_0053fe00(void *mgr, unsigned idx);
@@ -22,5 +24,5 @@ void cGUIObjTexture_dtor(Obj *self)
         if (n) n->vt[1](n);
     }
     a = MtDTI_allocator(cGUIObjTexture_DTI);
-    a->vt->free(a, self);
+    CALL_FPTR(a->vt->free)(a, self);
 }

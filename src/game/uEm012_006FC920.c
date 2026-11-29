@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_001988c4(s32);
 s32 func_008586ec(s32, s32, s32);
@@ -23,7 +24,7 @@ block_5:
 }
 
 void func_006fc97c(u8 *self) {
-    if ((*(u8 *)((u8 *)((*(void **)((u8 *)(self) + 0x1A48))) + 3)) == 0x2D) {
+    if (LD(u8, LDP(void, self, 0x1A48), 3) == 0x2D) {
         func_006fd6e4((s32) self);
     }
 }

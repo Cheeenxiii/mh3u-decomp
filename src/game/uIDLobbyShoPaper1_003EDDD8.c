@@ -1,16 +1,18 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 uID_vf54(s32);
 
+typedef s32 VFn16(void *);
 void uIDLobbyShoPaper1_vf54(s32 arg0) {
     s32 var_r4;
     void **temp_r0;
 
     var_r4 = 0;
     do {
-        temp_r0 = (*(void ***)((u8 *)((arg0 + (var_r4 * 4))) + 0x1EC));
+        temp_r0 = LDP(void *, arg0 + (var_r4 * 4), 0x1EC);
         if (temp_r0 != NULL) {
-            (*(s32 (**)(void *))((u8 *)(*temp_r0) + 0x58))(temp_r0);
+            VCALL(temp_r0, 0x16, VFn16)(temp_r0);
         }
         var_r4 += 1;
     } while (var_r4 < 0xF);

@@ -1,17 +1,18 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct E { u8 p[0x130]; } E;
 typedef struct A { u8 p[0x270]; struct { f32 y; u8 q[0x12c]; } e[1]; } A;
 void func_00902b50(A *self, s32 i, f32 v) { self->e[i].y = v; }
 typedef struct V2 { f32 x; f32 y; } V2;
 typedef struct D { u8 p0[0x77]; u8 f77; u8 p1[0x638-0x78]; s16 f638; u8 p2[0x678-0x63a]; V2 v; } D;
-typedef struct P { u8 p[0xd5c]; D *d; } P;
-extern void *data_00beb6d0;
+typedef struct P { u8 p[0xd5c]; P(D) d; } P;
+extern P(void) data_00beb6d0;
 extern s32 func_00a39894(P *self);
 extern void func_0089146c(void *g, s32 a);
 
 s32 func_00902b3c(u8 *arg0) {
-    if (!((*(s32 *)((u8 *)(arg0) + 0x234)) & 4)) {
+    if (!(LD(s32, arg0, 0x234) & 4)) {
         return 1;
     }
     return 0;
@@ -19,7 +20,7 @@ s32 func_00902b3c(u8 *arg0) {
 
 
 u8 func_00902b64(u8 *arg0) {
-    return (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x77));
+    return (LD(u8, LDP(void, arg0, 0xD5C), 0x77));
 }
 
 void func_00902b70(P *self, s32 mode) {

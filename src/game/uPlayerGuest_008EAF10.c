@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef float f32; typedef unsigned char u8; typedef int s32;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { f32 cur, prev; } Tm;
 typedef struct { u8 pad[0xd8]; V3 a; u8 pad2[0x70]; V3 b; V3 v; u8 pad3[0xc]; Tm tm; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } S;
+typedef struct { u8 pad[0xd5c]; P(D) d; } S;
 extern f32 calcSqDist(const V3 *a, const V3 *b);
 static __inline void tseti(Tm *t, s32 n) { f32 v = (f32)n; t->prev = v; t->cur = v; }
 static __inline void tset(Tm *t, f32 v) { t->prev = v; t->cur = v; }

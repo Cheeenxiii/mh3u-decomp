@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 updateFriendUi(u8 *, s32, s32);
 s32 uIDCockpitMain_updateVisibility(u8 *);
@@ -20,17 +21,17 @@ void uIDCockpitMain_draw(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r1;
 
     if (arg2 == 0) {
-        temp_r1 = (*(void **)((u8 *)(arg0) + 0x314));
-        if (!((*(s32 *)((u8 *)(temp_r1) + 0x200)) & 1)) {
-            temp_r0 = (*(void **)((u8 *)(arg0) + 0x1F8));
+        temp_r1 = LDP(void, arg0, 0x314);
+        if (!(LD(s32, temp_r1, 0x200) & 1)) {
+            temp_r0 = LDP(void, arg0, 0x1F8);
             if (temp_r0 != NULL) {
-                (*(s32 *)((u8 *)(temp_r0) + 4)) = (s32) ((*(s32 *)((u8 *)(temp_r0) + 4)) | 0x4000);
+                LD(s32, temp_r0, 4) = (s32) (LD(s32, temp_r0, 4) | 0x4000);
             }
         }
-        if (!((*(s32 *)((u8 *)(temp_r1) + 0x200)) & 2)) {
-            temp_r0_2 = (*(void **)((u8 *)(arg0) + 0x204));
+        if (!(LD(s32, temp_r1, 0x200) & 2)) {
+            temp_r0_2 = LDP(void, arg0, 0x204);
             if (temp_r0_2 != NULL) {
-                (*(s32 *)((u8 *)(temp_r0_2) + 4)) = (s32) ((*(s32 *)((u8 *)(temp_r0_2) + 4)) | 0x4000);
+                LD(s32, temp_r0_2, 4) = (s32) (LD(s32, temp_r0_2, 4) | 0x4000);
             }
         }
     }
@@ -42,22 +43,22 @@ void uIDCockpitMain_draw(u8 *arg0, s32 arg1, s32 arg2) {
         uIDCockpitMain_updateGauge(arg0, arg1, arg2);
         uIDCockpitMain_updateFadeIn(arg0, arg1);
         func_0034611c(arg0, arg1);
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 1) {
+        if (LD(s32, arg0, 0x210) & 1) {
             uIDCockpitMain_updateGaugeColor(arg0, arg1);
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 0x10) {
+        if (LD(s32, arg0, 0x210) & 0x10) {
             func_003414b0(arg0, arg1);
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 0x20) {
+        if (LD(s32, arg0, 0x210) & 0x20) {
             func_00347544(arg0, arg1);
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 8) {
+        if (LD(s32, arg0, 0x210) & 8) {
             uIDCockpitMain_updateCockpit(arg0, arg1);
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 2) {
+        if (LD(s32, arg0, 0x210) & 2) {
             func_00344f00(arg0, arg1);
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x210)) & 4) {
+        if (LD(s32, arg0, 0x210) & 4) {
             updateFriendUi(arg0, arg1, arg2);
         }
     }

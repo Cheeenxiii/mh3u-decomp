@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct S { u8 pad[0x22c]; s32 a, b, c, d, e; } S;
-extern void *data_00c3b978;
+extern P(void) data_00c3b978;
 extern s32 uIDMakeCharacter_getCharacterType(S *self);
 extern s32 func_002bbc0c(S *self);
 extern s32 func_002bdf14(S *self);

@@ -1,5 +1,6 @@
 /* name: destroy */
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm036.h"
 
 void **MtDTI_allocator(s32 *);
@@ -8,6 +9,7 @@ s32 uEnemy_dtor_00858fe8(u8 *);
 extern s32 data_00b66744;
 extern s32 uEm036_DTI;
 
+typedef s32 VFnB(void **, s32);
 void uEm036_dtor(uEm036 *this) {
     s32 temp_r4;
     void **temp_r0;
@@ -36,5 +38,5 @@ void uEm036_dtor(uEm036 *this) {
     }
     temp_r4 = uEnemy_dtor_00858fe8((u8 *)this);
     temp_r0 = MtDTI_allocator(&uEm036_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, temp_r4);
 }

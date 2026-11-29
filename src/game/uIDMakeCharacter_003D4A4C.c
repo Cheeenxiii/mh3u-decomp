@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 extern void uIDMakeCharacter_setVisible(void);
-extern u32 *data_00ca898c;
+extern P(u32) data_00ca898c;
 
 void func_003d4a4c(u32 r0, u32 r1)
 {

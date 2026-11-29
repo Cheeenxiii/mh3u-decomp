@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned char u8; typedef unsigned int u32; typedef float f32;
 typedef struct { f32 x, y, z; } F3;
-typedef struct { u8 pad[0x14]; u8 *cur; u8 *end; } Buf;
+typedef struct { u8 pad[0x14]; P(u8) cur; P(u8) end; } Buf;
 typedef struct { u8 p[8]; s32 f8; s32 fc; s32 f10; u8 p14[0x18]; F3 v; } P;
 typedef struct { u8 pad[0xf0]; u32 ff0; } Q;
-typedef struct { void *vt; Q *f4; u8 p[0x1c]; P *f24; } Self;
-typedef struct { s32 a; Buf *b; } Sl;
-typedef struct { u8 pad[0xc]; Sl sl[6]; s32 f3c; u8 p40[0x3c]; F3 *f7c; u8 p80[0x14]; u8 f94; } Ctx;
+typedef struct { P(void) vt; P(Q) f4; u8 p[0x1c]; P(P) f24; } Self;
+typedef struct { s32 a; P(Buf) b; } Sl;
+typedef struct { u8 pad[0xc]; Sl sl[6]; s32 f3c; u8 p40[0x3c]; P(F3) f7c; u8 p80[0x14]; u8 f94; } Ctx;
 extern void addRequest_005621c0(Ctx *, s32, s32, s32, s32);
 extern void allocMemory_0055bcb8(Buf *, u32);
 static __inline void *balloc(Buf *b, u32 n) {

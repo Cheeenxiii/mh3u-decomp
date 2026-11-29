@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 isBelowThreshold(s32);
 s32 uCameraLight_updateColor(u8 *);
@@ -15,7 +16,7 @@ void uCameraLight_vf9(u8 *arg0) {
     } else {
         var_r0 = 0;
     }
-    if ((*(s8 *)((u8 *)(arg0) + 0xF1)) != var_r0) {
+    if (LD(s8, arg0, 0xF1) != var_r0) {
         uCameraLight_updateColor(arg0);
     }
     uLight_vf9(arg0);

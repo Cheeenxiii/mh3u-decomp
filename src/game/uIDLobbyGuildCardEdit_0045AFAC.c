@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct O { u8 pad[0x70]; u32 fl; } O;
-typedef struct S { u8 pad[0x23d]; s8 page; s8 pages; u8 p1; s32 mode; u8 p2[8]; s16 idx[8]; u8 dis[8]; u8 p3[0xe4]; void *item[8]; u8 p4[4]; O *btn[8]; u8 p5[8]; u8 f394[4]; } S;
+typedef struct S { u8 pad[0x23d]; s8 page; s8 pages; u8 p1; s32 mode; u8 p2[8]; s16 idx[8]; u8 dis[8]; u8 p3[0xe4]; P(void) item[8]; u8 p4[4]; P(O) btn[8]; u8 p5[8]; u8 f394[4]; } S;
 extern s32 uIDLobbyGuildCardEdit_updateGuildCardEditList(S *self);
 extern s32 func_0045bd24(S *self);
 extern s32 func_0045bad4(S *self);

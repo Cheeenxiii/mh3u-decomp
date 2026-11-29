@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002e1050(s32 arg0, s32 arg1);
 void func_00535f7c(u8 *self, u8 *arg1, s32 arg2);
@@ -9,10 +10,11 @@ u8 * sAinpc_getActiveNpc(u8 *self, s32 arg1);
 void uIDCockpitSign_calcMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void uIDCockpitSign_calcMatrix_0034ae54(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 data_00c179a8;
-extern u8 *data_00c1bc30;
-extern void **data_00c406a0;
+extern P(u8) data_00c1bc30;
+extern P(void *) data_00c406a0;
 extern s32 data_00c40738;
 
+typedef s32 VFn23(void **, s32, s32);
 void uIDCockpitSign_setupSign(u8 *arg0) {
     s32 var_r7;
     s32 temp_r0_4;
@@ -26,11 +28,11 @@ void uIDCockpitSign_setupSign(u8 *arg0) {
 
     /* Flowgraph is not reducible, falling back to gotos-only mode. */
     var_r4 = 0;
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0x464));
+    temp_r0 = LDP(void, arg0, 0x464);
     if (temp_r0 == NULL) {
         goto block_3;
     }
-    if ((*(u8 *)((u8 *)(temp_r0) + 0x102)) == 1) {
+    if (LD(u8, temp_r0, 0x102) == 1) {
         goto block_3;
     }
     goto block_4;
@@ -38,7 +40,7 @@ block_3:
     goto loop_28;
 block_4:
     var_r5 = 0;
-    if ((*(u8 *)((u8 *)(arg0) + 0x45D)) != 1) {
+    if (LD(u8, arg0, 0x45D) != 1) {
         goto block_6;
     }
     goto loop_7;
@@ -52,22 +54,22 @@ loop_7:
     if (func_00a39894(temp_r0_2) != 0) {
         goto block_15;
     }
-    temp_r0_3 = (*(void **)((u8 *)(temp_r0_2) + 0xD5C));
+    temp_r0_3 = LDP(void, temp_r0_2, 0xD5C);
     if (temp_r0_3 == NULL) {
         goto block_12;
     }
-    if ((*(u8 *)((u8 *)(temp_r0_3) + 0)) == 0) {
+    if (LD(u8, temp_r0_3, 0) == 0) {
         goto block_12;
     }
     goto block_13;
 block_12:
     goto block_15;
 block_13:
-    temp_r0_4 = func_002e1050(data_00c179a8, (s32) (*(u8 *)((u8 *)(temp_r0_3) + 0x3C)));
+    temp_r0_4 = func_002e1050(data_00c179a8, (s32) (LD(u8, temp_r0_3, 0x3C)));
     if (temp_r0_4 == 0) {
         goto block_15;
     }
-    uIDCockpitSign_calcMatrix_0034ae54((s32) arg0, (*(s32 *)((u8 *)((arg0 + (var_r4 * 4))) + 0x268)), (s32) temp_r0_2, temp_r0_4 + 0xF);
+    uIDCockpitSign_calcMatrix_0034ae54((s32) arg0, LD(s32, arg0 + (var_r4 * 4), 0x268), (s32) temp_r0_2, temp_r0_4 + 0xF);
     var_r4 += 1;
 block_15:
     var_r5 += 1;
@@ -91,7 +93,7 @@ block_18:
     var_r7 = 9;
     goto block_25;
 block_21:
-    temp_r0_6 = (*(u8 *)((u8 *)((*(void **)((u8 *)(temp_r0_5) + 0xD5C))) + 0x87A));
+    temp_r0_6 = LD(u8, LDP(void, temp_r0_5, 0xD5C), 0x87A);
     if (temp_r0_6 != 0) {
         goto block_23;
     }
@@ -103,7 +105,7 @@ block_23:
     }
     var_r7 = 0xB;
 block_25:
-    uIDCockpitSign_calcMatrix((s32) arg0, (*(s32 *)((u8 *)((arg0 + (var_r4 * 4))) + 0x268)), (s32) temp_r0_5, (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x6B, var_r7));
+    uIDCockpitSign_calcMatrix((s32) arg0, LD(s32, arg0 + (var_r4 * 4), 0x268), (s32) temp_r0_5, VCALL(data_00c406a0, 0x23, VFn23)(data_00c406a0, 0x6B, var_r7));
     var_r4 += 1;
 block_26:
     var_r5 += 1;
@@ -115,7 +117,7 @@ block_27:
         goto block_29;
     }
 loop_28:
-    func_00535f7c(arg0, (*(u8 **)((u8 *)((arg0 + (var_r4 * 4))) + 0x268)), 0);
+    func_00535f7c(arg0, LDP(u8, arg0 + (var_r4 * 4), 0x268), 0);
     var_r4 += 1;
     if ((u32) var_r4 < 3U) {
         goto loop_28;

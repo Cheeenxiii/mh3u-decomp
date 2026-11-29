@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 func_00a37534(u8 *self) {
-    return (*(f32 *)((u8 *)(self) + 0xE84));
+    return (LD(f32, self, 0xE84));
 }
 
 s32 func_00a37540(u8 *self) {

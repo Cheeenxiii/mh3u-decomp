@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8; typedef float f32;
 typedef signed char s8;
 typedef struct { f32 x, y, z, w; } V3;
 typedef struct { V3 v; u8 f10; } T;
 typedef struct { u8 pad[5]; u8 step; u8 p6[2]; f32 f8; u8 pc[4]; V3 f10; u8 p20[0x14]; u32 f34; u8 p38[0x18]; u32 f50; u8 p54[8]; T f5c; } D;
-typedef struct { u8 pad[0x14]; f32 dt; u8 pad2[0xd5c - 0x18]; D *d; } S;
+typedef struct { u8 pad[0x14]; f32 dt; u8 pad2[0xd5c - 0x18]; P(D) d; } S;
 typedef struct { u8 pad[0xd8]; V3 fd8; u8 p[0xec1 - 0xe8]; u8 fec1; } PD;
-typedef struct { u8 pad[0xd5c]; PD *d; } Pl;
+typedef struct { u8 pad[0xd5c]; P(PD) d; } Pl;
 typedef struct { u8 pad[0x2b]; s8 f2b; } G;
 s32 func_00978a00(S *);
 s32 func_009bd674(S *);
@@ -18,9 +19,9 @@ Pl *func_008959c0(void *, s32);
 s32 func_00a39fd4(Pl *);
 void func_00634998(void *, s32);
 s32 func_00631004(void *);
-extern G *data_00c3b978;
-extern void *data_00c40738;
-extern void *data_00c409d0;
+extern P(G) data_00c3b978;
+extern P(void) data_00c40738;
+extern P(void) data_00c409d0;
 static void st(S *self, s32 k) { uQnpc002_setNpcState_009bd480(self, 0, k); }
 static __inline D *W(D **pd) { return *pd; }
 void uQnpc002_updateState_00978310(S *self)

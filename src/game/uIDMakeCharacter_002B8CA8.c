@@ -1,5 +1,6 @@
 #include "types.h"
-typedef struct { u8 pad[0x170b8]; void *b8; u8 pad2[0x1c]; void *d8; } T;
+#include "ptr.h"
+typedef struct { u8 pad[0x170b8]; P(void) b8; u8 pad2[0x1c]; P(void) d8; } T;
 extern __weak void func_00564810(void *, s32);
 void func_002b8ca8(T *self)
 {

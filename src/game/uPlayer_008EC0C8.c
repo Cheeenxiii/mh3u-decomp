@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 f32 calcSqDist();
 s32 func_0063277c(s32 arg0);
@@ -17,7 +18,7 @@ block_5:
         if (func_0063277c(data_00c409d0) == 0) {
             var_r0 = func_00991068(data_00c41b18, var_r4);
             if (var_r0 != NULL) {
-                if (calcSqDist((*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0xD8, var_r0 + 0x10) <= 9e+04f) {
+                if (calcSqDist(LD(s32, arg0, 0xD5C) + 0xD8, var_r0 + 0x10) <= 9e+04f) {
                     return (u8 *)1;
                 }
                 goto block_9;

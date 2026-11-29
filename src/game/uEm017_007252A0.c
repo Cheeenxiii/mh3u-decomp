@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm017.h"
 
 /* name: updateState */
@@ -12,11 +13,11 @@ s32 uEm017_vf64(uEm017 *this) {
     u8 *p;
     u8 c;
 
-    p = *(u8 **)((u8 *)this + 0x1A48);
+    p = LDP(u8, this, 0x1A48);
     if (func_00843738((s32)this, *(u8 *)(p + 0xDF), *(u8 *)(p + 0xE0)) == 0) {
-        p = *(u8 **)((u8 *)this + 0x1A48);
+        p = LDP(u8, this, 0x1A48);
         if (func_00843dd0(this, *(u8 *)(p + 0xDF), *(u8 *)(p + 0xE0)) == 0) {
-            p = *(u8 **)((u8 *)this + 0x1A48);
+            p = LDP(u8, this, 0x1A48);
             c = *(u8 *)(p + 0xDC);
             if (*(u8 *)(p + 3) == 0x15) {
                 if (c == 4) {

@@ -1,5 +1,6 @@
 /* name: setMotionState */
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm017.h"
 
 u8 func_0082bf70(s32 arg0);
@@ -18,8 +19,8 @@ s32 func_00852bc4(uEm017 *arg0) {
         func_008413a8((s32)arg0, 0xA, 0x12);
         return 1;
     }
-    temp_r0 = *(u8 **)((u8 *)arg0 + 0x1A48);
-    temp_r1 = *(u8 *)((u8 *)temp_r0 + 0xDC);
+    temp_r0 = LDP(u8, arg0, 0x1A48);
+    temp_r1 = LD(u8, temp_r0, 0xDC);
     switch (temp_r1) {
     default:
         temp_r0_2 = func_0083c358((u8 *)arg0, 0);
@@ -42,7 +43,7 @@ s32 func_00852bc4(uEm017 *arg0) {
         }
         break;
     case 1:
-        temp_r0_3 = *(u8 *)((u8 *)temp_r0 + 0xDD);
+        temp_r0_3 = LD(u8, temp_r0, 0xDD);
         if (temp_r0_3 == 2) {
             func_008413a8((s32)arg0, 0xA, 0x10);
         } else {

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm026.h"
 
 u8 func_0082bf70(s32 arg0);
@@ -8,7 +9,7 @@ void func_0097e030(s32 arg0);
 s32 func_0077e8c4(s32 arg0) {
     s32 var_r0;
 
-    if ((*(u8 *)((u8 *)(*(s32 *)(0x1A48 + arg0)) + 0xDC) == 0) || (var_r0 = func_0082bf70(arg0), var_r0 != 0)) {
+    if ((LD(u8, *(s32 *)(0x1A48 + arg0), 0xDC) == 0) || (var_r0 = func_0082bf70(arg0), var_r0 != 0)) {
         var_r0 = 1;
     }
     return var_r0;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0051c5bc(s32, s32);
 s32 func_0051c918(s32);
@@ -7,7 +8,7 @@ s32 func_005e2a84();
 extern s32 data_00c406a0;
 
 void func_0042f1d0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
-    if ((*(s32 *)((u8 *)(arg2) + 0x68)) != arg1) {
+    if (LD(s32, arg2, 0x68) != arg1) {
         return;
     }
     if (func_0051c918(arg0 + 0x1E8) != 5) {

@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 #define set(self, i, v) if (at(self, i)) uIDCockpitItem_setId(at(self, i), v, 0)
 
 s32 func_00535fa8(s32, s32, s32);
-typedef struct { u8 pad[0x100]; u32 n; s32 f104, f108; void **arr; } S;
+typedef struct { u8 pad[0x100]; u32 n; s32 f104, f108; P(void *) arr; } S;
 extern void uIDCockpitItem_setId(void *, s32, s32);
 static __inline void *at(S *self, u32 i) { if (i < self->n) return self->arr[i]; return 0; }
 

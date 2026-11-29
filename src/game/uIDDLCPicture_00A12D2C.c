@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_002fe378(s32, s32);
 u8 *func_009a6318();
@@ -11,6 +12,6 @@ void func_00a12d34(void) {
         return;
     }
     temp_r0 = func_009a6318();
-    (*(s32 *)((u8 *)(temp_r0) + 0x208)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDDLCPicture_vftable;
+    LD(s32, temp_r0, 0x208) = 0;
+    LDP(s32, temp_r0, 0) = &uIDDLCPicture_vftable;
 }

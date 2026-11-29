@@ -1,8 +1,9 @@
+#include "ptr.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
-typedef struct { char pad[0x14]; char *owner; } S;
+typedef struct { char pad[0x14]; P(char) owner; } S;
 typedef struct { char pad[0xc]; u32 fl; } P;
 typedef struct { char pad[0x2c]; f32 f2c; char pad2[0x14]; u32 fl; char pad3[8]; V4 v; } N;
 extern void normalizeVector_004248e8(N *n, V4 *v);

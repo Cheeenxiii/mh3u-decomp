@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm007.h"
 
 s32 uEnemy_vf38();
@@ -8,8 +9,8 @@ void uEm007_vf38(s32 arg0, u8 *arg1) {
     u16 temp_r1;
 
     uEnemy_vf38();
-    if ((*(u16 *)((u8 *)(arg1) + 8)) == 3) {
-        temp_r1 = (*(u16 *)((u8 *)(arg1) + 0xA));
+    if (LD(u16, arg1, 8) == 3) {
+        temp_r1 = LD(u16, arg1, 0xA);
         var_r0 = 0x105;
         switch (temp_r1) {
         case 0x36:
@@ -18,8 +19,8 @@ void uEm007_vf38(s32 arg0, u8 *arg1) {
         case 0x28:
         case 0x7:
 block_22:
-            (*(s16 *)((u8 *)(arg1) + 0x3A)) = var_r0;
-            (*(s16 *)((u8 *)(arg1) + 0x38)) = 7;
+            LD(s16, arg1, 0x3A) = var_r0;
+            LD(s16, arg1, 0x38) = 7;
             break;
         case 0x6:
         case 0x16:

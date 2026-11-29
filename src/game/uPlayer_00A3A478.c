@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct V2 { f32 x; f32 y; } V2;
 typedef struct D { u8 p[0x654]; s16 cur; s16 max; V2 v; } D;
-typedef struct P { u8 p[0xd5c]; D *d; } P;
+typedef struct P { u8 p[0xd5c]; P(D) d; } P;
 static __inline void rst(P *self) { V2 *q = &self->d->v; q->x = q->y = 0.0f; }
 static __inline void clampMax(D **pd, s32 v) { if (v >= 0x96) (*pd)->max = 0x96; }
 static __inline void clampCur(D **pd, s32 v) { if ((*pd)->cur >= (*pd)->max) (*pd)->cur = (*pd)->max; else if ((*pd)->cur < 0) (*pd)->cur = 0; }

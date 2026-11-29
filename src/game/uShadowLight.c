@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 isBelowThreshold(s32);
 s32 uShadowLight_updateColor(u8 *);
@@ -15,7 +16,7 @@ void uShadowLight_vf9(u8 *arg0) {
     } else {
         var_r0 = 0;
     }
-    if ((*(s8 *)((u8 *)(arg0) + 0x11C)) != var_r0) {
+    if (LD(s8, arg0, 0x11C) != var_r0) {
         uShadowLight_updateColor(arg0);
     }
     uLight_vf9(arg0);

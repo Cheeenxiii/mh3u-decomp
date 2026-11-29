@@ -1,9 +1,10 @@
+#include "ptr.h"
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
-typedef struct O { u8 pad[0x10c]; void *f10c; u8 pad2[0x1d0-0x110]; struct O *f1d0; } O;
-typedef struct { void *vt; O *f4; u8 pad[0x78]; void *f80; } S;
+typedef struct O { u8 pad[0x10c]; P(void) f10c; u8 pad2[0x1d0-0x110]; P(struct O) f1d0; } O;
+typedef struct { P(void) vt; P(O) f4; u8 pad[0x78]; P(void) f80; } S;
 typedef struct { u32 lo:24; u32 type:3; u32 hi:5; } F;
-typedef struct { u8 pad[0x64]; void *f64; } G;
-extern G *data_00ca8920;
+typedef struct { u8 pad[0x64]; P(void) f64; } G;
+extern P(G) data_00ca8920;
 void *func_00a1ba90(S *self, F *f) {
     switch (f->type) {
     case 2: return self->f4->f10c;

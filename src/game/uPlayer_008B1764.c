@@ -1,5 +1,6 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned int u32;
-extern void *data_00c3b978;
+extern P(void) data_00c3b978;
 extern s32 func_00a39894(void *);
 extern s32 func_008b075c(void *, s32);
 extern u32 func_00590c80(void *, s32);

@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u8 f0; u8 pad[0x3b]; u8 f3c; u8 f3d; u8 f3e; u8 f3f; u16 h40; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } Pl;
+typedef struct { u8 pad[0xd5c]; P(D) d; } Pl;
 typedef struct { u8 pad[3]; u8 f3; } P;
-typedef struct { u8 pad[0x1a48]; P *p; } Self;
+typedef struct { u8 pad[0x1a48]; P(P) p; } Self;
 typedef struct { u8 pad[0x18]; s32 n; } G;
-extern G *data_00c40738;
-extern void *data_00c1bff8;
+extern P(G) data_00c40738;
+extern P(void) data_00c1bff8;
 extern Pl *func_008959c0(G *, s32);
 extern s32 func_005c0700(void *, u32);
 extern s32 uEm066_isSameArea(Self *, D *);

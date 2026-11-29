@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct D { u8 p0[0xc]; void *fc; u8 p00[0x10]; u8 f20[0x34]; u8 f54; u8 p01[0x33]; f32 f88; u8 p1[4]; s32 f90; u8 p2[0xc]; u8 step; u8 p3[0x2ca-0xa1]; u8 f2ca; u8 p4[0x585-0x2cb]; u8 f585; } D;
-typedef struct P { u8 p[0xd5c]; D *d; } P;
+typedef struct D { u8 p0[0xc]; P(void) fc; u8 p00[0x10]; u8 f20[0x34]; u8 f54; u8 p01[0x33]; f32 f88; u8 p1[4]; s32 f90; u8 p2[0xc]; u8 step; u8 p3[0x2ca-0xa1]; u8 f2ca; u8 p4[0x585-0x2cb]; u8 f585; } D;
+typedef struct P { u8 p[0xd5c]; P(D) d; } P;
 extern void func_0065e9ec(P *self);
 extern void uAinpcPreview_clearPreviewFlags(P *self);
 extern void func_0066fa98(P *self, s32 a, s32 b, s32 c);

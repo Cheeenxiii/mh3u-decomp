@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_0045679c(s32, s32);
 u8 *init_00537520();
@@ -11,6 +12,6 @@ void func_00a27d98(void) {
         return;
     }
     temp_r0 = init_00537520();
-    (*(s32 *)((u8 *)(temp_r0) + 0x1e8)) = 0;
-    (*(s32 **)((u8 *)(temp_r0) + 0)) = &uIDStartMenuCommonBG_vftable;
+    LD(s32, temp_r0, 0x1e8) = 0;
+    LDP(s32, temp_r0, 0) = &uIDStartMenuCommonBG_vftable;
 }

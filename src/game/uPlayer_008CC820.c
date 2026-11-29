@@ -1,7 +1,8 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct D { u8 pad[0x2f0]; V4 f2f0, f300, f310, f320, f330, f340; u8 pad2[0x3b0 - 0x350]; V4 f3b0; u8 pad3[0xdfc - 0x3c0]; u8 fdfc[0x14]; u8 fe10[0x14]; u8 fe24[4]; } D;
-typedef struct S { u8 pad[0xd5c]; D *d; } S;
+typedef struct S { u8 pad[0xd5c]; P(D) d; } S;
 extern void func_0090731c(S *self, V4 *t, void *a, void *b, void *c);
 void uPlayer_calcMotionBlend(S *self)
 {

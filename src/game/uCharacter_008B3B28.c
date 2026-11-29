@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct { u8 f0, f1, f2; u8 pad[0x69]; u32 f6c; u8 pad2[0x700 - 0x70]; u32 f700; } D;
-typedef struct { u8 pad[0xd5c]; D *d; } S;
+typedef struct { u8 pad[0xd5c]; P(D) d; } S;
 extern void uCharacter_clearUnitGroup(S *, s32, s32);
 extern void func_00a3a120(S *, s32);
 void func_008b3b28(S *self, s32 a)

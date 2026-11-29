@@ -1,11 +1,12 @@
+#include "ptr.h"
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8; typedef float f32;
 typedef struct { s32 x, y, z; f32 w; } VI;
 typedef struct { u8 b0; char pad[0x37]; VI pos; char pad2[0x93]; u8 bdb; char pad3[3]; u8 bdf; u8 be0; } Sub;
-typedef struct { void *vt; u32 f4; char pad[0xd58]; Sub sub; } U;
-typedef struct { char pad[0x14]; U *s[0x20]; } G;
+typedef struct { P(void) vt; u32 f4; char pad[0xd58]; Sub sub; } U;
+typedef struct { char pad[0x14]; P(U) s[0x20]; } G;
 typedef struct { char pad[0x54]; u8 f54; char pad2[0x23]; VI f78; char pad3[0xc]; u8 f94; s32 f98; u8 f9c; } D;
-typedef struct { char pad[0xd5c]; D *d; } S;
-extern G *data_00c1bff8;
+typedef struct { char pad[0xd5c]; P(D) d; } S;
+extern P(G) data_00c1bff8;
 extern void func_0066ddbc(S *);
 extern void func_0066b608(S *, s32, U *, VI *);
 static __inline s32 alive(U *u) { u32 k = u->f4 & 7; return k == 2 || k == 1; }

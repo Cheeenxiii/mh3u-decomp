@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct R { s32 a, b; } R;
-extern void *data_00beb6d0;
+extern P(void) data_00beb6d0;
 extern R func_00888db4(void *g, s32 a, s32 b, f32 x, f32 y, s32 c, s32 d);
 #define SND1 { void **pg = &data_00beb6d0; f32 y = 0.0f; f32 x = 1.0f; void *g = *pg; func_00888db4(g, 8, 2, x, y, 0, 0); }
 #define SND2 { void **pg = &data_00beb6d0; s32 z = 0; f32 y = 0.0f; f32 x = 1.0f; void *g = *pg; func_00888db4(g, 8, 2, x, y, z, z); }

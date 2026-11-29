@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 func_00907680(u8 *arg0, s32 arg1);
 void uPlayerPreview_updatePreviewDraw();
@@ -21,13 +22,13 @@ void func_008d4218(u8 *arg0, s32 arg1, s32 arg2) {
     }
     switch (arg2) {
     case 2:
-        uPlayerPreview_updatePreviewDraw((s32) arg0, (*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 0x24));
+        uPlayerPreview_updatePreviewDraw((s32) arg0, LD(s32, arg0, 0xD5C) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 0x24));
         return;
     case 0:
-        uPlayerPreview_updatePreviewDraw((s32) arg0, (*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 7));
+        uPlayerPreview_updatePreviewDraw((s32) arg0, LD(s32, arg0, 0xD5C) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 7));
         return;
     case 1:
-        uPlayerPreview_updatePreviewDraw((s32) arg0, (*(s32 *)((u8 *)(arg0) + 0xD5C)) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 4));
+        uPlayerPreview_updatePreviewDraw((s32) arg0, LD(s32, arg0, 0xD5C) + 0x800 + 0x1C8, (s32) &data_00c88644, (s32) var_r5, /* extra? */ &data_00c88638, /* extra? */ (var_r0 | 4));
         return;
     }
 }

@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uIDLobbyTop.h"
 
 void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
 u8 *findEntryIndex_00a2dd74(u8 *arg0, s32 arg1);
 void updateState_0054937c(u8 *arg0, f32 arg1);
-extern u8 *data_00c179d0;
+extern P(u8) data_00c179d0;
 
 /* name: onCursorMove */
 void uIDLobbyTop_onCursorMove(u8 *arg0, u32 arg1) {

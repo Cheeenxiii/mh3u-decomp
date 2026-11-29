@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
-typedef struct S { u8 pad[0x170c0]; void *o0; void *o1; } S;
+typedef struct S { u8 pad[0x170c0]; P(void) o0; P(void) o1; } S;
 extern __weak void func_00564810(void *o, s32 v);
-extern void *data_00c3b978;
+extern P(void) data_00c3b978;
 extern s32 func_0058eae4(void *g, s32 n);
 
 void func_002bf88c(S *self)

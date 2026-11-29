@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
 void uPlayerPreview_update();
 void uPlayerPreview_setPartsVisible(u8 *);
-extern u8 *data_00c3b978;
+extern P(u8) data_00c3b978;
 
 void uPlayerPreview_vf10(u8 *arg0) {
     s32 var_r4;
@@ -11,7 +12,7 @@ void uPlayerPreview_vf10(u8 *arg0) {
 
     var_r5 = arg0;
     uPlayerPreview_update();
-    if ((*(u8 *)((u8 *)(data_00c3b978) + 0x383)) != 0) {
+    if (LD(u8, data_00c3b978, 0x383) != 0) {
         var_r6 = var_r5 + 0x2600;
         if ((s32) (*(s8 *)(var_r6 + 0xA6)) > 0) {
             var_r4 = 0;

@@ -1,5 +1,6 @@
 /* name: applyUnitParam */
 #include "types.h"
+#include "ptr.h"
 #include "game/uPlayerPreview.h"
 
 extern void func_008a6254(uPlayerPreview *self, u32 rno, u32 param, u32 group);
@@ -21,7 +22,7 @@ s32 uPlayerPreview_applyUnitParam(uPlayerPreview *self, u16 *param, s32 arg)
     }
     p = param + idx * 6;
     func_008a6254(self, *p, *(u32 *)(p + 2), *(u32 *)(p + 4));
-    if (*(u8 *)((u8 *)param + 0x1d) == idx) {
+    if (LD(u8, param, 0x1d) == idx) {
         func_008a62b4(self, *(u32 *)(param + 0xc), 0);
     }
     if (*(u8 *)(param + 0xe) == idx) {

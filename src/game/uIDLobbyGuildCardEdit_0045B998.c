@@ -1,6 +1,7 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct O { u8 pad[0x70]; u32 fl; } O;
-typedef struct S { u8 pad[0x238]; s32 f238; u8 p0[2]; s8 pages; u8 p1[0x1d]; u8 dis[8]; O *obj[0x20]; O *f2e4; O *f2e8; u8 p3[0x80]; O *btn[8]; u8 p5[4]; s32 f390; u8 f394[4]; } S;
+typedef struct S { u8 pad[0x238]; s32 f238; u8 p0[2]; s8 pages; u8 p1[0x1d]; u8 dis[8]; P(O) obj[0x20]; P(O) f2e4; P(O) f2e8; u8 p3[0x80]; P(O) btn[8]; u8 p5[4]; s32 f390; u8 f394[4]; } S;
 extern O *func_00a2dd50(S *self, s32 a, s32 b);
 extern void disableObjects(void *p);
 extern void updateFlag(void *p);

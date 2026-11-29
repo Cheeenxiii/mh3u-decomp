@@ -1,18 +1,20 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uEffect020_DTI;
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&uEffect020_DTI);
-    return a->vt->alloc(a, size, align, uEffect020_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, uEffect020_DTI.tag);
 }
-typedef struct Obj { void *vt; u8 pad[0xa8]; s32 ac; s32 b0[8]; s32 *self; } Obj;
-extern void *data_00b4dfa8;
+typedef struct Obj { P(void) vt; u8 pad[0xa8]; s32 ac; s32 b0[8]; P(s32) self; } Obj;
+extern P(void) data_00b4dfa8;
 extern Obj *func_00264fc4(Obj *self);
 static __inline Obj *ctor(Obj *self)
 {

@@ -1,8 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct Alloc Alloc;
-typedef struct AVT { u8 pad[0x2c]; void (*free)(Alloc *a, void *p); } AVT;
-struct Alloc { AVT *vt; };
-typedef struct E { void *vt; u8 pad[0x1e6c]; void *t0; void *t1; void *t2; } E;
+typedef void FnFree(Alloc *a, void *p);
+typedef struct AVT { u8 pad[0x2c]; FPTR(FnFree) free; } AVT;
+struct Alloc { P(AVT) vt; };
+typedef struct E { P(void) vt; u8 pad[0x1e6c]; P(void) t0; P(void) t1; P(void) t2; } E;
 extern u8 data_00b64e54[];
 extern u8 uEm011_DTI[];
 extern Alloc *MtDTI_allocator(void *dti);
@@ -19,5 +21,5 @@ void uEm011_dtor(E *self)
     rel(&self->t2);
     p = uEnemy_dtor_00858fe8(self);
     a = MtDTI_allocator(uEm011_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }

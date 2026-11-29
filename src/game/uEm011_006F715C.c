@@ -1,15 +1,16 @@
 #include "types.h"
+#include "ptr.h"
 #include "game/uEm011.h"
 
-typedef struct E { u8 pad[0x1e70]; void *t0; void *t1; void *t2; } E;
+typedef struct E { u8 pad[0x1e70]; P(void) t0; P(void) t1; P(void) t2; } E;
 extern void func_0097e030(void *t);
 static __inline void rel(void **slot) { if (*slot) { func_0097e030(*slot); *slot = 0; } }
 /* name: setShadowParam */
 u32 func_00a347bc(void *self, u32 i);
-extern void *data_00c42554;
+extern P(void) data_00c42554;
 
 s32 func_006f715c(s32 arg0) {
-    if ((*(u8 *)((u8 *)((*(void **)((u8 *)((arg0 + 0x1800)) + 0x248))) + 0xDC)) == 0) {
+    if (LD(u8, LDP(void, arg0 + 0x1800, 0x248), 0xDC) == 0) {
         return 1;
     }
     return 0;

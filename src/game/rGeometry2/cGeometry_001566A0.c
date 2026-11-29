@@ -1,10 +1,11 @@
 #include "types.h"
+#include "ptr.h"
 
 struct rGeometry2_cGeometry {
     u8 pad0[4];
     u8 Active;              /* +0x4 */
     u8 pad5[3];
-    void *field8;           /* +0x8 */
+    P(void) field8;           /* +0x8 */
     u8 LocalAllocate;       /* +0xc */
     u8 padD[3];
     u8 GeometryAABB[0x24];  /* +0x10 */
@@ -13,7 +14,7 @@ struct rGeometry2_cGeometry {
     u8 mJointNo1;           /* +0x36 */
     u8 Scale;               /* +0x37 */
     u8 pad38[4];
-    void *mpAddonObject;    /* +0x38 */
+    P(void) mpAddonObject;    /* +0x38 */
 };
 
 extern void rGeometry2_cGeometry_releaseGeometry(struct rGeometry2_cGeometry *self);
@@ -25,7 +26,7 @@ void rGeometry2_cGeometry_vf16(struct rGeometry2_cGeometry *self, u32 param)
     void (*fn)(struct rGeometry2_cGeometry *);
 
     if (self->LocalAllocate != 0) {
-        if ((*(u32 *)((u8 *)self->field8 + 4) & 0xff) == (param & 0xff)) {
+        if ((LD(u32, self->field8, 4) & 0xff) == (param & 0xff)) {
             self->LocalAllocate = 1;
             return;
         }
