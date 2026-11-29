@@ -1,19 +1,57 @@
-typedef struct Obj Obj;
-typedef struct { char pad[8]; char s[1]; } Str;
-typedef struct { Str *p; } MtString;
-struct Vt { void *f[35]; int (*vf35)(Obj *, int, int); };
-struct Obj { struct Vt *vt; };
-extern Obj *data_00c406a0;
-extern char data_00b08b50[];
-extern char data_00b08b4c[];
-extern void MtString_format(MtString *s, const char *fmt, int v);
-extern void uIDLobbyGuildCardMenu_setupTexts(void *self, const char *s, int f);
-extern void MtString_dtor(MtString *s);
-void uIDLobbyGuildCardMenu_setMessage(void *self)
-{
-    MtString s;
-    s.p = 0;
-    MtString_format(&s, data_00b08b50, data_00c406a0->vt->vf35(data_00c406a0, 0x97, 0xd));
-    uIDLobbyGuildCardMenu_setupTexts(self, s.p ? s.p->s : data_00b08b4c, 0);
-    MtString_dtor(&s);
+/* Not matching yet: equivalent code, a few instructions differ. */
+#include "types.h"
+
+s32 func_002e9dc0(s32);
+s32 func_0045de58(u8 *);
+s32 func_0045ed5c(u8 *, s32, s8, s8);
+s32 func_0045edb4(u8 *, s32, s8, s8);
+s32 uIDLobbyGuildCardMenu_updateMenu(u8 *);
+s32 uIDLobbyGuildCardMenu_updateMenuState(u8 *);
+extern s32 data_00c179d0;
+extern u8 *data_00c3b978;
+extern s32 data_00c406c0;
+
+void uIDLobbyGuildCardMenu_vf59(u8 *arg0) {
+    s32 temp_r0;
+    s8 var_r4;
+    s8 var_r6;
+    u8 temp_r0_2;
+    u8 temp_r0_3;
+
+    temp_r0 = func_002e9dc0(data_00c179d0);
+    var_r4 = 0;
+    var_r6 = 0;
+    if (temp_r0 != 0) {
+        var_r4 = (*(s8 *)((u8 *)(data_00c3b978) + 0x383));
+        if (var_r4 == 0) {
+            temp_r0_2 = (*(u8 *)((u8 *)((data_00c406c0 + 0x4C00)) + 0x118));
+            switch (temp_r0_2) {                    /* switch 1; irregular */
+            case 0:                                 /* switch 1 */
+            case 1:                                 /* switch 1 */
+                /* fallthrough */
+            case 7:                                 /* switch 1 */
+            case 20:                                /* switch 1 */
+                var_r6 = 1;
+                break;
+            }
+        }
+    }
+    temp_r0_3 = (*(u8 *)((u8 *)(arg0) + 0x240));
+    switch (temp_r0_3) {                            /* switch 2; irregular */
+    default:                                        /* switch 2 */
+        func_0045ed5c(arg0, temp_r0, var_r4, var_r6);
+        break;
+    case 1:                                         /* switch 2 */
+        func_0045ed5c(arg0, temp_r0, var_r4, var_r6);
+        uIDLobbyGuildCardMenu_updateMenuState(arg0);
+        break;
+    case 2:                                         /* switch 2 */
+        func_0045ed5c(arg0, temp_r0, var_r4, var_r6);
+        func_0045de58(arg0);
+        break;
+    case 4:                                         /* switch 2 */
+        uIDLobbyGuildCardMenu_updateMenu(arg0);
+        break;
+    }
+    func_0045edb4(arg0, temp_r0, var_r4, var_r6);
 }

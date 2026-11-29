@@ -1,0 +1,19 @@
+typedef struct Obj Obj;
+typedef struct { char pad[8]; char s[1]; } Str;
+typedef struct { Str *p; } MtString;
+struct Vt { void *f[35]; int (*vf35)(Obj *, int, int); };
+struct Obj { struct Vt *vt; };
+extern Obj *data_00c406a0;
+extern char data_00b08b50[];
+extern char data_00b08b4c[];
+extern void MtString_format(MtString *s, const char *fmt, int v);
+extern void uIDLobbyGuildCardMenu_setupTexts(void *self, const char *s, int f);
+extern void MtString_dtor(MtString *s);
+void uIDLobbyGuildCardMenu_setMessage(void *self)
+{
+    MtString s;
+    s.p = 0;
+    MtString_format(&s, data_00b08b50, data_00c406a0->vt->vf35(data_00c406a0, 0x97, 0xd));
+    uIDLobbyGuildCardMenu_setupTexts(self, s.p ? s.p->s : data_00b08b4c, 0);
+    MtString_dtor(&s);
+}

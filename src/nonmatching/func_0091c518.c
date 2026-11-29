@@ -1,58 +1,41 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: calculateMultiplier */
+/* name: getSlotCount */
 #include "types.h"
 
-extern int FUN_008f2878(int, const char *, int);
+extern s32 func_008f2878(s32, u8 *, s32);
 
-int func_0091c518(int param_1, const char *param_2, int param_3)
+s32 func_0091c518(s32 param_1, u8 *param_2, s32 param_3)
 {
-    int iVar1;
-    int iVar2;
-    int r4;
-    int r6;
+    s32 iVar1;
+    s32 iVar2;
+    s8 cVar3;
 
-    iVar1 = FUN_008f2878(param_1, param_2, param_3);
+    iVar1 = func_008f2878(param_1, param_2, param_3);
     iVar2 = 0;
-    if (iVar1 != 0)
-    {
-        r4 = 1;
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x40, 1);
-        if (iVar2 != 0)
-        {
-            r4 = 2;
+    if (iVar1 != 0) {
+        cVar3 = 1;
+        if (func_008f2878(param_1, param_2 + 0x40, 1) != 0) {
+            cVar3 = 2;
         }
-        iVar2 = FUN_008f2878(param_1, param_2, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x10, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2 + 0x10, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x20, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2 + 0x20, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x30, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2 + 0x30, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x50, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2 + 0x50, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        iVar2 = FUN_008f2878(param_1, param_2 + 0x60, 1);
-        if (iVar2 != 0)
-        {
-            r4 = r4 + 1;
+        if (func_008f2878(param_1, param_2 + 0x60, 1) != 0) {
+            cVar3 = cVar3 + 1;
         }
-        r6 = (signed char)iVar1 * (signed char)r4;
-        iVar2 = (signed char)r6;
+        iVar2 = (s8)((s8)iVar1 * cVar3);
     }
     return iVar2;
 }
