@@ -18,7 +18,7 @@ extern void FUN_0010a724(void *this);
 extern s32 FUN_00502fbc(s32 handle);
 extern void FUN_0010951c(s32 value, s32 arg2);
 
-void uMovie_Player_AsyncReader_readAsync(uMovie_Player_AsyncReader *this,
+void udsTransport_readAsync(uMovie_Player_AsyncReader *this,
                                          s32 *result,
                                          s32 handle)
 {

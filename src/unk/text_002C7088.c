@@ -2,7 +2,7 @@
 
 void uMovie_Player_AsyncReader_release(s32 arg0);
 void uMovie_Player_AsyncReader_release_0010a724(u8 *arg0);
-s32 uMovie_Player_AsyncReader_cancel(s32 arg0) {
+s32 udsTransport_cancel(s32 arg0) {
     s32 var_r5;
 
     var_r5 = 0;

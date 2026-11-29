@@ -3,7 +3,7 @@
 s32 uMovie_Player_AsyncReader_release();
 s32 uMovie_Player_AsyncReader_release_0010a724(u8 *);
 
-s32 uMovie_Player_AsyncReader_stop_002c7eac(u8 *arg0) {
+s32 udsTransport_stop_002c7eac(u8 *arg0) {
     s32 var_r5;
 
     var_r5 = 0;
@@ -16,7 +16,7 @@ s32 uMovie_Player_AsyncReader_stop_002c7eac(u8 *arg0) {
     return var_r5;
 }
 
-s32 uMovie_Player_AsyncReader_cancelRead(u8 *arg0) {
+s32 udsTransport_cancelRead(u8 *arg0) {
     s32 var_r5;
 
     var_r5 = 0;

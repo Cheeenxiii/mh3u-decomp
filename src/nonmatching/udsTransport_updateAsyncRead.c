@@ -2,7 +2,7 @@
 #include "types.h"
 #include "game/uMovie/Player/AsyncReader.h"
 
-void uMovie_Player_AsyncReader_updateAsyncRead(uMovie_Player_AsyncReader *this, int *param_2, int param_3, unsigned int param_4)
+void udsTransport_updateAsyncRead(uMovie_Player_AsyncReader *this, int *param_2, int param_3, unsigned int param_4)
 {
     int iVar1;
     int iVar2;
