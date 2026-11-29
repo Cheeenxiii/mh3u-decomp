@@ -14,7 +14,7 @@ typedef struct sLtRender {
     s32 field_6BA0; /* 0x6BA0 n=3 */
     s32 field_6BA4; /* 0x6BA4 n=1 */
     u8 unk_6BA8[0x8];
-    s32 field_6BB0; /* 0x6BB0 n=9 also-narrow */
+    s32 renderFlags; /* 0x6BB0 bit 0 wait VSync, 0x40/0x1000000/0x6000000 stereo 3D, bit 29 applet override, 0x200/0x400 queue modes */
     s32 field_6BB4; /* 0x6BB4 n=1 */
     u8 unk_6BB8[0x4];
     s32 field_6BBC; /* 0x6BBC n=1 */
@@ -52,7 +52,8 @@ typedef struct sLtRender {
     s32 field_8918; /* 0x8918 n=2 */
     u8 unk_891C[0x4];
     s32 field_8920; /* 0x8920 n=1 */
-    u8 unk_8924[0x14];
+    u32 clearMask; /* 0x8924 ANDed with the mask of clear records */
+    u8 unk_8928[0x10];
     u32 mRenderSkipFrame; /* 0x8938 */
     u8 field_893C; /* 0x893C n=2 */
     u8 mActiveDisplay; /* 0x893D */
