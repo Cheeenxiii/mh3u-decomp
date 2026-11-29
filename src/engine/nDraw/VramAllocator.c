@@ -1,13 +1,13 @@
 #include "types.h"
 
-typedef struct VT { u8 pad[0x28]; void *(*f28)(void *self, u32 a, u32 b, s32 c, s32 d); } VT;
+void nDraw_VramAllocator_insertTail(void *self, u8 *arg1, u8 *arg2) {
+    u8 *temp_r0;
 
-void *nDraw_VramAllocator_vf8(VT **self, u32 a, u32 b)
-{
-    return (*self)->f28(self, a, b, 0, 0);
-}
-
-void *nDraw_VramAllocator_vf9(VT **self, u32 a, u32 b, s32 c)
-{
-    return (*self)->f28(self, a, b, c, 0);
+    (*(void **)((u8 *)(arg1) + 0xC)) = arg2;
+    (*(void **)((u8 *)(arg1) + 8)) = (u8 *) (*(void **)((u8 *)(arg2) + 8));
+    temp_r0 = (*(void **)((u8 *)(arg2) + 8));
+    if (temp_r0 != NULL) {
+        (*(void **)((u8 *)(temp_r0) + 0xC)) = arg1;
+    }
+    (*(void **)((u8 *)(arg2) + 8)) = arg1;
 }

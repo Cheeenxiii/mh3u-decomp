@@ -1,19 +1,27 @@
 #include "types.h"
 
-extern u32 sCec_vftable;
-extern u32 sCec_DTI;
-extern void *MtDTI_allocator(u32 *p);
-extern void sCec_release(void *self);
-extern void *cSystem_dtor(void *self);
+s32 func_004e5dac();
 
-void sCec_vf1(void *self)
-{
-    void *res;
-    void **obj;
+void sCec_release(u8 *arg0) {
+    void **temp_r0;
+    void **temp_r0_2;
 
-    *(u32 *)self = (u32)&sCec_vftable;
-    sCec_release(self);
-    res = cSystem_dtor(self);
-    obj = (void **)MtDTI_allocator(&sCec_DTI);
-    (*(void (**)(void *, void *))(*(u32 *)obj + 0x2c))(obj, res);
+    if ((*(u8 *)((u8 *)(arg0) + 0x2C)) == 0) {
+        return;
+    }
+    temp_r0 = (*(void ***)((u8 *)(arg0) + 0x14));
+    if (temp_r0 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
+        (*(void ***)((u8 *)(arg0) + 0x14)) = NULL;
+    }
+    if ((*(u8 *)((u8 *)(arg0) + 0x2D)) != 0) {
+        func_004e5dac();
+        (*(u8 *)((u8 *)(arg0) + 0x2D)) = 0U;
+    }
+    temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x20));
+    if (temp_r0_2 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0_2) + 4))(temp_r0_2);
+        (*(void ***)((u8 *)(arg0) + 0x20)) = NULL;
+    }
+    (*(u8 *)((u8 *)(arg0) + 0x2C)) = 0U;
 }

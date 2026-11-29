@@ -2,6 +2,7 @@
 
 s32 isValidItemId(s32, s32);
 extern s32 data_00c43360;
+s32 func_00609a0c();
 
 u8 func_005f8388(s32 arg0) {
     u8 var_r0;
@@ -18,4 +19,12 @@ s32 func_005f83a0(s32 arg0) {
         return 0;
     }
     return 1;
+}
+
+void func_005f842c(void *self, u8 *arg1, s16 arg2) {
+    (*(s16 *)((u8 *)(arg1) + 0x12)) = arg2;
+    func_00609a0c();
+    if ((s32) (*(s16 *)((u8 *)(arg1) + 0xC)) >= (s32) (*(s16 *)((u8 *)(arg1) + 0xE))) {
+        (*(s16 *)((u8 *)(arg1) + 0xC)) = 0;
+    }
 }
