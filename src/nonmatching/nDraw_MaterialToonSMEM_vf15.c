@@ -1,6 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_0062f2d4(void)
+void nDraw_MaterialToonSMEM_vf15(void)
 {
 }

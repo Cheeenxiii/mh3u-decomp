@@ -1,19 +1,14 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+void uModel_vf9(u8 *arg0);
+void nCollision_uPreviewModel_vf9(u8 *self) {
+    void **temp_r0;
 
-extern void *uModel_dtor_00864fa4(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 nCollision_uPreviewModel_DTI;
-
-void nCollision_uPreviewModel_dtor(void *self)
-{
-    void *p = uModel_dtor_00864fa4(self);
-    Allocator *a = MtDTI_allocator(&nCollision_uPreviewModel_DTI);
-    a->vt->free(a, p);
+    temp_r0 = (*(void ***)((u8 *)(self) + 0xC60));
+    if ((temp_r0 != NULL) && ((*(s32 (**)(void *))((u8 *)(*temp_r0) + 0xC))(temp_r0) != 0)) {
+        uModel_vf9(self);
+        return;
+    }
+    (*(s32 *)((u8 *)(self) + 4)) = (s32) ((*(s32 *)((u8 *)(self) + 4)) & ~0x2000);
+    (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(self) + 0))) + 0x40))(self);
 }

@@ -1,8 +1,20 @@
 #include "types.h"
 
 extern void func_0028d924();
+void aAppAreaBase_vf7(void);
+f64 func_0058f470(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00888ec8(u8 *self);
+extern u8 *data_00beb6d0;
+extern u8 *data_00c3b978;
 
 void func_0013e2c0(void)
 {
     func_0028d924();
+}
+
+void aStaffroll_vf7(u8 *self) {
+    aAppAreaBase_vf7();
+    func_0058f470(data_00c3b978, 0, 0, 1);
+    func_00888ec8(data_00beb6d0);
+    (*(f32 *)((u8 *)(self) + 0x20)) = 0.0f;
 }

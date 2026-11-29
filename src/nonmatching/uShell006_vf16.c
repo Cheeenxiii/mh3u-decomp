@@ -1,6 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_00836188(void)
+void uShell006_vf16(void)
 {
 }

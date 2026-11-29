@@ -1,17 +1,18 @@
 #include "types.h"
-typedef struct { f32 x, y, z, w; } V3;
-typedef struct J { u8 pad[0x38]; V3 pos; u8 pad2[0x60]; } J;
-typedef struct S { u8 pad[0xe0]; V3 pos; u8 pad2[0x11c]; J *joints; u8 *map; } S;
-static __inline void set(V3 *o, const V3 *s) { V3 t; t.w = 0.0f; t.x = s->x; t.y = s->y; t.z = s->z; *o = t; }
-void uModel_getJointPos_00199d04(S *self, s32 idx, V3 *out)
-{
-    if (out) {
-        u8 j = self->map[(u8)idx];
-        J *jt;
-        if (j == 0xff || (jt = &self->joints[j]) == 0) {
-            set(out, &self->pos);
-        } else {
-            set(out, &jt->pos);
+
+void findItem_00579740(s32 arg0, s32 arg1);
+u8 * func_00194c68(u8 *self, s32 arg1);
+void func_001988f4(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *temp_r0;
+
+    if (((*(s32 *)((u8 *)(arg0) + 0xF0)) != 0) && (temp_r0 = func_00194c68(arg0, arg1), (temp_r0 != NULL))) {
+        switch (arg2) {
+        case 2:
+            findItem_00579740((s32) temp_r0, 0x108CF0D0);
+            return;
+        case 0:
+            findItem_00579740((s32) temp_r0, 0x923330DE);
+            return;
         }
     }
 }
