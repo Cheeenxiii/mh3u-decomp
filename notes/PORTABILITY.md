@@ -1,8 +1,8 @@
 # Portability conventions
 
-The sources are also meant to be compiled natively by a port, on 64-bit hosts where game memory
-stays a 32-bit space: a pointer stored in memory is 4 bytes there, and a vtable entry or a function
-pointer in data is a game address, not a host one. `include/ptr.h` gives the spellings below. With
+The sources should also compile for other targets, including 64-bit hosts where the game's memory
+remains a 32-bit space: there, a pointer stored in memory is 4 bytes, and a vtable entry or a
+function pointer in data is a game address, not a host one. `include/ptr.h` gives the spellings below. With
 armcc they expand to the plain C on the right and produce the same code, so matching is unaffected.
 
 | Write | Instead of | For |
@@ -19,8 +19,8 @@ Pointers held in locals and parameters stay plain C pointers.
 Other rules:
 
 - Reach globals through their symbol only, never through a fixed address.
-- Keep armcc keywords (`__weak`, `__packed`, `__value_in_regs`, `__forceinline`) as they are. The
-  port build defines them away.
+- Keep armcc keywords (`__weak`, `__packed`, `__value_in_regs`, `__forceinline`) as they are. Other
+  builds define them away.
 - Declare a function once, in a shared header, not with a local prototype in each file that calls it.
 - Prefer a typed struct field (`self->mpWork`) to `LD`/`LDP` once the layout is known.
 
