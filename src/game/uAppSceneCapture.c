@@ -1,19 +1,9 @@
 #include "types.h"
+extern void *data_00c3b978;
+extern void func_0058f1fc(void *self);
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
 
-extern void *uSceneCapture_dtor_0030d2cc(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uAppSceneCapture_DTI;
-
-void uAppSceneCapture_dtor(void *self)
+void func_003cd7d8(void)
 {
-    void *p = uSceneCapture_dtor_0030d2cc(self);
-    Allocator *a = MtDTI_allocator(&uAppSceneCapture_DTI);
-    a->vt->free(a, p);
+    func_0058f1fc(data_00c3b978);
 }

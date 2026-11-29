@@ -1,11 +1,8 @@
 #include "types.h"
 
-s32 cParticleGenerator_vf6();
-s32 cParticleGeneratorSizeBillboard_initSize(s32, s32, s32);
+extern int func_00405c24(int param_1, int param_2);
 
-s32 cParticleGeneratorSizeBillboard_vf6(s32 arg0) {
-    if ((cParticleGenerator_vf6() != 0) && (cParticleGeneratorSizeBillboard_initSize(arg0, 0xB0, 0) != 0)) {
-        return cParticleGeneratorSizeBillboard_initSize(arg0, 0xC0, 0);
-    }
-    return 0;
+int func_0051749c(int param_1)
+{
+    return func_00405c24(param_1, 0) != 0;
 }

@@ -1,32 +1,18 @@
 #include "types.h"
 
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-extern Alloc *MtDTI_allocator(void *dti);
-typedef struct { void *vt; char pad[0x30]; unsigned short h34; char p2[0xe]; int f44; int f48; int f4c; } Obj;
-extern char data_00b572e4[];
-extern char data_00b4f3a8[];
-extern char MtHeapAllocator_DTI[];
-extern void func_0093914c(int h, int v);
-extern void releaseResource(Obj *self);
-extern void MtNetObject_vf4();
+s32 func_0010c74c();
+s32 func_0010c7d8(s32);
 
-static __inline Obj *dtor(Obj *self)
-{
-    self->vt = data_00b572e4;
-    func_0093914c(self->h34, self->f4c);
-    self->vt = data_00b4f3a8;
-    releaseResource(self);
-    return self;
-}
-static __inline void del(Obj *p) { int m = -1; void *d = MtHeapAllocator_DTI; Alloc *a; p->f44 = m; a = MtDTI_allocator(d); a->vt->free(a, p); }
-void MtHeapAllocator_destroy(Obj *self)
-{
-    del(dtor(self));
-}
+s32 func_003ad838(s32 arg0, s32 arg1) {
+    s32 temp_r4;
+    u8 *temp_r4_2;
 
-void func_003adb04(void)
-{
-    MtNetObject_vf4();
+    if (arg1 == 0) {
+        return 0;
+    }
+    func_0010c74c();
+    temp_r4_2 = (u8 *)arg1 - 8;
+    temp_r4 = ((*(s32 *)((u8 *)(temp_r4_2) + -8)) * 0x10) - ((u32) (*(u32 *)((u8 *)(temp_r4_2) + 0)) >> 0x10);
+    func_0010c7d8(arg0);
+    return temp_r4;
 }

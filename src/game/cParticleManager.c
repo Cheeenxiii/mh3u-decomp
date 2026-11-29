@@ -1,9 +1,11 @@
 #include "types.h"
 
-void cParticleManager_vf12(u8 *arg0) {
-    u8 *temp_r1;
+typedef struct Obj { void *vt; } Obj;
+extern void *sCollision_cSbcMoveResetReserveInfoAll_vftable;
 
-    temp_r1 = (*(void **)((u8 *)(arg0) + 4));
-    (*(s32 *)((u8 *)(arg0) + 0x90)) = (s32) (*(s32 *)((u8 *)(temp_r1) + 0x104));
-    (*(s32 *)((u8 *)(arg0) + 0x94)) = (s32) (*(s32 *)((u8 *)(temp_r1) + 0x108));
+
+
+s32 func_003c7a10(u8 *arg0, s32 arg1) {
+    (*(s32 *)((u8 *)(arg0) + 32)) = arg1;
+    return 1;
 }

@@ -1,6 +1,11 @@
 #include "types.h"
+typedef struct Obj { u8 pad[0xf0]; u32 flags; } Obj;
 
-void uBaseEffect_vf18(u8 *arg0, s32 arg2, s32 arg2_) {
-    (*(s32 (**)(u8 *, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x58))(arg0, arg2);
-    (*(s32 *)((u8 *)(arg0) + 0x34)) = arg2_;
+
+void func_0025b4dc(Obj *self, s32 on)
+{
+    if (on)
+        self->flags |= 2;
+    else
+        self->flags &= ~2;
 }

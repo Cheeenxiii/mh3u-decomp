@@ -26,3 +26,11 @@ void setFlag800(Obj *self, s32 on)
     else
         self->flags &= ~2048;
 }
+
+void func_00564fc4(Obj *self, s32 on)
+{
+    if (on)
+        self->flags |= 1024;
+    else
+        self->flags &= ~1024;
+}

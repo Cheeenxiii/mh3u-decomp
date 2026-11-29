@@ -1,6 +1,12 @@
 #include "types.h"
 
+typedef struct Obj { u8 pad[0x45e]; u8 fa4; } Obj;
 s32 setFlags_00535d70(u8 *, s32, s32);
+
+void func_0034be8c(Obj *self)
+{
+    self->fa4 = 0;
+}
 
 void uIDCockpitSign_vf54(u8 *arg0) {
     u32 var_r4;

@@ -2,6 +2,10 @@
 
 s32 uID_vf54(u8 *);
 
+void func_00381518(void **arg0) {
+    (*(s32 (**)(void **, s32))((u8 *)(*arg0) + 0x70))(arg0, 0);
+}
+
 void uIDLobbyMyhMe1_vf54(u8 *arg0) {
     s32 var_r4;
     s32 var_r4_2;

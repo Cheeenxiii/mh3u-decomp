@@ -40,3 +40,13 @@ void func_002d309c(void *p)
 {
     func_002d2174(0x43, 0xa7, p, 0);
 }
+
+void func_002d30b0(void *p)
+{
+    func_002d2174(0x3e, 0xa2, p, 0);
+}
+
+void func_002d30c4(void *p)
+{
+    func_002d2174(0x4a, 0xae, p, 0);
+}

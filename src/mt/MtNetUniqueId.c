@@ -1,9 +1,19 @@
 #include "types.h"
 
-s32 MtNetUniqueId_dtor_002ca66c(s32);
+typedef struct Allocator Allocator;
+typedef struct AllocatorVtbl {
+    void *slots[11];
+    void (*free)(Allocator *self, void *p);
+} AllocatorVtbl;
+struct Allocator { AllocatorVtbl *vt; };
 
+extern void *MtNetObject_dtor_0022d3f8(void *self);
+extern Allocator *MtDTI_allocator(void *key);
+extern u8 MtNetUniqueId_DTI;
 
-
-s32 MtNetUniqueId_dtor_00286120(s32 p) {
-    return MtNetUniqueId_dtor_002ca66c(p + 0x2a4) - 0x2a4;
+void MtNetUniqueId_dtor(void *self)
+{
+    void *p = MtNetObject_dtor_0022d3f8(self);
+    Allocator *a = MtDTI_allocator(&MtNetUniqueId_DTI);
+    a->vt->free(a, p);
 }

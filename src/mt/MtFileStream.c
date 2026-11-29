@@ -1,11 +1,15 @@
 #include "types.h"
-typedef struct S S;
-typedef struct T T;
-struct TVT { void *f[8]; s32 (*rd)(T *, void *, s32); };
-struct T { struct TVT *vt; };
-struct VT { void *f[6]; s32 (*ok)(S *); };
-struct S { struct VT *vt; T *t; };
-void MtFileStream_vf13(S *self, void *buf, s32 n)
+
+typedef struct Sub Sub;
+struct SubVt { void *f[17]; void (*f44)(Sub *self); };
+struct Sub { struct SubVt *vt; };
+typedef struct Obj { u8 pad[0x4]; Sub *sub; } Obj;
+
+
+
+void func_002839a8(Obj *self)
 {
-    if (self->t && self->vt->ok(self)) self->t->vt->rd(self->t, buf, n);
+    Sub *s = self->sub;
+    if (s)
+        s->vt->f44(s);
 }

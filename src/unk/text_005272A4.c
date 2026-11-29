@@ -1,5 +1,8 @@
 #include "types.h"
 
+typedef struct Obj { u8 pad[0x3c]; void *f3f4; } Obj;
+extern void func_0052dddc(void *p);
+
 u8 *func_005272a4(u8 *arg0) {
     u8 *var_r0;
 
@@ -52,4 +55,10 @@ s32 func_005272e4(u8 *arg0) {
     }
 block_6:
     return 1;
+}
+
+void func_00527310(Obj *self)
+{
+    if (self->f3f4)
+        func_0052dddc(self->f3f4);
 }

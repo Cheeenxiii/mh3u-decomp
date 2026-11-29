@@ -1,5 +1,7 @@
 #include "types.h"
 
+typedef struct Obj { u8 pad[0x70]; void **tbl; } Obj;
+
 u8 *getItem(u8 *arg0, u32 arg1) {
     u8 *var_r0;
     u32 var_r2;
@@ -13,4 +15,9 @@ u8 *getItem(u8 *arg0, u32 arg1) {
         return var_r0;
     }
     return NULL;
+}
+
+void *func_00148cec(Obj *self, s32 i)
+{
+    return self->tbl[i];
 }

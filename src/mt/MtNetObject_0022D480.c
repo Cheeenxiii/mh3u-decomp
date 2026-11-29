@@ -1,0 +1,12 @@
+#include "types.h"
+typedef struct Obj { void *vt; u32 a, b; s32 c; } Obj;
+extern void *data_00b4f630;
+
+
+Obj *func_0022d480(Obj *self)
+{
+    void *v = &data_00b4f630; s32 m = -1;
+    self->vt = v;
+    self->c = m;
+    return self;
+}

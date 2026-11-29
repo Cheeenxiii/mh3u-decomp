@@ -1,9 +1,15 @@
 #include "types.h"
 
-s32 MtPropertyList_dtor_0031a0b0(s32);
+void **MtDTI_allocator(s32 *);
+s32 MtPropertyList_release(s32 **);
+extern s32 MtPropertyList_vftable;
+extern s32 MtPropertyList_DTI;
 
+void MtPropertyList_dtor(s32 **arg0) {
+    void **temp_r0;
 
-
-s32 MtPropertyList_dtor_00289f9c(s32 p) {
-    return MtPropertyList_dtor_0031a0b0(p + 0x4) - 0x4;
+    *arg0 = &MtPropertyList_vftable;
+    MtPropertyList_release(arg0);
+    temp_r0 = MtDTI_allocator(&MtPropertyList_DTI);
+    (*(s32 (**)(void **, s32 **))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
 }

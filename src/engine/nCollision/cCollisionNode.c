@@ -1,19 +1,19 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
 
-extern void *nCollision_cCollisionNode_dtor_0014230c(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 nCollision_cCollisionNode_DTI;
 
-void nCollision_cCollisionNode_dtor(void *self)
-{
-    void *p = nCollision_cCollisionNode_dtor_0014230c(self);
-    Allocator *a = MtDTI_allocator(&nCollision_cCollisionNode_DTI);
-    a->vt->free(a, p);
+
+
+s32 func_00141690(u8 *arg0, u32 arg1) {
+    u8 *temp_r0;
+    u32 temp_r2;
+
+    temp_r2 = *(u32 *)(arg0 + 0x10);
+    if (arg1 < temp_r2) {
+        temp_r0 = *(u8 **)(*(s32 *)(arg0 + 0x1C) + (arg1 * 4));
+        if (temp_r0 != NULL) {
+            return *(s32 *)(temp_r0 + 0x8);
+        }
+    }
+    return 0;
 }
