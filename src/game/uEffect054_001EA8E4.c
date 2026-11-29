@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 /* name: destroy */
 #include "types.h"
 
@@ -8,7 +7,7 @@ s32 uEffectCore_dtor_00565094(u8 *);
 extern s32 data_00b4ea10;
 extern s32 uEffect054_DTI;
 
-void uEffect054_dtor(u8 *arg0) {
+void uEffect054_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     s32 temp_r1;
     s32 temp_r4;
     void **temp_r0;

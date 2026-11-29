@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 /* name: destroyDOFFilter */
 #include "game/uDOFFilter.h"
 
@@ -8,7 +7,7 @@ s32 uMultiFilter_dtor_008a3060(u8 *);
 extern s32 data_00b4d704;
 extern s32 uDOFFilter_DTI;
 
-void uDOFFilter_dtor(u8 *arg0) {
+void uDOFFilter_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     s32 temp_r1;
     s32 temp_r4;
     void **temp_r0;

@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
 void func_005247c0(u8 *arg0);
@@ -17,5 +16,5 @@ void func_005f15c4(s32 arg0) {
     resetGame(arg0);
     func_005247c0(data_00c406a0);
     func_00525654(data_00c406a0);
-    (*(s32 (**)(u8 *, s32))((u8 *)(*(u8 **)data_00c406a0) + 0x90))(data_00c406a0, 0);
+    (*(s32 (**)(u8 *, s32, int))((u8 *)(*(u8 **)data_00c406a0) + 0x90))(data_00c406a0, 0, 0);
 }

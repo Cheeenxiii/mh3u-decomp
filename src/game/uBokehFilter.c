@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 /* name: destroyBokehFilter */
 #include "types.h"
 #include "game/uBokehFilter.h"
@@ -10,7 +9,7 @@ s32 uMultiFilter_dtor_008a3060(u8 *);
 extern s32 data_00b51988;
 extern s32 uBokehFilter_DTI;
 
-void uBokehFilter_dtor(u8 *arg0) {
+void uBokehFilter_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     s32 temp_r1;
     s32 temp_r4;
     void **temp_r0;

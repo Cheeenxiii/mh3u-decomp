@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
@@ -11,7 +10,7 @@ extern s32 data_00ca8924;
 extern s32 sID_IDResident_DTI;
 extern s32 sID_IDResident_vftable;
 
-void sID_IDResident_dtor(u8 *arg0) {
+void sID_IDResident_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     s32 temp_r1;
     s32 temp_r4;
     void **temp_r0;

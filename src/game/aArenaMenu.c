@@ -1,19 +1,28 @@
+/* name: updateArenaMenu */
 #include "types.h"
+#include "game/aArenaMenu.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+void aAppAreaBase_vf7(void);
+void func_009544b8(s32);
+u64 func_0028d8ec(void *self);
+void func_005245bc(s32, s32, s32, s32);
+void func_00888ec8(u8 *self);
+void func_0088f2ec(s32 *, s32, s32, int);
+extern s32 data_00beb6d0;
+extern s32 data_00c1bd40;
+extern s32 data_00c406a0;
 
-extern void *aAppAreaBase_dtor_0055b000(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 aArenaMenu_DTI;
+void aArenaMenu_vf7(aArenaMenu *this) {
+    s32 sp0[2];
+    u64 temp_ret;
+    s32 temp_r1;
 
-void aArenaMenu_dtor(void *self)
-{
-    void *p = aAppAreaBase_dtor_0055b000(self);
-    Allocator *a = MtDTI_allocator(&aArenaMenu_DTI);
-    a->vt->free(a, p);
+    aAppAreaBase_vf7();
+    func_009544b8(data_00c1bd40);
+    temp_ret = func_0028d8ec(this);
+    temp_r1 = (s32)(temp_ret >> 32);
+    func_005245bc(data_00c406a0, temp_r1, (s32)temp_ret, temp_r1);
+    func_00888ec8((u8 *)data_00beb6d0);
+    func_0088f2ec(sp0, data_00beb6d0, 0, 0);
+    func_0088f2ec(sp0, data_00beb6d0, 3, 0);
 }
