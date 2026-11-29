@@ -1,8 +1,19 @@
-#include "types.h"
+#include "game/uIDPanel.h"
 
-extern void func_00535b08();
-
-void func_00976f84(void)
+u32 uIDPanel_vf68(uIDPanel *this)
 {
-    func_00535b08();
+    u16 *p;
+    u16 value;
+
+    p = (u16 *)((u8 *)this + 0x200);
+    value = p[0x45] + 1;
+    p[0x45] = value;
+    if (value >= 0x1000) {
+        p[0x45] = 0xFFF;
+        *(u32 *)((u8 *)this + 0x284) |= 8;
+    }
+    if (func_0051d214() == 0) {
+        *(u32 *)((u8 *)this + 0x280) = 5;
+    }
+    return 0;
 }

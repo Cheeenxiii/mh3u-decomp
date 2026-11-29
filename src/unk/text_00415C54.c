@@ -1,7 +1,22 @@
 #include "types.h"
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) (*(type *)&(expr))
+#define M2C_ERROR(desc) 0
+#define M2C_CARRY 0
+#define M2C_TRAP_IF(cond) ((void)0)
+#define M2C_BREAK() ((void)0)
+#define M2C_SYNC() ((void)0)
+#define M2C_OVERFLOW(a) 0
+#define M2C_STRUCT_COPY(a, b) (a = b)
 
 s32 func_0025a218(s32);
 extern s32 data_00c179f8;
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef long long M2C_UNK64;
+s32 func_0025a218(s32);                             /* extern */
 
 s32 func_00415c54(u8 *arg0, s32 arg1) {
     if (!((*(s32 *)((u8 *)(arg0) + 0x11C)) & 1)) {
@@ -36,4 +51,15 @@ s32 func_00415cf4(u8 *arg0) {
         return 0;
     }
     return 0xB;
+}
+
+s32 func_00415d38(u8 *arg0) {
+    if (!(M2C_FIELD(arg0, s32 *, 0x11C) & 1)) {
+        return 1;
+    }
+    if (func_0025a218(data_00c179f8) != 2) { } else {
+        M2C_FIELD(arg0, s32 *, 0x11C) = (s32) (M2C_FIELD(arg0, s32 *, 0x11C) | 8);
+        return 0;
+    }
+    return 0xC;
 }
