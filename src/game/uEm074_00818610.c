@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "game/uEm074.h"
 #include "types.h"
 

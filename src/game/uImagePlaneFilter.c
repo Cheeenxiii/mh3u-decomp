@@ -1,8 +1,23 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uImagePlaneFilter_DTI;
+#include "types.h"
 
-struct FormatState *func_00a20f3c(void)
-{
-    return &uImagePlaneFilter_DTI;
+void **MtDTI_allocator(s32 *);
+s32 func_0097e030(s32);
+s32 uMultiFilter_dtor_008a3060(u8 *);
+extern s32 data_00b5ba58;
+extern s32 uImagePlaneFilter_DTI;
+
+void uImagePlaneFilter_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
+    s32 temp_r1;
+    s32 temp_r4;
+    void **temp_r0;
+
+    temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x48));
+    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b5ba58;
+    if (temp_r1 != 0) {
+        func_0097e030(temp_r1);
+        (*(s32 *)((u8 *)(arg0) + 0x48)) = 0;
+    }
+    temp_r4 = uMultiFilter_dtor_008a3060(arg0);
+    temp_r0 = MtDTI_allocator(&uImagePlaneFilter_DTI);
+    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }

@@ -1,7 +1,6 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_00999284(s32 arg1, u32 arg2, u8 *arg3) {
+void func_00999284(void *self, s32 arg1, u32 arg2, u8 *arg3) {
     s32 var_r0;
     u16 *temp_r2;
     u16 temp_ip;

@@ -1,4 +1,3 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 #include "game/uEffect006.h"
 
@@ -11,7 +10,7 @@ extern void func_001a50b8(void);
 extern s32 uEffect006_DTI;
 extern s32 uEffect006_LensFlareParam_DTI;
 
-void uEffect006_dtor(u8 *arg0) {
+void uEffect006_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     s32 temp_r0;
     s32 temp_r1;
     s32 temp_r4;

@@ -1,8 +1,23 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uCrossFadeFilter_DTI;
+#include "types.h"
 
-struct FormatState *func_00a1cc04(void)
-{
-    return &uCrossFadeFilter_DTI;
+void **MtDTI_allocator(s32 *);
+s32 func_0057a154(s32);
+s32 uMultiFilter_dtor_008a3060(u8 *);
+extern s32 data_00b58ec0;
+extern s32 uCrossFadeFilter_DTI;
+
+void uCrossFadeFilter_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
+    s32 temp_r1;
+    s32 temp_r4;
+    void **temp_r0;
+
+    temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x38));
+    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b58ec0;
+    if (temp_r1 != 0) {
+        func_0057a154(temp_r1);
+        (*(s32 *)((u8 *)(arg0) + 0x38)) = 0;
+    }
+    temp_r4 = uMultiFilter_dtor_008a3060(arg0);
+    temp_r0 = MtDTI_allocator(&uCrossFadeFilter_DTI);
+    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
 }
