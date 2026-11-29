@@ -8,7 +8,7 @@ s32 func_00895594(s32, u8 *);
 s32 func_008b075c(u8 *, s32);
 s32 func_008cf3e0(u8 *, s32);
 s32 func_008d4f6c(u8 *, s32, s32);
-s32 shiftLeft64(s32, s32, s32);
+s32 __aeabi_llsl(s32, s32, s32);
 s32 uPlayerTest_isType(u8 *, s32, s32);
 extern s32 data_00c40738;
 
@@ -37,7 +37,7 @@ u8 func_0091c7ec(u8 *arg0, s32 arg1, s32 arg2, s8 *arg3) {
             temp_ret = func_008cf3e0(arg0, 1);
             t1 = temp_ret;
             t2 = SECOND_REG(temp_ret);
-            temp_ret = shiftLeft64(1, 0, arg1);
+            temp_ret = __aeabi_llsl(1, 0, arg1);
             if (((temp_ret & t1) | (SECOND_REG(temp_ret) & t2)) != 0) {
                 var_r4 += func_008d4f6c(arg0, arg1, 0);
             }
