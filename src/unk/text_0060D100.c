@@ -1,7 +1,6 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_0060d100(s32 arg1, s32 arg2) {
+s32 func_0060d100(void *self, s32 arg1, s32 arg2) {
     s32 result;
 
     result = 0;

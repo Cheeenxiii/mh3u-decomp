@@ -1,18 +1,17 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-typedef struct { void *vt; } Obj;
-extern char data_00b6a384[];
-extern char uShell002_DTI[];
-extern Obj *uShell_dtor_0086f2c4(Obj *self);
-extern Alloc *MtDTI_allocator(void *dti);
+#include "types.h"
 
-void uShell_dtor(Obj *self)
-{
-    Obj *p;
-    Alloc *a;
-    self->vt = data_00b6a384;
-    p = uShell_dtor_0086f2c4(self);
-    a = MtDTI_allocator(uShell002_DTI);
-    a->vt->free(a, p);
+void func_009c37e4(s32 arg0);
+void func_009c4074(s32 arg0);
+void func_009c3648(u8 *self) {
+    u8 temp_r1;
+
+    temp_r1 = (*(u8 *)((u8 *)((*(void **)((u8 *)(self) + 0x30))) + 2));
+    switch (temp_r1) {
+    case 1:
+        func_009c4074((s32) self);
+        return;
+    case 0:
+        func_009c37e4((s32) self);
+        return;
+    }
 }

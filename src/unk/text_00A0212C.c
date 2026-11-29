@@ -13,3 +13,12 @@ s32 func_00a0212c(u8 *arg0, u32 arg1) {
     }
     return 0;
 }
+
+s32 func_00a02154(u8 *arg0) {
+    s32 temp_r0;
+
+    if (((*(s32 *)((u8 *)(arg0) + 0x54)) != 0) || ((temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x58)), ((temp_r0 & 1) != 0)) && (temp_r0 != 0))) {
+        return 1;
+    }
+    return 0;
+}
