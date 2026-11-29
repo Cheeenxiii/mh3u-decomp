@@ -37,3 +37,42 @@ name = ".bss"
 type = "bss"
 address = 0x00CB91A8
 size = 0xE0A0C
+
+# Progress categories by address range (ids of configure.py's progress_categories). Code outside
+# every region is "game". Auto units are cut at region edges; source units take the region of their
+# start address. Found by local library scans (28/11).
+[[regions]]
+id = "sdk"
+name = "RVCT C library, fplib and mathlib"
+start = 0x0010C6EC
+end = 0x0011EB8C
+
+[[regions]]
+id = "lib"
+name = "Mobiclip video decoder (hand-written assembly)"
+start = 0x0011F490
+end = 0x0012E080
+
+[[regions]]
+id = "sdk"
+name = "CTR-SDK"
+start = 0x004DF6F4
+end = 0x0050F1C8
+
+[[regions]]
+id = "lib"
+name = "Mobiclip"
+start = 0x005A4B94
+end = 0x005A6C44
+
+[[regions]]
+id = "sdk"
+name = "RVCT mathlib"
+start = 0x00A44FEC
+end = 0x00A47000
+
+[[regions]]
+id = "lib"
+name = "GL, zlib, Mobiclip and nn C wrappers"
+start = 0x00AB0928
+end = 0x00AC60DC

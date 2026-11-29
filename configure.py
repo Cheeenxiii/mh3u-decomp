@@ -16,6 +16,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 from tools.flags import FLAGSETS, INCLUDES
@@ -159,13 +160,22 @@ for _ver in sorted(set(UNIT_COMPILERS.values()) - set(LIB_COMPILERS.values())):
     check_compiler(_ver)
 
 
-def unit_options(unit: str) -> dict:
+def unit_options(unit: str, start: str = "") -> dict:
+    opts = {}
     if unit in UNIT_COMPILERS:
-        return {"armcc_version": UNIT_COMPILERS[unit]}
-    for prefix, ver in LIB_COMPILERS.items():
-        if unit.startswith(prefix):
-            return {"armcc_version": ver}
-    return {}
+        opts["armcc_version"] = UNIT_COMPILERS[unit]
+    else:
+        for prefix, ver in LIB_COMPILERS.items():
+            if unit.startswith(prefix):
+                opts["armcc_version"] = ver
+                break
+    # progress category of the region holding the unit (config.toml [[regions]]), else the library's
+    addr = int(start, 16) if start else -1
+    for r in REGIONS:
+        if r["start"] <= addr < r["end"]:
+            opts["progress_category"] = r["id"]
+            break
+    return opts
 
 
 def link_tool(link: Path, target: Path) -> None:
@@ -195,13 +205,16 @@ if args.non_matching:
     cflags_base.append("-DNON_MATCHING")
 config.cflags = cflags_base
 
+with open(f"config/{config.version}/config.toml", "rb") as _f:
+    REGIONS = tomllib.load(_f).get("regions", [])
+
 config.libs = [
     {
         "lib": "game",
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, unit, cflags=[*FLAGSETS[int(flagset)], *includes], **unit_options(unit))
+            Object(Matching, unit, cflags=[*FLAGSETS[int(flagset)], *includes], **unit_options(unit, _start))
             for unit, flagset, _start, _end in (
                 line.rstrip("\n").split("\t")
                 for line in open(f"config/{config.version}/units.tsv")
@@ -210,7 +223,8 @@ config.libs = [
         ]
         # equivalent code not byte-identical yet: compiled and diffed (fuzzy), not linked
         + [
-            Object(NonMatching, unit, cflags=[*FLAGSETS[int(flagset)], *includes])
+            Object(NonMatching, unit, cflags=[*FLAGSETS[int(flagset)], *includes],
+                   **{k: v for k, v in unit_options(unit, _start).items() if k == "progress_category"})
             for unit, flagset, _start, _end in (
                 line.rstrip("\n").split("\t")[:4]
                 for line in (open(f"config/{config.version}/nonmatching.tsv")

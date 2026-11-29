@@ -44,6 +44,7 @@ class Object:
             extra_cflags    appended to the compiler flags
             armcc_version   replaces the library's compiler version
             symbol_mappings reproducible objdiff target-to-source symbol mappings
+            progress_category replaces the library's progress category
         """
         self.name = name
         self.completed = completed
@@ -121,7 +122,7 @@ class ResolvedObject:
         )
         cflags = obj.options.get("cflags", lib.get("cflags", config.cflags))
         self.cflags: List[str] = list(cflags) + list(obj.options.get("extra_cflags", []))
-        self.progress_category = lib.get("progress_category")
+        self.progress_category = obj.options.get("progress_category", lib.get("progress_category"))
         self.symbol_mappings: Dict[str, str] = dict(obj.options.get("symbol_mappings", {}))
         stem = Path(obj.name).with_suffix(".o")
         self.obj_path = config.out_dir / "src" / stem
