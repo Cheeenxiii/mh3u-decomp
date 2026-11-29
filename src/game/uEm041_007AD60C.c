@@ -40,3 +40,8 @@ s32 func_007ad648(u8 *self, s32 arg1) {
             /* Duplicate return node #8. Try simplifying control flow for better match */
             return 0;
         } } goto vg2b; }
+
+void func_007ad6b4(u8 *self, s8 *arg1, s8 *arg2) {
+    *arg1 = 0xC;
+    *arg2 = 0;
+}

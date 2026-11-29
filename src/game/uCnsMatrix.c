@@ -1,8 +1,5 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uCnsMatrix_DTI;
+#include "types.h"
 
-struct FormatState *func_00a07ec8(void)
-{
-    return &uCnsMatrix_DTI;
+s32 func_0019c698(u8 *self) {
+    return (*(s32 *)((u8 *)(self) + 0x64));
 }

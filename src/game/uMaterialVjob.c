@@ -1,6 +1,14 @@
 #include "types.h"
 #include "game/uMaterialVjob.h"
 
+void func_00309c38(u8 *self, f32 farg0) {
+    (*(f32 *)((u8 *)(self) + 0x348)) = (f32) ((*(f32 *)((u8 *)(self) + 0x348)) + farg0);
+}
+
+s32 func_00309c48(void) {
+    return 0x10;
+}
+
 void func_00309c50(void)
 {
 }

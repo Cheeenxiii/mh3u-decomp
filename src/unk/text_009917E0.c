@@ -1,5 +1,26 @@
 #include "types.h"
 
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl {
+    void *slot[9];
+    void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag);
+};
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI sQuestNpc_DTI;
+typedef struct S { u8 p[0x5]; char name[0x3f]; u8 f84; u8 q[67]; s32 len; } S;
+extern void func_0010e91c(char *d, s32 n, const char *fmt, ...);
+extern s32 strlen_00105564(const char *s);
+void *func_009915fc(u32 size, u32 align);
+
 void func_009917e0(void)
 {
+}
+
+void setName_009917e4(S *self, const char *name) {
+    func_0010e91c(self->name, 0x40, "%s", name);
+    self->f84 = 0;
+    self->len = strlen_00105564(self->name);
 }

@@ -12,3 +12,14 @@ void func_003b9114(u8 *arg0, u32 arg1) {
         }
     }
 }
+
+s32 getElement_003b9140(u8 *arg0, u32 arg1) {
+    if ((u32) (*(u32 *)((u8 *)(arg0) + 0x40)) <= arg1) { } else {
+        return *(s32 *)((*(s32 *)((u8 *)(arg0) + 0x4C)) + (arg1 * 4));
+    }
+    return 0;
+}
+
+s32 func_003b9158(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0x58));
+}

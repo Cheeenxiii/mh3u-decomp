@@ -19,3 +19,7 @@ void func_003afe74(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0x40)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
 }
+
+s32 func_003afec0(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0xA0));
+}

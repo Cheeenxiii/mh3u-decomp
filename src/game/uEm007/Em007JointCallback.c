@@ -1,7 +1,12 @@
 #include "types.h"
 
+void func_00836420(u8 *arg0, s32 arg1, s32 arg2);
 void **MtDTI_allocator(s32 *);
 extern s32 uEm007_Em007JointCallback_DTI;
+
+void func_006cb3e8(u8 *self, s32 arg1) {
+    func_00836420(self, arg1, 7);
+}
 
 void uEm007_Em007JointCallback_dtor(s32 arg0) {
     void **temp_r0;

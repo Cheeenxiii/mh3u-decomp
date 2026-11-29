@@ -5,6 +5,13 @@ s32 func_0010c118(s32);
 s32 func_0010c74c();
 s32 func_0010c7d8(u8 *);
 
+s32 func_003fb954(u8 *self, u8 *arg1) {
+    if (arg1 != NULL) {
+        return (*(s32 *)((u8 *)(arg1) + -4));
+    }
+    return 0;
+}
+
 void *MtDefaultAllocator_vf8(VT **self, u32 a, u32 b)
 {
     return (*self)->f28(self, a, b, 0, 0);

@@ -8,6 +8,12 @@ extern s32 data_00c406a0;
 extern s32 data_00ca8924;
 extern void **data_00ca8980;
 extern s32 rGUIFont_DTI;
+typedef struct O O;
+struct O { int (**vt)(O *, int, int); };
+int func_00520b24(O *self, int a, int b) { return self->vt[0x28 / 4](self, a, b); }
+typedef struct Obj { u8 pad[0xe0]; u32 flags; } Obj;
+void func_003230a4(Obj *self, s32 on);
+void func_003230bc(Obj *self, s32 on);
 
 void sID_IDResident_vf8(u8 *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     s32 temp_r0;
@@ -29,3 +35,4 @@ void sID_IDResident_vf8(u8 *self, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     (*(void ***)((u8 *)(self) + 0x58)) = temp_r0_3;
     (*(s32 (**)(void *))((u8 *)(*temp_r0_3) + 0xD8))(temp_r0_3);
 }
+

@@ -1,2 +1,9 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent2/b5/func_001E536C.cpp
-int func_003c7778(void *self) { return 1; }
+#include "types.h"
+
+void cParticleManager_vf9(u8 *arg0) {
+    u16 temp_r1;
+
+    temp_r1 = (u16) (*(s32 *)((u8 *)(arg0) + 0x4C));
+    (*(s32 *)((u8 *)(arg0) + 0x48)) = (s32) temp_r1;
+    (*(s32 *)((u8 *)(arg0) + 0x44)) = (s32) temp_r1;
+}

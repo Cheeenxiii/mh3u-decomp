@@ -1,20 +1,17 @@
 #include "types.h"
 
-typedef struct aStaffroll {
-    u8 pad0[0x4];
-    u32 mRno;
-    u8 pad8[0x14 - 0x8];
-    u8 mInit;
-    u8 pad15[0x18 - 0x15];
-    s32 mAreaPt;
-} aStaffroll;
+typedef struct Sub Sub;
+struct SubVt { void *f[11]; void (*f44)(Sub *self); };
+struct Sub { struct SubVt *vt; };
+typedef struct Obj { u8 pad[0x34]; Sub *sub; } Obj;
+s32 lock_0010b740(s32);
+s32 signal(u8 *);
 
-
-u32 uScrollCollisionGeometryModel_vf14(aStaffroll *this)
+void func_004df614(Obj *self)
 {
-    u32 (*fp)(void *);
-    u32 r;
-    fp = *(u32 (**)(void *))(*(u32 *)this + 0x14);
-    r = fp(this);
-    return *(u32 *)(r + 4);
+    Sub *s = self->sub;
+    if (s)
+        s->vt->f44(s);
 }
+
+s32 uMovie_Player_AsyncReader_vf10(u8 *arg0);

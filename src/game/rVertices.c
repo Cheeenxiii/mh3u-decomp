@@ -1,8 +1,17 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState rVertices_DTI;
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { void *vt; char pad[0x5c]; void *buf; int n; } Obj;
+extern char data_00b6998c[];
+extern char rVertices_DTI[];
+extern char rVertices_DTI[];
+extern Obj *cResource_dtor_0097e108(Obj *self);
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rVertices_DTI); a->vt->free(a, p); }
+static __inline void rb(Obj *self) { if (self->buf) { Alloc *a = MtDTI_allocator(rVertices_DTI); a->vt->free(a, self->buf); self->buf = 0; } self->n = 0; }
+static __inline Obj *dtor(Obj *self) { self->vt = data_00b6998c; rb(self); return cResource_dtor_0097e108(self); }
 
-struct FormatState *func_00a40f08(void)
+void cResource_release_00982030(Obj *self)
 {
-    return &rVertices_DTI;
+    del(dtor(self));
 }

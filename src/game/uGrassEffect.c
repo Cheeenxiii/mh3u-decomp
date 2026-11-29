@@ -1,13 +1,11 @@
+#include "types.h"
 
+void func_0015a720(s32 arg0, s32 arg1, s32 arg2);
+void func_002ad058(u8 *self) {
+    s32 temp_r2;
 
-// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
-int func_00a10090(void *self) { return 0; }
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uGrassEffect_DTI;
-
-
-struct FormatState *func_00a10098(void)
-{
-    return &uGrassEffect_DTI;
+    temp_r2 = (*(s32 *)((u8 *)(self) + 0x7C4));
+    if (temp_r2 != 0) {
+        func_0015a720((s32) (self + 0x34), (s32) self, temp_r2);
+    }
 }

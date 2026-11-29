@@ -1,8 +1,16 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState rEffectStrip_DTI;
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { void *vt; char pad[0x5c]; void *buf; } Obj;
+extern char data_00b51514[];
+extern char rEffectStrip_DTI[];
+extern Obj *cResource_dtor_0097e108(Obj *self);
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rEffectStrip_DTI); a->vt->free(a, p); }
+static __inline void rb(Obj *self) { if (self->buf) { Alloc *a = MtDTI_allocator(rEffectStrip_DTI); a->vt->free(a, self->buf); self->buf = 0; } }
+static __inline Obj *dtor(Obj *self) { self->vt = data_00b51514; rb(self); return cResource_dtor_0097e108(self); }
 
-struct FormatState *func_00a0f1c0(void)
+void cResource_destroy_0029bf58(Obj *self)
 {
-    return &rEffectStrip_DTI;
+    del(dtor(self));
 }

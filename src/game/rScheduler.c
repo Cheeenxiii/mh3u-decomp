@@ -1,8 +1,11 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState rScheduler_DTI;
+#include "types.h"
 
-struct FormatState *func_00a02fc4(void)
-{
-    return &rScheduler_DTI;
+s32 func_0015d40c(u8 *self) {
+    u8 *var_r0;
+
+    var_r0 = (*(void **)((u8 *)(self) + 0x60));
+    if (var_r0 != NULL) {
+        var_r0 = (u8 *) ((*(s32 *)((u8 *)(var_r0) + 0xC)) & ~0xFF000000);
+    }
+    return (s32) var_r0;
 }

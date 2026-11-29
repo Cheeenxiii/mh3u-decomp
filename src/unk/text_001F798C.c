@@ -17,10 +17,19 @@ typedef unsigned int u32; typedef int s32; typedef float f32;
 struct S0_5648E4;
 struct S0_5648E4 { char pad4[0x4]; u32 m4; };
 u32 func_001f79c4(S0_5648E4* p) { return p->m4; }
+// From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DCC4.cpp
+typedef struct S0_57DCC4 S0_57DCC4;
+struct S0_57DCC4;
+struct S0_57DCC4 { char padC[0xC]; u32 mC; };
+u32 func_001f79dc(S0_57DCC4* p) { return p->mC; }
 
 void *func_001f798c(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&uSysIDMenu_DTI);
     return a->vt->alloc(a, size, align, uSysIDMenu_DTI.tag);
+}
+
+s32 func_001f79cc(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0xC)) - (*(s32 *)((u8 *)(arg0) + 4));
 }
 

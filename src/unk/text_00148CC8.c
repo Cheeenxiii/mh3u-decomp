@@ -21,3 +21,13 @@ void *func_00148cec(Obj *self, s32 i)
 {
     return self->tbl[i];
 }
+
+void func_00148cf8(u8 *arg0, s32 arg1, u32 arg2) {
+    if ((u32) (*(u32 *)((u8 *)(arg0) + 0x6C)) > arg2) {
+        *(s32 *)((*(s32 *)((u8 *)(arg0) + 0x70)) + (arg2 * 4)) = arg1;
+    }
+}
+
+s32 func_00148d0c(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0x6C));
+}

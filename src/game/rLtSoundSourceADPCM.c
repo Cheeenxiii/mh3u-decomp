@@ -1,8 +1,24 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState rLtSoundSourceADPCM_DTI;
+#include "types.h"
 
-struct FormatState *func_00a23230(void)
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI rLtSoundSourceADPCM_DTI;
+extern void *func_004269a8(void *self);
+
+static void *opnew(u32 size, u32 align)
 {
-    return &rLtSoundSourceADPCM_DTI;
+    Allocator *a = MtDTI_allocator(&rLtSoundSourceADPCM_DTI);
+    return a->vt->alloc(a, size, align, rLtSoundSourceADPCM_DTI.tag);
 }
+void *rLtSoundSourceADPCM_createInstance(void)
+{
+    void *p = opnew(0x130, 0x10);
+    if (p) return func_004269a8(p);
+    return p;
+}
+
+s32 func_0089c8a8(u8 *self, u8 *arg1);

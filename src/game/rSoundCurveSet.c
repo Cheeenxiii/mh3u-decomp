@@ -1,8 +1,15 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState rSoundCurveSet_DTI;
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { void *vt; char pad[0x70]; void *buf; } Obj;
+extern char data_00b55470[];
+extern char rSoundCurveSet_DTI[];
+extern Obj *cResource_dtor_0097e108(Obj *self);
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rSoundCurveSet_DTI); a->vt->free(a, p); }
+static __inline Obj *dtor(Obj *self) { self->vt = data_00b55470; del(self->buf); return cResource_dtor_0097e108(self); }
 
-struct FormatState *func_00a16468(void)
+void cResource_destroy_0032e024(Obj *self)
 {
-    return &rSoundCurveSet_DTI;
+    del(dtor(self));
 }

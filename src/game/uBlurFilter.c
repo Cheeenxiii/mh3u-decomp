@@ -1,8 +1,24 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uBlurFilter_DTI;
+#include "types.h"
 
-struct FormatState *func_00a0cc08(void)
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uBlurFilter_DTI;
+extern void *func_0025ecd4(void *self);
+
+static void *opnew(u32 size, u32 align)
 {
-    return &uBlurFilter_DTI;
+    Allocator *a = MtDTI_allocator(&uBlurFilter_DTI);
+    return a->vt->alloc(a, size, align, uBlurFilter_DTI.tag);
 }
+void *uBlurFilter_createInstance(void)
+{
+    void *p = opnew(0x88, 0x10);
+    if (p) return func_0025ecd4(p);
+    return p;
+}
+
+s32 func_0089c8a8(u8 *self, u8 *arg1);

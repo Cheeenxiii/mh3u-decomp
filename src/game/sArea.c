@@ -1,8 +1,5 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState sArea_DTI;
+#include "types.h"
 
-struct FormatState *func_00a328e4(void)
-{
-    return &sArea_DTI;
+void func_0058d1c8(s32 arg0, s32 arg1) {
+    (*(s32 *)((u8 *)((arg0 + 0x3800)) + 0x1c)) = arg1;
 }

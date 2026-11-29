@@ -6,6 +6,8 @@ void func_00972f94(s32 arg0, s32 arg1);
 s32 func_00a3e984(u8 *arg0);
 void releaseObject_00972cd8(u8 *arg0);
 extern s32 data_00c179f8;
+void addEntry_002dbc04(u8 *arg0, s32 arg1, s32 arg2);
+extern u8 *data_00c179a8;
 
 void release_0025a23c(u8 *arg0) {
     s32 temp_r0;
@@ -34,4 +36,8 @@ void release_0025a23c(u8 *arg0) {
     if (func_00a3e984((u8 *) data_00c179f8) != 0) {
         func_00948fe8(data_00c179f8);
     }
+}
+
+void func_0025a2fc(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    addEntry_002dbc04(data_00c179a8, arg2, arg3);
 }

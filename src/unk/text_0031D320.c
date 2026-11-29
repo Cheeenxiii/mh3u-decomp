@@ -23,3 +23,14 @@ void func_0031d320(s32 arg0) {
         }
     }
 }
+
+void func_0031d3a0(s8 arg0) {
+    u8 *temp_r1;
+
+    if (data_00beb670 != 0) {
+        temp_r1 = (u8 *) (data_00beb670 + 4);
+        if (temp_r1 != NULL) {
+            (*(s8 *)((u8 *)(temp_r1) + 0x63)) = arg0;
+        }
+    }
+}

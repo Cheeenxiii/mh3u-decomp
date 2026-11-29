@@ -29,3 +29,16 @@ void setTexture_0056109c(Self *self, Tex *t1, Tex *t2, u32 v) {
 void func_00561188(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 0xF0)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x38));
 }
+
+f32 func_00561194(u8 *arg0) {
+    return (*(f32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x400)) & ~0xF)) + 0xC));
+}
+
+u32 func_005611a4(u8 *self)
+{
+    return (*(u32 *)(self + 0x404) & ~0xf) + 0x40;
+}
+
+f32 func_005611b4(u8 *arg0) {
+    return (*(f32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x400)) & ~0xF)) + 0x1C));
+}

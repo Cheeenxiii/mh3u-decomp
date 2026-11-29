@@ -1,0 +1,19 @@
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+
+typedef struct { void *vt; char pad[0x8]; char sub[4]; } Obj;
+extern char data_00b6d3b8[];
+extern char data_00cb9fb0[];
+extern char *MtArray_dtor_0087169c(char *self);
+
+void dtorArray(Obj *self)
+{
+    Alloc *a;
+    char *p;
+    self->vt = data_00b6d3b8;
+    p = MtArray_dtor_0087169c(self->sub) - 0xc;
+    a = MtDTI_allocator(data_00cb9fb0);
+    a->vt->free(a, p);
+}

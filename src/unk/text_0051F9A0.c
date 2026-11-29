@@ -1,0 +1,68 @@
+#include "types.h"
+
+typedef unsigned int u32;
+typedef struct Obj Obj;
+struct ObjVt { void *f0; void (*vf1)(Obj *); };
+struct Obj { struct ObjVt *vt; };
+typedef struct { char pad[0x60]; u32 n; Obj **arr; } S;
+extern void func_00a44024(void *p);
+extern void *func_00a440c0(u32 size, int a);
+extern void rGUI_zeroMemory(void *p, u32 n);
+
+s32 func_0051f9a0(u8 *arg0, u32 arg1) {
+    s32 var_hi;
+    u32 temp_r2;
+
+    temp_r2 = (*(u32 *)((u8 *)(arg0) + 0x64));
+    var_hi = temp_r2 > 0U;
+    if (temp_r2 != 0) {
+        var_hi = (u32) (*(u32 *)((u8 *)(arg0) + 0x60)) > arg1;
+    }
+    if (var_hi) {
+        return *(s32 *)(temp_r2 + (arg1 * 4));
+    }
+    return 0;
+}
+
+void func_0051f9bc(u8 *arg0, s32 arg1, u32 arg2) {
+    s32 var_hi;
+    u32 temp_r3;
+
+    temp_r3 = (*(u32 *)((u8 *)(arg0) + 0x64));
+    var_hi = temp_r3 > 0U;
+    if (temp_r3 != 0) {
+        var_hi = (u32) (*(u32 *)((u8 *)(arg0) + 0x60)) > arg2;
+    }
+    if (var_hi) {
+        *(s32 *)(temp_r3 + (arg2 * 4)) = arg1;
+    }
+}
+
+s32 func_0051f9d8(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0x60));
+}
+
+static __inline void clear(S *self)
+{
+    if (self->arr) {
+        u32 i;
+        for (i = 0; i < self->n; i++) {
+            if (self->arr[i]) self->arr[i]->vt->vf1(self->arr[i]);
+        }
+        func_00a44024(self->arr);
+    }
+    self->n = 0;
+    self->arr = 0;
+}
+void resizeArray_0051f9e0(S *self, u32 n)
+{
+    int a;
+    clear(self);
+    if (n) {
+        self->arr = func_00a440c0(n * 4, a);
+        if (self->arr) {
+            self->n = n;
+            rGUI_zeroMemory(self->arr, n * 4);
+        }
+    }
+}

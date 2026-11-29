@@ -3,6 +3,10 @@
 void **MtDTI_allocator(s32 *);
 extern s32 nCollision_cObjectBase_DTI;
 
+void func_0014154c(u8 *self, s8 arg1) {
+    (*(s8 *)((u8 *)(self) + 4)) = arg1;
+}
+
 void nCollision_cObjectBase_dtor(s32 arg0) {
     void **temp_r0;
 

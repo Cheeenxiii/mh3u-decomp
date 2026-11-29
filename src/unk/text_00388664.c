@@ -22,3 +22,7 @@ void func_00388678(u8 *arg0, s32 arg1) {
         }
     }
 }
+
+void func_003886bc(void **arg0) {
+    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x13C))(arg0);
+}

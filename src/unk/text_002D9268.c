@@ -1,0 +1,5 @@
+#include "types.h"
+
+void func_002d9268(u8 *self) {
+    (*(s32 *)((u8 *)((*(void **)((u8 *)(self) + 4))) + 0x944)) = 1;
+}

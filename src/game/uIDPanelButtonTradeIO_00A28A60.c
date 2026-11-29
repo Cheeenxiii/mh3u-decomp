@@ -1,0 +1,26 @@
+#include "types.h"
+typedef struct AllocatorVtbl AllocatorVtbl;
+typedef struct Allocator Allocator;
+struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
+struct Allocator { AllocatorVtbl *vt; };
+typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
+extern Allocator *MtDTI_allocator(void *key);
+extern MtDTI uIDPanelButtonTradeIO_DTI;
+static void *opnew(u32 size, u32 align)
+{
+    Allocator *a = MtDTI_allocator(&uIDPanelButtonTradeIO_DTI);
+    return a->vt->alloc(a, size, align, uIDPanelButtonTradeIO_DTI.tag);
+}
+typedef struct Obj { void *vt; u8 pad[0x320]; u32 f24; } Obj;
+extern Obj *initState_00389498(void *self);
+extern void *uIDPanelButtonTradeIO_vftable;
+void *uIDPanelButtonTradeIO_createInstance(void)
+{
+    Obj *p = opnew(0x328, 0x10);
+    if (p) {
+        p = initState_00389498(p);
+        p->f24 = 0;
+        p->vt = &uIDPanelButtonTradeIO_vftable;
+    }
+    return p;
+}

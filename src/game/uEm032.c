@@ -9,3 +9,14 @@ s32 func_00791be8(u8 *arg0) {
     }
     return 0;
 }
+
+void func_00791c18(u8 *self) {
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+
+    temp_r0 = self + 0x1000;
+    temp_r0_2 = temp_r0 + 0xE70;
+    (*(s8 *)((u8 *)(temp_r0) + 0xE70)) = 0;
+    (*(s8 *)((u8 *)(temp_r0_2) + 0x1A)) = 0;
+    (*(s8 *)((u8 *)(temp_r0_2) + 1)) = 0;
+}

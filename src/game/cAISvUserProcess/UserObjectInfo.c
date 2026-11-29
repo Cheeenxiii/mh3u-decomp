@@ -1,8 +1,19 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState cAISvUserProcess_UserObjectInfo_DTI;
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
 
-struct FormatState *func_00a1b934(void)
+typedef struct { void *vt; char pad[0x8]; char sub[4]; } Obj;
+extern char data_00b6ecb8[];
+extern char cAISvUserProcess_UserObjectInfo_DTI[];
+extern char *MtPropertyList_dtor_0031a0b0(char *self);
+
+void func_003c5b18(Obj *self)
 {
-    return &cAISvUserProcess_UserObjectInfo_DTI;
+    Alloc *a;
+    char *p;
+    self->vt = data_00b6ecb8;
+    p = MtPropertyList_dtor_0031a0b0(self->sub) - 0xc;
+    a = MtDTI_allocator(cAISvUserProcess_UserObjectInfo_DTI);
+    a->vt->free(a, p);
 }

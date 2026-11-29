@@ -1,8 +1,19 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState sCollision_Sbc_Parts_DTI;
+typedef struct Alloc Alloc;
+struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
+struct Alloc { struct AllocVt *vt; };
+extern Alloc *MtDTI_allocator(void *dti);
 
-struct FormatState *func_00a06230(void)
+typedef struct { void *vt; char pad[0x14]; char sub[4]; } Obj;
+extern char data_00b6bfb0[];
+extern char sCollision_Sbc_Parts_DTI[];
+extern char *sCollision_cSbcMoveMatrix_dtor(char *self);
+
+void dtor_sCollision_cSbcMoveMatrix(Obj *self)
 {
-    return &sCollision_Sbc_Parts_DTI;
+    Alloc *a;
+    char *p;
+    self->vt = data_00b6bfb0;
+    p = sCollision_cSbcMoveMatrix_dtor(self->sub) - 0x18;
+    a = MtDTI_allocator(sCollision_Sbc_Parts_DTI);
+    a->vt->free(a, p);
 }

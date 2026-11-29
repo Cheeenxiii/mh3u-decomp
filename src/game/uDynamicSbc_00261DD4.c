@@ -9,7 +9,6 @@ typedef struct aStaffroll {
     s32 mAreaPt;
 } aStaffroll;
 
-
 u32 uDynamicSbc_vf14(aStaffroll *this)
 {
     u32 (*fp)(void *);
@@ -17,4 +16,8 @@ u32 uDynamicSbc_vf14(aStaffroll *this)
     fp = *(u32 (**)(void *))(*(u32 *)this + 0x14);
     r = fp(this);
     return *(u32 *)(r + 4);
+}
+
+s32 func_00261dec(u8 *self) {
+    return (*(s32 *)((u8 *)(self) + 0x30));
 }

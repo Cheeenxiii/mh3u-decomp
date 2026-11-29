@@ -17,3 +17,7 @@ void func_0025bfcc(Obj *self, s32 on)
     else
         self->flags &= ~256;
 }
+
+void func_0025bfe4(u8 *arg0, s8 arg1) {
+    (*(s8 *)((u8 *)(arg0) + 0x116)) = arg1;
+}

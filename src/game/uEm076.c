@@ -1,6 +1,7 @@
 #include "types.h"
 
 s32 func_008559a4(s32, s32);
+void spawnEffect_00333ed8(s32 arg0, s32 arg1, s32 arg2);
 
 void uEm076_vf51(s32 arg0, u8 *arg1, u8 *arg2) {
     u8 temp_r1;
@@ -14,4 +15,8 @@ void uEm076_vf51(s32 arg0, u8 *arg1, u8 *arg2) {
             *arg2 -= 0x1E;
         }
     }
+}
+
+void func_0082775c(u8 *self) {
+    spawnEffect_00333ed8((*(s32 *)((u8 *)(self) + 0x1A68)), (s32) self, 0);
 }

@@ -1,6 +1,13 @@
 #include "types.h"
 
+void uIDPanelHunter_updatePanel_003987e4(s32 arg0);
 s32 uIDCockpitItem_setId(s32, s32, s32);
+
+void func_0039231c(u8 *self) {
+    if ((*(s32 *)((u8 *)(self) + 0x158)) & 1) {
+        uIDPanelHunter_updatePanel_003987e4((s32) self);
+    }
+}
 
 void func_00392330(u8 *arg0, s32 arg1) {
     s32 temp_r0;
