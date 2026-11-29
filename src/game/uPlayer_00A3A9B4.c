@@ -6,7 +6,7 @@ extern struct FormatState uPlayer_DTI;
 typedef struct E { u8 p[0x130]; } E;
 typedef struct A { u8 p[0x270]; struct { f32 y; u8 q[0x12c]; } e[1]; } A;
 
-struct FormatState *func_00a3a9b4(void)
+struct FormatState *uPlayer_getDTI(void)
 {
     return &uPlayer_DTI;
 }

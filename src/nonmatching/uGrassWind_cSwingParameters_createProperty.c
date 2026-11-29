@@ -25,7 +25,7 @@ extern s32 func_001f222c;
 extern s32 func_001f2238;
 extern s32 func_001f2248;
 
-void uGrassWind_cSwingParameters_vf4(s32 arg0, s32 arg1) {
+void uGrassWind_cSwingParameters_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

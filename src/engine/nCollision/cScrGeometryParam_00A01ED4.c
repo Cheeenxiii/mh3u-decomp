@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCollision_cScrGeometryParam_DTI;
 
-struct FormatState *func_00a01ed4(void)
+struct FormatState *nCollision_cScrGeometryParam_getDTI(void)
 {
     return &nCollision_cScrGeometryParam_DTI;
 }

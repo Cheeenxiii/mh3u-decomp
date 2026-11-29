@@ -3,7 +3,7 @@
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
 struct FormatState;
 extern struct FormatState aBoot_DTI;
-extern void func_0028d924();
+extern void aAppAreaBase_createProperty();
 /* name: developStage */
 s32 aAppAreaBase_vf6();
 s32 clearEffects_00988d94(s32);
@@ -26,9 +26,9 @@ struct FormatState *func_002cadd8(void)
     return &aBoot_DTI;
 }
 
-void func_002cade4(void)
+void aDevelopStage_createProperty(void)
 {
-    func_0028d924();
+    aAppAreaBase_createProperty();
 }
 
 s32 aDevelopStage_vf6(s32 arg0) {

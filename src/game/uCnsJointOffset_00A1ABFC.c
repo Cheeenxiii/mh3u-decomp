@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uCnsJointOffset_DTI;
 
-struct FormatState *func_00a1abfc(void)
+struct FormatState *uCnsJointOffset_getDTI(void)
 {
     return &uCnsJointOffset_DTI;
 }

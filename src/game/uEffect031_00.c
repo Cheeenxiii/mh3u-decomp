@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_002f7158(void)
+void uEffect031_00_createProperty(void)
 {
 }

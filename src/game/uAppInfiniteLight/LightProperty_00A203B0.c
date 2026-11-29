@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uAppInfiniteLight_LightProperty_DTI;
 
-struct FormatState *func_00a203b0(void)
+struct FormatState *uAppInfiniteLight_LightProperty_getDTI(void)
 {
     return &uAppInfiniteLight_LightProperty_DTI;
 }

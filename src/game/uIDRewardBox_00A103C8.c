@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDRewardBox_DTI;
 
-struct FormatState *func_00a103c8(void)
+struct FormatState *uIDRewardBox_getDTI(void)
 {
     return &uIDRewardBox_DTI;
 }

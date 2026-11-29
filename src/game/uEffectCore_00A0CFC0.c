@@ -11,7 +11,7 @@ struct FormatState;
 extern struct FormatState uEffectCore_DTI;
 
 
-struct FormatState *func_00a0cfd4(void)
+struct FormatState *uEffectCore_getDTI(void)
 {
     return &uEffectCore_DTI;
 }

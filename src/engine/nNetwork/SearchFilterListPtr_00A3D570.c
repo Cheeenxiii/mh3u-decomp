@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d946d8;
 
-struct FormatState *func_00a3d570(void)
+struct FormatState *nNetwork_SearchFilterListPtr_getDTI(void)
 {
     return &data_00d946d8;
 }

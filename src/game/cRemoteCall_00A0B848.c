@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cRemoteCall_DTI;
 
-struct FormatState *func_00a0b848(void)
+struct FormatState *cRemoteCall_getDTI(void)
 {
     return &cRemoteCall_DTI;
 }

@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_003cadcc(void)
+void rEnemyGroundMove_createProperty(void)
 {
 }

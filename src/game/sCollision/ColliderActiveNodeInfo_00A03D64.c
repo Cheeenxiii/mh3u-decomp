@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_ColliderActiveNodeInfo_DTI;
 
-struct FormatState *func_00a03d64(void)
+struct FormatState *sCollision_ColliderActiveNodeInfo_getDTI(void)
 {
     return &sCollision_ColliderActiveNodeInfo_DTI;
 }

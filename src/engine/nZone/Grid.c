@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nZone_Grid_DTI;
 
-struct FormatState *func_00a326a4(void)
+struct FormatState *nZone_Grid_getDTI(void)
 {
     return &nZone_Grid_DTI;
 }

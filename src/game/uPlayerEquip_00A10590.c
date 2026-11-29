@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uPlayerEquip_DTI;
 
-struct FormatState *func_00a10590(void)
+struct FormatState *uPlayerEquip_getDTI(void)
 {
     return &uPlayerEquip_DTI;
 }

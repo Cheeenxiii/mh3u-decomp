@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_003cb20c(void)
+void rEnemyLandingPos_createProperty(void)
 {
 }

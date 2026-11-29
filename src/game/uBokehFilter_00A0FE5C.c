@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uBokehFilter_DTI;
 
-struct FormatState *func_00a0fe5c(void)
+struct FormatState *uBokehFilter_getDTI(void)
 {
     return &uBokehFilter_DTI;
 }

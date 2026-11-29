@@ -18,18 +18,18 @@ typedef struct {
 } StageProperty;
 
 u8 *MtPropertyList_newElement(u8 *);
-s32 cResource_vf4();
+s32 cResource_createProperty();
 s32 rGUI_copyMemory(u8 *, s32 **, s32);
 extern s32 data_00b02c94;
 extern s32 func_0015d8c4;
 
 #define STAGE_DEFAULTS ((s32 *)((u8 *)&func_0015d8c4 - 4))
 
-void rStageData_vf4(rStageData *this, u8 *param_1) {
+void rStageData_createProperty(rStageData *this, u8 *param_1) {
     StageProperty property;
     u8 *element;
 
-    cResource_vf4();
+    cResource_createProperty();
 
     property.mName = "mStageResourcePath";
     property.mType = 0xE;

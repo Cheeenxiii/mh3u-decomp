@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 
-void func_003c3834(void)
+void uIDOptPanelMode_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDOptPanelMode_vf58(u8 *self) {

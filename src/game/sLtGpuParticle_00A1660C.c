@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sLtGpuParticle_DTI;
 
-struct FormatState *func_00a1660c(void)
+struct FormatState *sLtGpuParticle_getDTI(void)
 {
     return &sLtGpuParticle_DTI;
 }

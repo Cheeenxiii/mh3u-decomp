@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rGUIFont_DTI;
 
-struct FormatState *func_00a3e020(void)
+struct FormatState *rGUIFont_getDTI(void)
 {
     return &rGUIFont_DTI;
 }

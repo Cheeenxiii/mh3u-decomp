@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomAABB4_DTI;
 
-struct FormatState *func_00a0afb4(void)
+struct FormatState *MtGeomAABB4_getDTI(void)
 {
     return &MtGeomAABB4_DTI;
 }

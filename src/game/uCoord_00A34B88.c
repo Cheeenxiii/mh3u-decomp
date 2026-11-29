@@ -10,7 +10,7 @@ s32 func_00a34b88(u8 *self) {
     return (s32) (self + 0xB0);
 }
 
-struct FormatState *func_00a34b98(void)
+struct FormatState *uCoord_getDTI(void)
 {
     return &uCoord_DTI;
 }

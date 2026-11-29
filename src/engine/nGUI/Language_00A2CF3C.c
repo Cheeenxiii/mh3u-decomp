@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nGUI_Language_DTI;
 
-struct FormatState *func_00a2cf3c(void)
+struct FormatState *nGUI_Language_getDTI(void)
 {
     return &nGUI_Language_DTI;
 }

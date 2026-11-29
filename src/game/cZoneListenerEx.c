@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cZoneListenerEx_DTI;
 
-struct FormatState *func_00a1a4d8(void)
+struct FormatState *cZoneListenerEx_getDTI(void)
 {
     return &cZoneListenerEx_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorTexline_DTI;
 
-struct FormatState *func_00a29f88(void)
+struct FormatState *cParticleGeneratorTexline_getDTI(void)
 {
     return &cParticleGeneratorTexline_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uAppBloomFilter_FilterProperty_DTI;
 
-struct FormatState *func_00a1aa20(void)
+struct FormatState *uAppBloomFilter_FilterProperty_getDTI(void)
 {
     return &uAppBloomFilter_FilterProperty_DTI;
 }

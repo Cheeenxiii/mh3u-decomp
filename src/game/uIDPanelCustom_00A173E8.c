@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelCustom_DTI;
 
-struct FormatState *func_00a173e8(void)
+struct FormatState *uIDPanelCustom_getDTI(void)
 {
     return &uIDPanelCustom_DTI;
 }

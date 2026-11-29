@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cPrimTagList_DTI;
 
-struct FormatState *func_00a0f12c(void)
+struct FormatState *cPrimTagList_getDTI(void)
 {
     return &cPrimTagList_DTI;
 }

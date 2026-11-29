@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nPrim_PrimVertex_DTI;
 
-struct FormatState *func_00a305b0(void)
+struct FormatState *nPrim_PrimVertex_getDTI(void)
 {
     return &nPrim_PrimVertex_DTI;
 }

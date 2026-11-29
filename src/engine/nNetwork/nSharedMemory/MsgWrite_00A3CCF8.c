@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nSharedMemory_MsgWrite_DTI;
 
-struct FormatState *func_00a3ccf8(void)
+struct FormatState *nNetwork_nSharedMemory_MsgWrite_getDTI(void)
 {
     return &nNetwork_nSharedMemory_MsgWrite_DTI;
 }

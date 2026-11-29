@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void nDraw_Resource_vf4();
+extern void nDraw_Resource_createProperty();
 
-void func_00578d94(void)
+void nDraw_Material_createProperty(void)
 {
-    nDraw_Resource_vf4();
+    nDraw_Resource_createProperty();
 }

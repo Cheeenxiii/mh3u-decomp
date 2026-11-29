@@ -30,7 +30,7 @@ typedef struct {
 } FieldDescriptor;
 
 /* name: serialize */
-void nNetwork_ProtocolUnrel_vf4(nNetwork_ProtocolUnrel *this, void *param_2)
+void nNetwork_ProtocolUnrel_createProperty(nNetwork_ProtocolUnrel *this, void *param_2)
 {
     FieldDescriptor descriptor;
     void *result;

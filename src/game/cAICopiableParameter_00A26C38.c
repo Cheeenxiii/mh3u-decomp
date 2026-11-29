@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAICopiableParameter_DTI;
 
-struct FormatState *func_00a26c38(void)
+struct FormatState *cAICopiableParameter_getDTI(void)
 {
     return &cAICopiableParameter_DTI;
 }

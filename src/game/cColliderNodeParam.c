@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cColliderNodeParam_DTI;
 
-struct FormatState *func_00a21cd8(void)
+struct FormatState *cColliderNodeParam_getDTI(void)
 {
     return &cColliderNodeParam_DTI;
 }

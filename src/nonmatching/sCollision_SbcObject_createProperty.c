@@ -13,7 +13,7 @@ extern s32 func_0018f600;
 extern s32 func_0018f604;
 extern s32 func_0018f624;
 
-void sCollision_SbcObject_vf4(s32 arg0, s32 arg1) {
+void sCollision_SbcObject_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

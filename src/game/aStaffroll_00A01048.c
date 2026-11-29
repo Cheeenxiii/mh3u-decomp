@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aStaffroll_DTI;
 
-struct FormatState *func_00a01048(void)
+struct FormatState *aStaffroll_getDTI(void)
 {
     return &aStaffroll_DTI;
 }

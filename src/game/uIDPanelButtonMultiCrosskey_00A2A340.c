@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelButtonMultiCrosskey_DTI;
 
-struct FormatState *func_00a2a340(void)
+struct FormatState *uIDPanelButtonMultiCrosskey_getDTI(void)
 {
     return &uIDPanelButtonMultiCrosskey_DTI;
 }

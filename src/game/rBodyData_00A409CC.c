@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rBodyData_DTI;
 
-struct FormatState *func_00a409cc(void)
+struct FormatState *rBodyData_getDTI(void)
 {
     return &rBodyData_DTI;
 }

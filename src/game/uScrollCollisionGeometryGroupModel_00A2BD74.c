@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uScrollCollisionGeometryGroupModel_DTI;
 
-struct FormatState *func_00a2bd74(void)
+struct FormatState *uScrollCollisionGeometryGroupModel_getDTI(void)
 {
     return &uScrollCollisionGeometryGroupModel_DTI;
 }

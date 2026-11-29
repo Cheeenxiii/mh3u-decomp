@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_ScrColInfoPreTraverse_DTI;
 
-struct FormatState *func_00a03c44(void)
+struct FormatState *sCollision_ScrColInfoPreTraverse_getDTI(void)
 {
     return &sCollision_ScrColInfoPreTraverse_DTI;
 }

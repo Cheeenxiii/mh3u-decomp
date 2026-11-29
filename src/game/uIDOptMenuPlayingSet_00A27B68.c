@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDOptMenuPlayingSet_DTI;
 
-struct FormatState *func_00a27b68(void)
+struct FormatState *uIDOptMenuPlayingSet_getDTI(void)
 {
     return &uIDOptMenuPlayingSet_DTI;
 }

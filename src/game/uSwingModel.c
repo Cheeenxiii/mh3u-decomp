@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSwingModel_DTI;
 
-struct FormatState *func_00a0da38(void)
+struct FormatState *uSwingModel_getDTI(void)
 {
     return &uSwingModel_DTI;
 }

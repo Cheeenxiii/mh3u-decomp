@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState data_00d59cc0;
 
 
-struct FormatState *func_00a07e04(void)
+struct FormatState *uCharacter_getDTI(void)
 {
     return &data_00d59cc0;
 }

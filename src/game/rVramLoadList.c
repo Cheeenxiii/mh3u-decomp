@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void cResource_vf4();
+extern void cResource_createProperty();
 
-void func_002db5d4(void)
+void rVramLoadList_createProperty(void)
 {
-    cResource_vf4();
+    cResource_createProperty();
 }

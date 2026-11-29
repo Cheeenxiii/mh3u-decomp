@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d8b488;
 
-struct FormatState *func_00a389f8(void)
+struct FormatState *sCamera_Viewport_getDTI(void)
 {
     return &data_00d8b488;
 }

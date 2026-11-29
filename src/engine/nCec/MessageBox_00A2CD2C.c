@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCec_MessageBox_DTI;
 
-struct FormatState *func_00a2cd2c(void)
+struct FormatState *nCec_MessageBox_getDTI(void)
 {
     return &nCec_MessageBox_DTI;
 }

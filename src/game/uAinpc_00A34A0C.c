@@ -6,7 +6,7 @@ extern struct FormatState uAinpc_DTI;
 typedef struct E { u8 p[0x130]; } E;
 typedef struct A { u8 p[0x270]; struct { f32 y; u8 q[0x12c]; } e[1]; } A;
 
-struct FormatState *func_00a34a0c(void)
+struct FormatState *uAinpc_getDTI(void)
 {
     return &uAinpc_DTI;
 }

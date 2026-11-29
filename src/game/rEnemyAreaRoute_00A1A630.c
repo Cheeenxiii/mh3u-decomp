@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rEnemyAreaRoute_DTI;
 
-struct FormatState *func_00a1a630(void)
+struct FormatState *rEnemyAreaRoute_getDTI(void)
 {
     return &rEnemyAreaRoute_DTI;
 }

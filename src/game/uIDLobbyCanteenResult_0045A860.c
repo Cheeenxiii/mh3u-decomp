@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 extern void updateState_0054937c(void *self, f32 t);
 extern void func_00459d3c(void *self);
 
-void func_0045a860(void)
+void uIDLobbyCanteenResult_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDLobbyCanteenResult_vf58(void *self)

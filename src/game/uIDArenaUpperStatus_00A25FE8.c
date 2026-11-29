@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDArenaUpperStatus_DTI;
 
-struct FormatState *func_00a25fe8(void)
+struct FormatState *uIDArenaUpperStatus_getDTI(void)
 {
     return &uIDArenaUpperStatus_DTI;
 }

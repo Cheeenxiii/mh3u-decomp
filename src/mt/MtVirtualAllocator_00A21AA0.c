@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtVirtualAllocator_DTI;
 
-struct FormatState *func_00a21aa0(void)
+struct FormatState *MtVirtualAllocator_getDTI(void)
 {
     return &MtVirtualAllocator_DTI;
 }

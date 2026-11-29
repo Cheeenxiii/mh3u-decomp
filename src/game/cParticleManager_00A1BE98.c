@@ -8,7 +8,7 @@ extern struct FormatState cParticleManager_DTI;
 s32 cParticleManager_checkDrawRange();
 
 
-struct FormatState *func_00a1bea0(void)
+struct FormatState *cParticleManager_getDTI(void)
 {
     return &cParticleManager_DTI;
 }

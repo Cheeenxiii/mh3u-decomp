@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rEnemyLandingPos_DTI;
 
-struct FormatState *func_00a1ca48(void)
+struct FormatState *rEnemyLandingPos_getDTI(void)
 {
     return &rEnemyLandingPos_DTI;
 }

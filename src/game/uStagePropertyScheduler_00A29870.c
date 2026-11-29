@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uStagePropertyScheduler_DTI;
 
-struct FormatState *func_00a29870(void)
+struct FormatState *uStagePropertyScheduler_getDTI(void)
 {
     return &uStagePropertyScheduler_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_RenderTargetView_DTI;
 
-struct FormatState *func_00a2f8a0(void)
+struct FormatState *nDraw_RenderTargetView_getDTI(void)
 {
     return &nDraw_RenderTargetView_DTI;
 }

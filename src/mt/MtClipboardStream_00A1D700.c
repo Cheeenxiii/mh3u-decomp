@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtClipboardStream_DTI;
 
-struct FormatState *func_00a1d700(void)
+struct FormatState *MtClipboardStream_getDTI(void)
 {
     return &MtClipboardStream_DTI;
 }

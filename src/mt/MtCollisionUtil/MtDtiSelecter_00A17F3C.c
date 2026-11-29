@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtCollisionUtil_MtDtiSelecter_DTI;
 
-struct FormatState *func_00a17f3c(void)
+struct FormatState *MtCollisionUtil_MtDtiSelecter_getDTI(void)
 {
     return &MtCollisionUtil_MtDtiSelecter_DTI;
 }

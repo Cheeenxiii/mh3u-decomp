@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState RpcNetSystem_HealthCheck_DTI;
 
-struct FormatState *func_00a2996c(void)
+struct FormatState *RpcNetSystem_HealthCheck_getDTI(void)
 {
     return &RpcNetSystem_HealthCheck_DTI;
 }

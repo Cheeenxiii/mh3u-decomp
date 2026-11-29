@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGeometry3_DTI;
 
-struct FormatState *func_00a0a7c0(void)
+struct FormatState *uGeometry3_getDTI(void)
 {
     return &uGeometry3_DTI;
 }

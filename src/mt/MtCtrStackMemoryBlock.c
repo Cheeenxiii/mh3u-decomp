@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtCtrStackMemoryBlock_DTI;
 
-struct FormatState *func_00a27ea8(void)
+struct FormatState *MtCtrStackMemoryBlock_getDTI(void)
 {
     return &MtCtrStackMemoryBlock_DTI;
 }

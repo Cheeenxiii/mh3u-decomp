@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cPrimBuffer_DTI;
 
-struct FormatState *func_00a0b78c(void)
+struct FormatState *cPrimBuffer_getDTI(void)
 {
     return &cPrimBuffer_DTI;
 }

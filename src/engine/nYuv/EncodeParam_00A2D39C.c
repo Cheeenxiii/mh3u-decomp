@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nYuv_EncodeParam_DTI;
 
-struct FormatState *func_00a2d39c(void)
+struct FormatState *nYuv_EncodeParam_getDTI(void)
 {
     return &nYuv_EncodeParam_DTI;
 }

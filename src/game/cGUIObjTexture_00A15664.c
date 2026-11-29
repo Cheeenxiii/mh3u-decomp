@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIObjTexture_DTI;
 
-struct FormatState *func_00a15664(void)
+struct FormatState *cGUIObjTexture_getDTI(void)
 {
     return &cGUIObjTexture_DTI;
 }

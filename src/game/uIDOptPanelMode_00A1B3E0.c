@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDOptPanelMode_DTI;
 
-struct FormatState *func_00a1b3e0(void)
+struct FormatState *uIDOptPanelMode_getDTI(void)
 {
     return &uIDOptPanelMode_DTI;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_002b813c(void)
+void uIDStaffroll_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

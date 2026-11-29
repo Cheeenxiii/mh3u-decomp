@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d93178;
 
-struct FormatState *func_00a17d1c(void)
+struct FormatState *MtCollisionUtil_MtFuncBase_getDTI(void)
 {
     return &data_00d93178;
 }

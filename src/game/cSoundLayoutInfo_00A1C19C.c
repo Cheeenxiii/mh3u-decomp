@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00cba0f0;
 
-struct FormatState *func_00a1c19c(void)
+struct FormatState *cSoundLayoutInfo_getDTI(void)
 {
     return &data_00cba0f0;
 }

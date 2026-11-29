@@ -4,7 +4,7 @@
 // From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
 struct FormatState;
 extern struct FormatState aGame_DTI;
-extern void func_0028d924();
+extern void aAppAreaBase_createProperty();
 /* name: initLobbyResources */
 extern void aAppAreaBase_vf7(void);
 extern u64 func_0028d8ec(void *self);
@@ -33,9 +33,9 @@ struct FormatState *func_005ac094(void)
     return &aGame_DTI;
 }
 
-void func_005ac0a0(void)
+void aLobby_createProperty(void)
 {
-    func_0028d924();
+    aAppAreaBase_createProperty();
 }
 
 void aLobby_vf7(aLobby *this) {

@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState uConstraint_DTI;
 
 
-struct FormatState *func_00a0cc74(void)
+struct FormatState *uConstraint_getDTI(void)
 {
     return &uConstraint_DTI;
 }

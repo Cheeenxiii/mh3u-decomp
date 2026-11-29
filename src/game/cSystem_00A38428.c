@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState cSystem_DTI;
 
 
-struct FormatState *func_00a38430(void)
+struct FormatState *cSystem_getDTI(void)
 {
     return &cSystem_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cWind_DTI;
 
-struct FormatState *func_00a2e918(void)
+struct FormatState *cWind_getDTI(void)
 {
     return &cWind_DTI;
 }

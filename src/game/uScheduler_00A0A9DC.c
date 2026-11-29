@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uScheduler_DTI;
 
-struct FormatState *func_00a0a9dc(void)
+struct FormatState *uScheduler_getDTI(void)
 {
     return &uScheduler_DTI;
 }

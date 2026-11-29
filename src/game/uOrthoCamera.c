@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uOrthoCamera_DTI;
 
-struct FormatState *func_00a10514(void)
+struct FormatState *uOrthoCamera_getDTI(void)
 {
     return &uOrthoCamera_DTI;
 }

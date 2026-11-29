@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cSbcRegistReserveInfo_DTI;
 
-struct FormatState *func_00a03cb4(void)
+struct FormatState *sCollision_cSbcRegistReserveInfo_getDTI(void)
 {
     return &sCollision_cSbcRegistReserveInfo_DTI;
 }

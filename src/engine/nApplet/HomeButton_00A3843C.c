@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nApplet_HomeButton_DTI;
 
-struct FormatState *func_00a3843c(void)
+struct FormatState *nApplet_HomeButton_getDTI(void)
 {
     return &nApplet_HomeButton_DTI;
 }

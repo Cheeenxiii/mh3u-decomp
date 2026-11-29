@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aGalleryMenu_DTI;
 
-struct FormatState *func_00a0e0a0(void)
+struct FormatState *aGalleryMenu_getDTI(void)
 {
     return &aGalleryMenu_DTI;
 }

@@ -985,7 +985,7 @@ game/rQuestData_0015BC04.c:
 unk/text_0015C600.c:
 	.text       start:0x0015C600 end:0x0015C604
 
-nonmatching/rQuestData_Emdata_vf4.c:
+nonmatching/rQuestData_Emdata_createProperty.c:
 	.text       start:0x0015C7D0 end:0x0015CB78
 
 unk/text_0015CB78.c:
@@ -1033,7 +1033,7 @@ unk/text_0015D15C.c:
 unk/text_0015D268.c:
 	.text       start:0x0015D268 end:0x0015D26C
 
-nonmatching/rQuestList_rQuestNo_vf4.c:
+nonmatching/rQuestList_rQuestNo_createProperty.c:
 	.text       start:0x0015D26C end:0x0015D2B8
 
 game/rQuestList/rQuestNo.c:
@@ -1066,7 +1066,7 @@ unk/text_0015D724.c:
 nonmatching/rScheduler_dtor.c:
 	.text       start:0x0015D728 end:0x0015D804
 
-nonmatching/rStageData_vf4.c:
+nonmatching/rStageData_createProperty.c:
 	.text       start:0x0015D80C end:0x0015D8D8
 
 unk/text_0015D930.c:
@@ -1114,7 +1114,7 @@ game/rTexLayout/FontLayoutData_0015E828.c:
 unk/text_0015E854.c:
 	.text       start:0x0015E854 end:0x0015E88C
 
-nonmatching/rTexLayout_vf4.c:
+nonmatching/rTexLayout_createProperty.c:
 	.text       start:0x0015E88C end:0x0015EA48
 
 unk/text_0015EA48.c:
@@ -1873,7 +1873,7 @@ game/sCollision/NodeList.c:
 game/sCollision/SbcObject/cRegisterInfo.c:
 	.text       start:0x0018F2D4 end:0x0018F2FC
 
-nonmatching/sCollision_SbcObject_vf4.c:
+nonmatching/sCollision_SbcObject_createProperty.c:
 	.text       start:0x0018F2FC end:0x0018F638
 
 unk/text_0018FCE0.c:
@@ -3367,7 +3367,7 @@ game/uGeometry3.c:
 nonmatching/uGeometry3_dtor.c:
 	.text       start:0x001F1998 end:0x001F1A10
 
-nonmatching/uGrassWind_cSwingParameters_vf4.c:
+nonmatching/uGrassWind_cSwingParameters_createProperty.c:
 	.text       start:0x001F1D8C end:0x001F225C
 
 unk/text_001F225C.c:
@@ -3466,7 +3466,7 @@ nonmatching/uSpotLight_dtor.c:
 nonmatching/uSpotLight_dtor_001f607c.c:
 	.text       start:0x001F607C end:0x001F60DC
 
-nonmatching/uSunFilter_FilterProperty_vf4.c:
+nonmatching/uSunFilter_FilterProperty_createProperty.c:
 	.text       start:0x001F60E8 end:0x001F6534
 
 unk/text_001F6534.c:
@@ -3742,7 +3742,7 @@ game/cGUIObjNull.c:
 unk/text_00236FA0.c:
 	.text       start:0x00236FA0 end:0x00236FD4
 
-nonmatching/cGUIObjRoot_vf4.c:
+nonmatching/cGUIObjRoot_createProperty.c:
 	.text       start:0x00237458 end:0x00237708
 
 game/cGUIObjRoot.c:
@@ -3940,7 +3940,7 @@ game/rConvexHull_002540BC.c:
 game/rDemoCamera.c:
 	.text       start:0x00254104 end:0x00254108
 
-nonmatching/rDemoCamera_DemoCameraKeyData_vf4.c:
+nonmatching/rDemoCamera_DemoCameraKeyData_createProperty.c:
 	.text       start:0x00254108 end:0x0025423C
 
 game/rDemoCamera/DemoCameraKeyData.c:
@@ -4603,7 +4603,7 @@ game/uPlayerTest.c:
 unk/text_002806F8.c:
 	.text       start:0x002806F8 end:0x00280730
 
-nonmatching/uPointLight_vf4.c:
+nonmatching/uPointLight_createProperty.c:
 	.text       start:0x00280730 end:0x00280A28
 
 unk/text_00280A28.c:
@@ -5266,7 +5266,7 @@ game/rLtSoundBank.c:
 game/rMovieOnDisk.c:
 	.text       start:0x0029DC90 end:0x0029DCBC
 
-nonmatching/rStageCamera_AreaCameraData_vf4.c:
+nonmatching/rStageCamera_AreaCameraData_createProperty.c:
 	.text       start:0x0029DD00 end:0x0029E078
 
 unk/text_0029E078.c:
@@ -6988,7 +6988,7 @@ game/uAinpcPreview_002EA8B8.c:
 unk/text_002EA8E4.c:
 	.text       start:0x002EA8E4 end:0x002EA91C
 
-nonmatching/uAmbientLight_vf4.c:
+nonmatching/uAmbientLight_createProperty.c:
 	.text       start:0x002EA91C end:0x002EAA30
 
 nonmatching/uAmbientLight_dtor.c:
@@ -6997,7 +6997,7 @@ nonmatching/uAmbientLight_dtor.c:
 game/uCameraEffect.c:
 	.text       start:0x002EBE9C end:0x002EBEFC
 
-nonmatching/uCapsuleLight_vf4.c:
+nonmatching/uCapsuleLight_createProperty.c:
 	.text       start:0x002EBEFC end:0x002EC148
 
 unk/text_002EC148.c:
@@ -8878,7 +8878,7 @@ game/uIDStartMenuCI.c:
 unk/text_003A2858.c:
 	.text       start:0x003A2858 end:0x003A2890
 
-nonmatching/uCameraLight_vf4.c:
+nonmatching/uCameraLight_createProperty.c:
 	.text       start:0x003A2890 end:0x003A28BC
 
 game/uInfiniteLight.c:
@@ -9640,7 +9640,7 @@ unk/text_003C41CC.c:
 unk/text_003C45E4.c:
 	.text       start:0x003C45E4 end:0x003C45F4
 
-nonmatching/uStageAnimation_vf4.c:
+nonmatching/uStageAnimation_createProperty.c:
 	.text       start:0x003C46D0 end:0x003C4BA0
 
 game/uStageAnimation/FrameMove.c:
@@ -10591,7 +10591,7 @@ nonmatching/cGUIInstAnimation_vf11.c:
 game/cGUIInstAnimation_003E5B38.c:
 	.text       start:0x003E5B38 end:0x003E5B64
 
-nonmatching/cGUIObjTextureSet_vf4.c:
+nonmatching/cGUIObjTextureSet_createProperty.c:
 	.text       start:0x003E5C98 end:0x003E5DAC
 
 unk/text_003E61B8.c:
@@ -12289,7 +12289,7 @@ game/cGUIFontFilterShadow_0043F27C.c:
 game/cGUIInstAnimVariable_0043F2A4.c:
 	.text       start:0x0043F2A4 end:0x0043F2D0
 
-nonmatching/cGUIInstAnimVariable_vf4.c:
+nonmatching/cGUIInstAnimVariable_createProperty.c:
 	.text       start:0x0043F2D0 end:0x0043F3E4
 
 game/cGUIInstAnimVariable_0043F668.c:
@@ -17701,7 +17701,7 @@ nonmatching/nZone_ShapeInfoCapsule_vf14.c:
 nonmatching/moveCapsule.c:
 	.text       start:0x0058A968 end:0x0058A9EC
 
-nonmatching/nZone_ShapeInfoCapsule_vf4.c:
+nonmatching/nZone_ShapeInfoCapsule_createProperty.c:
 	.text       start:0x0058A9EC end:0x0058AB74
 
 unk/text_0058ABC0.c:
@@ -24865,13 +24865,13 @@ unk/text_0093EBA8.c:
 engine/nNetwork/SearchKeyPtr.c:
 	.text       start:0x0093EBBC end:0x0093EBE8
 
-nonmatching/nNetwork_ProtocolUnrel_vf4.c:
+nonmatching/nNetwork_ProtocolUnrel_createProperty.c:
 	.text       start:0x0093EBE8 end:0x0093ECD4
 
 unk/text_0093F174.c:
 	.text       start:0x0093F174 end:0x0093F178
 
-nonmatching/nNetwork_ProtocolUnrel_Queue_vf4.c:
+nonmatching/nNetwork_ProtocolUnrel_Queue_createProperty.c:
 	.text       start:0x0093F178 end:0x0093F2CC
 
 unk/text_0093F2CC.c:
@@ -25039,7 +25039,7 @@ engine/nNetwork/nSharedMemory/MsgWrite_00942F64.c:
 engine/nNetwork/nSharedMemory/MsgWrite_00943014.c:
 	.text       start:0x00943014 end:0x00943028
 
-nonmatching/nNetwork_ProtocolHybrid_vf4.c:
+nonmatching/nNetwork_ProtocolHybrid_createProperty.c:
 	.text       start:0x00943140 end:0x00943220
 
 engine/nNetwork/ProtocolHybrid.c:
@@ -25366,7 +25366,7 @@ unk/text_0094C7EC.c:
 unk/text_0094CA7C.c:
 	.text       start:0x0094CA7C end:0x0094CB28
 
-nonmatching/nNetwork_Transport_ConnectConfig_vf4.c:
+nonmatching/nNetwork_Transport_ConnectConfig_createProperty.c:
 	.text       start:0x0094CB28 end:0x0094CF80
 
 unk/text_0094CF80.c:

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sID_IDArena_DTI;
 
-struct FormatState *func_00a2c980(void)
+struct FormatState *sID_IDArena_getDTI(void)
 {
     return &sID_IDArena_DTI;
 }

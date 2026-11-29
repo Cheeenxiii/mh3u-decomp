@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtSoundSourceADPCM_DTI;
 
-struct FormatState *func_00a23230(void)
+struct FormatState *rLtSoundSourceADPCM_getDTI(void)
 {
     return &rLtSoundSourceADPCM_DTI;
 }

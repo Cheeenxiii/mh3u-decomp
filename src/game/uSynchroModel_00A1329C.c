@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSynchroModel_DTI;
 
-struct FormatState *func_00a1329c(void)
+struct FormatState *uSynchroModel_getDTI(void)
 {
     return &uSynchroModel_DTI;
 }

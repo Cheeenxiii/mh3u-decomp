@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uCnsMatrix_DTI;
 
-struct FormatState *func_00a07ec8(void)
+struct FormatState *uCnsMatrix_getDTI(void)
 {
     return &uCnsMatrix_DTI;
 }

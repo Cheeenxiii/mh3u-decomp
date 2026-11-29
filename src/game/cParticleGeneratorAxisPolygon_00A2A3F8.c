@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorAxisPolygon_DTI;
 
-struct FormatState *func_00a2a3f8(void)
+struct FormatState *cParticleGeneratorAxisPolygon_getDTI(void)
 {
     return &cParticleGeneratorAxisPolygon_DTI;
 }

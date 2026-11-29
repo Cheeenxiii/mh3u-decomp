@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rCnsIK_JointInfo_DTI;
 
-struct FormatState *func_00a33524(void)
+struct FormatState *rCnsIK_JointInfo_getDTI(void)
 {
     return &rCnsIK_JointInfo_DTI;
 }

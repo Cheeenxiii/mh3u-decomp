@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtPropertyList_DTI;
 
-struct FormatState *func_00a13ed4(void)
+struct FormatState *MtPropertyList_getDTI(void)
 {
     return &MtPropertyList_DTI;
 }

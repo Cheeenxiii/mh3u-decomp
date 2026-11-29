@@ -6,7 +6,7 @@ s32 init_0013c4a4(s32 *, s32, s32 *, s32, s32);
 s32 insertNode_00319e20(s32, s32);
 
 /* name: loadStageCameraResources */
-void rStageCamera_vf4(s32 arg0, s32 arg1) {
+void rStageCamera_createProperty(s32 arg0, s32 arg1) {
     s32 sp8[14];
 
     insertNode_00319e20(arg1, init_0013c4a4(&sp8[0], arg0, (s32 *)"StageCameraResource", 0x19, 4));

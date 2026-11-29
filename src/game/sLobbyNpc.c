@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void sAppSystemBase_vf4();
+extern void sAppSystemBase_createProperty();
 
-void func_00988c5c(void)
+void sLobbyNpc_createProperty(void)
 {
-    sAppSystemBase_vf4();
+    sAppSystemBase_createProperty();
 }

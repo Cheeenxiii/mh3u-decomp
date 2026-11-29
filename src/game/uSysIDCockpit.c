@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void uFilter_vf4();
+extern void uFilter_createProperty();
 
-void func_00316bcc(void)
+void uSysIDCockpit_createProperty(void)
 {
-    uFilter_vf4();
+    uFilter_createProperty();
 }

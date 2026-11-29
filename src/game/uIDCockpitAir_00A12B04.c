@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCockpitAir_DTI;
 
-struct FormatState *func_00a12b04(void)
+struct FormatState *uIDCockpitAir_getDTI(void)
 {
     return &uIDCockpitAir_DTI;
 }

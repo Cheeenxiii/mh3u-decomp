@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_ProtocolBroadcast_DTI;
 
-struct FormatState *func_00a3d4f8(void)
+struct FormatState *nNetwork_ProtocolBroadcast_getDTI(void)
 {
     return &nNetwork_ProtocolBroadcast_DTI;
 }

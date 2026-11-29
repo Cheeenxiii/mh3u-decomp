@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGas_DTI;
 
-struct FormatState *func_00a2e0d0(void)
+struct FormatState *uGas_getDTI(void)
 {
     return &uGas_DTI;
 }

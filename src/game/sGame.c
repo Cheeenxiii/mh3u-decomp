@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void sAppSystemBase_vf4();
+extern void sAppSystemBase_createProperty();
 
-void func_0058ea9c(void)
+void sGame_createProperty(void)
 {
-    sAppSystemBase_vf4();
+    sAppSystemBase_createProperty();
 }

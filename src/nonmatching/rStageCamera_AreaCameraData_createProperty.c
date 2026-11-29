@@ -23,7 +23,7 @@ extern s32 func_0029e060;
 extern s32 func_0029e068;
 extern s32 func_0029e070;
 
-void rStageCamera_AreaCameraData_vf4(s32 arg0, s32 arg1) {
+void rStageCamera_AreaCameraData_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

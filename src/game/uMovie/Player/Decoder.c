@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_00869c7c(void)
+void uMovie_Player_Decoder_createProperty(void)
 {
 }

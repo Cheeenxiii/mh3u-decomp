@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState cGUIObject_DTI;
 
 
-struct FormatState *func_00a01588(void)
+struct FormatState *cGUIObject_getDTI(void)
 {
     return &cGUIObject_DTI;
 }

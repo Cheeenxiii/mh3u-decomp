@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uColorCorrectFilter_Corrector_DTI;
 
-struct FormatState *func_00a23428(void)
+struct FormatState *uColorCorrectFilter_Corrector_getDTI(void)
 {
     return &uColorCorrectFilter_Corrector_DTI;
 }

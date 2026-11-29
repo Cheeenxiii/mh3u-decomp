@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d4ef08;
 
-struct FormatState *func_00a1fb38(void)
+struct FormatState *cIDSpriteInstance_getDTI(void)
 {
     return &data_00d4ef08;
 }

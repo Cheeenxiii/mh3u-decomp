@@ -9,7 +9,7 @@ static __inline int alive(Unit *u) { return u->u.b.state == 2 || u->u.b.state ==
 static __inline u32 isFix(Unit *u) { return (u->u.flags & 0x2000) >> 13; }
 static __inline void die(Unit *u) { if (!isFix(u) && alive(u)) u->u.b.state = 3; }
 
-void func_001de010(void)
+void uEffect045_createProperty(void)
 {
 }
 

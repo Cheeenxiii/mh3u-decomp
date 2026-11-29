@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtHeapAllocator_DTI;
 
-struct FormatState *func_00a182dc(void)
+struct FormatState *MtHeapAllocator_getDTI(void)
 {
     return &MtHeapAllocator_DTI;
 }

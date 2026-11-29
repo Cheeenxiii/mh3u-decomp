@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSunFilter_FilterProperty_DTI;
 
-struct FormatState *func_00a0aa84(void)
+struct FormatState *uSunFilter_FilterProperty_getDTI(void)
 {
     return &uSunFilter_FilterProperty_DTI;
 }

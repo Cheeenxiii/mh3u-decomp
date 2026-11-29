@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_SearchKeyPtr_DTI;
 
-struct FormatState *func_00a3c5ac(void)
+struct FormatState *nNetwork_SearchKeyPtr_getDTI(void)
 {
     return &nNetwork_SearchKeyPtr_DTI;
 }

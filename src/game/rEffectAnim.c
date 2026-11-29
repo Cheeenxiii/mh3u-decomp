@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void cResource_vf4();
+extern void cResource_createProperty();
 
-void func_00254bc4(void)
+void rEffectAnim_createProperty(void)
 {
-    cResource_vf4();
+    cResource_createProperty();
 }

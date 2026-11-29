@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAIFSMLink_DTI;
 
-struct FormatState *func_00a01180(void)
+struct FormatState *cAIFSMLink_getDTI(void)
 {
     return &cAIFSMLink_DTI;
 }

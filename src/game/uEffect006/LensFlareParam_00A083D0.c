@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uEffect006_LensFlareParam_DTI;
 
-struct FormatState *func_00a083d0(void)
+struct FormatState *uEffect006_LensFlareParam_getDTI(void)
 {
     return &uEffect006_LensFlareParam_DTI;
 }

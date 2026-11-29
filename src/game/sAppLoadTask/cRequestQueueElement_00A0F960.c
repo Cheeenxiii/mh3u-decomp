@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00cbefa0;
 
-struct FormatState *func_00a0f960(void)
+struct FormatState *sAppLoadTask_cRequestQueueElement_getDTI(void)
 {
     return &data_00cbefa0;
 }

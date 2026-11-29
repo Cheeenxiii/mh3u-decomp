@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState RpcNetSystem_Core_DTI;
 
-struct FormatState *func_00a1dfb0(void)
+struct FormatState *RpcNetSystem_Core_getDTI(void)
 {
     return &RpcNetSystem_Core_DTI;
 }

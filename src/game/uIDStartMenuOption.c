@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 extern void updateState_0054937c(void *self, f32 v);
 extern void setupAlphaBlend(void *self);
 
-void func_0041c738(void)
+void uIDStartMenuOption_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDStartMenuOption_vf58(void *self)

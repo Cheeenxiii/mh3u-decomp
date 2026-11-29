@@ -11,7 +11,7 @@ extern void func_00206dc8(void *line, void *a, void *b, void *c, void *d);
 extern void checkRayIntersection(void *line, void *a, void *b, void *c, void *d);
 extern void intersectSphere(void *line, void *a, void *b, void *c, void *d);
 
-struct FormatState *func_00a402e0(void)
+struct FormatState *MtGeomRay_getDTI(void)
 {
     return &MtGeomRay_DTI;
 }

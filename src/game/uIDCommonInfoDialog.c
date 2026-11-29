@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_009a359c();
+extern void uIDCommon_createProperty();
 
-void func_0042b91c(void)
+void uIDCommonInfoDialog_createProperty(void)
 {
-    func_009a359c();
+    uIDCommon_createProperty();
 }

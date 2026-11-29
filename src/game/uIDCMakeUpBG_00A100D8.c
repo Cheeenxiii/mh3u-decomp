@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCMakeUpBG_DTI;
 
-struct FormatState *func_00a100d8(void)
+struct FormatState *uIDCMakeUpBG_getDTI(void)
 {
     return &uIDCMakeUpBG_DTI;
 }

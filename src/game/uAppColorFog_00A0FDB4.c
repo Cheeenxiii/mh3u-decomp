@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uAppColorFog_DTI;
 
-struct FormatState *func_00a0fdb4(void)
+struct FormatState *uAppColorFog_getDTI(void)
 {
     return &uAppColorFog_DTI;
 }

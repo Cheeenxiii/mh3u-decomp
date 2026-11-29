@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nGUI_SamplerState_DTI;
 
-struct FormatState *func_00a2ce8c(void)
+struct FormatState *nGUI_SamplerState_getDTI(void)
 {
     return &nGUI_SamplerState_DTI;
 }

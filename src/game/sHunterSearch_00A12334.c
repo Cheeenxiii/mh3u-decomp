@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sHunterSearch_DTI;
 
-struct FormatState *func_00a12334(void)
+struct FormatState *sHunterSearch_getDTI(void)
 {
     return &sHunterSearch_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_SamplerState_DTI;
 
-struct FormatState *func_00a2ee30(void)
+struct FormatState *nDraw_SamplerState_getDTI(void)
 {
     return &nDraw_SamplerState_DTI;
 }

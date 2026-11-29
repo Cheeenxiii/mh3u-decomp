@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cSbcArrayBP_cDBVTMaster_DTI;
 
-struct FormatState *func_00a03394(void)
+struct FormatState *sCollision_cSbcArrayBP_cDBVTMaster_getDTI(void)
 {
     return &sCollision_cSbcArrayBP_cDBVTMaster_DTI;
 }

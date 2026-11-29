@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 s32 func_00323098(void **, s32, s32);
 s32 strlen_00105564();
 extern void **data_00c406a0;
 
-void func_003f1acc(void)
+void uIDLobbyShoTrade8_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDLobbyShoTrade8_vf58(u8 *self) {

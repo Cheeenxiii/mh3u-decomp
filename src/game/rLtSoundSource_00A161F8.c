@@ -9,7 +9,7 @@ extern struct FormatState rLtSoundSource_DTI;
 
 
 
-struct FormatState *func_00a16208(void)
+struct FormatState *rLtSoundSource_getDTI(void)
 {
     return &rLtSoundSource_DTI;
 }

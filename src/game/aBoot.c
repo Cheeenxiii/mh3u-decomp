@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0028d924();
+extern void aAppAreaBase_createProperty();
 
-void func_0055a454(void)
+void aBoot_createProperty(void)
 {
-    func_0028d924();
+    aAppAreaBase_createProperty();
 }

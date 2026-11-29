@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState uGrassEffect_DTI;
 
 
-struct FormatState *func_00a10098(void)
+struct FormatState *uGrassEffect_getDTI(void)
 {
     return &uGrassEffect_DTI;
 }

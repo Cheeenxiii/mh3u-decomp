@@ -5,7 +5,7 @@ u8 func_0082d668(s32 arg0);
 s32 func_00833a04(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00858714(s32 arg0);
 /* name: updateBattleState */
-extern void uEnemy_vf4();
+extern void uEnemy_createProperty();
 
 void uEm036_vf49(uEm036 *this) {
     u8 *temp_r0;
@@ -34,7 +34,7 @@ void uEm036_vf49(uEm036 *this) {
     }
 }
 
-void func_0079ef54(void)
+void uEm036_createProperty(void)
 {
-    uEnemy_vf4();
+    uEnemy_createProperty();
 }

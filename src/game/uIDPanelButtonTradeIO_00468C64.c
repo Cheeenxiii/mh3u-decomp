@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00976f84();
+extern void uIDPanel_createProperty();
 
-void func_00468c64(void)
+void uIDPanelButtonTradeIO_createProperty(void)
 {
-    func_00976f84();
+    uIDPanel_createProperty();
 }

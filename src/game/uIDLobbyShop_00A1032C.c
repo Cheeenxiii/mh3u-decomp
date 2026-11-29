@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDLobbyShop_DTI;
 
-struct FormatState *func_00a1032c(void)
+struct FormatState *uIDLobbyShop_getDTI(void)
 {
     return &uIDLobbyShop_DTI;
 }

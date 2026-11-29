@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLensFlare_DTI;
 
-struct FormatState *func_00a02dd4(void)
+struct FormatState *rLensFlare_getDTI(void)
 {
     return &rLensFlare_DTI;
 }

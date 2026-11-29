@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sLtPrimitive_DTI;
 
-struct FormatState *func_00a0fb54(void)
+struct FormatState *sLtPrimitive_getDTI(void)
 {
     return &sLtPrimitive_DTI;
 }

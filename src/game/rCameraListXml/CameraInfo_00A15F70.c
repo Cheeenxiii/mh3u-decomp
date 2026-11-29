@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rCameraListXml_CameraInfo_DTI;
 
-struct FormatState *func_00a15f70(void)
+struct FormatState *rCameraListXml_CameraInfo_getDTI(void)
 {
     return &rCameraListXml_CameraInfo_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIFontFilterShading_DTI;
 
-struct FormatState *func_00a2842c(void)
+struct FormatState *cGUIFontFilterShading_getDTI(void)
 {
     return &cGUIFontFilterShading_DTI;
 }

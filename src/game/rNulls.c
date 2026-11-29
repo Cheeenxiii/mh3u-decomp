@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rNulls_DTI;
 
-struct FormatState *func_00a339b4(void)
+struct FormatState *rNulls_getDTI(void)
 {
     return &rNulls_DTI;
 }

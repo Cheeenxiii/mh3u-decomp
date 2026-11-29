@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rArchive_DTI;
 
-struct FormatState *func_00a3dddc(void)
+struct FormatState *rArchive_getDTI(void)
 {
     return &rArchive_DTI;
 }

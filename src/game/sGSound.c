@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void cSystem_vf4();
+extern void cSystem_createProperty();
 
-void func_008891a4(void)
+void sGSound_createProperty(void)
 {
-    cSystem_vf4();
+    cSystem_createProperty();
 }

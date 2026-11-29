@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sAppCollision_DTI;
 
-struct FormatState *func_00a121f4(void)
+struct FormatState *sAppCollision_getDTI(void)
 {
     return &sAppCollision_DTI;
 }

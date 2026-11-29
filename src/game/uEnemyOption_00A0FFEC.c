@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uEnemyOption_DTI;
 
-struct FormatState *func_00a0ffec(void)
+struct FormatState *uEnemyOption_getDTI(void)
 {
     return &uEnemyOption_DTI;
 }

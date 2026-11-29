@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cIDPanelEdit_DTI;
 
-struct FormatState *func_00a0f0b0(void)
+struct FormatState *cIDPanelEdit_getDTI(void)
 {
     return &cIDPanelEdit_DTI;
 }

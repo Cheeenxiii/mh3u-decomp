@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uImagePlaneFilter_DTI;
 
-struct FormatState *func_00a20f3c(void)
+struct FormatState *uImagePlaneFilter_getDTI(void)
 {
     return &uImagePlaneFilter_DTI;
 }

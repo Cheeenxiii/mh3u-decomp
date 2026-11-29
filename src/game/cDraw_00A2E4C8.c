@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cDraw_DTI;
 
-struct FormatState *func_00a2e4c8(void)
+struct FormatState *cDraw_getDTI(void)
 {
     return &cDraw_DTI;
 }

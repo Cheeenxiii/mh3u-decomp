@@ -8,7 +8,7 @@ struct FormatState;
 extern struct FormatState nZone_ShapeInfoCapsule_DTI;
 
 
-struct FormatState *func_00a32478(void)
+struct FormatState *nZone_ShapeInfoCapsule_getDTI(void)
 {
     return &nZone_ShapeInfoCapsule_DTI;
 }

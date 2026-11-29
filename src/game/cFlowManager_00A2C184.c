@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cFlowManager_DTI;
 
-struct FormatState *func_00a2c184(void)
+struct FormatState *cFlowManager_getDTI(void)
 {
     return &cFlowManager_DTI;
 }

@@ -3,7 +3,7 @@
 typedef struct B { u8 p[0x10c]; s32 flag; } B;
 extern __weak void func_00995634(void *self, B *b, s32 mode, s32 flag);
 
-void func_00995610(void)
+void sSaveData_createProperty(void)
 {
 }
 

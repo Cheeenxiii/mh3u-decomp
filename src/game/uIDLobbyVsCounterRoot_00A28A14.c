@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDLobbyVsCounterRoot_DTI;
 
-struct FormatState *func_00a28a14(void)
+struct FormatState *uIDLobbyVsCounterRoot_getDTI(void)
 {
     return &uIDLobbyVsCounterRoot_DTI;
 }

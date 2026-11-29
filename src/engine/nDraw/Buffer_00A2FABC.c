@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_Buffer_DTI;
 
-struct FormatState *func_00a2fabc(void)
+struct FormatState *nDraw_Buffer_getDTI(void)
 {
     return &nDraw_Buffer_DTI;
 }

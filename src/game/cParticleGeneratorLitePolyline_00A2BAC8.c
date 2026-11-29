@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorLitePolyline_DTI;
 
-struct FormatState *func_00a2bac8(void)
+struct FormatState *cParticleGeneratorLitePolyline_getDTI(void)
 {
     return &cParticleGeneratorLitePolyline_DTI;
 }

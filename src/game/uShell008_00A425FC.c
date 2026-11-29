@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uShell008_DTI;
 
-struct FormatState *func_00a425fc(void)
+struct FormatState *uShell008_getDTI(void)
 {
     return &uShell008_DTI;
 }

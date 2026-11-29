@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 typedef struct { char pad[0x17c]; int state; } Obj;
 extern void updateState_0054937c(Obj *self, float dt);
 extern void func_002fb870(Obj *self);

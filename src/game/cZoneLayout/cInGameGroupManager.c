@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cZoneLayout_cInGameGroupManager_DTI;
 
-struct FormatState *func_00a0b920(void)
+struct FormatState *cZoneLayout_cInGameGroupManager_getDTI(void)
 {
     return &cZoneLayout_cInGameGroupManager_DTI;
 }

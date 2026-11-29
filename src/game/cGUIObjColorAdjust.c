@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIObjColorAdjust_DTI;
 
-struct FormatState *func_00a21dc4(void)
+struct FormatState *cGUIObjColorAdjust_getDTI(void)
 {
     return &cGUIObjColorAdjust_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCollisionUtil_cOwnerSystem_DTI;
 
-struct FormatState *func_00a15d60(void)
+struct FormatState *nCollisionUtil_cOwnerSystem_getDTI(void)
 {
     return &nCollisionUtil_cOwnerSystem_DTI;
 }

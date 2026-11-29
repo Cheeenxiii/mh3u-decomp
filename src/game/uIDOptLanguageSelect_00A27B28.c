@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDOptLanguageSelect_DTI;
 
-struct FormatState *func_00a27b28(void)
+struct FormatState *uIDOptLanguageSelect_getDTI(void)
 {
     return &uIDOptLanguageSelect_DTI;
 }

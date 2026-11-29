@@ -23,7 +23,7 @@ extern s32 func_0015cb50;
 extern s32 func_0015cb58;
 extern s32 func_0015cb68;
 
-void rQuestData_Emdata_vf4(s32 arg0, s32 arg1) {
+void rQuestData_Emdata_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

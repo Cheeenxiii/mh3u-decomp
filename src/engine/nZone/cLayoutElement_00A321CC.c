@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nZone_cLayoutElement_DTI;
 
-struct FormatState *func_00a321cc(void)
+struct FormatState *nZone_cLayoutElement_getDTI(void)
 {
     return &nZone_cLayoutElement_DTI;
 }

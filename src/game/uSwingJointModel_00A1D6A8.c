@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSwingJointModel_DTI;
 
-struct FormatState *func_00a1d6a8(void)
+struct FormatState *uSwingJointModel_getDTI(void)
 {
     return &uSwingJointModel_DTI;
 }

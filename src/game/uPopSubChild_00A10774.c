@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uPopSubChild_DTI;
 
-struct FormatState *func_00a10774(void)
+struct FormatState *uPopSubChild_getDTI(void)
 {
     return &uPopSubChild_DTI;
 }

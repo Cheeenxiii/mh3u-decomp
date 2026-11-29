@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void cArea_vf4();
+extern void cArea_createProperty();
 
-void func_0028d924(void)
+void aAppAreaBase_createProperty(void)
 {
-    cArea_vf4();
+    cArea_createProperty();
 }

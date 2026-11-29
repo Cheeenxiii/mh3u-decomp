@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uTVNoiseFilter_DTI;
 
-struct FormatState *func_00a17b90(void)
+struct FormatState *uTVNoiseFilter_getDTI(void)
 {
     return &uTVNoiseFilter_DTI;
 }

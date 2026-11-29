@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nApplet_SoftwareKeyboard_DTI;
 
-struct FormatState *func_00a38680(void)
+struct FormatState *nApplet_SoftwareKeyboard_getDTI(void)
 {
     return &nApplet_SoftwareKeyboard_DTI;
 }

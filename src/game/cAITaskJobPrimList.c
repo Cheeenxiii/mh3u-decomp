@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAITaskJobPrimList_DTI;
 
-struct FormatState *func_00a21c48(void)
+struct FormatState *cAITaskJobPrimList_getDTI(void)
 {
     return &cAITaskJobPrimList_DTI;
 }

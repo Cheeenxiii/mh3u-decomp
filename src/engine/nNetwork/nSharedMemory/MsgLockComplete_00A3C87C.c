@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nSharedMemory_MsgLockComplete_DTI;
 
-struct FormatState *func_00a3c87c(void)
+struct FormatState *nNetwork_nSharedMemory_MsgLockComplete_getDTI(void)
 {
     return &nNetwork_nSharedMemory_MsgLockComplete_DTI;
 }

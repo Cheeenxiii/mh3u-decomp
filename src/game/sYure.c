@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void sAppSystemBase_vf4();
+extern void sAppSystemBase_createProperty();
 
-void func_005a1d5c(void)
+void sYure_createProperty(void)
 {
-    sAppSystemBase_vf4();
+    sAppSystemBase_createProperty();
 }

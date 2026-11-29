@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_ScrColInfoOriginal_DTI;
 
-struct FormatState *func_00a039e0(void)
+struct FormatState *sCollision_ScrColInfoOriginal_getDTI(void)
 {
     return &sCollision_ScrColInfoOriginal_DTI;
 }

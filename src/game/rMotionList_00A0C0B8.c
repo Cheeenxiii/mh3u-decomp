@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rMotionList_DTI;
 
-struct FormatState *func_00a0c0b8(void)
+struct FormatState *rMotionList_getDTI(void)
 {
     return &rMotionList_DTI;
 }

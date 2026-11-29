@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sGSound_DTI;
 
-struct FormatState *func_00a38f90(void)
+struct FormatState *sGSound_getDTI(void)
 {
     return &sGSound_DTI;
 }

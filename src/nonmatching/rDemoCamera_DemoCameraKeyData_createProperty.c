@@ -11,7 +11,7 @@ extern s32 func_0025422c;
 extern s32 func_00254234;
 extern s32 func_00254238;
 
-void rDemoCamera_DemoCameraKeyData_vf4(s32 arg0, s32 arg1) {
+void rDemoCamera_DemoCameraKeyData_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

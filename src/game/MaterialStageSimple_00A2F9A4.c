@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MaterialStageSimple_DTI;
 
-struct FormatState *func_00a2f9a4(void)
+struct FormatState *MaterialStageSimple_getDTI(void)
 {
     return &MaterialStageSimple_DTI;
 }

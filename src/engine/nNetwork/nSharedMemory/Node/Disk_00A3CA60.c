@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nSharedMemory_Node_Disk_DTI;
 
-struct FormatState *func_00a3ca60(void)
+struct FormatState *nNetwork_nSharedMemory_Node_Disk_getDTI(void)
 {
     return &nNetwork_nSharedMemory_Node_Disk_DTI;
 }

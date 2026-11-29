@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nApplet_ErrorMessage_DTI;
 
-struct FormatState *func_00a38448(void)
+struct FormatState *nApplet_ErrorMessage_getDTI(void)
 {
     return &nApplet_ErrorMessage_DTI;
 }

@@ -12,7 +12,7 @@ struct FormatState;
 extern struct FormatState cStateMachineBase_StateBase_DTI;
 
 
-struct FormatState *func_00a20124(void)
+struct FormatState *cStateMachineBase_StateBase_getDTI(void)
 {
     return &cStateMachineBase_StateBase_DTI;
 }

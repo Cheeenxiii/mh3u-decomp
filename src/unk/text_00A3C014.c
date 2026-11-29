@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtThread_DTI;
 
-struct FormatState *func_00a3c014(void)
+struct FormatState *MtThread_getDTI(void)
 {
     return &MtThread_DTI;
 }

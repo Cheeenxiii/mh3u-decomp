@@ -41,7 +41,7 @@ typedef struct {
     s32 unk2C;
 } Prop;
 
-void uSunFilter_FilterProperty_vf4(s32 arg0, s32 arg1) {
+void uSunFilter_FilterProperty_createProperty(s32 arg0, s32 arg1) {
     Prop p;
 
     p.name = &func_001f6474;

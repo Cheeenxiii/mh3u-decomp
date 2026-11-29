@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nZone_ShapeInfoGlobal_DTI;
 
-struct FormatState *func_00a322c0(void)
+struct FormatState *nZone_ShapeInfoGlobal_getDTI(void)
 {
     return &nZone_ShapeInfoGlobal_DTI;
 }

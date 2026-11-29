@@ -1,7 +1,7 @@
 #include "types.h"
 
 void updateVisible(s32 arg0);
-extern void func_00535b08();
+extern void uID_createProperty();
 typedef struct { char pad[0x17c]; int state; } Obj;
 extern void updateState_0054937c(Obj *self, float dt);
 extern void func_003c3ca4(Obj *self);
@@ -12,9 +12,9 @@ void func_003c3c58(u8 *self) {
     }
 }
 
-void func_003c3c6c(void)
+void uIDResidentLoad_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDResidentLoad_vf58(Obj *self)

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomTriangle_DTI;
 
-struct FormatState *func_00a13b30(void)
+struct FormatState *MtGeomTriangle_getDTI(void)
 {
     return &MtGeomTriangle_DTI;
 }

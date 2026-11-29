@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d93a78;
 
-struct FormatState *func_00a2ba6c(void)
+struct FormatState *cGUIFontFilterGradationOverlay_getDTI(void)
 {
     return &data_00d93a78;
 }

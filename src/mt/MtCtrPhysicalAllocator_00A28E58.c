@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtCtrPhysicalAllocator_DTI;
 
-struct FormatState *func_00a28e58(void)
+struct FormatState *MtCtrPhysicalAllocator_getDTI(void)
 {
     return &MtCtrPhysicalAllocator_DTI;
 }

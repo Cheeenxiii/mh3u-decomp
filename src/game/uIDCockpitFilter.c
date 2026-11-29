@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_003cf794(void)
+void uIDCockpitFilter_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDCockpitFilter_vf58(u8 *self) {

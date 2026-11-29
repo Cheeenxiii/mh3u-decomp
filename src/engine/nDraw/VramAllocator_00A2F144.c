@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_VramAllocator_DTI;
 
-struct FormatState *func_00a2f144(void)
+struct FormatState *nDraw_VramAllocator_getDTI(void)
 {
     return &nDraw_VramAllocator_DTI;
 }

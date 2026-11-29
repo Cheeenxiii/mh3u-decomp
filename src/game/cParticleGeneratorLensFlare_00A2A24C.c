@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorLensFlare_DTI;
 
-struct FormatState *func_00a2a24c(void)
+struct FormatState *cParticleGeneratorLensFlare_getDTI(void)
 {
     return &cParticleGeneratorLensFlare_DTI;
 }

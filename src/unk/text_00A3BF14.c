@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d6d7f4;
 
-struct FormatState *func_00a3bf14(void)
+struct FormatState *MtObject_getDTI(void)
 {
     return &data_00d6d7f4;
 }

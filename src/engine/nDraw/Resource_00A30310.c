@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState nDraw_Resource_DTI;
 
 
-struct FormatState *func_00a30318(void)
+struct FormatState *nDraw_Resource_getDTI(void)
 {
     return &nDraw_Resource_DTI;
 }

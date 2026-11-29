@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelButtonExchangeTopMenu_DTI;
 
-struct FormatState *func_00a2a4c8(void)
+struct FormatState *uIDPanelButtonExchangeTopMenu_getDTI(void)
 {
     return &uIDPanelButtonExchangeTopMenu_DTI;
 }

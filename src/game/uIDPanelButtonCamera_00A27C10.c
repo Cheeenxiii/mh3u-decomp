@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelButtonCamera_DTI;
 
-struct FormatState *func_00a27c10(void)
+struct FormatState *uIDPanelButtonCamera_getDTI(void)
 {
     return &uIDPanelButtonCamera_DTI;
 }

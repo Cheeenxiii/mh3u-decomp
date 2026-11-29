@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomRayY_DTI;
 
-struct FormatState *func_009fc218(void)
+struct FormatState *MtGeomRayY_getDTI(void)
 {
     return &MtGeomRayY_DTI;
 }

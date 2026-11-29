@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rStageCamera_AreaCameraData_DTI;
 
-struct FormatState *func_00a0f8b4(void)
+struct FormatState *rStageCamera_AreaCameraData_getDTI(void)
 {
     return &rStageCamera_AreaCameraData_DTI;
 }

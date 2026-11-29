@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rEnemyGroundMove_DTI;
 
-struct FormatState *func_00a1c9cc(void)
+struct FormatState *rEnemyGroundMove_getDTI(void)
 {
     return &rEnemyGroundMove_DTI;
 }

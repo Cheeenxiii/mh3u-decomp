@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uUniformShadowSet_DTI;
 
-struct FormatState *func_00a21248(void)
+struct FormatState *uUniformShadowSet_getDTI(void)
 {
     return &uUniformShadowSet_DTI;
 }

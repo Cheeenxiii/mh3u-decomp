@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rVibration_DTI;
 
-struct FormatState *func_00a030a8(void)
+struct FormatState *rVibration_getDTI(void)
 {
     return &rVibration_DTI;
 }

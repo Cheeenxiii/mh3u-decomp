@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelButtonArrow_DTI;
 
-struct FormatState *func_00a266dc(void)
+struct FormatState *uIDPanelButtonArrow_getDTI(void)
 {
     return &uIDPanelButtonArrow_DTI;
 }

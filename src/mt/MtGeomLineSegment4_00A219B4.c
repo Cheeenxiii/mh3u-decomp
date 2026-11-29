@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomLineSegment4_DTI;
 
-struct FormatState *func_00a219b4(void)
+struct FormatState *MtGeomLineSegment4_getDTI(void)
 {
     return &MtGeomLineSegment4_DTI;
 }

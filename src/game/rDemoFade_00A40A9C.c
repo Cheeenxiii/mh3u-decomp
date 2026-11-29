@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rDemoFade_DTI;
 
-struct FormatState *func_00a40a9c(void)
+struct FormatState *rDemoFade_getDTI(void)
 {
     return &rDemoFade_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d8a3d8;
 
-struct FormatState *func_00a2ecc8(void)
+struct FormatState *nDraw_GpuAllocator_getDTI(void)
 {
     return &data_00d8a3d8;
 }

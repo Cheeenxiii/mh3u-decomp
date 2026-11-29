@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sUnit_MoveLine_DTI;
 
-struct FormatState *func_00a32cdc(void)
+struct FormatState *sUnit_MoveLine_getDTI(void)
 {
     return &sUnit_MoveLine_DTI;
 }

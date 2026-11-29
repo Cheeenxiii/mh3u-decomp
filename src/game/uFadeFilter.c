@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void uMultiFilter_vf4();
+extern void uMultiFilter_createProperty();
 
-void func_002651f4(void)
+void uFadeFilter_createProperty(void)
 {
-    uMultiFilter_vf4();
+    uMultiFilter_createProperty();
 }

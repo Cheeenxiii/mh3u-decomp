@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uActorModel_Constraint_DTI;
 
-struct FormatState *func_00a0c294(void)
+struct FormatState *uActorModel_Constraint_getDTI(void)
 {
     return &uActorModel_Constraint_DTI;
 }

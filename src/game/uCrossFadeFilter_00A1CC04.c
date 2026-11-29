@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uCrossFadeFilter_DTI;
 
-struct FormatState *func_00a1cc04(void)
+struct FormatState *uCrossFadeFilter_getDTI(void)
 {
     return &uCrossFadeFilter_DTI;
 }

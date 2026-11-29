@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCockpitGunner_DTI;
 
-struct FormatState *func_00a1d080(void)
+struct FormatState *uIDCockpitGunner_getDTI(void)
 {
     return &uIDCockpitGunner_DTI;
 }

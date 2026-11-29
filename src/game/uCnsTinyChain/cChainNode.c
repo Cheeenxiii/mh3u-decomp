@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uCnsTinyChain_cChainNode_DTI;
 
-struct FormatState *func_00a12660(void)
+struct FormatState *uCnsTinyChain_cChainNode_getDTI(void)
 {
     return &uCnsTinyChain_cChainNode_DTI;
 }

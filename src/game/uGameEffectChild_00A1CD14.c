@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGameEffectChild_DTI;
 
-struct FormatState *func_00a1cd14(void)
+struct FormatState *uGameEffectChild_getDTI(void)
 {
     return &uGameEffectChild_DTI;
 }

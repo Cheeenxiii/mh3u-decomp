@@ -5,7 +5,7 @@ struct FormatState;
 extern struct FormatState MtNetObject_DTI;
 typedef struct Obj { u8 pad[0x18]; void *p; } Obj;
 
-struct FormatState *func_00a0b170(void)
+struct FormatState *MtNetObject_getDTI(void)
 {
     return &MtNetObject_DTI;
 }

@@ -2,7 +2,7 @@
 
 void uIDCommonHunterNote_applyHunterNote(u8 *arg0);
 extern u8 *data_00c40728;
-extern void func_009a359c();
+extern void uIDCommon_createProperty();
 
 void uIDCommonHunterNote_vf59(u8 *self) {
     if ((*(u8 *)((u8 *)(data_00c40728) + 0x2C)) == 0) {
@@ -12,7 +12,7 @@ void uIDCommonHunterNote_vf59(u8 *self) {
     }
 }
 
-void func_0042a758(void)
+void uIDCommonHunterNote_createProperty(void)
 {
-    func_009a359c();
+    uIDCommon_createProperty();
 }

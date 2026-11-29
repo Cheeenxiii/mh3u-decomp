@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSoundZoneBase_DTI;
 
-struct FormatState *func_00a17b3c(void)
+struct FormatState *uSoundZoneBase_getDTI(void)
 {
     return &uSoundZoneBase_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d46fa8;
 
-struct FormatState *func_00a12d90(void)
+struct FormatState *uIDDLContents_getDTI(void)
 {
     return &data_00d46fa8;
 }

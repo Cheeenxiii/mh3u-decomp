@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void uCamera_vf4();
+extern void uCamera_createProperty();
 
-void func_00332204(void)
+void uAppCameraBase_createProperty(void)
 {
-    uCamera_vf4();
+    uCamera_createProperty();
 }

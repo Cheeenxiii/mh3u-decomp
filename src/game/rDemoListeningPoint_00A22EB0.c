@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rDemoListeningPoint_DTI;
 
-struct FormatState *func_00a22eb0(void)
+struct FormatState *rDemoListeningPoint_getDTI(void)
 {
     return &rDemoListeningPoint_DTI;
 }

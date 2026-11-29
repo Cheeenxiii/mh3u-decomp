@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtCtrStaticHeapAllocator_DTI;
 
-struct FormatState *func_00a29908(void)
+struct FormatState *MtCtrStaticHeapAllocator_getDTI(void)
 {
     return &MtCtrStaticHeapAllocator_DTI;
 }

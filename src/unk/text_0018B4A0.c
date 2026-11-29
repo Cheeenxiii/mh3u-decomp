@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_0018b4a0(void)
+void sCollision_Param_createProperty(void)
 {
 }
 

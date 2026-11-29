@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGridCollision_DTI;
 
-struct FormatState *func_00a156b8(void)
+struct FormatState *cGridCollision_getDTI(void)
 {
     return &cGridCollision_DTI;
 }

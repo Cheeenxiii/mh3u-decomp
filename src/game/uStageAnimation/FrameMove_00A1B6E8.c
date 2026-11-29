@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uStageAnimation_FrameMove_DTI;
 
-struct FormatState *func_00a1b6e8(void)
+struct FormatState *uStageAnimation_FrameMove_getDTI(void)
 {
     return &uStageAnimation_FrameMove_DTI;
 }

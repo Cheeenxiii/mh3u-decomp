@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rVertices_DTI;
 
-struct FormatState *func_00a40f08(void)
+struct FormatState *rVertices_getDTI(void)
 {
     return &rVertices_DTI;
 }

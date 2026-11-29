@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCollision_cScrCommonFilter_DTI;
 
-struct FormatState *func_00a01e60(void)
+struct FormatState *nCollision_cScrCommonFilter_getDTI(void)
 {
     return &nCollision_cScrCommonFilter_DTI;
 }

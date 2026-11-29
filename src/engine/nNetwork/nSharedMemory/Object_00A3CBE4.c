@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nSharedMemory_Object_DTI;
 
-struct FormatState *func_00a3cbe4(void)
+struct FormatState *nNetwork_nSharedMemory_Object_getDTI(void)
 {
     return &nNetwork_nSharedMemory_Object_DTI;
 }

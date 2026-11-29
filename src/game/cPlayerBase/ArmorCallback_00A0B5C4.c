@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cPlayerBase_ArmorCallback_DTI;
 
-struct FormatState *func_00a0b5c4(void)
+struct FormatState *cPlayerBase_ArmorCallback_getDTI(void)
 {
     return &cPlayerBase_ArmorCallback_DTI;
 }

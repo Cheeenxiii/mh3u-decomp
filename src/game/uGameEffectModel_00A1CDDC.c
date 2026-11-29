@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGameEffectModel_DTI;
 
-struct FormatState *func_00a1cddc(void)
+struct FormatState *uGameEffectModel_getDTI(void)
 {
     return &uGameEffectModel_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAIUserProcessReference_DTI;
 
-struct FormatState *func_00a29568(void)
+struct FormatState *cAIUserProcessReference_getDTI(void)
 {
     return &cAIUserProcessReference_DTI;
 }

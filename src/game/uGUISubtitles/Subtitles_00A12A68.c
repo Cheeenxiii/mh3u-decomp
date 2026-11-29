@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGUISubtitles_Subtitles_DTI;
 
-struct FormatState *func_00a12a68(void)
+struct FormatState *uGUISubtitles_Subtitles_getDTI(void)
 {
     return &uGUISubtitles_Subtitles_DTI;
 }

@@ -4,7 +4,7 @@
 struct FormatState;
 extern struct FormatState nCollision_cGeometryJointGroup_DTI;
 
-struct FormatState *func_00a020f8(void)
+struct FormatState *nCollision_cGeometryJointGroup_getDTI(void)
 {
     return &nCollision_cGeometryJointGroup_DTI;
 }

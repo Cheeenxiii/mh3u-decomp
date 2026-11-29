@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCapture_DTI;
 
-struct FormatState *func_00a3e2dc(void)
+struct FormatState *sCapture_getDTI(void)
 {
     return &sCapture_DTI;
 }

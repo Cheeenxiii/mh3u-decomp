@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nPad_AccReader_DTI;
 
-struct FormatState *func_00a2d36c(void)
+struct FormatState *nPad_AccReader_getDTI(void)
 {
     return &nPad_AccReader_DTI;
 }

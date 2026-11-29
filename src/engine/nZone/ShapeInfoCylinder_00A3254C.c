@@ -8,7 +8,7 @@ struct FormatState;
 extern struct FormatState nZone_ShapeInfoCylinder_DTI;
 
 
-struct FormatState *func_00a32554(void)
+struct FormatState *nZone_ShapeInfoCylinder_getDTI(void)
 {
     return &nZone_ShapeInfoCylinder_DTI;
 }

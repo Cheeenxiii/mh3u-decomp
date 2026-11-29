@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rMHSoundEmitter_DTI;
 
-struct FormatState *func_00a1a904(void)
+struct FormatState *rMHSoundEmitter_getDTI(void)
 {
     return &rMHSoundEmitter_DTI;
 }

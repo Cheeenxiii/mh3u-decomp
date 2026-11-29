@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rAIConditionTree_OperationNode_DTI;
 
-struct FormatState *func_00a1c718(void)
+struct FormatState *rAIConditionTree_OperationNode_getDTI(void)
 {
     return &rAIConditionTree_OperationNode_DTI;
 }

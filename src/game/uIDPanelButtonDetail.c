@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_00976f84();
+extern void uIDPanel_createProperty();
 u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
 void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 
-void func_0045608c(void)
+void uIDPanelButtonDetail_createProperty(void)
 {
-    func_00976f84();
+    uIDPanel_createProperty();
 }
 
 void uIDPanelButtonDetail_vf58(u8 *self) {

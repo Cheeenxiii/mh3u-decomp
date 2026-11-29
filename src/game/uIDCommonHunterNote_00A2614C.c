@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCommonHunterNote_DTI;
 
-struct FormatState *func_00a2614c(void)
+struct FormatState *uIDCommonHunterNote_getDTI(void)
 {
     return &uIDCommonHunterNote_DTI;
 }

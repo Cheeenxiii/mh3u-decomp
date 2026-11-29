@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nApplet_Sleep_DTI;
 
-struct FormatState *func_00a3868c(void)
+struct FormatState *nApplet_Sleep_getDTI(void)
 {
     return &nApplet_Sleep_DTI;
 }

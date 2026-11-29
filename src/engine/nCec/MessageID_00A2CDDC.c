@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCec_MessageID_DTI;
 
-struct FormatState *func_00a2cddc(void)
+struct FormatState *nCec_MessageID_getDTI(void)
 {
     return &nCec_MessageID_DTI;
 }

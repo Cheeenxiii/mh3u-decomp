@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uFlashFilter_DTI;
 
-struct FormatState *func_00a1007c(void)
+struct FormatState *uFlashFilter_getDTI(void)
 {
     return &uFlashFilter_DTI;
 }

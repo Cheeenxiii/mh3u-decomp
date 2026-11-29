@@ -23,7 +23,7 @@ extern u32 DAT_00943218[];
 extern char DAT_0094321c[];
 
 /* name: serializeProperties */
-void nNetwork_ProtocolHybrid_vf4(nNetwork_ProtocolHybrid *this, void *param_2)
+void nNetwork_ProtocolHybrid_createProperty(nNetwork_ProtocolHybrid *this, void *param_2)
 {
     ProtocolHybridProperty property;
     void *value;

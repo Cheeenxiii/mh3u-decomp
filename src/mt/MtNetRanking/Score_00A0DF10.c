@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtNetRanking_Score_DTI;
 
-struct FormatState *func_00a0df10(void)
+struct FormatState *MtNetRanking_Score_getDTI(void)
 {
     return &MtNetRanking_Score_DTI;
 }

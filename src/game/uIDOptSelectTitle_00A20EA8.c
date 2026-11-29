@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDOptSelectTitle_DTI;
 
-struct FormatState *func_00a20ea8(void)
+struct FormatState *uIDOptSelectTitle_getDTI(void)
 {
     return &uIDOptSelectTitle_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aDevelopStage_DTI;
 
-struct FormatState *func_00a113e0(void)
+struct FormatState *aDevelopStage_getDTI(void)
 {
     return &aDevelopStage_DTI;
 }

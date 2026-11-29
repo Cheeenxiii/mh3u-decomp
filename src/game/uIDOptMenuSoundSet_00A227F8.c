@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDOptMenuSoundSet_DTI;
 
-struct FormatState *func_00a227f8(void)
+struct FormatState *uIDOptMenuSoundSet_getDTI(void)
 {
     return &uIDOptMenuSoundSet_DTI;
 }

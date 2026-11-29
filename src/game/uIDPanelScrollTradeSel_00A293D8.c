@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDPanelScrollTradeSel_DTI;
 
-struct FormatState *func_00a293d8(void)
+struct FormatState *uIDPanelScrollTradeSel_getDTI(void)
 {
     return &uIDPanelScrollTradeSel_DTI;
 }

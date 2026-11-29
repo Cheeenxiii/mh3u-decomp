@@ -6,7 +6,7 @@ s32 **func_0013caf8(s32 **, s32, s32 *, s32 *, s32, s32, s32);
 s32 **init_0013c4a4(s32 **, s32, s32 *, s32, s32);
 s32 **init_0013c600(s32 **, s32, s32 *, s32, s32, s32);
 s32 insertNode_00319e20(s32, s32 **);
-s32 uLight_vf4();
+s32 uLight_createProperty();
 extern s32 data_00b39958;
 extern s32 func_00280990;
 extern s32 func_0028099c;
@@ -22,7 +22,7 @@ extern s32 func_002809f4;
 extern s32 func_00280a00;
 extern s32 func_00280a14;
 
-void uPointLight_vf4(s32 arg0, s32 arg1) {
+void uPointLight_createProperty(s32 arg0, s32 arg1) {
     s32 *sp10;
     s16 sp14;
     s16 sp16;
@@ -34,7 +34,7 @@ void uPointLight_vf4(s32 arg0, s32 arg1) {
     s32 sp40;
     s32 sp44;
 
-    uLight_vf4();
+    uLight_createProperty();
     insertNode_00319e20(arg1, func_0013c770(&sp10, arg0, &func_00280990, arg0 + 0x3C, 0, 0));
     insertNode_00319e20(arg1, init_0013c4a4(&sp10, arg0, &func_002809a0, 0x19, 4));
     insertNode_00319e20(arg1, init_0013c600(&sp10, arg0, &func_002809a8, arg0 + 0xE0, 0, 0));

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCommon_DTI;
 
-struct FormatState *func_00a41e0c(void)
+struct FormatState *uIDCommon_getDTI(void)
 {
     return &uIDCommon_DTI;
 }

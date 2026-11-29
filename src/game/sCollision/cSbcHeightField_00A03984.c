@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cSbcHeightField_DTI;
 
-struct FormatState *func_00a03984(void)
+struct FormatState *sCollision_cSbcHeightField_getDTI(void)
 {
     return &sCollision_cSbcHeightField_DTI;
 }

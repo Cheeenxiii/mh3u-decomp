@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_003c34f4(void)
+void uIDLobbyShoCha7_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uDynamicSbc_DTI;
 
-struct FormatState *func_00a0cdb0(void)
+struct FormatState *uDynamicSbc_getDTI(void)
 {
     return &uDynamicSbc_DTI;
 }

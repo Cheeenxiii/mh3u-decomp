@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtDtiSelecter_DTI;
 
-struct FormatState *func_00a10b8c(void)
+struct FormatState *MtDtiSelecter_getDTI(void)
 {
     return &MtDtiSelecter_DTI;
 }

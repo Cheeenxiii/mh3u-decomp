@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIObjPolygon_DTI;
 
-struct FormatState *func_00a14d6c(void)
+struct FormatState *cGUIObjPolygon_getDTI(void)
 {
     return &cGUIObjPolygon_DTI;
 }

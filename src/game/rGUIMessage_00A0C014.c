@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rGUIMessage_DTI;
 
-struct FormatState *func_00a0c014(void)
+struct FormatState *rGUIMessage_getDTI(void)
 {
     return &rGUIMessage_DTI;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
 void func_003cfb0c(u8 *self) {
     s32 temp_r1_2;
@@ -15,7 +15,7 @@ void func_003cfb0c(u8 *self) {
     }
 }
 
-void func_003cfb38(void)
+void uIDCommonMixlist_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

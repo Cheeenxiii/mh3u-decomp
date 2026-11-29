@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIVarFloat_DTI;
 
-struct FormatState *func_00a0efd4(void)
+struct FormatState *cGUIVarFloat_getDTI(void)
 {
     return &cGUIVarFloat_DTI;
 }

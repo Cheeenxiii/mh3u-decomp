@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 s32 func_003ae1e0(void **, s32, s32);
 s32 strlen_00105564();
@@ -11,9 +11,9 @@ struct Obj { struct ObjVt *vt; };
 typedef struct { char pad[0x1e8]; Obj *o; } S;
 extern void uID_vf54(S *self);
 
-void func_003c2820(void)
+void uIDLobbyShoCha5_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDLobbyShoCha5_vf58(u8 *self) {

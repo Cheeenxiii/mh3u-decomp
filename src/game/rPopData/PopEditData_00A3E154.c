@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rPopData_PopEditData_DTI;
 
-struct FormatState *func_00a3e154(void)
+struct FormatState *rPopData_PopEditData_getDTI(void)
 {
     return &rPopData_PopEditData_DTI;
 }

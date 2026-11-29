@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rZone_cGroupManager_DTI;
 
-struct FormatState *func_00a32764(void)
+struct FormatState *rZone_cGroupManager_getDTI(void)
 {
     return &rZone_cGroupManager_DTI;
 }

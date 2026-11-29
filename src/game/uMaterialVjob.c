@@ -9,7 +9,7 @@ s32 func_00309c48(void) {
     return 0x10;
 }
 
-void func_00309c50(void)
+void uMaterialVjob_createProperty(void)
 {
 }
 

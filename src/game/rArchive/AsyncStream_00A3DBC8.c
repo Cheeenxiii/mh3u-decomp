@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rArchive_AsyncStream_DTI;
 
-struct FormatState *func_00a3dbc8(void)
+struct FormatState *rArchive_AsyncStream_getDTI(void)
 {
     return &rArchive_AsyncStream_DTI;
 }

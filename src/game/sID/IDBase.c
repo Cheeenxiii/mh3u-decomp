@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_00528880(void)
+void sID_IDBase_createProperty(void)
 {
 }

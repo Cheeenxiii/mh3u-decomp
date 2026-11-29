@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uMovie_Player_AsyncReader_DTI;
 
-struct FormatState *func_00a37ce8(void)
+struct FormatState *uMovie_Player_AsyncReader_getDTI(void)
 {
     return &uMovie_Player_AsyncReader_DTI;
 }

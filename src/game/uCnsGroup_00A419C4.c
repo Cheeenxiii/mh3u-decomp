@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uCnsGroup_DTI;
 
-struct FormatState *func_00a419c4(void)
+struct FormatState *uCnsGroup_getDTI(void)
 {
     return &uCnsGroup_DTI;
 }

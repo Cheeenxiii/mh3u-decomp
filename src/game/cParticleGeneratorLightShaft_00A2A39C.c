@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorLightShaft_DTI;
 
-struct FormatState *func_00a2a39c(void)
+struct FormatState *cParticleGeneratorLightShaft_getDTI(void)
 {
     return &cParticleGeneratorLightShaft_DTI;
 }

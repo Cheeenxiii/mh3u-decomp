@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtTree_Node_DTI;
 
-struct FormatState *func_00a331d4(void)
+struct FormatState *MtTree_Node_getDTI(void)
 {
     return &MtTree_Node_DTI;
 }

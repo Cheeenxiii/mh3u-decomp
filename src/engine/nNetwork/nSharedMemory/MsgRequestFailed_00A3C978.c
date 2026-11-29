@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nSharedMemory_MsgRequestFailed_DTI;
 
-struct FormatState *func_00a3c978(void)
+struct FormatState *nNetwork_nSharedMemory_MsgRequestFailed_getDTI(void)
 {
     return &nNetwork_nSharedMemory_MsgRequestFailed_DTI;
 }

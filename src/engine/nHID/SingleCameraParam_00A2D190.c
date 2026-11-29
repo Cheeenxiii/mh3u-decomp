@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nHID_SingleCameraParam_DTI;
 
-struct FormatState *func_00a2d190(void)
+struct FormatState *nHID_SingleCameraParam_getDTI(void)
 {
     return &nHID_SingleCameraParam_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d93f78;
 
-struct FormatState *func_00a02574(void)
+struct FormatState *nCollision_cScrCollisionMoveMatrix_getDTI(void)
 {
     return &data_00d93f78;
 }

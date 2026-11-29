@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uMaterialVjobSetUV_DTI;
 
-struct FormatState *func_00a22a68(void)
+struct FormatState *uMaterialVjobSetUV_getDTI(void)
 {
     return &uMaterialVjobSetUV_DTI;
 }

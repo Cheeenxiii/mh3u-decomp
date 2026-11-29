@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rEnemyMapPos_DTI;
 
-struct FormatState *func_00a0f288(void)
+struct FormatState *rEnemyMapPos_getDTI(void)
 {
     return &rEnemyMapPos_DTI;
 }

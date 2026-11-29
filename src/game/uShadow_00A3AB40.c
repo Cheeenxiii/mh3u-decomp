@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState uShadow_DTI;
 
 
-struct FormatState *func_00a3ab48(void)
+struct FormatState *uShadow_getDTI(void)
 {
     return &uShadow_DTI;
 }

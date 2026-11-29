@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cUDViewManager_DTI;
 
-struct FormatState *func_00a2c2a0(void)
+struct FormatState *cUDViewManager_getDTI(void)
 {
     return &cUDViewManager_DTI;
 }

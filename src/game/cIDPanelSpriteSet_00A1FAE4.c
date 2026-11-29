@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cIDPanelSpriteSet_DTI;
 
-struct FormatState *func_00a1fae4(void)
+struct FormatState *cIDPanelSpriteSet_getDTI(void)
 {
     return &cIDPanelSpriteSet_DTI;
 }

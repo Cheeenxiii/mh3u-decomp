@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtNetUniqueId_DTI;
 
-struct FormatState *func_00a112a0(void)
+struct FormatState *MtNetUniqueId_getDTI(void)
 {
     return &MtNetUniqueId_DTI;
 }

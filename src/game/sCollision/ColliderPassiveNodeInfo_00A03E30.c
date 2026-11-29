@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_ColliderPassiveNodeInfo_DTI;
 
-struct FormatState *func_00a03e30(void)
+struct FormatState *sCollision_ColliderPassiveNodeInfo_getDTI(void)
 {
     return &sCollision_ColliderPassiveNodeInfo_DTI;
 }

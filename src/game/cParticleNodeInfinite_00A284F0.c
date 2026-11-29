@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleNodeInfinite_DTI;
 
-struct FormatState *func_00a284f0(void)
+struct FormatState *cParticleNodeInfinite_getDTI(void)
 {
     return &cParticleNodeInfinite_DTI;
 }

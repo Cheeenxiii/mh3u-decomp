@@ -7,7 +7,7 @@ extern struct FormatState rMovie_DTI;
 int func_00a33938(void *self) { return 0; }
 int func_00a33940(void *self) { return 0; }
 
-struct FormatState *func_00a3392c(void)
+struct FormatState *rMovie_getDTI(void)
 {
     return &rMovie_DTI;
 }

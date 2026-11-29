@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uSenko_DTI;
 
-struct FormatState *func_00a37ea8(void)
+struct FormatState *uSenko_getDTI(void)
 {
     return &uSenko_DTI;
 }

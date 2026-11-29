@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nZone_cContentsPool_DTI;
 
-struct FormatState *func_00a31c80(void)
+struct FormatState *nZone_cContentsPool_getDTI(void)
 {
     return &nZone_cContentsPool_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rEnemyTurnPos_DTI;
 
-struct FormatState *func_00a120ec(void)
+struct FormatState *rEnemyTurnPos_getDTI(void)
 {
     return &rEnemyTurnPos_DTI;
 }

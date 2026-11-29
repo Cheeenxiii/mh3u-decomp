@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rArchive_UncompressReader_DTI;
 
-struct FormatState *func_00a3dd60(void)
+struct FormatState *rArchive_UncompressReader_getDTI(void)
 {
     return &rArchive_UncompressReader_DTI;
 }

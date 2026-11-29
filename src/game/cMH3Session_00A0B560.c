@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cMH3Session_DTI;
 
-struct FormatState *func_00a0b560(void)
+struct FormatState *cMH3Session_getDTI(void)
 {
     return &cMH3Session_DTI;
 }

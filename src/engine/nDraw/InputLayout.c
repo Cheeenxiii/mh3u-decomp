@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_InputLayout_DTI;
 
-struct FormatState *func_00a2eadc(void)
+struct FormatState *nDraw_InputLayout_getDTI(void)
 {
     return &nDraw_InputLayout_DTI;
 }

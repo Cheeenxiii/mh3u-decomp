@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cPlayerBase_DTI;
 
-struct FormatState *func_00a0b71c(void)
+struct FormatState *cPlayerBase_getDTI(void)
 {
     return &cPlayerBase_DTI;
 }

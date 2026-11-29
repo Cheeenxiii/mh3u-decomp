@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDFont_DTI;
 
-struct FormatState *func_00a39670(void)
+struct FormatState *uIDFont_getDTI(void)
 {
     return &uIDFont_DTI;
 }

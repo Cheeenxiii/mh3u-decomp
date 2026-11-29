@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtMemoryStream_DTI;
 
-struct FormatState *func_00a13db0(void)
+struct FormatState *MtMemoryStream_getDTI(void)
 {
     return &MtMemoryStream_DTI;
 }

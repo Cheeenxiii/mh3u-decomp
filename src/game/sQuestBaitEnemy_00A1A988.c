@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sQuestBaitEnemy_DTI;
 
-struct FormatState *func_00a1a988(void)
+struct FormatState *sQuestBaitEnemy_getDTI(void)
 {
     return &sQuestBaitEnemy_DTI;
 }

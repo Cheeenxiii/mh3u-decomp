@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uHemiSphereLight_DTI;
 
-struct FormatState *func_00a1cee0(void)
+struct FormatState *uHemiSphereLight_getDTI(void)
 {
     return &uHemiSphereLight_DTI;
 }

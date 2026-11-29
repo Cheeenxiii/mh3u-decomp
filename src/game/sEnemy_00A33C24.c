@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sEnemy_DTI;
 
-struct FormatState *func_00a33c24(void)
+struct FormatState *sEnemy_getDTI(void)
 {
     return &sEnemy_DTI;
 }

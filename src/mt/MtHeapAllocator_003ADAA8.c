@@ -10,7 +10,7 @@ extern char data_00b4f3a8[];
 extern char MtHeapAllocator_DTI[];
 extern void func_0093914c(int h, int v);
 extern void releaseResource(Obj *self);
-extern void MtNetObject_vf4();
+extern void MtNetObject_createProperty();
 
 static __inline Obj *dtor(Obj *self)
 {
@@ -28,5 +28,5 @@ void MtHeapAllocator_destroy(Obj *self)
 
 void func_003adb04(void)
 {
-    MtNetObject_vf4();
+    MtNetObject_createProperty();
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomCylinder_DTI;
 
-struct FormatState *func_00a137f4(void)
+struct FormatState *MtGeomCylinder_getDTI(void)
 {
     return &MtGeomCylinder_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtSoundBank_DTI;
 
-struct FormatState *func_00a0f7fc(void)
+struct FormatState *rLtSoundBank_getDTI(void)
 {
     return &rLtSoundBank_DTI;
 }

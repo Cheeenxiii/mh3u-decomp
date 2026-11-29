@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cTouchManager_DTI;
 
-struct FormatState *func_00a2c238(void)
+struct FormatState *cTouchManager_getDTI(void)
 {
     return &cTouchManager_DTI;
 }

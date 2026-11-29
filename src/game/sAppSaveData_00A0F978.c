@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sAppSaveData_DTI;
 
-struct FormatState *func_00a0f978(void)
+struct FormatState *sAppSaveData_getDTI(void)
 {
     return &sAppSaveData_DTI;
 }

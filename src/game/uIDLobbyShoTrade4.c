@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_003f16e4(void)
+void uIDLobbyShoTrade4_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

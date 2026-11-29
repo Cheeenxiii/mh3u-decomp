@@ -20,7 +20,7 @@ typedef struct {
 extern s32 checkSphereCollision_0021e05c(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
 extern s32 raycastSegment(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
 
-struct FormatState *func_00a0dd6c(void)
+struct FormatState *MtGeomSphere_getDTI(void)
 {
     return &MtGeomSphere_DTI;
 }

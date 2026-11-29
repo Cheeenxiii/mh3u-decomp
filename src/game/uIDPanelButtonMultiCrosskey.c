@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00976f84();
+extern void uIDPanel_createProperty();
 
-void func_004d2de4(void)
+void uIDPanelButtonMultiCrosskey_createProperty(void)
 {
-    func_00976f84();
+    uIDPanel_createProperty();
 }

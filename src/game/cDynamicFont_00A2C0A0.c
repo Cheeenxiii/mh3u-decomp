@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cDynamicFont_DTI;
 
-struct FormatState *func_00a2c0a0(void)
+struct FormatState *cDynamicFont_getDTI(void)
 {
     return &cDynamicFont_DTI;
 }

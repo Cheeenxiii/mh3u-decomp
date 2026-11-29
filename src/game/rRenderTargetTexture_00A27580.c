@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rRenderTargetTexture_DTI;
 
-struct FormatState *func_00a27580(void)
+struct FormatState *rRenderTargetTexture_getDTI(void)
 {
     return &rRenderTargetTexture_DTI;
 }

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "game/cGUIInstAnimVariable.h"
 
-extern void cGUIInstAnimation_vf4(void *this, int param_1);
+extern void cGUIInstAnimation_createProperty(void *this, int param_1);
 extern void *FUN_0013c4a4(void *dest, void *this, u32 arg2, u32 arg3, u32 arg4);
 extern void *FUN_0013c3cc(void *dest, void *this, u32 arg2, u32 arg3,
                           u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
@@ -15,12 +15,12 @@ extern u32 DAT_0043f3f0;
 extern u32 *DAT_0043f3ec;
 
 /* name: saveAnimation */
-void cGUIInstAnimVariable_vf4(cGUIInstAnimVariable *this, int param_1)
+void cGUIInstAnimVariable_createProperty(cGUIInstAnimVariable *this, int param_1)
 {
     u32 auStack_48[14];
     void *value;
 
-    cGUIInstAnimation_vf4(this, param_1);
+    cGUIInstAnimation_createProperty(this, param_1);
 
     value = FUN_0013c4a4(auStack_48, this, DAT_0043f3e4, 0x1a, 4);
     FUN_00319e20(param_1, value);

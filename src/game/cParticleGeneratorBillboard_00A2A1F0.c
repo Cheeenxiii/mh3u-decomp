@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorBillboard_DTI;
 
-struct FormatState *func_00a2a1f0(void)
+struct FormatState *cParticleGeneratorBillboard_getDTI(void)
 {
     return &cParticleGeneratorBillboard_DTI;
 }

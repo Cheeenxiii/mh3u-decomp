@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_Member_DTI;
 
-struct FormatState *func_00a3d624(void)
+struct FormatState *nNetwork_Member_getDTI(void)
 {
     return &nNetwork_Member_DTI;
 }

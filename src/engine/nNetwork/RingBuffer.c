@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_RingBuffer_DTI;
 
-struct FormatState *func_00a3c36c(void)
+struct FormatState *nNetwork_RingBuffer_getDTI(void)
 {
     return &nNetwork_RingBuffer_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_ScoreOptionPtr_DTI;
 
-struct FormatState *func_00a3cf1c(void)
+struct FormatState *nNetwork_ScoreOptionPtr_getDTI(void)
 {
     return &nNetwork_ScoreOptionPtr_DTI;
 }

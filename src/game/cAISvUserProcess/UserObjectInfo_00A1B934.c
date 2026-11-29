@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAISvUserProcess_UserObjectInfo_DTI;
 
-struct FormatState *func_00a1b934(void)
+struct FormatState *cAISvUserProcess_UserObjectInfo_getDTI(void)
 {
     return &cAISvUserProcess_UserObjectInfo_DTI;
 }

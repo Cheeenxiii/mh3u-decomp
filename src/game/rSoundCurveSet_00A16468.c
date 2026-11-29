@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rSoundCurveSet_DTI;
 
-struct FormatState *func_00a16468(void)
+struct FormatState *rSoundCurveSet_getDTI(void)
 {
     return &rSoundCurveSet_DTI;
 }

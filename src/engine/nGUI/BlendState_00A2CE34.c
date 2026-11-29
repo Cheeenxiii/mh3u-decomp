@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nGUI_BlendState_DTI;
 
-struct FormatState *func_00a2ce34(void)
+struct FormatState *nGUI_BlendState_getDTI(void)
 {
     return &nGUI_BlendState_DTI;
 }

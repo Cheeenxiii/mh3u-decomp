@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uMovie_Player_Decoder_DTI;
 
-struct FormatState *func_00a37d90(void)
+struct FormatState *uMovie_Player_Decoder_getDTI(void)
 {
     return &uMovie_Player_Decoder_DTI;
 }

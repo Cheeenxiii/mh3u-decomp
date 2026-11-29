@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void uModel_vf4();
+extern void uModel_createProperty();
 
-void func_008ed680(void)
+void uPlayer_createProperty(void)
 {
-    uModel_vf4();
+    uModel_createProperty();
 }

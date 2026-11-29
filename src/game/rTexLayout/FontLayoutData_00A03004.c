@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rTexLayout_FontLayoutData_DTI;
 
-struct FormatState *func_00a03004(void)
+struct FormatState *rTexLayout_FontLayoutData_getDTI(void)
 {
     return &rTexLayout_FontLayoutData_DTI;
 }

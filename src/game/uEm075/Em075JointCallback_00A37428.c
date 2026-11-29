@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uEm075_Em075JointCallback_DTI;
 
-struct FormatState *func_00a37428(void)
+struct FormatState *uEm075_Em075JointCallback_getDTI(void)
 {
     return &uEm075_Em075JointCallback_DTI;
 }

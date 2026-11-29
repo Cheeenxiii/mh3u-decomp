@@ -5,7 +5,7 @@ extern void *FUN_0013c878(void *a, void *b, const char *c, void *d, int e, int f
 extern void FUN_00319e20(void *a, void *b);
 extern char DAT_0093f2a4[];
 
-void nNetwork_ProtocolUnrel_Queue_vf4(nNetwork_ProtocolUnrel_Queue *this, void *param_2)
+void nNetwork_ProtocolUnrel_Queue_createProperty(nNetwork_ProtocolUnrel_Queue *this, void *param_2)
 {
     void *puVar1;
     char *local_48;

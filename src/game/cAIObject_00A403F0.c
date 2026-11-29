@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAIObject_DTI;
 
-struct FormatState *func_00a403f0(void)
+struct FormatState *cAIObject_getDTI(void)
 {
     return &cAIObject_DTI;
 }

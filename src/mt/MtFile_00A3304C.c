@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtFile_DTI;
 
-struct FormatState *func_00a3304c(void)
+struct FormatState *MtFile_getDTI(void)
 {
     return &MtFile_DTI;
 }

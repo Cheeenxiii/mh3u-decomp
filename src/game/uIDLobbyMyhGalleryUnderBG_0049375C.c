@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_0049375c(void)
+void uIDLobbyMyhGalleryUnderBG_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

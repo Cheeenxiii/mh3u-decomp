@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rMovieOnDisk_DTI;
 
-struct FormatState *func_00a0f874(void)
+struct FormatState *rMovieOnDisk_getDTI(void)
 {
     return &rMovieOnDisk_DTI;
 }

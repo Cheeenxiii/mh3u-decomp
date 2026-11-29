@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_0093b5c4(void)
+void cMH3GCec_createProperty(void)
 {
 }

@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_002e6edc(void)
+void sLobbyNetwork_createProperty(void)
 {
 }

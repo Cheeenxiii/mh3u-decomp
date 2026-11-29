@@ -3,7 +3,7 @@
 f32 func_00a36d50(s32 arg0);
 void uBaseModel_vf9(u8 *arg0);
 
-void func_001ed6a8(void)
+void uEffect062_createProperty(void)
 {
 }
 

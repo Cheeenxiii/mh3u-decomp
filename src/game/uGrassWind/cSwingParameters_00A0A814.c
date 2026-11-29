@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGrassWind_cSwingParameters_DTI;
 
-struct FormatState *func_00a0a814(void)
+struct FormatState *uGrassWind_cSwingParameters_getDTI(void)
 {
     return &uGrassWind_cSwingParameters_DTI;
 }

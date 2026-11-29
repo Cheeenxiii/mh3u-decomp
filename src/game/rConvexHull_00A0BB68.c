@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rConvexHull_DTI;
 
-struct FormatState *func_00a0bb68(void)
+struct FormatState *rConvexHull_getDTI(void)
 {
     return &rConvexHull_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cMH3GCec_DTI;
 
-struct FormatState *func_00a3c16c(void)
+struct FormatState *cMH3GCec_getDTI(void)
 {
     return &cMH3GCec_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nYuv_RgbBuffer_DTI;
 
-struct FormatState *func_00a2d3a8(void)
+struct FormatState *nYuv_RgbBuffer_getDTI(void)
 {
     return &nYuv_RgbBuffer_DTI;
 }

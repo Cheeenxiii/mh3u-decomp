@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sAppLoadTask_DTI;
 
-struct FormatState *func_00a0f96c(void)
+struct FormatState *sAppLoadTask_getDTI(void)
 {
     return &sAppLoadTask_DTI;
 }

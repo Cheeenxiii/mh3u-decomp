@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uKemuri_DTI;
 
-struct FormatState *func_00a396cc(void)
+struct FormatState *uKemuri_getDTI(void)
 {
     return &uKemuri_DTI;
 }

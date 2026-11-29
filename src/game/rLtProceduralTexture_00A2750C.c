@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtProceduralTexture_DTI;
 
-struct FormatState *func_00a2750c(void)
+struct FormatState *rLtProceduralTexture_getDTI(void)
 {
     return &rLtProceduralTexture_DTI;
 }

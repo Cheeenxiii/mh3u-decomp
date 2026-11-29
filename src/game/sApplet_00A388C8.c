@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sApplet_DTI;
 
-struct FormatState *func_00a388c8(void)
+struct FormatState *sApplet_getDTI(void)
 {
     return &sApplet_DTI;
 }

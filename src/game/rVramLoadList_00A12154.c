@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rVramLoadList_DTI;
 
-struct FormatState *func_00a12154(void)
+struct FormatState *rVramLoadList_getDTI(void)
 {
     return &rVramLoadList_DTI;
 }

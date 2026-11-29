@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtSoundStreamRequest_DTI;
 
-struct FormatState *func_00a28814(void)
+struct FormatState *rLtSoundStreamRequest_getDTI(void)
 {
     return &rLtSoundStreamRequest_DTI;
 }

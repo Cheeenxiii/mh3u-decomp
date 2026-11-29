@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rCollisionObj_DTI;
 
-struct FormatState *func_00a12070(void)
+struct FormatState *rCollisionObj_getDTI(void)
 {
     return &rCollisionObj_DTI;
 }

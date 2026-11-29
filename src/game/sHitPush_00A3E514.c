@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sHitPush_DTI;
 
-struct FormatState *func_00a3e514(void)
+struct FormatState *sHitPush_getDTI(void)
 {
     return &sHitPush_DTI;
 }

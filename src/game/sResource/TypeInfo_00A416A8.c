@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sResource_TypeInfo_DTI;
 
-struct FormatState *func_00a416a8(void)
+struct FormatState *sResource_TypeInfo_getDTI(void)
 {
     return &sResource_TypeInfo_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rAI_TaskPerformanceInfo_DTI;
 
-struct FormatState *func_00a2c4e8(void)
+struct FormatState *rAI_TaskPerformanceInfo_getDTI(void)
 {
     return &rAI_TaskPerformanceInfo_DTI;
 }

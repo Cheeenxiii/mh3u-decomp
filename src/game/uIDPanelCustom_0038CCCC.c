@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00976f84();
+extern void uIDPanel_createProperty();
 
-void func_0038cccc(void)
+void uIDPanelCustom_createProperty(void)
 {
-    func_00976f84();
+    uIDPanel_createProperty();
 }

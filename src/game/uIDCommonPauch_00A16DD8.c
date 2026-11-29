@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDCommonPauch_DTI;
 
-struct FormatState *func_00a16dd8(void)
+struct FormatState *uIDCommonPauch_getDTI(void)
 {
     return &uIDCommonPauch_DTI;
 }

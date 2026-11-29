@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
 void func_003d2a18(u8 *self) {
     s32 temp_r2_10;
@@ -69,7 +69,7 @@ void func_003d2a18(u8 *self) {
     }
 }
 
-void func_003d2b04(void)
+void uIDLobbyKakoRoot_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

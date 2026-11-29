@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cColArray_DTI;
 
-struct FormatState *func_00a07290(void)
+struct FormatState *sCollision_cColArray_getDTI(void)
 {
     return &sCollision_cColArray_DTI;
 }

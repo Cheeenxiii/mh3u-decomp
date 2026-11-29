@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uFakeLight_DTI;
 
-struct FormatState *func_00a0a630(void)
+struct FormatState *uFakeLight_getDTI(void)
 {
     return &uFakeLight_DTI;
 }

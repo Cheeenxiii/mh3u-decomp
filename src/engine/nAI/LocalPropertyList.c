@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nAI_LocalPropertyList_DTI;
 
-struct FormatState *func_00a2be30(void)
+struct FormatState *nAI_LocalPropertyList_getDTI(void)
 {
     return &nAI_LocalPropertyList_DTI;
 }

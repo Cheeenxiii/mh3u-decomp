@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cSharedMemory_DTI;
 
-struct FormatState *func_00a11e00(void)
+struct FormatState *cSharedMemory_getDTI(void)
 {
     return &cSharedMemory_DTI;
 }

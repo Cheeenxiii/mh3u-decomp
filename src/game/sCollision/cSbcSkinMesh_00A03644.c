@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cSbcSkinMesh_DTI;
 
-struct FormatState *func_00a03644(void)
+struct FormatState *sCollision_cSbcSkinMesh_getDTI(void)
 {
     return &sCollision_cSbcSkinMesh_DTI;
 }

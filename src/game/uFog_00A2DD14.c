@@ -15,7 +15,7 @@ void func_00a2dd14(u8 *self, s32 *arg1, s32 *arg2) {
     *arg2 = 0;
 }
 
-struct FormatState *func_00a2dd3c(void)
+struct FormatState *uFog_getDTI(void)
 {
     return &uFog_DTI;
 }

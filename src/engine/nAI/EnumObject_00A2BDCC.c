@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nAI_EnumObject_DTI;
 
-struct FormatState *func_00a2bdcc(void)
+struct FormatState *nAI_EnumObject_getDTI(void)
 {
     return &nAI_EnumObject_DTI;
 }

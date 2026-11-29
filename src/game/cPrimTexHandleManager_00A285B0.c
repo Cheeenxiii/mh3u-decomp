@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cPrimTexHandleManager_DTI;
 
-struct FormatState *func_00a285b0(void)
+struct FormatState *cPrimTexHandleManager_getDTI(void)
 {
     return &cPrimTexHandleManager_DTI;
 }

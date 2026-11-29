@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDDLCPicture_DTI;
 
-struct FormatState *func_00a12d60(void)
+struct FormatState *uIDDLCPicture_getDTI(void)
 {
     return &uIDDLCPicture_DTI;
 }

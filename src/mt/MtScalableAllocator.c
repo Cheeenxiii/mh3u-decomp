@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void MtCtrAllocator_vf4();
+extern void MtCtrAllocator_createProperty();
 
-void func_0041d8ac(void)
+void MtScalableAllocator_createProperty(void)
 {
-    MtCtrAllocator_vf4();
+    MtCtrAllocator_createProperty();
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_DepthStencilState_DTI;
 
-struct FormatState *func_00a2f8f8(void)
+struct FormatState *nDraw_DepthStencilState_getDTI(void)
 {
     return &nDraw_DepthStencilState_DTI;
 }

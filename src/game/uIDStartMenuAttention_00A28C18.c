@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDStartMenuAttention_DTI;
 
-struct FormatState *func_00a28c18(void)
+struct FormatState *uIDStartMenuAttention_getDTI(void)
 {
     return &uIDStartMenuAttention_DTI;
 }

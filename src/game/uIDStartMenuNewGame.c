@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 extern void updateState_0054937c(void *self, f32 v);
 extern void func_00437ba4(void *self);
 
-void func_00437b70(void)
+void uIDStartMenuNewGame_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDStartMenuNewGame_vf58(void *self)

@@ -25,7 +25,7 @@ s32 func_00a37724(u8 *self, s32 arg1) {
 }
 
 
-struct FormatState *func_00a37754(void)
+struct FormatState *uEnemy_getDTI(void)
 {
     return &uEnemy_DTI;
 }

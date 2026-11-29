@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_MaterialToonSMEM_DTI;
 
-struct FormatState *func_00a2f6b8(void)
+struct FormatState *nDraw_MaterialToonSMEM_getDTI(void)
 {
     return &nDraw_MaterialToonSMEM_DTI;
 }

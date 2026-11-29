@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_FlexBuffer_DTI;
 
-struct FormatState *func_00a3c2bc(void)
+struct FormatState *nNetwork_FlexBuffer_getDTI(void)
 {
     return &nNetwork_FlexBuffer_DTI;
 }

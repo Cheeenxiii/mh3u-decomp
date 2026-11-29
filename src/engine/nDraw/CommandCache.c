@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_CommandCache_DTI;
 
-struct FormatState *func_00a2ec54(void)
+struct FormatState *nDraw_CommandCache_getDTI(void)
 {
     return &nDraw_CommandCache_DTI;
 }

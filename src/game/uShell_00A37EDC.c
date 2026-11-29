@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState data_00d58658;
 
 
-struct FormatState *func_00a37ee4(void)
+struct FormatState *uShell_getDTI(void)
 {
     return &data_00d58658;
 }

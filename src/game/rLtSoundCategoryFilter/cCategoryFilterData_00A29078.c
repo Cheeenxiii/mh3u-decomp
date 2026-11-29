@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtSoundCategoryFilter_cCategoryFilterData_DTI;
 
-struct FormatState *func_00a29078(void)
+struct FormatState *rLtSoundCategoryFilter_cCategoryFilterData_getDTI(void)
 {
     return &rLtSoundCategoryFilter_cCategoryFilterData_DTI;
 }

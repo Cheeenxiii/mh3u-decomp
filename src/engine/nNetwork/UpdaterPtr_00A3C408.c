@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_UpdaterPtr_DTI;
 
-struct FormatState *func_00a3c408(void)
+struct FormatState *nNetwork_UpdaterPtr_getDTI(void)
 {
     return &nNetwork_UpdaterPtr_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cParticleGeneratorPrimModel_DTI;
 
-struct FormatState *func_00a2a2a8(void)
+struct FormatState *cParticleGeneratorPrimModel_getDTI(void)
 {
     return &cParticleGeneratorPrimModel_DTI;
 }

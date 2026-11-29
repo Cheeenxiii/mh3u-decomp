@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nDraw_RasterizerState_DTI;
 
-struct FormatState *func_00a2f4a0(void)
+struct FormatState *nDraw_RasterizerState_getDTI(void)
 {
     return &nDraw_RasterizerState_DTI;
 }

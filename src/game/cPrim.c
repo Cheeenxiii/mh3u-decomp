@@ -1,6 +1,6 @@
 #include "types.h"
 
-void cPrim_vf4(u8 *arg0, s32 arg1) {
+void cPrim_createProperty(u8 *arg0, s32 arg1) {
     void **temp_r0;
     void **temp_r0_2;
 

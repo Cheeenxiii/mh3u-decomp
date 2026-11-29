@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d94398;
 
-struct FormatState *func_00a3c720(void)
+struct FormatState *nNetwork_ProtocolUnrel_getDTI(void)
 {
     return &data_00d94398;
 }

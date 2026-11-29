@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sSaveData_ExtBannerFile_DTI;
 
-struct FormatState *func_00a416e4(void)
+struct FormatState *sSaveData_ExtBannerFile_getDTI(void)
 {
     return &sSaveData_ExtBannerFile_DTI;
 }

@@ -2,16 +2,16 @@
 #include "types.h"
 #include "game/cGUIObjTextureSet.h"
 
-extern void cGUIObjTexture_vf4(cGUIObjTexture *this, int param_1);
+extern void cGUIObjTexture_createProperty(cGUIObjTexture *this, int param_1);
 extern u32 *FUN_00a13e18(int param_1, const char *name);
 extern char DAT_003e5d8c[];
 
 /* name: setTextureProperties */
-void cGUIObjTextureSet_vf4(cGUIObjTextureSet *this, int param_1)
+void cGUIObjTextureSet_createProperty(cGUIObjTextureSet *this, int param_1)
 {
     u32 *puVar1;
 
-    cGUIObjTexture_vf4((cGUIObjTexture *)this, param_1);
+    cGUIObjTexture_createProperty((cGUIObjTexture *)this, param_1);
 
     puVar1 = FUN_00a13e18(param_1, "ControlPoint");
     if (puVar1 != 0) {

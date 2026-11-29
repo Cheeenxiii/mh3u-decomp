@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtPerformanceTimer_DTI;
 
-struct FormatState *func_00a21a0c(void)
+struct FormatState *MtPerformanceTimer_getDTI(void)
 {
     return &MtPerformanceTimer_DTI;
 }

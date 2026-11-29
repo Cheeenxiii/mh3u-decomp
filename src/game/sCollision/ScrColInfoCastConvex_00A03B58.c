@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_ScrColInfoCastConvex_DTI;
 
-struct FormatState *func_00a03b58(void)
+struct FormatState *sCollision_ScrColInfoCastConvex_getDTI(void)
 {
     return &sCollision_ScrColInfoCastConvex_DTI;
 }

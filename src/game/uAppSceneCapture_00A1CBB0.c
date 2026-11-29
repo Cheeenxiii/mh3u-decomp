@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uAppSceneCapture_DTI;
 
-struct FormatState *func_00a1cbb0(void)
+struct FormatState *uAppSceneCapture_getDTI(void)
 {
     return &uAppSceneCapture_DTI;
 }

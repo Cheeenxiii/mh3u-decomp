@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aLobby_DTI;
 
-struct FormatState *func_00a33294(void)
+struct FormatState *aLobby_getDTI(void)
 {
     return &aLobby_DTI;
 }

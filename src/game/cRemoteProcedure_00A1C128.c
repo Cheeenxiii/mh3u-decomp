@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState cRemoteProcedure_DTI;
 
 
-struct FormatState *func_00a1c130(void)
+struct FormatState *cRemoteProcedure_getDTI(void)
 {
     return &cRemoteProcedure_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sAppLoadTask_cResourceElement_DTI;
 
-struct FormatState *func_00a0f938(void)
+struct FormatState *sAppLoadTask_cResourceElement_getDTI(void)
 {
     return &sAppLoadTask_cResourceElement_DTI;
 }

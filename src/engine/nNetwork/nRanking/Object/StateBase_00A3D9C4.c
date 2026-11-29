@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nNetwork_nRanking_Object_StateBase_DTI;
 
-struct FormatState *func_00a3d9c4(void)
+struct FormatState *nNetwork_nRanking_Object_StateBase_getDTI(void)
 {
     return &nNetwork_nRanking_Object_StateBase_DTI;
 }

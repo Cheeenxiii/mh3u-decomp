@@ -3,7 +3,7 @@
 #include "game/cGUIObjRoot.h"
 #include "types.h"
 
-extern void cGUIObject_vf4(cGUIObjRoot *this, s32 arg1);
+extern void cGUIObject_createProperty(cGUIObjRoot *this, s32 arg1);
 extern u32 countNodes(s32 arg0);
 extern u8 *getNodeAt(s32 arg0, u32 index);
 extern s32 init_0013c4a4(s32 *out, s32 this, s32 *name, s32 a3, s32 a4);
@@ -21,14 +21,14 @@ extern s32 func_002376f4;
 extern s32 func_002376fc;
 extern s32 func_00237704;
 
-void cGUIObjRoot_vf4(cGUIObjRoot *this, s32 arg1) {
+void cGUIObjRoot_createProperty(cGUIObjRoot *this, s32 arg1) {
     s32 sp10;
     s32 sp14;
     s32 sp18;
     u32 i;
     u8 *node;
 
-    cGUIObject_vf4(this, arg1);
+    cGUIObject_createProperty(this, arg1);
     i = 0;
     if (countNodes(arg1) > 0) {
         do {

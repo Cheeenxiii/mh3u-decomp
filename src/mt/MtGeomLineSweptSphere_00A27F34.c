@@ -16,7 +16,7 @@ extern void checkLineOfSight_0020d0dc(void *box, void *a, void *b, void *c, void
 extern void checkSphereHit_0020cb90(void *box, void *a, void *b, void *c, void *d, void *e);
 extern void calcRaySphereIntersection_0020ce8c(void *box, void *a, void *b, void *c, void *d, void *e);
 
-struct FormatState *func_00a27f34(void)
+struct FormatState *MtGeomLineSweptSphere_getDTI(void)
 {
     return &MtGeomLineSweptSphere_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aBoot_DTI;
 
-struct FormatState *func_00a2e310(void)
+struct FormatState *aBoot_getDTI(void)
 {
     return &aBoot_DTI;
 }

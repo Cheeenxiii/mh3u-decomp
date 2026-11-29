@@ -5,7 +5,7 @@ struct FormatState;
 extern struct FormatState cGUIObjChildAnimationRoot_DTI;
 s32 updateChildren();
 
-struct FormatState *func_00a29eac(void)
+struct FormatState *cGUIObjChildAnimationRoot_getDTI(void)
 {
     return &cGUIObjChildAnimationRoot_DTI;
 }

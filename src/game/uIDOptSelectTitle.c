@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct T T;
 struct TV { void *s[28]; void (*f70)(T *, s32); };
@@ -14,9 +14,9 @@ extern void setPositionIfChanged(void *self, V4 *v);
 /* the bit-14 clear must sit in its own basic block: an if folded after inlining */
 static __inline void setB14(T *self, s32 off) { if (!off) self->b.b14 = 1; else self->b.b14 = 0; }
 
-void func_003f68b0(void)
+void uIDOptSelectTitle_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }
 
 void uIDOptSelectTitle_vf58(T *self)

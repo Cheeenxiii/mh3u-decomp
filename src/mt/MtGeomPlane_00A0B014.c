@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtGeomPlane_DTI;
 
-struct FormatState *func_00a0b014(void)
+struct FormatState *MtGeomPlane_getDTI(void)
 {
     return &MtGeomPlane_DTI;
 }

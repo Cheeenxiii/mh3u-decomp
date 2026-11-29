@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aVillageHouse_DTI;
 
-struct FormatState *func_00a11498(void)
+struct FormatState *aVillageHouse_getDTI(void)
 {
     return &aVillageHouse_DTI;
 }

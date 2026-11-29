@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uHazeFilter_DTI;
 
-struct FormatState *func_00a0d658(void)
+struct FormatState *uHazeFilter_getDTI(void)
 {
     return &uHazeFilter_DTI;
 }

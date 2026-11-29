@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uAppColorFog_FogProperty_DTI;
 
-struct FormatState *func_00a0fcc4(void)
+struct FormatState *uAppColorFog_FogProperty_getDTI(void)
 {
     return &uAppColorFog_FogProperty_DTI;
 }

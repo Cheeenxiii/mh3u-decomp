@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cMHSoundSequence_DTI;
 
-struct FormatState *func_00a1ba60(void)
+struct FormatState *cMHSoundSequence_getDTI(void)
 {
     return &cMHSoundSequence_DTI;
 }

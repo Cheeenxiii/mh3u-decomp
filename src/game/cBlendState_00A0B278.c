@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cBlendState_DTI;
 
-struct FormatState *func_00a0b278(void)
+struct FormatState *cBlendState_getDTI(void)
 {
     return &cBlendState_DTI;
 }

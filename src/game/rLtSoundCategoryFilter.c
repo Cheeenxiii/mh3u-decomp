@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void cResource_vf4();
+extern void cResource_createProperty();
 
-void func_00470db4(void)
+void rLtSoundCategoryFilter_createProperty(void)
 {
-    cResource_vf4();
+    cResource_createProperty();
 }

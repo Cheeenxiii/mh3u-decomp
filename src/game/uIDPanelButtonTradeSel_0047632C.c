@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_00976f84();
+extern void uIDPanel_createProperty();
 typedef struct Obj Obj;
 struct ObjVt { void *f[81]; void (*f12c)(Obj *self, s32 *v); };
 struct Obj { struct ObjVt *vt; };
@@ -11,9 +11,9 @@ static __inline s32 *set(s32 *v, const G *g) { s32 x = g->w; s32 y = g->h; v[0] 
 static __inline G *inst(void) { return data_00c1bcb0; }
 void func_004dc044(void);
 
-void func_0047632c(void)
+void uIDPanelButtonTradeSel_createProperty(void)
 {
-    func_00976f84();
+    uIDPanel_createProperty();
 }
 
 void uIDPanelButtonTradeSel_vf69(Obj *self)

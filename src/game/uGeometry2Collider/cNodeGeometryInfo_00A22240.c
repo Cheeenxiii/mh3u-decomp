@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGeometry2Collider_cNodeGeometryInfo_DTI;
 
-struct FormatState *func_00a22240(void)
+struct FormatState *uGeometry2Collider_cNodeGeometryInfo_getDTI(void)
 {
     return &uGeometry2Collider_cNodeGeometryInfo_DTI;
 }

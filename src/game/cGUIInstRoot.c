@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cGUIInstRoot_DTI;
 
-struct FormatState *func_00a0e3cc(void)
+struct FormatState *cGUIInstRoot_getDTI(void)
 {
     return &cGUIInstRoot_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sBlackList_DTI;
 
-struct FormatState *func_00a03204(void)
+struct FormatState *sBlackList_getDTI(void)
 {
     return &sBlackList_DTI;
 }

@@ -7,7 +7,7 @@ s32 **func_0013c770(s32 **, s32, s32 *, s32, s32, s32);
 s32 **init_0013c4a4(s32 **, s32, s32 *, s32, s32);
 s32 **init_0013c600(s32 **, s32, s32 *, s32, s32, s32);
 s32 insertNode_00319e20(s32, s32 **);
-s32 nZone_ShapeInfoBase_vf4();
+s32 nZone_ShapeInfoBase_createProperty();
 extern s32 data_00b35d58;
 extern s32 data_00b35d60;
 extern s32 func_0058ab74;
@@ -18,12 +18,12 @@ extern s32 func_0058ab9c;
 extern s32 func_0058aba0;
 extern s32 func_0058abac;
 
-void nZone_ShapeInfoCapsule_vf4(nZone_ShapeInfoCapsule *self, s32 arg1) {
+void nZone_ShapeInfoCapsule_createProperty(nZone_ShapeInfoCapsule *self, s32 arg1) {
     u8 sp8[0x44];
     s32 *p;
     s32 *q;
 
-    nZone_ShapeInfoBase_vf4();
+    nZone_ShapeInfoBase_createProperty();
     insertNode_00319e20(arg1, init_0013c4a4((s32 **)sp8, (s32)self, &func_0058ab74, 0x19, 4));
     insertNode_00319e20(arg1, init_0013c600((s32 **)sp8, (s32)self, &func_0058ab7c, (s32)&self->Position0, 2, 0));
     insertNode_00319e20(arg1, init_0013c600((s32 **)sp8, (s32)self, &func_0058ab88, (s32)&self->Position1, 2, 0));

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sCollision_cSbcMoveReserveInfo_DTI;
 
-struct FormatState *func_00a03abc(void)
+struct FormatState *sCollision_cSbcMoveReserveInfo_getDTI(void)
 {
     return &sCollision_cSbcMoveReserveInfo_DTI;
 }

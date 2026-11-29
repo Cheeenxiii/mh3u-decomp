@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uOcean_DTI;
 
-struct FormatState *func_00a37df0(void)
+struct FormatState *uOcean_getDTI(void)
 {
     return &uOcean_DTI;
 }

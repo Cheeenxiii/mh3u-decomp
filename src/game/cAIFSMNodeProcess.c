@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState cAIFSMNodeProcess_DTI;
 
-struct FormatState *func_00a1e000(void)
+struct FormatState *cAIFSMNodeProcess_getDTI(void)
 {
     return &cAIFSMNodeProcess_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00cb9d10;
 
-struct FormatState *func_00a0f20c(void)
+struct FormatState *rEnemyLayout_getDTI(void)
 {
     return &data_00cb9d10;
 }

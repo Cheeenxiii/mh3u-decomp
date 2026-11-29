@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uStageKoware_KowareParam_DTI;
 
-struct FormatState *func_00a10940(void)
+struct FormatState *uStageKoware_KowareParam_getDTI(void)
 {
     return &uStageKoware_KowareParam_DTI;
 }

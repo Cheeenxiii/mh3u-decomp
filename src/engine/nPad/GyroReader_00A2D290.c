@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nPad_GyroReader_DTI;
 
-struct FormatState *func_00a2d290(void)
+struct FormatState *nPad_GyroReader_getDTI(void)
 {
     return &nPad_GyroReader_DTI;
 }

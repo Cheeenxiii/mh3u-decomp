@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState aQuestArea_DTI;
 
-struct FormatState *func_00a00fec(void)
+struct FormatState *aQuestArea_getDTI(void)
 {
     return &aQuestArea_DTI;
 }

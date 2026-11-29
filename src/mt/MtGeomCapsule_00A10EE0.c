@@ -21,7 +21,7 @@ typedef struct {
 extern s32 calcRayIntersection_0021e3f8(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
 extern s32 checkDistance(f32 *sphere, f32 *p1, f32 *p2, f32 *p3, f32 *p4, f32 *p5, f32 *p6);
 
-struct FormatState *func_00a10ee0(void)
+struct FormatState *MtGeomCapsule_getDTI(void)
 {
     return &MtGeomCapsule_DTI;
 }

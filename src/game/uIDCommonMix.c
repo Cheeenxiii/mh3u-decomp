@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_00535b08();
+extern void uID_createProperty();
 
-void func_002ad4b8(void)
+void uIDCommonMix_createProperty(void)
 {
-    func_00535b08();
+    uID_createProperty();
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00d8b1e8;
 
-struct FormatState *func_00a160f4(void)
+struct FormatState *rLtSoundReverb_cSoundReverbData_getDTI(void)
 {
     return &data_00d8b1e8;
 }

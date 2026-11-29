@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState nCec_Allocator_DTI;
 
-struct FormatState *func_00a2cda0(void)
+struct FormatState *nCec_Allocator_getDTI(void)
 {
     return &nCec_Allocator_DTI;
 }

@@ -12,7 +12,7 @@ extern void intersectsSphere(void *line, void *a, void *b, void *c, void *d);
 extern void calcInverseMatrix(void *line, void *a, void *b, void *c, void *d);
 extern void isPointInBox(void *line, void *a, void *b, void *c, void *d);
 
-struct FormatState *func_00a1dce8(void)
+struct FormatState *MtGeomLineSegment_getDTI(void)
 {
     return &MtGeomLineSegment_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uIDStartMenuCommonFrame_DTI;
 
-struct FormatState *func_00a297c8(void)
+struct FormatState *uIDStartMenuCommonFrame_getDTI(void)
 {
     return &uIDStartMenuCommonFrame_DTI;
 }

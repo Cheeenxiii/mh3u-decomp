@@ -22,7 +22,7 @@ extern s32 func_0094cf54;
 extern s32 func_0094cf60;
 extern s32 func_0094cf6c;
 
-void nNetwork_Transport_ConnectConfig_vf4(s32 arg0, s32 arg1) {
+void nNetwork_Transport_ConnectConfig_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;

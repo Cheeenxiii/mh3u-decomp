@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rArchive_DecompressStream_DTI;
 
-struct FormatState *func_00a3dce8(void)
+struct FormatState *rArchive_DecompressStream_getDTI(void)
 {
     return &rArchive_DecompressStream_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uOutlineFilter_DTI;
 
-struct FormatState *func_00a176d0(void)
+struct FormatState *uOutlineFilter_getDTI(void)
 {
     return &uOutlineFilter_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGrassWindLine_DTI;
 
-struct FormatState *func_00a16b2c(void)
+struct FormatState *uGrassWindLine_getDTI(void)
 {
     return &uGrassWindLine_DTI;
 }

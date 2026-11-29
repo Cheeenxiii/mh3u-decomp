@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uPlayerPreview_DTI;
 
-struct FormatState *func_00a17764(void)
+struct FormatState *uPlayerPreview_getDTI(void)
 {
     return &uPlayerPreview_DTI;
 }

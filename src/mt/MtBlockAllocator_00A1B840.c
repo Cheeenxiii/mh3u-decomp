@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtBlockAllocator_DTI;
 
-struct FormatState *func_00a1b840(void)
+struct FormatState *MtBlockAllocator_getDTI(void)
 {
     return &MtBlockAllocator_DTI;
 }

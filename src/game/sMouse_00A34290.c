@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sMouse_DTI;
 
-struct FormatState *func_00a34290(void)
+struct FormatState *sMouse_getDTI(void)
 {
     return &sMouse_DTI;
 }

@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rCollisionHeightField_DTI;
 
-struct FormatState *func_00a28650(void)
+struct FormatState *rCollisionHeightField_getDTI(void)
 {
     return &rCollisionHeightField_DTI;
 }

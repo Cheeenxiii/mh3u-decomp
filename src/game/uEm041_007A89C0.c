@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void uEnemy_vf4();
+extern void uEnemy_createProperty();
 
-void func_007a89c0(void)
+void uEm041_createProperty(void)
 {
-    uEnemy_vf4();
+    uEnemy_createProperty();
 }

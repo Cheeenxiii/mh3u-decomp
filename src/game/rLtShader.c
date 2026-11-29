@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rLtShader_DTI;
 
-struct FormatState *func_00a40d64(void)
+struct FormatState *rLtShader_getDTI(void)
 {
     return &rLtShader_DTI;
 }

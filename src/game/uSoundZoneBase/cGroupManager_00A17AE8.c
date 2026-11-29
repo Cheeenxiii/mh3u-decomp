@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState data_00cba130;
 
-struct FormatState *func_00a17ae8(void)
+struct FormatState *uSoundZoneBase_cGroupManager_getDTI(void)
 {
     return &data_00cba130;
 }

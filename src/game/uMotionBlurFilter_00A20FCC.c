@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uMotionBlurFilter_DTI;
 
-struct FormatState *func_00a20fcc(void)
+struct FormatState *uMotionBlurFilter_getDTI(void)
 {
     return &uMotionBlurFilter_DTI;
 }

@@ -98,14 +98,14 @@ nonmatching/setArray.c	0	0x0015A448	0x0015A4AC
 nonmatching/rGrassWind_cParamSet_dtor.c	0	0x0015B584	0x0015B600
 nonmatching/func_0015ba60.c	0	0x0015BA60	0x0015BAD4
 nonmatching/func_0015bad8.c	0	0x0015BAD8	0x0015BBA4
-nonmatching/rQuestData_Emdata_vf4.c	0	0x0015C7D0	0x0015CB78
+nonmatching/rQuestData_Emdata_createProperty.c	0	0x0015C7D0	0x0015CB78
 nonmatching/rQuestData_dtor_0015d0e8.c	0	0x0015D0E8	0x0015D154
-nonmatching/rQuestList_rQuestNo_vf4.c	0	0x0015D26C	0x0015D2B8
+nonmatching/rQuestList_rQuestNo_createProperty.c	0	0x0015D26C	0x0015D2B8
 nonmatching/func_0015d430.c	0	0x0015D430	0x0015D460
 nonmatching/rScheduler_dtor.c	0	0x0015D728	0x0015D804
-nonmatching/rStageData_vf4.c	0	0x0015D80C	0x0015D8D8
+nonmatching/rStageData_createProperty.c	0	0x0015D80C	0x0015D8D8
 nonmatching/func_0015dbc4.c	0	0x0015DBC4	0x0015DC18
-nonmatching/rTexLayout_vf4.c	0	0x0015E88C	0x0015EA48
+nonmatching/rTexLayout_createProperty.c	0	0x0015E88C	0x0015EA48
 nonmatching/rTexLayout_vf11.c	0	0x0015EA60	0x0015EAC0
 nonmatching/func_0015fcc4.c	0	0x0015FCC4	0x0015FD34
 nonmatching/func_0015fd38.c	0	0x0015FD38	0x0015FDB4
@@ -143,7 +143,7 @@ nonmatching/destroyArray.c	0	0x0018D788	0x0018D7B8
 nonmatching/func_0018dd0c.c	0	0x0018DD0C	0x0018DD7C
 nonmatching/releaseObjects_0018e590.c	0	0x0018E590	0x0018E614
 nonmatching/checkAnyMatch.c	0	0x0018EDBC	0x0018EE1C
-nonmatching/sCollision_SbcObject_vf4.c	0	0x0018F2FC	0x0018F638
+nonmatching/sCollision_SbcObject_createProperty.c	0	0x0018F2FC	0x0018F638
 nonmatching/func_00191220.c	0	0x00191220	0x00191284
 nonmatching/func_0019304c.c	0	0x0019304C	0x001930C0
 nonmatching/sMH3GMovie_stopMovie.c	0	0x001932C8	0x0019337C
@@ -214,7 +214,7 @@ nonmatching/func_001f116c.c	0	0x001F116C	0x001F11A0
 nonmatching/uGeometry2_dtor.c	0	0x001F11A8	0x001F1228
 nonmatching/func_001f18f8.c	0	0x001F18F8	0x001F1970
 nonmatching/uGeometry3_dtor.c	0	0x001F1998	0x001F1A10
-nonmatching/uGrassWind_cSwingParameters_vf4.c	0	0x001F1D8C	0x001F225C
+nonmatching/uGrassWind_cSwingParameters_createProperty.c	0	0x001F1D8C	0x001F225C
 nonmatching/uIDCockpit_vf59.c	0	0x001F26C4	0x001F275C
 nonmatching/func_001f2890.c	0	0x001F2890	0x001F28C0
 nonmatching/func_001f2e40.c	0	0x001F2E40	0x001F2E80
@@ -223,7 +223,7 @@ nonmatching/setTarget_001f5544.c	0	0x001F5544	0x001F5598
 nonmatching/func_001f5694.c	0	0x001F5694	0x001F56E4
 nonmatching/uSpotLight_dtor.c	0	0x001F5FF0	0x001F606C
 nonmatching/uSpotLight_dtor_001f607c.c	0	0x001F607C	0x001F60DC
-nonmatching/uSunFilter_FilterProperty_vf4.c	0	0x001F60E8	0x001F6534
+nonmatching/uSunFilter_FilterProperty_createProperty.c	0	0x001F60E8	0x001F6534
 nonmatching/MtCtrAllocator_vf1.c	0	0x001F7DCC	0x001F7E08
 nonmatching/func_001fcb48.c	0	0x001FCB48	0x001FCB70
 nonmatching/calcDistSqToPlane.c	0	0x001FE018	0x001FE094
@@ -237,7 +237,7 @@ nonmatching/setFlag_0022e57c.c	0	0x0022E57C	0x0022E5A8
 nonmatching/isFlagOn.c	0	0x0022E5AC	0x0022E5D8
 nonmatching/func_002321f8.c	0	0x002321F8	0x00232274
 nonmatching/func_002363a0.c	0	0x002363A0	0x00236414
-nonmatching/cGUIObjRoot_vf4.c	0	0x00237458	0x00237708
+nonmatching/cGUIObjRoot_createProperty.c	0	0x00237458	0x00237708
 nonmatching/cGUIObjRoot_vf21.c	0	0x002378B8	0x00237908
 nonmatching/func_00237c04.c	0	0x00237C04	0x00237C84
 nonmatching/func_00238680.c	0	0x00238680	0x002386F0
@@ -251,7 +251,7 @@ nonmatching/func_0024bf84.c	0	0x0024BF84	0x0024BFEC
 nonmatching/func_0024c55c.c	0	0x0024C55C	0x0024C5A4
 nonmatching/func_00252440.c	0	0x00252440	0x002524B8
 nonmatching/cRemoteCall_vf7.c	0	0x00252C58	0x00252CA0
-nonmatching/rDemoCamera_DemoCameraKeyData_vf4.c	0	0x00254108	0x0025423C
+nonmatching/rDemoCamera_DemoCameraKeyData_createProperty.c	0	0x00254108	0x0025423C
 nonmatching/rDemoCamera_vf11.c	0	0x002542C4	0x002543A0
 nonmatching/initDemoCamera.c	0	0x00254418	0x00254448
 nonmatching/rDynamicSbc_vf11.c	0	0x002546E4	0x002549E4
@@ -294,7 +294,7 @@ nonmatching/func_0027b04c.c	0	0x0027B04C	0x0027B0F8
 nonmatching/func_0027de10.c	0	0x0027DE10	0x0027E048
 nonmatching/uIDLobbyTop_updateLobbyMembers.c	0	0x0027EDB8	0x0027F08C
 nonmatching/uIDLobbyTop_dtor.c	0	0x0028039C	0x00280414
-nonmatching/uPointLight_vf4.c	0	0x00280730	0x00280A28
+nonmatching/uPointLight_createProperty.c	0	0x00280730	0x00280A28
 nonmatching/uSwingModel_dtor.c	0	0x002829B0	0x00282A20
 nonmatching/nZone_ShapeInfoAABB_vf14.c	0	0x00282B8C	0x00282BC0
 nonmatching/func_0028306c.c	0	0x00283068	0x002830C0
@@ -341,7 +341,7 @@ nonmatching/func_00298060.c	0	0x00298060	0x00298094
 nonmatching/func_00298530.c	0	0x00298530	0x0029856C
 nonmatching/rEnemyMapPos_vf11.c	0	0x0029C044	0x0029C14C
 nonmatching/rGUIIconInfo_vf11.c	0	0x0029D584	0x0029D804
-nonmatching/rStageCamera_AreaCameraData_vf4.c	0	0x0029DD00	0x0029E078
+nonmatching/rStageCamera_AreaCameraData_createProperty.c	0	0x0029DD00	0x0029E078
 nonmatching/func_0029ed54.c	0	0x0029ED54	0x0029EDD8
 nonmatching/func_0029f1a8.c	0	0x0029F1A8	0x0029F224
 nonmatching/destroy_0029f6d4.c	0	0x0029F6D4	0x0029F758
@@ -454,9 +454,9 @@ nonmatching/sLobbyNetwork_requestJoinLobby.c	0	0x002E9190	0x002E925C
 nonmatching/func_002e9b2c.c	0	0x002E9B2C	0x002E9BC4
 nonmatching/sLobbyNetwork_vf7.c	0	0x002E9BC8	0x002E9D9C
 nonmatching/uAinpcPreview_vf9.c	0	0x002EA144	0x002EA254
-nonmatching/uAmbientLight_vf4.c	0	0x002EA91C	0x002EAA30
+nonmatching/uAmbientLight_createProperty.c	0	0x002EA91C	0x002EAA30
 nonmatching/uAmbientLight_dtor.c	0	0x002EAB2C	0x002EABA8
-nonmatching/uCapsuleLight_vf4.c	0	0x002EBEFC	0x002EC148
+nonmatching/uCapsuleLight_createProperty.c	0	0x002EBEFC	0x002EC148
 nonmatching/removeItem_002f5d54.c	0	0x002F5D54	0x002F5DC8
 nonmatching/uDrawIDSprite_vf51.c	0	0x002F6074	0x002F60E4
 nonmatching/func_002f7acc.c	0	0x002F7ACC	0x002F7B24
@@ -596,7 +596,7 @@ nonmatching/func_0039d6e8.c	0	0x0039D6E8	0x0039DA70
 nonmatching/uIDPanelModule_vf54.c	0	0x003A0748	0x003A07EC
 nonmatching/uIDPanelScroll_vf58.c	0	0x003A2294	0x003A22CC
 nonmatching/func_003a26f8.c	0	0x003A26F8	0x003A2758
-nonmatching/uCameraLight_vf4.c	0	0x003A2890	0x003A28BC
+nonmatching/uCameraLight_createProperty.c	0	0x003A2890	0x003A28BC
 nonmatching/uPlayerPreview_vf16.c	0	0x003A3CBC	0x003A3D40
 nonmatching/func_003a4964.c	0	0x003A4964	0x003A4A10
 nonmatching/func_003a4c5c.c	0	0x003A4C5C	0x003A4CA0
@@ -642,7 +642,7 @@ nonmatching/uIDLobbyMyhRoot_vf16.c	0	0x003BE200	0x003BE398
 nonmatching/uIDLobbyShoCha6_vf54.c	0	0x003C3254	0x003C32D0
 nonmatching/updatePartsState.c	0	0x003C3AEC	0x003C3BAC
 nonmatching/uIDResultCommon_vf58.c	0	0x003C401C	0x003C4078
-nonmatching/uStageAnimation_vf4.c	0	0x003C46D0	0x003C4BA0
+nonmatching/uStageAnimation_createProperty.c	0	0x003C46D0	0x003C4BA0
 nonmatching/findNodeByName.c	0	0x003C5D24	0x003C5D70
 nonmatching/func_003c5f0c.c	0	0x003C5F0C	0x003C5F78
 nonmatching/func_003c6010.c	0	0x003C6010	0x003C6048
@@ -699,7 +699,7 @@ nonmatching/MtClipboardStream_vf16.c	0	0x003E3F8C	0x003E3FFC
 nonmatching/RpcNetSystem_Core_vf1.c	0	0x003E44F0	0x003E4548
 nonmatching/getColor.c	0	0x003E48CC	0x003E4944
 nonmatching/cGUIInstAnimation_vf11.c	0	0x003E5A64	0x003E5AD8
-nonmatching/cGUIObjTextureSet_vf4.c	0	0x003E5C98	0x003E5DAC
+nonmatching/cGUIObjTextureSet_createProperty.c	0	0x003E5C98	0x003E5DAC
 nonmatching/setAllFlags.c	0	0x003E64B8	0x003E652C
 nonmatching/func_003e652c.c	0	0x003E652C	0x003E65A0
 nonmatching/uIDCockpitMain_setupCockpitParts_003e65bc.c	0	0x003E65BC	0x003E66DC
@@ -781,7 +781,7 @@ nonmatching/func_0043b4a8.c	0	0x0043B4A8	0x0043B4C8
 nonmatching/cDynamicBVHCollision_Node_dtor.c	0	0x0043DB80	0x0043DBE8
 nonmatching/setFlags.c	0	0x0043DC24	0x0043DC48
 nonmatching/cEffectUnitGenerator_vf6.c	0	0x0043DDBC	0x0043DEC4
-nonmatching/cGUIInstAnimVariable_vf4.c	0	0x0043F2D0	0x0043F3E4
+nonmatching/cGUIInstAnimVariable_createProperty.c	0	0x0043F2D0	0x0043F3E4
 nonmatching/rSoundDirectionalSet_vf11.c	0	0x0044E134	0x0044E2D0
 nonmatching/uIDArenaDownerStatus_dtor_0044ecb8.c	0	0x0044ECB8	0x0044ED74
 nonmatching/uIDLobbyExchangeRoot_dtor_004500f0.c	0	0x004500F0	0x004502F8
@@ -1160,7 +1160,7 @@ nonmatching/nZone_ShapeInfoPoint_vf14.c	0	0x00589538	0x0058956C
 nonmatching/init_0058a554.c	0	0x0058A554	0x0058A5C0
 nonmatching/nZone_ShapeInfoCapsule_vf14.c	0	0x0058A934	0x0058A968
 nonmatching/moveCapsule.c	0	0x0058A968	0x0058A9EC
-nonmatching/nZone_ShapeInfoCapsule_vf4.c	0	0x0058A9EC	0x0058AB74
+nonmatching/nZone_ShapeInfoCapsule_createProperty.c	0	0x0058A9EC	0x0058AB74
 nonmatching/func_0058b1b4.c	0	0x0058B1B0	0x0058B20C
 nonmatching/nZone_cAllocaterIntermediate_dtor_0058b214.c	0	0x0058B214	0x0058B25C
 nonmatching/func_0058ed98.c	0	0x0058ED98	0x0058EDE4
@@ -1733,8 +1733,8 @@ nonmatching/func_0093b55c.c	0	0x0093B55C	0x0093B58C
 nonmatching/func_0093bdc0.c	0	0x0093BDC0	0x0093BE38
 nonmatching/nNetwork_FlexBuffer_vf1.c	0	0x0093DC98	0x0093DD14
 nonmatching/init_0093e778.c	0	0x0093E778	0x0093E7E0
-nonmatching/nNetwork_ProtocolUnrel_vf4.c	0	0x0093EBE8	0x0093ECD4
-nonmatching/nNetwork_ProtocolUnrel_Queue_vf4.c	0	0x0093F178	0x0093F2CC
+nonmatching/nNetwork_ProtocolUnrel_createProperty.c	0	0x0093EBE8	0x0093ECD4
+nonmatching/nNetwork_ProtocolUnrel_Queue_createProperty.c	0	0x0093F178	0x0093F2CC
 nonmatching/nNetwork_nSharedMemory_MsgRequest_vf21.c	0	0x0093F788	0x0093F7E0
 nonmatching/nNetwork_nSharedMemory_MsgRequest_vf37.c	0	0x0093F818	0x0093F878
 nonmatching/nNetwork_nSharedMemory_MsgRequest_vf39.c	0	0x0093F880	0x0093F8D8
@@ -1748,7 +1748,7 @@ nonmatching/nNetwork_nSharedMemory_MsgWrite_vf7.c	0	0x0094235C	0x009423F4
 nonmatching/nNetwork_nSharedMemory_MsgWrite_vf21.c	0	0x0094258C	0x009425E4
 nonmatching/nNetwork_nSharedMemory_MsgWrite_vf39.c	0	0x00942680	0x009426D8
 nonmatching/nNetwork_nSharedMemory_MsgWrite_vf79.c	0	0x00942C44	0x00942CD4
-nonmatching/nNetwork_ProtocolHybrid_vf4.c	0	0x00943140	0x00943220
+nonmatching/nNetwork_ProtocolHybrid_createProperty.c	0	0x00943140	0x00943220
 nonmatching/nNetwork_ProtocolHybrid_vf8.c	0	0x00944548	0x009445B0
 nonmatching/func_009451b0.c	0	0x009451AC	0x009451E0
 nonmatching/func_00945690.c	0	0x0094568C	0x009456C8
@@ -1771,7 +1771,7 @@ nonmatching/func_0094c31c.c	0	0x0094C31C	0x0094C364
 nonmatching/func_0094c424.c	0	0x0094C424	0x0094C454
 nonmatching/func_0094c5a4.c	0	0x0094C5A4	0x0094C604
 nonmatching/func_0094c6dc.c	0	0x0094C6DC	0x0094C704
-nonmatching/nNetwork_Transport_ConnectConfig_vf4.c	0	0x0094CB28	0x0094CF80
+nonmatching/nNetwork_Transport_ConnectConfig_createProperty.c	0	0x0094CB28	0x0094CF80
 nonmatching/func_0094e5b0.c	0	0x0094E5B0	0x0094E5E8
 nonmatching/MtThread_waitThreadEnd.c	0	0x0094EB80	0x0094EBC4
 nonmatching/func_0094f764.c	0	0x0094F760	0x0094F78C

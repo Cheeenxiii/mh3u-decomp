@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uGsParticle_DTI;
 
-struct FormatState *func_00a0d4e4(void)
+struct FormatState *uGsParticle_getDTI(void)
 {
     return &uGsParticle_DTI;
 }

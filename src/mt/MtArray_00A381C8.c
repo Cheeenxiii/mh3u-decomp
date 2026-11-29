@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState MtArray_DTI;
 
-struct FormatState *func_00a381c8(void)
+struct FormatState *MtArray_getDTI(void)
 {
     return &MtArray_DTI;
 }

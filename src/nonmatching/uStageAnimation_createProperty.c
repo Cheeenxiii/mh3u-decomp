@@ -4,7 +4,7 @@
 s32 **initData(s32 **, s32, s32 *, s32, s32, s32);
 s32 **init_0013c4a4(s32 **, s32, s32 *, s32, s32);
 s32 insertNode_00319e20(s32, s32 **);
-s32 uBaseModel_vf4(s32, s32);
+s32 uBaseModel_createProperty(s32, s32);
 extern s32 data_00b14850;
 extern s32 func_003c4a90;
 extern s32 func_003c4aa0;
@@ -24,7 +24,7 @@ extern s32 func_003c4b6c;
 extern s32 func_003c4b7c;
 extern s32 func_003c4b88;
 
-void uStageAnimation_vf4(s32 arg0, s32 arg1) {
+void uStageAnimation_createProperty(s32 arg0, s32 arg1) {
     s32 *sp8;
     s16 spC;
     s16 spE;
@@ -95,5 +95,5 @@ void uStageAnimation_vf4(s32 arg0, s32 arg1) {
     insertNode_00319e20(arg1, initData(&sp8, arg0, &func_003c4b88, arg0 + 0x330, 0, 0));
     insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_003c4aa8, 0x1F, 0));
     insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_003c4aa8, 0x1B, 0));
-    uBaseModel_vf4(arg0, arg1);
+    uBaseModel_createProperty(arg0, arg1);
 }

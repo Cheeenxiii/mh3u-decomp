@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState uEm010_DTI;
 
-struct FormatState *func_00a355cc(void)
+struct FormatState *uEm010_getDTI(void)
 {
     return &uEm010_DTI;
 }

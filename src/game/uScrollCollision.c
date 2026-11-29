@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState uScrollCollision_DTI;
 
 
-struct FormatState *func_00a1d614(void)
+struct FormatState *uScrollCollision_getDTI(void)
 {
     return &uScrollCollision_DTI;
 }

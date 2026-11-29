@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState sResource_RemoteInfo_DTI;
 
-struct FormatState *func_00a415d8(void)
+struct FormatState *sResource_RemoteInfo_getDTI(void)
 {
     return &sResource_RemoteInfo_DTI;
 }

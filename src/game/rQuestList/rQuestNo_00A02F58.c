@@ -2,7 +2,7 @@
 struct FormatState;
 extern struct FormatState rQuestList_rQuestNo_DTI;
 
-struct FormatState *func_00a02f58(void)
+struct FormatState *rQuestList_rQuestNo_getDTI(void)
 {
     return &rQuestList_rQuestNo_DTI;
 }

@@ -7,7 +7,7 @@ struct FormatState;
 extern struct FormatState rAppResource_DTI;
 
 
-struct FormatState *func_00a0f140(void)
+struct FormatState *rAppResource_getDTI(void)
 {
     return &rAppResource_DTI;
 }
