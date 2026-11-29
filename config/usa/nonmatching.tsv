@@ -349,7 +349,6 @@ nonmatching/func_002843bc.c	0	0x002843BC	0x002843DC
 nonmatching/func_00284554.c	0	0x00284554	0x0028457C
 nonmatching/func_00284638.c	0	0x00284638	0x002846B4
 nonmatching/func_0028496c.c	0	0x0028496C	0x0028498C
-nonmatching/MtNetRanking_vf13.c	0	0x00284994	0x00284A24
 nonmatching/func_00284c3c.c	0	0x00284C3C	0x00284C5C
 nonmatching/func_00285ea8.c	0	0x00285EA8	0x00285ED8
 nonmatching/MtNetObject_destroy.c	0	0x00285F88	0x00285FCC
@@ -660,6 +659,7 @@ nonmatching/func_0038917c.c	0	0x0038917C	0x003891EC
 nonmatching/setTargetPos.c	0	0x00389418	0x00389494
 nonmatching/func_00389b38.c	0	0x00389B38	0x00389BC8
 nonmatching/func_00389f28.c	0	0x00389F28	0x00389F74
+nonmatching/func_00389f78.c	0	0x00389F78	0x0038A010
 nonmatching/uIDPanelCustom_isUniqueId.c	0	0x0038EEA8	0x0038EF14
 nonmatching/func_0038f2a4.c	0	0x0038F2A4	0x0038F3A0
 nonmatching/func_003904e0.c	0	0x003904E0	0x00390614
@@ -1011,7 +1011,6 @@ nonmatching/func_004e1e54.c	0	0x004E1E54	0x004E1E9C
 nonmatching/func_004e1f2c.c	0	0x004E1F2C	0x004E1F58
 nonmatching/setHandler.c	0	0x004E1F5C	0x004E1FC8
 nonmatching/func_004e2578.c	0	0x004E2578	0x004E25F0
-nonmatching/func_004e29c8.c	0	0x004E29C8	0x004E29F0
 nonmatching/func_004e29f0.c	0	0x004E29F0	0x004E2A1C
 nonmatching/svcCloseHandle_8.c	0	0x004E36DC	0x004E371C
 nonmatching/func_004e378c.c	0	0x004E378C	0x004E37B8
@@ -1179,6 +1178,7 @@ nonmatching/func_0050eb50.c	0	0x0050EB50	0x0050EBCC
 nonmatching/svcSendSyncRequest_41.c	0	0x0050EC18	0x0050EC54
 nonmatching/func_0050f050.c	0	0x0050F050	0x0050F0B4
 nonmatching/func_0050f33c.c	0	0x0050F33C	0x0050F380
+nonmatching/cParticleGeneratorLitePolyline_vf24.c	0	0x0050FB98	0x0050FC60
 nonmatching/cParticleGeneratorPolygonStrip_vf15.c	0	0x005100A4	0x00510124
 nonmatching/uIDPanelButtonMultiMogaInfoTab_vf54.c	0	0x00516114	0x00516150
 nonmatching/cParticleGeneratorLiteBillboard_vf8.c	0	0x005173C4	0x0051741C
@@ -1220,6 +1220,7 @@ nonmatching/func_005282dc.c	0	0x005282DC	0x00528340
 nonmatching/releaseAll_0052db9c.c	0	0x0052DB9C	0x0052DBFC
 nonmatching/func_0052dd98.c	0	0x0052DD98	0x0052DDDC
 nonmatching/releaseAll_0052ddf0.c	0	0x0052DDF0	0x0052DE58
+nonmatching/sID_IDLobby_dtor_0052fcc4.c	0	0x0052FCC4	0x0052FDCC
 nonmatching/func_0052fe30.c	0	0x0052FE2C	0x0052FE74
 nonmatching/func_00530b70.c	0	0x00530B70	0x00530BA4
 nonmatching/func_005311d0.c	0	0x005311D0	0x0053122C
@@ -1639,6 +1640,7 @@ nonmatching/uEm025_vf72.c	0	0x00775318	0x00775364
 nonmatching/uEm025_vf16.c	0	0x00775DA4	0x00775DF4
 nonmatching/func_00779214.c	0	0x00779214	0x00779354
 nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
+nonmatching/func_0077eb54.c	0	0x0077EB54	0x0077EC00
 nonmatching/func_0077f104.c	0	0x0077F104	0x0077F238
 nonmatching/uEm027_vf46.c	0	0x00785324	0x00785368
 nonmatching/uEm027_vf6.c	0	0x00785524	0x00785568
@@ -1660,6 +1662,7 @@ nonmatching/func_007a56d4.c	0	0x007A56D4	0x007A5814
 nonmatching/uEm041_releaseTargets.c	0	0x007A8C48	0x007A8CA0
 nonmatching/uEm041_vf38.c	0	0x007A94F0	0x007A955C
 nonmatching/uEm041_vf39.c	0	0x007AA294	0x007AA5F8
+nonmatching/uEm041_vf67.c	0	0x007AD7E8	0x007ADA48
 nonmatching/func_007b194c.c	0	0x007B194C	0x007B1AD4
 nonmatching/uEm042_vf52.c	0	0x007C2484	0x007C2654
 nonmatching/func_007c30f0.c	0	0x007C30F0	0x007C3158
@@ -1911,7 +1914,6 @@ nonmatching/uPlayer_clearMorphTargets.c	0	0x009040F4	0x00904144
 nonmatching/clearEntries_00904148.c	0	0x00904148	0x009041AC
 nonmatching/uPlayerPreview_applyUnitParam.c	0	0x009055F4	0x00905680
 nonmatching/func_009062a0.c	0	0x009062A0	0x00906314
-nonmatching/func_00908040.c	0	0x00908040	0x009080CC
 nonmatching/func_0090820c.c	0	0x0090820C	0x00908240
 nonmatching/uPlayer_update_00908244.c	0	0x00908244	0x009082EC
 nonmatching/func_00909394.c	0	0x00909394	0x00909464

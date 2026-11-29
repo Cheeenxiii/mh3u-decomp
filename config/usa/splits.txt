@@ -4084,9 +4084,6 @@ mt/MtGeomSphere_002846BC.c:
 nonmatching/func_0028496c.c:
 	.text       start:0x0028496C end:0x0028498C
 
-nonmatching/MtNetRanking_vf13.c:
-	.text       start:0x00284994 end:0x00284A24
-
 mt/MtNetRanking.c:
 	.text       start:0x00284C1C end:0x00284C3C
 
@@ -7401,6 +7398,9 @@ game/uIDPanelCustom.c:
 
 nonmatching/func_00389f28.c:
 	.text       start:0x00389F28 end:0x00389F74
+
+nonmatching/func_00389f78.c:
+	.text       start:0x00389F78 end:0x0038A010
 
 game/uIDPanelCustom_0038CCCC.c:
 	.text       start:0x0038CCCC end:0x0038CCD0
@@ -12022,7 +12022,7 @@ nonmatching/setHandler.c:
 nonmatching/func_004e2578.c:
 	.text       start:0x004E2578 end:0x004E25F0
 
-nonmatching/func_004e29c8.c:
+unk/text_004E29C8.c:
 	.text       start:0x004E29C8 end:0x004E29F0
 
 nonmatching/func_004e29f0.c:
@@ -12949,6 +12949,9 @@ game/cGUIFontFilterGradationOverlay.c:
 game/cParticleGeneratorLitePolyline.c:
 	.text       start:0x0050F718 end:0x0050F758
 
+nonmatching/cParticleGeneratorLitePolyline_vf24.c:
+	.text       start:0x0050FB98 end:0x0050FC60
+
 unk/text_0050FE94.c:
 	.text       start:0x0050FE94 end:0x0050FE98
 
@@ -13734,6 +13737,9 @@ unk/text_0052FB80.c:
 
 game/sID/IDLobby_0052FC98.c:
 	.text       start:0x0052FC98 end:0x0052FCC4
+
+nonmatching/sID_IDLobby_dtor_0052fcc4.c:
+	.text       start:0x0052FCC4 end:0x0052FDCC
 
 unk/text_0052FDD4.c:
 	.text       start:0x0052FDD4 end:0x0052FE0C
@@ -17893,6 +17899,9 @@ game/uEm017_0077E8C4.c:
 unk/text_0077E9D8.c:
 	.text       start:0x0077E9D8 end:0x0077E9DC
 
+nonmatching/func_0077eb54.c:
+	.text       start:0x0077EB54 end:0x0077EC00
+
 game/uEm026.c:
 	.text       start:0x0077F03C end:0x0077F054
 
@@ -18129,6 +18138,9 @@ game/uEm041_007AC214.c:
 
 game/uEm041_007AD258.c:
 	.text       start:0x007AD258 end:0x007AD25C
+
+nonmatching/uEm041_vf67.c:
+	.text       start:0x007AD7E8 end:0x007ADA48
 
 game/uEnemy_007ADD8C.c:
 	.text       start:0x007ADD8C end:0x007ADDCC
@@ -20643,9 +20655,6 @@ unk/text_00907F74.c:
 
 game/uPlayer_00907FA4.c:
 	.text       start:0x00907FA4 end:0x00908040
-
-nonmatching/func_00908040.c:
-	.text       start:0x00908040 end:0x009080CC
 
 game/uPlayerPreview_00908114.c:
 	.text       start:0x00908114 end:0x00908178
