@@ -17,7 +17,7 @@ extern MtDTI nDraw_VertexBuffer_DTI;
 
 
 
-void *func_0056e19c(u32 size, u32 align)
+void *nDraw_VertexBuffer_new(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_VertexBuffer_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_VertexBuffer_DTI.tag);

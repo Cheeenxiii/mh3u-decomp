@@ -3,7 +3,7 @@
 #include "types.h"
 #include "game/sSaveData.h"
 
-s32 func_004e04a4(s32, s32, s32);
+s32 nn_fs_FormatSaveData(s32, s32, s32);
 void func_00995ed8(u8 *);
 s32 func_00af1cd4(u32);
 s32 lock_0010b740(u8 *);
@@ -21,7 +21,7 @@ void sSaveData_initSaveData(u8 *arg0) {
 
     var_r5 = 0;
     func_00995ed8(arg0);
-    temp_r0 = func_004e04a4(0x20, 0x20, 1);
+    temp_r0 = nn_fs_FormatSaveData(0x20, 0x20, 1);
     if (temp_r0 < 0) {
         if (func_00af1cd4(temp_r0) != 0) {
             fatalPrintf_00107298(&data_00d932f8, &data_00b14cb8);

@@ -17,7 +17,7 @@ s32 initLayout(u8 *, s32, s32);
 s32 initParams_0053b0d0(u8 *, s32);
 s32 rGUI_zeroMemory(u8 *, s32);
 s32 sendSyncRequest_0050aca8(s32 *, s32 *, s32);
-void svcSetThreadPriority(void *, u32);
+void MtThread_setPriority(void *, u32);
 s32 uMovie_Player_AsyncReader_release_00104b24(s32);
 extern s32 data_00b14b18;
 extern s32 data_00ca8d88;
@@ -57,7 +57,7 @@ void initSystem_00622080(u8 *arg0) {
     }
     (*(s32 *)((u8 *)(arg0) + 0x28C)) = var_r0;
     getThreadPriority_004e5680();
-    svcSetThreadPriority((void *)(*(s32 *)((u8 *)(arg0) + 0x28C)), 0);
+    MtThread_setPriority((void *)(*(s32 *)((u8 *)(arg0) + 0x28C)), 0);
     uMovie_Player_AsyncReader_release_00104b24((*(s32 *)((u8 *)(arg0) + 0x28C)));
     var_r0_2 = (s32)func_0062257c(0x84, 0x10);
     if (var_r0_2 != 0) {
@@ -65,7 +65,7 @@ void initSystem_00622080(u8 *arg0) {
     }
     (*(s32 *)((u8 *)(arg0) + 0x290)) = var_r0_2;
     getThreadPriority_004e5680();
-    svcSetThreadPriority((void *)(*(s32 *)((u8 *)(arg0) + 0x290)), 0);
+    MtThread_setPriority((void *)(*(s32 *)((u8 *)(arg0) + 0x290)), 0);
     uMovie_Player_AsyncReader_release_00104b24((*(s32 *)((u8 *)(arg0) + 0x290)));
     func_00621ff8();
     (*(s32 *)((u8 *)(arg0) + 0x3F4)) = 0;

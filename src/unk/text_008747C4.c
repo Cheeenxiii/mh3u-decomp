@@ -7,7 +7,7 @@ void func_00621f70(u8 *arg0);
 void func_0086743c(u8 *arg0);
 void func_009935b8(s32 arg0);
 s32 func_009969ac(u8 *arg0);
-void sLtRender_updateDisplaySkip(s32 arg0);
+void sLtRender_flushAndWaitVSync(s32 arg0);
 void sSaveData_initSaveData_00994d90(u8 *arg0);
 void setEnabled(s32 arg0);
 s64 updateFrameTime_005915c8(s32 arg0);
@@ -47,7 +47,7 @@ void releaseAll_008747c4(s32 arg0, s32 arg1) {
         func_005422b8(data_00ca8960);
     }
     if (data_00ca8944 != 0) {
-        sLtRender_updateDisplaySkip(data_00ca8944);
+        sLtRender_flushAndWaitVSync(data_00ca8944);
     }
     if (data_00c9f3a4 != NULL) {
         func_00621f70(data_00c9f3a4);

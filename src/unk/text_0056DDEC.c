@@ -23,13 +23,13 @@ extern void *func_0057aac8(s32 a, s32 b);
 extern void *initState_0057a974(void *p);
 extern s32 splitString(void *p, void *a, s32 b, s32 c);
 
-void *func_0056ddec(u32 size, u32 align)
+void *nDraw_SamplerState_new(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_SamplerState_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_SamplerState_DTI.tag);
 }
 
-void *createBuffer_0056de24(S *self) {
+void *nDraw_VertexBuffer_init(S *self) {
     void *r;
     if (self->f11 == 2 || self->f11 == 3) {
         void *m;

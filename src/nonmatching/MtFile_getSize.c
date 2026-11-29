@@ -3,7 +3,7 @@
 
 s32 getItemCategory_005a9924();
 
-s32 func_005a92f8(u8 *arg0) {
+s32 MtFile_getSize(u8 *arg0) {
     s32 sp0;
     s32 sp4;
     s32 var_r0;

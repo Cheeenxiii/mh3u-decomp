@@ -4,7 +4,7 @@
 s32 memcpy_0010ad38(u8 *, s32, s32);
 extern s32 data_00c3b978;
 
-void func_0099dd00(s32 arg0, s32 arg1) {
+void sUserData_unpack(s32 arg0, s32 arg1) {
     s32 var_r0;
     u16 temp_r2;
     u8 *temp_r1;

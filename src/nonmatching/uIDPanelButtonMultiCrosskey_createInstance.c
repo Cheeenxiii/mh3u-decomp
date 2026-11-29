@@ -3,7 +3,7 @@
 
 void **MtDTI_allocator(s32 *);
 s32 **func_004355cc();
-u8 *init_0051d24c(s32 **);
+u8 *nID_cTouchManager_ctor(s32 **);
 extern s32 data_00b6278c;
 extern s32 uIDPanelButtonMultiCrosskey_DTI;
 
@@ -22,7 +22,7 @@ u8 *uIDPanelButtonMultiCrosskey_createInstance(void) {
     if (var_r0 != NULL) {
         temp_r0_2 = func_004355cc();
         *temp_r0_2++ = &data_00b6278c;
-        temp_r0_3 = init_0051d24c(temp_r0_2);
+        temp_r0_3 = nID_cTouchManager_ctor(temp_r0_2);
         temp_r4 = (temp_r0_3 - 0x400) - 0xD8;
         (*(void **)((u8 *)(temp_r0_3) + 4)) = temp_r4;
         (*(s32 *)((u8 *)(temp_r4) + 0x4E0)) = (s32) ((*(s32 *)((u8 *)(temp_r4) + 0x4E0)) | 0x20);

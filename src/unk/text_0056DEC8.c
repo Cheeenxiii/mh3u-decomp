@@ -26,7 +26,7 @@ static __inline void freeBuf(Self *self)
         }
     }
 }
-void releaseEffect_0056dec8(Self *self)
+void nDraw_VertexBuffer_release(Self *self)
 {
     freeBuf(self);
     self->buf = 0;

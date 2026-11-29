@@ -15,10 +15,10 @@ static void *opnew(u32 size, u32 align)
 }
 typedef struct Obj { P(void) vt; } Obj;
 extern P(void) data_00b6df0c;
-extern Obj *func_00104b98(Obj *self, s32, s32, s32, s32);
+extern Obj *MtThread_ctor(Obj *self, s32, s32, s32, s32);
 static __inline Obj *ctor(Obj *self)
 {
-    self = func_00104b98(self, 0x1000, 0, 0, 0);
+    self = MtThread_ctor(self, 0x1000, 0, 0, 0);
     self->vt = &data_00b6df0c;
     return self;
 }

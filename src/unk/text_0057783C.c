@@ -17,7 +17,7 @@ extern MtDTI nDraw_Texture_DTI;
 
 
 
-void *func_0057783c(u32 size, u32 align)
+void *nDraw_Texture_new(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_Texture_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_Texture_DTI.tag);

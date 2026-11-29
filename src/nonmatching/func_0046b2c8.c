@@ -6,7 +6,7 @@ s32 findEntryIndex_00a2dd74(u8 *, s32);
 s32 func_00323098(s32, s32, s32);
 s32 func_003e522c(s32, s32);
 s32 func_00a2dd50(u8 *, s32, s32);
-s32 nextRandom(s32 *);
+s32 MtRandom_next(s32 *);
 s32 setFlags_00535d70(u8 *, s32, s32);
 s32 strlen_00105564(s32);
 s32 uDrawIDGUI_setVisible(s32, s32);
@@ -28,7 +28,7 @@ void func_0046b2c8(u8 *arg0) {
     var_r7 = 0;
     (*(s32 *)((u8 *)(arg0) + 4)) = (s32) ((*(s32 *)((u8 *)(arg0) + 4)) | 0x4000);
     (*(s32 (**)(u8 *, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x70))(arg0, 1);
-    (*(s32 *)((u8 *)(arg0) + 0x1EC)) = (s32) (nextRandom(&data_00d8992c) & 1);
+    (*(s32 *)((u8 *)(arg0) + 0x1EC)) = (s32) (MtRandom_next(&data_00d8992c) & 1);
     temp_r0 = func_00a2dd50(arg0, 0xA, 1);
     setFlags_00535d70(arg0, temp_r0, 1);
     temp_r8 = func_003e522c(temp_r0, 0xE);

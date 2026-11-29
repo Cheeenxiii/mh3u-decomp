@@ -115,7 +115,7 @@ unk/text_00104608.c:
 nonmatching/svcReleaseMutex_2.c:
 	.text       start:0x00104794 end:0x001047D4
 
-nonmatching/svcSetThreadPriority.c:
+nonmatching/MtThread_setPriority.c:
 	.text       start:0x00104AF4 end:0x00104B24
 
 unk/text_00104DE8.c:
@@ -13993,13 +13993,13 @@ unk/text_004E023C.c:
 unk/text_004E02F4.c:
 	.text       start:0x004E02F4 end:0x004E030C
 
-nonmatching/getSingleton.c:
+nonmatching/nn_fs_MountSaveData.c:
 	.text       start:0x004E030C end:0x004E037C
 
 unk/text_004E0528.c:
 	.text       start:0x004E0528 end:0x004E0550
 
-nonmatching/func_004e0660.c:
+nonmatching/nn_fs_DeleteExtSaveData.c:
 	.text       start:0x004E0660 end:0x004E06B4
 
 nonmatching/sendSyncRequest_004e07a0.c:
@@ -18145,10 +18145,10 @@ mt/MtThread_005A9104.c:
 unk/text_005A912C.c:
 	.text       start:0x005A912C end:0x005A91E0
 
-nonmatching/func_005a92f8.c:
+nonmatching/MtFile_getSize.c:
 	.text       start:0x005A92F8 end:0x005A9360
 
-nonmatching/func_005a95f0.c:
+nonmatching/MtFile_create.c:
 	.text       start:0x005A95F0 end:0x005A9658
 
 unk/text_005A9658.c:
@@ -18172,7 +18172,7 @@ unk/text_005A9738.c:
 mt/MtFile_005A98D0.c:
 	.text       start:0x005A98D0 end:0x005A98E0
 
-nonmatching/func_005a98e0.c:
+nonmatching/MtFile_setSize.c:
 	.text       start:0x005A98E0 end:0x005A9924
 
 nonmatching/MtFile_vf6.c:

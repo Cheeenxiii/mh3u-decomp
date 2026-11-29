@@ -7,8 +7,8 @@ s32 MtFile_dtor_005ab614(s32 *);
 s32 MtFile_init(s32 *, s32, s32);
 s32 MtFile_openFile_005aa818(s32 *, s32 *, s32);
 s32 MtFile_vf7(s32 *);
-s32 checkFileExists(s32 *, u8 *);
-s32 func_005a92f8(u8 *);
+s32 MtFile_exists(s32 *, u8 *);
+s32 MtFile_getSize(u8 *);
 s32 sSaveData_writeSaveDataFile(u8 *, u8 *, s32, u8 *, s32, s32);
 
 s32 sSaveData_calcUsedSize(u8 *arg0, s32 arg1) {
@@ -44,7 +44,7 @@ loop_20:
         (*(s32 *)((u8 *)(&sp8) + 4)) = 0xFD;
         sSaveData_writeSaveDataFile(arg0, temp_r1, arg1, arg0 + 0x11, (*(s32 *)((u8 *)(arg0) + 0x20)), (*(s32 *)((u8 *)((arg0 + 0x20)) + 4)));
         sp244 = 0;
-        var_r0 = checkFileExists(&sp10, &sp244);
+        var_r0 = MtFile_exists(&sp10, &sp244);
         if (var_r0 == 0) {
             if (sp244 == 0) {
                 var_r7 += var_r8;
@@ -56,7 +56,7 @@ loop_20:
                 MtFile_dtor_005ab614(&sp110);
                 var_r0 = temp_r0_2;
             } else {
-                temp_r0_3 = func_005a92f8((u8 *)&sp110);
+                temp_r0_3 = MtFile_getSize((u8 *)&sp110);
                 if ((s64) temp_r0_3 < 0) {
                     MtFile_vf7(&sp110);
                     MtFile_dtor_005ab614(&sp110);

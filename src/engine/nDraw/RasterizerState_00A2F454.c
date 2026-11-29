@@ -13,10 +13,10 @@ static void *opnew(u32 size, u32 align)
     Allocator *a = MtDTI_allocator(&nDraw_RasterizerState_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_RasterizerState_DTI.tag);
 }
-extern void *func_0057214c(void *self, s32 a);
+extern void *nDraw_RenderTargetView_create(void *self, s32 a);
 void *nDraw_RasterizerState_createInstance(void)
 {
     void *p = opnew(0x74, 0x10);
-    if (p) return func_0057214c(p, 0);
+    if (p) return nDraw_RenderTargetView_create(p, 0);
     return p;
 }

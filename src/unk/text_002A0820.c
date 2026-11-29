@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 calcSize(s32 arg0, u32 arg1) {
+s32 sAppSaveData_calcSize(s32 arg0, u32 arg1) {
     s32 var_r0;
 
     var_r0 = 0;

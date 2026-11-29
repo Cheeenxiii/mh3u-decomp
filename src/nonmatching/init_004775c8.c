@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 **initDefaultValues_003a2560();
-u8 *init_0051d24c(s32);
+u8 *nID_cTouchManager_ctor(s32);
 void func_0051f11c(u8 *arg0);
 extern s32 data_00b61248;
 
@@ -13,7 +13,7 @@ void init_004775c8(void) {
     temp_r0 = initDefaultValues_003a2560();
     *temp_r0 = &data_00b61248;
     func_0051f11c((u8 *)temp_r0 + 0x354);
-    temp_r0_2 = init_0051d24c(0) - 0x3C0;
+    temp_r0_2 = nID_cTouchManager_ctor(0) - 0x3C0;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x394)) = 0;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x3AC)) = 0;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x398)) = 0;

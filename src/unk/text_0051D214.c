@@ -19,7 +19,7 @@ s32 func_0051d230(void *self, u8 *p, s32 v) {
     return v;
 }
 
-void init_0051d24c(S *self)
+void nID_cTouchManager_ctor(S *self)
 {
     self->f4 = 0;
     self->vt = data_00b71528;

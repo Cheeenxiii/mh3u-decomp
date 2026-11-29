@@ -17,7 +17,7 @@ extern MtDTI nDraw_RasterizerState_DTI;
 
 
 
-void *func_005724e0(u32 size, u32 align)
+void *nDraw_RenderTargetView_new(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_RasterizerState_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_RasterizerState_DTI.tag);

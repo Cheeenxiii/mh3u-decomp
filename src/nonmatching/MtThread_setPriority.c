@@ -4,7 +4,7 @@
 extern void *func_0x105fc4(u32 priority);
 extern void func_0x1096cc(void);
 
-void svcSetThreadPriority(void *thread, u32 priority)
+void MtThread_setPriority(void *thread, u32 priority)
 {
     u32 r;
     r = (u32)func_0x105fc4(priority);

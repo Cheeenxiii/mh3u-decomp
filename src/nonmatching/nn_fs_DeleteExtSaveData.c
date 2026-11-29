@@ -4,7 +4,7 @@
 extern s32 func_00105bd4(void);
 extern s32 func_004e241c(void *, s32, s32);
 
-s32 func_004e0660(void)
+s32 nn_fs_DeleteExtSaveData(void)
 {
     s32 temp;
     s32 r0;

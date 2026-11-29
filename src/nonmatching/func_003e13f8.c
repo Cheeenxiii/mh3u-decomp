@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_0051c5bc(s32, u8);
-s32 func_0051cb68(s32, s32 *);
+s32 nID_cTouchManager_update(s32, s32 *);
 extern s32 data_00c406a0;
 
 void func_003e13f8(s32 arg0) {
@@ -13,7 +13,7 @@ void func_003e13f8(s32 arg0) {
     u8 *temp_r0;
 
     sp0 = 0;
-    temp_r6 = func_0051cb68(arg0 + 0x3B8, &sp0);
+    temp_r6 = nID_cTouchManager_update(arg0 + 0x3B8, &sp0);
     var_r4 = 0;
     do {
         temp_r0 = (*(void **)((u8 *)((arg0 + (var_r4 * 4))) + 0x208));

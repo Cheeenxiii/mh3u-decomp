@@ -29,7 +29,7 @@ void *func_005661b0(u32 size, u32 align)
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_DMABufferEx_DTI.tag);
 }
 
-void *func_005661e8(S *self) {
+void *nDraw_IndexBuffer_init(S *self) {
     void *r;
     if (self->f11 == 2 || self->f11 == 3) {
         void *m;

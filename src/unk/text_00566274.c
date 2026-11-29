@@ -32,7 +32,7 @@ static __inline void freeBuf(Self *self)
         }
     }
 }
-void release_00566278(Self *self)
+void nDraw_IndexBuffer_release(Self *self)
 {
     freeBuf(self);
     self->buf = 0;

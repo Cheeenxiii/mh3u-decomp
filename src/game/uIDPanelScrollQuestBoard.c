@@ -2,7 +2,7 @@
 
 s32 checkDragDirection(s32, u8 *);
 s32 func_0051c5bc(s32, s32);
-u8 func_0051cb68(s32, s32 *);
+u8 nID_cTouchManager_update(s32, s32 *);
 extern s32 data_00c406a0;
 
 /* name: handleDragScroll */
@@ -14,7 +14,7 @@ void uIDPanelScrollQuestBoard_vf59(s32 arg0) {
     s32 temp_r0_2;
 
     sp0 = 0;
-    sp4 = func_0051cb68(arg0 + 0x530, &sp0);
+    sp4 = nID_cTouchManager_update(arg0 + 0x530, &sp0);
     temp_r0 = checkDragDirection(arg0 + 0x530, &sp4);
 
     if (temp_r0 == 4) {

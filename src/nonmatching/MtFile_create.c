@@ -7,7 +7,7 @@ u32 getPathArchiveType(s32);
 s32 getItemCategory_005a9924(s32);
 s32 normalizePath_005ab0a4(s32 *, s32, s32);
 
-s32 func_005a95f0(s32 arg0, s32 arg1) {
+s32 MtFile_create(s32 arg0, s32 arg1) {
     s32 sp0;
     s32 temp_r4;
     s32 temp_r6;

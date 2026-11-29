@@ -3,7 +3,7 @@
 
 s32 rGUI_zeroMemory(u8 *, s32);
 s32 **initDefaultValues_003a2560();
-s32 init_0051d24c(s32 **);
+s32 nID_cTouchManager_ctor(s32 **);
 u8 *func_0051f11c(s32);
 extern s32 data_00b606bc;
 
@@ -14,7 +14,7 @@ void func_0046a440(void) {
     temp_r0 = initDefaultValues_003a2560();
     *temp_r0 = &data_00b606bc;
     temp_r0 = (s32 **)((u8 *)temp_r0 + 0x358);
-    temp_r0_2 = func_0051f11c(init_0051d24c(temp_r0) + 0x48);
+    temp_r0_2 = func_0051f11c(nID_cTouchManager_ctor(temp_r0) + 0x48);
     (*(s32 *)((u8 *)(temp_r0_2) + 0x40)) = 0;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x44)) = 0;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x48)) = 0;

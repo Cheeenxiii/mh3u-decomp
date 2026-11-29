@@ -6,7 +6,7 @@ s32 uMovie_Player_AsyncReader_release_0010a724(u8 *);
 s32 uMovie_Player_AsyncReader_releaseReader();
 
 typedef s32 VFn6(u8 *, s32);
-void uMovie_Player_AsyncReader_update(u8 *arg0) {
+void MtThread_entry(u8 *arg0) {
     uMovie_Player_AsyncReader_releaseReader();
     if (LD(u8, arg0, 0x14) == 0) {
         uMovie_Player_AsyncReader_release(arg0);

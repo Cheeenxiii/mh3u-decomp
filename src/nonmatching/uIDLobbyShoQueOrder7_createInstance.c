@@ -7,7 +7,7 @@ void func_003afe74(u8 *arg0);
 void **MtDTI_allocator(s32 *);
 s32 forEach(s32 **, s32 *, s32, s32);
 void *func_00974308(void *param_1);
-s32 init_0051d24c(s32);
+s32 nID_cTouchManager_ctor(s32);
 extern s32 data_00b5f044;
 extern s32 uIDLobbyShoQueOrder7_DTI;
 
@@ -22,7 +22,7 @@ s32 uIDLobbyShoQueOrder7_createInstance(void) {
     if (var_r0 != 0) {
         temp_r0_2 = (s32 **)func_00974308((void *)var_r0);
         *temp_r0_2 = &data_00b5f044;
-        var_r0 = (init_0051d24c(forEach((s32 **)(forEach((s32 **)(temp_r0_2 + 0x1E8), (s32 *)func_003afe74, 0x48, 4) + 0x120), (s32 *)func_003afe74, 0x48, 4) + 0x120) - 0x400) - 0x28;
+        var_r0 = (nID_cTouchManager_ctor(forEach((s32 **)(forEach((s32 **)(temp_r0_2 + 0x1E8), (s32 *)func_003afe74, 0x48, 4) + 0x120), (s32 *)func_003afe74, 0x48, 4) + 0x120) - 0x400) - 0x28;
     }
     return var_r0;
 }

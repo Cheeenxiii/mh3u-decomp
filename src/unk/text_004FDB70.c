@@ -1,13 +1,13 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 func_00105c08(u8 *arg0);
+s32 nn_fs_Unmount(u8 *arg0);
 s32 func_004e4eb0(u8 *arg0);
 extern u8 data_00b14a50;
 
 void clearState_004fdb70(u8 *arg0) {
     if (LD(u8, arg0, 0x19) != 0) {
-        func_00105c08(&data_00b14a50);
+        nn_fs_Unmount(&data_00b14a50);
     }
     if (LD(u8, arg0, 0x18) != 0) {
         func_004e4eb0(arg0 + 4);

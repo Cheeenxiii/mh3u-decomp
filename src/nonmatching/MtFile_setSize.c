@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_005a98e0(u8 *arg0, s32 arg1) {
+s32 MtFile_setSize(u8 *arg0, s32 arg1) {
     s32 (*temp_r1)(void **, s32, s32, s32);
     s32 temp_r0;
     void **temp_r0_2;

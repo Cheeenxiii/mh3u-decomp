@@ -3,7 +3,7 @@
 #include "game/sGameCamera.h"
 #include "types.h"
 
-s32 func_00105c08(s32 *);
+s32 nn_fs_Unmount(s32 *);
 s32 fatalPrintf_00107298(s32 *, s32 *);
 s32 sendSyncRequest_004e07a0(void);
 s32 sendSyncRequest_004e07c8(void);
@@ -25,7 +25,7 @@ void func_005ab228(void) {
     }
     sendSyncRequest_004e07c8();
     sendSyncRequest_004e07a0();
-    temp_r0 = func_00105c08(&func_005ab2d8);
+    temp_r0 = nn_fs_Unmount(&func_005ab2d8);
     temp_r1 = temp_r0 & 0x80000000;
     if (temp_r1 != 0) {
         temp_r1 = (temp_r0 & 0x3FC00) >> 10;

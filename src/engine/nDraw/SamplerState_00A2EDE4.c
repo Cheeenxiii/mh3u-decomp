@@ -13,10 +13,10 @@ static void *opnew(u32 size, u32 align)
     Allocator *a = MtDTI_allocator(&nDraw_SamplerState_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_SamplerState_DTI.tag);
 }
-extern void *copyFrom(void *self, s32 a);
+extern void *nDraw_SamplerState_createFromDesc(void *self, s32 a);
 void *nDraw_SamplerState_createInstance(void)
 {
     void *p = opnew(0x68, 0x10);
-    if (p) return copyFrom(p, 0);
+    if (p) return nDraw_SamplerState_createFromDesc(p, 0);
     return p;
 }

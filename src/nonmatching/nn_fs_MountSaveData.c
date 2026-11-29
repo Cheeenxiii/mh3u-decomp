@@ -5,7 +5,7 @@ u32 func_00108b80(s32, void **);
 u32 func_004e1fd0(void ***, s32);
 extern s32 data_00ca8de8;
 
-u32 getSingleton(s32 arg0) {
+u32 nn_fs_MountSaveData(s32 arg0) {
     void **sp0;
     u32 temp_r0;
     u32 var_r0;

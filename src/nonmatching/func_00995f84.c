@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern void showErrorMessage();
-extern u32 func_004e0550();
+extern u32 nn_fs_MountExtSaveData();
 extern s32 func_00af1d08();
 extern s32 func_00af1d3c();
 extern u64 func_001030e4();
@@ -24,7 +24,7 @@ s32 func_00995f84(s32 param_1, u32 param_2, u32 param_3, s32 param_4)
         return -12;
     }
     showErrorMessage(param_1, param_3 ^ 0xffffffff, param_3, param_4);
-    uVar1 = func_004e0550(0x996098, param_2, param_3, param_4);
+    uVar1 = nn_fs_MountExtSaveData(0x996098, param_2, param_3, param_4);
     if ((s32)uVar1 >= 0) {
         *(u8 *)(param_1 + 0x166) = 1;
         return 0;

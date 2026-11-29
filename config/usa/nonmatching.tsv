@@ -16,7 +16,7 @@ nonmatching/func_00103510.c	0	0x00103510	0x00103538
 nonmatching/func_0010353c.c	0	0x0010353C	0x00103560
 nonmatching/func_0010411c.c	0	0x0010411C	0x00104160
 nonmatching/svcReleaseMutex_2.c	0	0x00104794	0x001047D4
-nonmatching/svcSetThreadPriority.c	0	0x00104AF4	0x00104B24
+nonmatching/MtThread_setPriority.c	0	0x00104AF4	0x00104B24
 nonmatching/func_00105160.c	0	0x00105160	0x001051CC
 nonmatching/formatString.c	0	0x001052C4	0x0010531C
 nonmatching/svcSendSyncRequest_109.c	0	0x00105B98	0x00105BD0
@@ -888,8 +888,8 @@ nonmatching/svcSendSyncRequest_123.c	0	0x004DFE54	0x004DFE90
 nonmatching/func_004e00ec.c	0	0x004E00EC	0x004E0124
 nonmatching/closeServiceSession.c	0	0x004E0124	0x004E01A0
 nonmatching/func_004e01d4.c	0	0x004E01D4	0x004E01FC
-nonmatching/getSingleton.c	0	0x004E030C	0x004E037C
-nonmatching/func_004e0660.c	0	0x004E0660	0x004E06B4
+nonmatching/nn_fs_MountSaveData.c	0	0x004E030C	0x004E037C
+nonmatching/nn_fs_DeleteExtSaveData.c	0	0x004E0660	0x004E06B4
 nonmatching/sendSyncRequest_004e07a0.c	0	0x004E07A0	0x004E07C4
 nonmatching/func_004e0c64.c	0	0x004E0C64	0x004E0C90
 nonmatching/func_004e0e98.c	0	0x004E0E98	0x004E0EC4
@@ -1187,10 +1187,10 @@ nonmatching/func_0059fd2c.c	2	0x0059FD2C	0x0059FDA0
 nonmatching/func_005a429c.c	0	0x005A429C	0x005A4310
 nonmatching/func_005a489c.c	0	0x005A489C	0x005A4910
 nonmatching/setResource_005a6530.c	0	0x005A6530	0x005A6598
-nonmatching/func_005a92f8.c	0	0x005A92F8	0x005A9360
-nonmatching/func_005a95f0.c	0	0x005A95F0	0x005A9658
+nonmatching/MtFile_getSize.c	0	0x005A92F8	0x005A9360
+nonmatching/MtFile_create.c	0	0x005A95F0	0x005A9658
 nonmatching/func_005a96cc.c	0	0x005A96CC	0x005A9728
-nonmatching/func_005a98e0.c	0	0x005A98E0	0x005A9924
+nonmatching/MtFile_setSize.c	0	0x005A98E0	0x005A9924
 nonmatching/MtFile_vf6.c	0	0x005AA1E4	0x005AA248
 nonmatching/MtFile_vf8.c	0	0x005AA248	0x005AA284
 nonmatching/MtFile_read.c	0	0x005AAA28	0x005AAB44
