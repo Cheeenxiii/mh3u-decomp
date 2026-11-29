@@ -1,43 +1,43 @@
 #include "types.h"
-typedef struct V { f32 x, y, z, w; } V;
-typedef struct P { u8 pad[5]; u8 step; u8 pad2[0x38 - 6]; V f38; u8 pad3[0x288 - 0x48]; V f288; } P;
-typedef struct S { u8 pad[0x1a48]; P *p; } S;
-extern V *func_00842634(S *self);
+
+typedef struct D { u8 p0[5]; u8 step; u8 p1[0x2a2]; union { f32 f; s32 i; } f2a8; } D;
+typedef struct S { u8 p[0x1a48]; D *d; } S;
+extern void func_0083d18c(S *self);
 extern s32 uEm034_calcHomingPos(S *self, s32 a, s32 b);
-extern s32 func_0083cbf4(S *self);
 extern void func_0082d1cc(S *self);
 extern void func_0082fe88(S *self, s32 a);
+extern void updateGauge_008437f4(S *self, s32 a, f32 f);
 extern void func_00828828(S *self, s32 a, s32 b, s32 c);
-extern f32 calcDistance_005852b4(V *a, V *b);
-extern void updateGauge_008437f4(S *self, s32 a, f32 v);
-extern s32 func_00833628(S *self);
-static __inline f32 fmn(f32 a, f32 b) { return a < b ? a : b; }
-static __inline void setg(S *self, s32 v) { updateGauge_008437f4(self, 0, (f32)v); }
-void func_006db388(S *self)
-{
-    V *v = func_00842634(self);
-    switch (self->p->step) {
-    case 0: {
-        f32 x, y;
-        self->p->step = 1;
+
+void func_00690e28(S *self, s32 a, s32 b) {
+    D **pd;
+    if (b == 1) func_0083d18c(self);
+    pd = &self->d;
+    switch ((*pd)->step) {
+    case 0:
+        (*pd)->step = 1;
         func_0082fe88(self, 0);
-        func_00828828(self, 0xa, 6, 0);
-        x = calcDistance_005852b4(&self->p->f38, &self->p->f288) * -0.5f;
- y = -v->y;
- updateGauge_008437f4(self, 0, fmn(y, x));
+        { f32 v = 0.0f; if (a == 1) { updateGauge_008437f4(self, 0, v); } else { s32 z = 0; if (a != 2) { v = -500.0f; updateGauge_008437f4(self, z, v); } else { updateGauge_008437f4(self, z, v); { s32 t = (*pd)->f2a8.i; if (t > 0x442f0000) (*pd)->f2a8.f = 700.0f; } } } }
+        func_00828828(self, 6, 6, 0);
+        break;
+    case 1:
+        if (uEm034_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
         break;
     }
-    case 1:
-        if (uEm034_calcHomingPos(self, 0, 0x80) && !func_00833628(self)) {
-            self->p->step++;
-            func_00828828(self, 0xb, 4, 0);
-            setg(self, 0);
-        }
+}
+
+void func_00690f28(S *self, s32 a) {
+    D **pd;
+    pd = &self->d;
+    switch ((*pd)->step) {
+    case 0:
+        (*pd)->step = 1;
+        func_0082fe88(self, 0);
+        { f32 v = 0.0f; if (a == 1) { updateGauge_008437f4(self, 0, v); } else { s32 z = 0; if (a != 2) { v = -500.0f; updateGauge_008437f4(self, z, v); } else { updateGauge_008437f4(self, z, v); { s32 t = (*pd)->f2a8.i; if (t > 0x442f0000) (*pd)->f2a8.f = 700.0f; } } } }
+        func_00828828(self, 7, 0xa, 0);
         break;
-    case 2:
-        uEm034_calcHomingPos(self, 0, 0x80);
-        if (func_0083cbf4(self))
-            func_0082d1cc(self);
+    case 1:
+        if (uEm034_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
         break;
     }
 }
