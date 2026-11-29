@@ -8,7 +8,7 @@ extern char cRemoteCall_DTI[];
 static __inline Obj *dtor(Obj *self) { self->vt = cRemoteCall_vftable; return self; }
 static __inline void del(Obj *p) { Alloc *a = MtDTI_allocator(cRemoteCall_DTI); a->vt->free(a, p); }
 
-void func_00252f4c(Obj *self)
+void cRemoteCall_destroy(Obj *self)
 {
     del(dtor(self));
 }

@@ -5,7 +5,7 @@ s32 releaseRef_004efe10();
 extern s32 data_00b71174;
 extern s32 data_00cb9094;
 
-u8 *func_004f66e4(u8 *arg0) {
+u8 *ScopedLock_dtor_004f66e4(u8 *arg0) {
     s32 temp_r1;
     u8 *temp_r0;
 

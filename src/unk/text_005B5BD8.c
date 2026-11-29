@@ -9,7 +9,7 @@ extern u8 rTexture_DTI[];
 extern void func_0097e030(void *r);
 extern void func_0097dff4(void *r);
 static __inline void addRef(void *q) { if (q) func_0097dff4(q); }
-void func_005b5bd8(Self *self, Tex *t)
+void setTexture_005b5bd8(Self *self, Tex *t)
 {
     if (self->tex) {
         Tex **s = &self->tex;

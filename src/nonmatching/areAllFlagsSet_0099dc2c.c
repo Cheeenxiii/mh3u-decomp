@@ -4,7 +4,7 @@
 extern u16 data_0099dc7c[];
 extern s32 isFlagSet_0099b62c();
 
-void countActiveItems(s32 r4)
+void areAllFlagsSet_0099dc2c(s32 r4)
 {
     u16 buf[40];
     u16 r5;

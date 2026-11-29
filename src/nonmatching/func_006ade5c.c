@@ -21,7 +21,7 @@ void func_006ade5c(uEm066 *self, s32 mode)
         *(u8 *)(*(u32 *)((u8 *)self + 0x1a48) + 5) = 1;
         func_0082fe88(self, 0);
     }
-    if (state == 1 && uEm034_calcHomingPos(self, 0, 0x40) != 0) {
+    if (state == 1 && uEnemy_calcHomingPos(self, 0, 0x40) != 0) {
         func_006e2444(self);
         return;
     }

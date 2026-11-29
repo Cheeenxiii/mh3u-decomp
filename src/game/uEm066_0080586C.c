@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct S { u8 pad[0x1e6c]; void *a[0x40]; void *b[3]; u8 p[0x4c]; void *c; } S;
 extern void func_0097e030(void *p);
-void uEm066_vf46(S *self)
+void uEm066_releaseResources(S *self)
 {
     u32 i;
     for (i = 0; i < 0x40; i++) {

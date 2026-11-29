@@ -13,7 +13,7 @@ extern void *func_001a7c30(u32 size, u32 align);
 extern void *init_001a7b90(void *m);
 typedef struct { FU a, b; } F2;
 extern void func_001a6924(void *p, A *a, s32 b, s32 c, f32 x, F2 w);
-extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 void func_0015f330(void *self, A *a, s32 b, s32 c, f32 x, F2 w)
 {
     if (a->vt->f84(a) == data_00c42554->fee) {
@@ -21,7 +21,7 @@ void func_0015f330(void *self, A *a, s32 b, s32 c, f32 x, F2 w)
             void *m = func_001a7c30(0xf0, 0x10);
             void *p = m ? init_001a7b90(m) : 0;
             func_001a6924(p, a, b, c, x, w);
-            insertNode_005a16fc(data_00ca898c, 0xd, p, (u64)0);
+            sUnit_addBottom(data_00ca898c, 0xd, p, (u64)0);
         }
     }
 }

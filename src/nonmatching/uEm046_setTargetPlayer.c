@@ -3,7 +3,7 @@
 #include "game/uEm046.h"
 
 s32 func_005b8d60(s32, u8);
-u8 *func_005b99f4(s32, u8);
+u8 *sAinpc_getActiveNpc(s32, u8);
 s32 func_00671d1c(u8 *);
 s32 func_008522fc(s32, s32);
 s32 func_00853eb8(s32, s32, s32);
@@ -26,7 +26,7 @@ s32 uEm046_setTargetPlayer(s32 arg0, s32 arg1, s32 arg2) {
         if (var_r0 != 0) {
             if (arg1 != 0xFF) {
                 for (var_r4 = 0; var_r4 < 2; var_r4++) {
-                    temp_r0_2 = func_005b99f4(data_00c1bc30, var_r4);
+                    temp_r0_2 = sAinpc_getActiveNpc(data_00c1bc30, var_r4);
                     if (temp_r0_2 != NULL) {
                         temp_r0_3 = (*(s32 *)(temp_r0_2 + 4)) & 7;
                         if (temp_r0_3 == 2 || temp_r0_3 == 1) {

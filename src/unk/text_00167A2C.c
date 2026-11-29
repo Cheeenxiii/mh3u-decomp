@@ -7,7 +7,7 @@ extern void *data_00ca898c;
 extern void *func_001c0700(u32 size, u32 align);
 extern void *func_001c0688(void *m);
 extern void func_001bc0a4(void *p, Unit *a, s32 b, s32 c, P q);
-extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 void func_00167a2c(void *self, Unit *a, s32 b, s32 c, P q)
 {
     void *m, *p;
@@ -17,5 +17,5 @@ void func_00167a2c(void *self, Unit *a, s32 b, s32 c, P q)
     m = func_001c0700(0x128, 0x10);
     p = m ? func_001c0688(m) : 0;
     func_001bc0a4(p, a, b, c, q);
-    insertNode_005a16fc(data_00ca898c, 0xd, p, (u64)0);
+    sUnit_addBottom(data_00ca898c, 0xd, p, (u64)0);
 }

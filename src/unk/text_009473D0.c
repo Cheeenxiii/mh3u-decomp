@@ -9,7 +9,7 @@ static void wr(Self *self, void *p, u32 n) {
     }
     self->s->vt->f40(self->s, p, n);
 }
-void readU32(Self *self, u32 v) {
+void writeU32_009473d0(Self *self, u32 v) {
     u32 t = swapEndian32(v);
     wr(self, &t, 4);
 }

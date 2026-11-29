@@ -8,7 +8,7 @@ void func_005b99f0(void)
 {
 }
 
-E *func_005b99f4(S *self, s32 i)
+E *sAinpc_getActiveNpc(S *self, s32 i)
 {
     E *e = self->arr[i];
     E *r = 0;

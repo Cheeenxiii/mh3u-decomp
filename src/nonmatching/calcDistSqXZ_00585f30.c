@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-f32 calcDistSq(f32 *r0, f32 *r1)
+f32 calcDistSqXZ_00585f30(f32 *r0, f32 *r1)
 {
     f32 dy;
     f32 dz;

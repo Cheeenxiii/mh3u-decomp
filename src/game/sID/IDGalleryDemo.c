@@ -7,7 +7,7 @@ extern void func_00528870(S *self);
 extern void *func_003fadb0(int size, int align);
 extern void *func_003fad6c(void *m);
 extern void *data_00ca898c;
-extern void insertNode_005a16fc(void *mgr, int k, void *p, u64 v);
+extern void sUnit_addBottom(void *mgr, int k, void *p, u64 v);
 void sID_IDGalleryDemo_vf8(S *self, int a, u64 v, int e)
 {
     void *m;
@@ -18,5 +18,5 @@ void sID_IDGalleryDemo_vf8(S *self, int a, u64 v, int e)
     if (self->f54) self->f54[0x1e5] = 1;
     m = func_003fadb0(0x30, 0x10);
     p = m ? func_003fad6c(m) : 0;
-    insertNode_005a16fc(data_00ca898c, 0x11, p, v);
+    sUnit_addBottom(data_00ca898c, 0x11, p, v);
 }

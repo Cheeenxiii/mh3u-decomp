@@ -2,7 +2,7 @@
 
 extern f32 calcSqDist(void *a, void *b);
 
-s32 isSqrtLessThanSquare(void *a, void *b, f32 r)
+s32 isWithinDistance(void *a, void *b, f32 r)
 {
     return calcSqDist(a, b) <= r * r;
 }

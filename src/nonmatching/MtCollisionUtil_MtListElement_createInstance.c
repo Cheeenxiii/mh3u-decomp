@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
-s32 setString_0093a748(u8 *, s32 *);
+s32 MtString_assign(u8 *, s32 *);
 extern s32 data_00b3badc;
 extern s32 data_00b6e6fc;
 extern s32 data_00d93298;
@@ -18,7 +18,7 @@ u8 *MtCollisionUtil_MtListElement_createInstance(void) {
     if (temp_r0 != NULL) {
         (*(s32 **)((u8 *)(temp_r0) + 0)) = &data_00b6e6fc;
         (*(s32 *)((u8 *)(temp_r0) + 4)) = 0;
-        setString_0093a748(temp_r0 + 4, &data_00b3badc);
+        MtString_assign(temp_r0 + 4, &data_00b3badc);
         (*(s32 *)((u8 *)(temp_r0) + 8)) = 0;
         (*(s32 *)((u8 *)(temp_r0) + 0xC)) = 0;
         (*(s32 *)((u8 *)(temp_r0) + 0x10)) = 0;

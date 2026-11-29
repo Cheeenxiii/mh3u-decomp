@@ -6,13 +6,13 @@ extern void *data_00ca898c;
 extern void *func_002f8874(u32 size, u32 align);
 extern void *init_002f87f0(void *m);
 extern void func_002f7e28(void *p, A *a, s32 b, s32 c, f32 x);
-extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 void func_00166aec(void *self, A *a, s32 b, s32 c, f32 x)
 {
     if (a->fe3b == data_00c42554->fee) {
         void *m = func_002f8874(0xe0, 0x10);
         void *p = m ? init_002f87f0(m) : 0;
         func_002f7e28(p, a, b, c, x);
-        insertNode_005a16fc(data_00ca898c, 0xd, p, (u64)0);
+        sUnit_addBottom(data_00ca898c, 0xd, p, (u64)0);
     }
 }

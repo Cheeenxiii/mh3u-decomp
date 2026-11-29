@@ -4,7 +4,7 @@
 extern void *func_0009db140(u32 size, u32 align);
 extern void *func_0009db0e0(void *ptr);
 extern void func_0009dab04(void *dst, void *src, u32 size);
-extern void insertNode_005a16fc(void *a, u32 b, void *c);
+extern void sUnit_addBottom(void *a, u32 b, void *c);
 
 extern u32 lbl_00000000;
 
@@ -22,5 +22,5 @@ void func_0063cdb4(void *r1, u32 r2)
     func_0009dab04(r4, r1, r2);
     r0 = 0;
     r1b = r0;
-    insertNode_005a16fc((void *)lbl_00000000, 0xb, r4);
+    sUnit_addBottom((void *)lbl_00000000, 0xb, r4);
 }

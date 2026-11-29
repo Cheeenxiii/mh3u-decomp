@@ -6,7 +6,7 @@ struct Al { struct AlVt *vt; };
 extern Al *data_00ca8780;
 extern u32 strlen_00105564(const char *s);
 extern char *strcpy_00102d60(char *d, const char *s);
-Str **func_0093a680(Str **self, const char *s)
+Str **MtString_ctorFromCStr(Str **self, const char *s)
 {
     u32 len;
     const char *t = s;

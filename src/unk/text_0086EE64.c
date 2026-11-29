@@ -17,7 +17,7 @@ extern P *func_003cf330(u32, u32);
 extern P *init_003cf290(P *);
 extern void func_0097e030(void *);
 extern u64 func_00165640(void *);
-extern void insertNode_005a16fc(void *, s32, void *, u64);
+extern void sUnit_addBottom(void *, s32, void *, u64);
 s32 func_0086ee64(Self *self, P **out, s32 name) {
     void *res;
     P *m, *p;
@@ -28,8 +28,8 @@ s32 func_0086ee64(Self *self, P **out, s32 name) {
     p = m ? init_003cf290(m) : 0;
     p->vt->f58(p, res);
     func_0097e030(res);
-    if (self->q->fa & 1) insertNode_005a16fc(data_00ca898c, 0xe, p, func_00165640(data_00ca8920));
-    else insertNode_005a16fc(data_00ca898c, 0xe, p, (u64)0);
+    if (self->q->fa & 1) sUnit_addBottom(data_00ca898c, 0xe, p, func_00165640(data_00ca8920));
+    else sUnit_addBottom(data_00ca898c, 0xe, p, (u64)0);
     *out = p;
     return 1;
 }

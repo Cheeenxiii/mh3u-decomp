@@ -1267,7 +1267,7 @@ unk/text_001688AC.c:
 game/sCollision/SbcInfoBase_0016891C.c:
 	.text       start:0x0016891C end:0x00168944
 
-nonmatching/init_0016894c.c:
+nonmatching/sCollision_SbcLockInfo_destroy.c:
 	.text       start:0x00168948 end:0x001689B4
 
 nonmatching/dtor.c:
@@ -7708,7 +7708,7 @@ unk/text_003AC1E4.c:
 unk/text_003ACD3C.c:
 	.text       start:0x003ACD3C end:0x003ACD40
 
-nonmatching/MtCollisionUtil_MtList_dtor.c:
+nonmatching/MtCollisionUtil_MtList_destroy.c:
 	.text       start:0x003ACD40 end:0x003ACD94
 
 unk/text_003ACE60.c:
@@ -10843,13 +10843,13 @@ nonmatching/func_0045ae34.c:
 game/uIDLobbyGuildCardEdit.c:
 	.text       start:0x0045AE78 end:0x0045AF40
 
-nonmatching/func_0045af40.c:
+nonmatching/uIDLobbyGuildCardEdit_nextPage.c:
 	.text       start:0x0045AF40 end:0x0045AFA0
 
 game/uIDLobbyGuildCardEdit_0045AFAC.c:
 	.text       start:0x0045AFAC end:0x0045B0C0
 
-nonmatching/func_0045b0c0.c:
+nonmatching/uIDLobbyGuildCardEdit_prevPage.c:
 	.text       start:0x0045B0C0 end:0x0045B124
 
 game/uIDLobbyGuildCardEdit_0045B130.c:
@@ -12544,10 +12544,10 @@ unk/text_004F651C.c:
 unk/text_004F6638.c:
 	.text       start:0x004F6638 end:0x004F6660
 
-nonmatching/func_004f6678.c:
+nonmatching/ScopedLock_ctor_004f6678.c:
 	.text       start:0x004F6678 end:0x004F66DC
 
-nonmatching/func_004f66e4.c:
+nonmatching/ScopedLock_dtor_004f66e4.c:
 	.text       start:0x004F66E4 end:0x004F6750
 
 unk/text_004F6758.c:
@@ -15001,7 +15001,7 @@ unk/text_0058587C.c:
 nonmatching/func_00585ef0.c:
 	.text       start:0x00585EF0 end:0x00585F30
 
-nonmatching/calcDistSq.c:
+nonmatching/calcDistSqXZ_00585f30.c:
 	.text       start:0x00585F30 end:0x00585F5C
 
 nonmatching/calcAddVector_00586294.c:
@@ -15235,7 +15235,7 @@ unk/text_0058FE00.c:
 unk/text_0058FEF8.c:
 	.text       start:0x0058FEF8 end:0x0058FF30
 
-nonmatching/func_0058ff30.c:
+nonmatching/openSoftwareKeyboard_0058ff30.c:
 	.text       start:0x0058FF30 end:0x005900C0
 
 unk/text_00590508.c:
@@ -22870,7 +22870,7 @@ unk/text_0099DBD8.c:
 unk/text_0099DC18.c:
 	.text       start:0x0099DC18 end:0x0099DC2C
 
-nonmatching/countActiveItems.c:
+nonmatching/areAllFlagsSet_0099dc2c.c:
 	.text       start:0x0099DC2C end:0x0099DC84
 
 unk/text_0099DC88.c:
@@ -26447,7 +26447,7 @@ unk/text_00AF15C8.c:
 unk/text_00AF1620.c:
 	.text       start:0x00AF1620 end:0x00AF1668
 
-nonmatching/func_00af1854.c:
+nonmatching/List_erase_00af1854.c:
 	.text       start:0x00AF1854 end:0x00AF18CC
 
 unk/text_00AF18CC.c:
@@ -26510,7 +26510,7 @@ unk/pushNode_00af4390.c:
 unk/func_00af4d90.c:
 	.text       start:0x00AF4D90 end:0x00AF4DD8
 
-nonmatching/pushBack_00af5160.c:
+nonmatching/RbTree_getNode_00af5160.c:
 	.text       start:0x00AF5160 end:0x00AF52A8
 
 unk/insertNode_00af58ec.c:

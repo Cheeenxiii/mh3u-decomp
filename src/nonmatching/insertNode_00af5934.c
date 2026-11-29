@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-u8 *pushBack_00af5160(u8 *);
+u8 *RbTree_getNode_00af5160(u8 *);
 
 void insertNode_00af5934(u8 **arg0, u8 *arg1, s32 arg2, u8 *arg3, u8 *arg4) {
     s32 *temp_r2;
@@ -14,7 +14,7 @@ void insertNode_00af5934(u8 **arg0, u8 *arg1, s32 arg2, u8 *arg3, u8 *arg4) {
     u8 *temp_r2_3;
     u8 *var_r6;
 
-    temp_r0 = pushBack_00af5160(arg1);
+    temp_r0 = RbTree_getNode_00af5160(arg1);
     (*(u32 *)((u8 *)(temp_r0) + 0x10)) = (u32) (*(u32 *)((u8 *)(arg4) + 0));
     (*(s32 *)((u8 *)(temp_r0) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg4) + 4));
     (*(s32 *)((u8 *)(temp_r0) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg4) + 8));

@@ -3,7 +3,7 @@
 
 s32 decRefCount();
 s32 increment(s32);
-s32 loadTexture_0093a484(s32 *, s32 *, s32, s32, s32);
+s32 MtString_format(s32 *, s32 *, s32, s32, s32);
 extern s32 data_00b01978;
 extern void **data_00ca8780;
 
@@ -11,7 +11,7 @@ void func_00876b70(s32 *arg0, s32 arg1, s32 arg2) {
     s32 sp4;
 
     sp4 = 0;
-    loadTexture_0093a484(&sp4, &data_00b01978, arg1, arg1, arg2);
+    MtString_format(&sp4, &data_00b01978, arg1, arg1, arg2);
     *arg0 = sp4;
     if (sp4 != 0) {
         increment(sp4);

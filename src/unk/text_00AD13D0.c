@@ -11,7 +11,7 @@ static __inline f32 dot(const V3 *a, const V3 *b) { return a->x * b->x + a->y * 
 static __inline void set4t(V3 *o, f32 x, f32 y, f32 z, f32 w) { V3 t; t.x = x; t.y = y; t.z = z; t.w = w; *o = t; }
 static __inline void norm(V3 *v) { f32 l = __sqrtf(v->x * v->x + v->y * v->y + v->z * v->z); if (!(l < 1.1920929e-07f)) { f32 r = 1.0f / l; V3 t; f32 x = v->x * r, y = v->y * r, z = v->z * r; t.x = x; t.y = y; t.z = z; t.w = 0.0f; *v = t; } }
 static s32 smallf(f32 l, f32 eps) { return eps > l; }
-Face *addContactPoint(S *self, s32 i0, s32 i1, s32 i2)
+Face *addFace_00ad13d0(S *self, s32 i0, s32 i1, s32 i2)
 {
     V3 n, pl;
     V3 *a = &self->v[i0], *b = &self->v[i1], *c = &self->v[i2];

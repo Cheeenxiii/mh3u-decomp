@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern f32 func_00a46ad4(f32);
-extern f32 uCnsIK_calcSin(f32);
+extern f32 MtMath_sinF(f32);
+extern f32 MtMath_cosF(f32);
 
 void func_007a8888(void *this, f32 *p, f32 val)
 {
@@ -9,8 +9,8 @@ void func_007a8888(void *this, f32 *p, f32 val)
     f32 b;
     f32 *r4 = p;
 
-    a = func_00a46ad4(val);
-    b = uCnsIK_calcSin(val);
+    a = MtMath_sinF(val);
+    b = MtMath_cosF(val);
 
     r4[6] = a;   /* 0x18 */
     r4[5] = b;   /* 0x14 */

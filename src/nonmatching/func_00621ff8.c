@@ -3,7 +3,7 @@
 
 extern u8 func_0053b6a4(s32 index);
 extern s32 sendSyncRequest_0050c034(s32);
-extern void printLog(s32, s32);
+extern void fatalPrintf_00107298(s32, s32);
 
 s32 func_00621ff8(void)
 {
@@ -19,7 +19,7 @@ s32 func_00621ff8(void)
     }
     if (r0 == 0xf9605002)
     {
-        printLog(0, 0);
+        fatalPrintf_00107298(0, 0);
     }
     return 0;
 }

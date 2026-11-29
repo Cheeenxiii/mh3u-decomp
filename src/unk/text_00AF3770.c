@@ -26,13 +26,13 @@ static __inline void vdtor(Vec *v)
     for (; p != e; p++) edtor(p);
     data_00d69b08.al->vt->free(data_00d69b08.al, v->begin);
 }
-void forEachNode(T *t, Node *x)
+void RbTree_eraseSubtree_00af3770(T *t, Node *x)
 {
     if (x == 0) return;
     {
         Node *n; Node *y; T *a = t;
         do {
-        forEachNode(a, x->right);
+        RbTree_eraseSubtree_00af3770(a, x->right);
         y = x->left;
         n = x;
         n->right = t->free;

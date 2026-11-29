@@ -18,7 +18,7 @@ typedef struct {
 extern void func_00528b78(void *, void *, s32, void *);
 extern void func_00097e030(void);
 extern void sID_IDStaffroll_addNode(void *, void *);
-extern void insertNode_005a16fc(s32, s32, void *, s32, s32);
+extern void sUnit_addBottom(s32, s32, void *, s32, s32);
 
 Obj *func_00524968(void *a0, Obj *a1, s32 a2, s32 a3, u32 a4, u32 a5)
 {
@@ -43,7 +43,7 @@ Obj *func_00524968(void *a0, Obj *a1, s32 a2, s32 a3, u32 a4, u32 a5)
 
     sp0 = a2;
     sp4 = a3;
-    insertNode_005a16fc(0x12, *(s32 *)0, a1, sp0, sp4);
+    sUnit_addBottom(0x12, *(s32 *)0, a1, sp0, sp4);
 
     a1->unke4();
     return a1;

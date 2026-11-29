@@ -4,8 +4,8 @@
 s32 callDeleteFunc(u8 *);
 s32 func_004efedc(s32);
 s32 func_004f2d24(s32);
-s32 func_004f6678(s32 *, s32);
-s32 func_004f66e4(s32 *);
+s32 ScopedLock_ctor_004f6678(s32 *, s32);
+s32 ScopedLock_dtor_004f66e4(s32 *);
 s32 removeNode_00af7d44(s32 *, u8 *, void **);
 s32 insertNode_00af8388(u8 *, u8 *);
 extern s32 data_00b70cc8;
@@ -28,12 +28,12 @@ void release_00af0cd0(u8 *arg0) {
     u8 *var_r4_2;
 
     (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b70cc8;
-    func_004f6678(&sp8, (s32)(arg0 + 0x10));
+    ScopedLock_ctor_004f6678(&sp8, (s32)(arg0 + 0x10));
     while ((*(s32 *)((u8 *)(arg0) + 0x54)) != 0) {
         sp4 = (*(u8 **)((u8 *)((*(u8 **)((u8 *)(arg0) + 0x50))) + 8));
         removeNode_00af7d44(&sp0, arg0 + 0x40, (void **)&sp4);
     }
-    func_004f66e4(&sp8);
+    ScopedLock_dtor_004f66e4(&sp8);
     temp_r6 = (*(u8 **)((u8 *)(arg0) + 0x50));
     temp_r5 = arg0 + 0x40;
     if (temp_r6 != NULL) {

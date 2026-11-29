@@ -37,7 +37,7 @@ void uIDMakeCharacter_cycleCharacterId_003db4b4(S *self, s32 delta)
     }
 }
 
-void func_003db554(S *self, s32 delta)
+void uIDMakeCharacter_cycleCharacterNum(S *self, s32 delta)
 {
     {
         { void **pg = &data_00beb6d0; f32 y = 0.0f; f32 x = 1.0f; void *g = *pg; func_00888db4(g, 8, 2, x, y, 0, 0); }

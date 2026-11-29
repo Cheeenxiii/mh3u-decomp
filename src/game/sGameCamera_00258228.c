@@ -11,7 +11,7 @@ static __inline void del(void *p) { Alloc *a = MtDTI_allocator(sGameCamera_DTI);
 static __inline void rb(Obj *self) { if (self->res) { func_0097e030(self->res); self->res = 0; } }
 static __inline Obj *dtor(Obj *self) { self->vt = sGameCamera_vftable; rb(self); return sAppSystemBase_dtor(self); }
 
-void sAppSystemBase_destroy(Obj *self)
+void sGameCamera_destroy(Obj *self)
 {
     del(dtor(self));
 }

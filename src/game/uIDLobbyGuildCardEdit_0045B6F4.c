@@ -11,7 +11,7 @@ extern Obj *data_00ca8780;
 extern char data_00b08174[];
 extern void func_00526a60(Obj *g, void *m, s32 a);
 extern void formatString(char *buf, s32 n, const char *fmt, void *ap);
-extern void func_0093a588(Str **s);
+extern void MtString_dtor(Str **s);
 extern s32 strlen_00105564(const char *s);
 extern void strcpy_00102d60(char *d, const char *s);
 static __inline void format(Str **self, const char *fmt)
@@ -19,7 +19,7 @@ static __inline void format(Str **self, const char *fmt)
     char *buf = data_00d69b08.al->vt->alloc(data_00d69b08.al, 0x400, 0x10);
     s32 len;
     formatString(buf, 0x3ff, fmt, &fmt + 1);
-    func_0093a588(self);
+    MtString_dtor(self);
     if (buf && (len = strlen_00105564(buf)) != 0) {
         Str *p = data_00ca8780->vt->alloc(data_00ca8780, len + 0xc, 0x10);
         *self = p;
@@ -71,6 +71,6 @@ void uIDLobbyGuildCardEdit_draw(S *self)
             }
             func_00526a60(data_00c406a0, data_00c406a0->vt->vf35(data_00c406a0, 0x8d, n), 0);
         }
-        func_0093a588(&s);
+        MtString_dtor(&s);
     }
 }

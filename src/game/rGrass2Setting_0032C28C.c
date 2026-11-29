@@ -11,7 +11,7 @@ extern Obj *cResource_dtor_0097e108(Obj *self);
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b552f8; forEachReverse(self->arr, rGrass_cSetting_dtor_005b70cc, 0x520, 8); return cResource_dtor_0097e108(self); }
 static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rGrass2Setting_DTI); a->vt->free(a, p); }
 
-void cResource_destroy_0032c290(Obj *self)
+void rGrass2Setting_destroy(Obj *self)
 {
     del(dtor(self));
 }

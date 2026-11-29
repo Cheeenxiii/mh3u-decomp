@@ -21,7 +21,7 @@ static __inline Obj *dtor(Obj *self)
     return self;
 }
 static __inline void del(Obj *p) { int m = -1; void *d = MtHeapAllocator_DTI; Alloc *a; p->f44 = m; a = MtDTI_allocator(d); a->vt->free(a, p); }
-void MtHeapAllocator_dtor(Obj *self)
+void MtHeapAllocator_destroy(Obj *self)
 {
     del(dtor(self));
 }

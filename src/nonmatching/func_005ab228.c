@@ -4,7 +4,7 @@
 #include "types.h"
 
 s32 func_00105c08(s32 *);
-s32 printLog(s32 *, s32 *);
+s32 fatalPrintf_00107298(s32 *, s32 *);
 s32 sendSyncRequest_004e07a0(void);
 s32 sendSyncRequest_004e07c8(void);
 s32 unlock_005a9774(s32, s32 *);
@@ -32,7 +32,7 @@ void func_005ab228(void) {
         if (temp_r1 == 0x11) {
             temp_r1 = temp_r0 & 0x3FF;
             if ((temp_r1 >= 0x64) && (temp_r1 <= 0xB3)) {
-                printLog(&data_00d932f8, &data_00b3428c);
+                fatalPrintf_00107298(&data_00d932f8, &data_00b3428c);
                 (*(s32 (**)(void **, s32))((u8 *)(*data_00d69b08) + 0x2C))(data_00d69b08, (*(s32 *)((u8 *)(&data_00ca0554) + 4)));
                 return;
             }

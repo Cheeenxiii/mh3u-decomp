@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 findEntryById_002cf428(u32, u32 *, s32 *);
-s32 loadTexture_0093a484(s32, s32 *, u32, u32);
+s32 MtString_format(s32, s32 *, u32, u32);
 extern s32 data_00b03658;
 
 s32 playEnemySe(s32 arg0, u32 arg1, u32 *arg2) {
@@ -28,6 +28,6 @@ s32 playEnemySe(s32 arg0, u32 arg1, u32 *arg2) {
     if (arg2 != NULL) {
         *arg2 = var_r5;
     }
-    loadTexture_0093a484(arg0, &data_00b03658, var_r4, var_r5);
+    MtString_format(arg0, &data_00b03658, var_r4, var_r5);
     return 1;
 }

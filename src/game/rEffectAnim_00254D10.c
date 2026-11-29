@@ -10,7 +10,7 @@ static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rEffectAnim_DTI);
 static __inline void rb(Obj *self) { if (self->buf) { Alloc *a = MtDTI_allocator(rEffectAnim_DTI); a->vt->free(a, self->buf); self->buf = 0; } }
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b4fbac; rb(self); return cResource_dtor_0097e108(self); }
 
-void cResource_destroy_00254d14(Obj *self)
+void rEffectAnim_destroy(Obj *self)
 {
     del(dtor(self));
 }

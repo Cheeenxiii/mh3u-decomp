@@ -10,7 +10,7 @@ extern Obj *cSystem_dtor(Obj *self);
 static __inline void del(void *p) { Alloc *a = MtDTI_allocator(sMouse_DTI); a->vt->free(a, p); }
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b63f90; data_00caa108 = 0; return cSystem_dtor(self); }
 
-void cSystem_dtor_00623544(Obj *self)
+void sMouse_destroy(Obj *self)
 {
     del(dtor(self));
 }

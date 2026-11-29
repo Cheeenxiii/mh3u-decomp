@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_00af1854(void **arg0, u8 *arg1, void **arg2) {
+void List_erase_00af1854(void **arg0, u8 *arg1, void **arg2) {
     u8 *temp_ip;
     u8 *temp_ip_2;
     u8 *temp_r3;

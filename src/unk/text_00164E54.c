@@ -6,7 +6,7 @@ typedef struct { int d; FU y, z; } T;
 typedef struct { int d; F2 w; } T2;
 extern G *data_00c42554;
 extern void *data_00ca898c;
-extern void insertNode_005a16fc(void *mgr, int k, void *p, unsigned long long f);
+extern void sUnit_addBottom(void *mgr, int k, void *p, unsigned long long f);
 extern void *func_001a2334(int size, int align);
 extern void *func_001a22a8(void *m);
 extern void func_001a21fc(void *p, int a, int b, int c, float x, T2 t);
@@ -16,6 +16,6 @@ void func_00164e54(void *self, int a, int b, int c, float x, int d, F2 w) {
         m = func_001a2334(0xe0, 0x10);
         p = m ? func_001a22a8(m) : 0;
         { T2 t; t.d = d; t.w = w; func_001a21fc(p, a, b, c, xx, t); }
-        insertNode_005a16fc(data_00ca898c, 0xd, p, 0);
+        sUnit_addBottom(data_00ca898c, 0xd, p, 0);
     }
 }

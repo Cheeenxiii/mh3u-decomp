@@ -3,7 +3,7 @@
 typedef struct D { u8 p0[5]; u8 step; u8 p1[0x2a2]; union { f32 f; s32 i; } f2a8; } D;
 typedef struct S { u8 p[0x1a48]; D *d; } S;
 extern void func_0083d18c(S *self);
-extern s32 uEm034_calcHomingPos(S *self, s32 a, s32 b);
+extern s32 uEnemy_calcHomingPos(S *self, s32 a, s32 b);
 extern void func_0082d1cc(S *self);
 extern void func_0082fe88(S *self, s32 a);
 extern void updateGauge_008437f4(S *self, s32 a, f32 f);
@@ -21,7 +21,7 @@ void func_00690e28(S *self, s32 a, s32 b) {
         func_00828828(self, 6, 6, 0);
         break;
     case 1:
-        if (uEm034_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
+        if (uEnemy_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
         break;
     }
 }
@@ -37,7 +37,7 @@ void func_00690f28(S *self, s32 a) {
         func_00828828(self, 7, 0xa, 0);
         break;
     case 1:
-        if (uEm034_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
+        if (uEnemy_calcHomingPos(self, 0, 0x40)) func_0082d1cc(self);
         break;
     }
 }

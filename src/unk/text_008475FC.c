@@ -6,13 +6,13 @@ typedef struct { u8 pad[3]; u8 f3; } P;
 typedef struct { u8 pad[0x1a48]; P *p; u8 p2[0x1c]; void *f1a68; } Self;
 extern Mgr *data_00ca8980; extern Mgr *data_00ca8780;
 extern const char data_00b11324[]; extern u8 rEffectSequence_DTI[];
-extern void loadTexture_0093a484(Str **, const char *, ...);
+extern void MtString_format(Str **, const char *, ...);
 extern s32 decRefCount(Str *);
 static __inline void sfree(Str *q) { Mgr **pg = &data_00ca8780; (*pg)->vt->f2c(*pg, q); }
-s32 func_008475fc(Self *self) {
+s32 uEnemy_loadEffectSequence(Self *self) {
     Str *s = 0;
     s32 r;
-    loadTexture_0093a484(&s, "effect\\esq\\em\\em%03d", self->p->f3);
+    MtString_format(&s, "effect\\esq\\em\\em%03d", self->p->f3);
     { Mgr **pg = &data_00ca8980; self->f1a68 = (*pg)->vt->f30(*pg, rEffectSequence_DTI, s ? s->s : data_00b11324, 1); }
     r = self->f1a68 != 0;
     if (s && decRefCount(s) == 0) sfree(s);

@@ -9,7 +9,7 @@ typedef struct { Node *n; } It;
 extern char data_00b71174[];
 extern u32 data_00cb9094;
 extern void releaseRef(CS *);
-extern void func_004f66e4(Lock *);
+extern void ScopedLock_dtor_004f66e4(Lock *);
 extern void eraseNode(It *, void *, It *);
 static __inline s32 isA(CS *cs) { return cs->type == 2; }
 static __inline s32 isB(CS *cs) { return cs->type == 1 && cs->f28 != 0 && (cs->f28 & ~data_00cb9094) == 0; }
@@ -32,5 +32,5 @@ void func_00af0904(S *self)
         t = self->tree;
         eraseNode(&r, t, &it);
     }
-    func_004f66e4(&lk);
+    ScopedLock_dtor_004f66e4(&lk);
 }

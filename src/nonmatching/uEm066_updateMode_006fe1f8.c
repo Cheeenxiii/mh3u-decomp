@@ -8,7 +8,7 @@ extern void func_0083db24(void *);
 extern void func_00833b0c(void *);
 extern void func_0082fe88(void *, s32);
 extern void func_00828828(void *, s32, s32, s32);
-extern s32 uEm034_calcHomingPos(void *, s32, s32);
+extern s32 uEnemy_calcHomingPos(void *, s32, s32);
 extern u16 func_0083cbf4(void *);
 extern void func_0082d1cc(void *);
 extern void func_006fa28c(void *, s32, s32, s32);
@@ -37,7 +37,7 @@ void uEm066_updateMode_006fe1f8(uEm066 *self, s32 mode, s32 arg)
         func_0082fe88(self, 0);
     }
     if (p[5] == 1) {
-        r = uEm034_calcHomingPos(self, 0, 0x80);
+        r = uEnemy_calcHomingPos(self, 0, 0x80);
         if (r != 0) {
             if (arg == 0) {
                 p = *(u8 **)((u8 *)self + 0x1a48);

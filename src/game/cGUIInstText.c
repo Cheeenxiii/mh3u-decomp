@@ -11,7 +11,7 @@ extern Obj *cGUIInstNull_dtor_00293cd0(Obj *self);
 static __inline void del(void *p) { Alloc *a = MtDTI_allocator(cGUIInstText_DTI); a->vt->free(a, p); }
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b5739c; collectItemIds(data_00ca8924, self->dc); return cGUIInstNull_dtor_00293cd0(self); }
 
-void cGUIInstNull_destroy(Obj *self)
+void cGUIInstText_destroy(Obj *self)
 {
     del(dtor(self));
 }

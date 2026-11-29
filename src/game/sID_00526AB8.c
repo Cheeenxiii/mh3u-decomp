@@ -1,7 +1,7 @@
 #include "types.h"
 
 s32 func_00521124(s32, s32);
-u8 *func_005b99f4(s32, s32);
+u8 *sAinpc_getActiveNpc(s32, s32);
 s32 func_00630ecc(s32);
 extern s32 data_00c1bc30;
 extern s32 data_00c409d0;
@@ -42,7 +42,7 @@ void sID_vf29(s32 arg0) {
     do {
         var_r4 = 0;
 loop_2:
-        temp_r0 = func_005b99f4(data_00c1bc30, var_r4);
+        temp_r0 = sAinpc_getActiveNpc(data_00c1bc30, var_r4);
         if (temp_r0 != NULL) {
             temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 4)) & 7;
             if ((temp_r1 != 2) && (temp_r1 != 1)) {

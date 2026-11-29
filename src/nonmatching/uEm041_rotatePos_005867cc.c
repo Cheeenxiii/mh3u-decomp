@@ -6,8 +6,8 @@ typedef struct {
     f32 y;
 } Vec2;
 
-extern f32 func_00a46ad4(f32);
-extern f32 uCnsIK_calcSin(f32);
+extern f32 MtMath_sinF(f32);
+extern f32 MtMath_cosF(f32);
 
 void uEm041_rotatePos_005867cc(Vec2 *v, u16 a)
 {
@@ -23,9 +23,9 @@ void uEm041_rotatePos_005867cc(Vec2 *v, u16 a)
     x = v->x;
     y = v->y;
     t = (f32)a * s19 * s20;
-    s = func_00a46ad4(t);
+    s = MtMath_sinF(t);
     t = (f32)a * s19 * s20;
-    c = uCnsIK_calcSin(t);
+    c = MtMath_cosF(t);
     v->x = x * c - s * y;
     v->y = s * x + y * c;
 }

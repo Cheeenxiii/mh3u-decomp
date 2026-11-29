@@ -5,7 +5,7 @@ extern void func_0083d18c(int);
 extern void uEm066_resetScale(int);
 extern void func_0083db24(int);
 extern void func_0082fe88(int, int);
-extern int uEm034_calcHomingPos(int, int, int);
+extern int uEnemy_calcHomingPos(int, int, int);
 extern void uEm033_setTarget(unsigned int, int, int, int);
 extern void setState_0082a06c(void *, int, int);
 extern void func_0084c1ac(int);
@@ -34,7 +34,7 @@ void func_0070ab94(uEm066 *this, int param_2)
     if (cVar1 != 1) {
         return;
     }
-    iVar2 = uEm034_calcHomingPos((int)this, 0, 0x80);
+    iVar2 = uEnemy_calcHomingPos((int)this, 0, 0x80);
     if (iVar2 == 0) {
         return;
     }

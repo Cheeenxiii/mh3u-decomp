@@ -5,7 +5,7 @@ struct Al { AlVt *vt; };
 extern Al *data_00ca8790;
 extern u8 sMovie_DTI[];
 extern Al *MtDTI_allocator(void *dti);
-void *func_00623588(u32 size)
+void *sMovie_alloc(u32 size)
 {
     Al *a = data_00ca8790;
     if (a == 0) a = MtDTI_allocator(sMovie_DTI);

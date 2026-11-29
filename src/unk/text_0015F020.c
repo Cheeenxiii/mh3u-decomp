@@ -9,7 +9,7 @@ extern s32 func_001a1274(C *c);
 extern void *func_001a2334(u32 size, u32 align);
 extern void *func_001a22a8(void *m);
 extern void updateState_001a1340(void *p, void *a, s32 b, C *c, F2 w);
-extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 void func_0015f020(void *self, void *a, s32 b, C *c, F2 w)
 {
     if (c->ff == data_00c42554->fee) {
@@ -17,7 +17,7 @@ void func_0015f020(void *self, void *a, s32 b, C *c, F2 w)
             void *m = func_001a2334(0xe0, 0x10);
             void *p = m ? func_001a22a8(m) : 0;
             updateState_001a1340(p, a, b, c, w);
-            insertNode_005a16fc(data_00ca898c, 0xd, p, (u64)0);
+            sUnit_addBottom(data_00ca898c, 0xd, p, (u64)0);
         }
     }
 }

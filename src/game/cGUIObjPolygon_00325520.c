@@ -10,7 +10,7 @@ extern void *data_00ca8924;
 extern char cGUIObject_vftable[];
 extern char cGUIObjPolygon_DTI[];
 extern void addIndex_0053fe00(void *mgr, unsigned idx);
-void cGUIObjPolygon_dtor(Obj *self)
+void cGUIObjPolygon_destroy(Obj *self)
 {
     N *n, *next;
     Alloc *a;

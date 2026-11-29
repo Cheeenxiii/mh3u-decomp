@@ -17,5 +17,5 @@ void func_00166f68(void *arg0, u8 *arg1)
         r5 = init_003b8844();
         func_003b79ec(r5, arg1);
     }
-    insertNode_005a16fc(g_00000000, 0xd, r5, 0, 0);
+    sUnit_addBottom(g_00000000, 0xd, r5, 0, 0);
 }

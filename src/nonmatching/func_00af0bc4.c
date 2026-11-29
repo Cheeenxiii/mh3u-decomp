@@ -2,8 +2,8 @@
 #include "types.h"
 
 u32 func_004f12e4();
-s32 func_004f6678(s32 *, u8 *);
-s32 func_004f66e4(s32 *);
+s32 ScopedLock_ctor_004f6678(s32 *, u8 *);
+s32 ScopedLock_dtor_004f66e4(s32 *);
 s32 removeNode_00af7d44(s32 *, u8 *, void **);
 
 void func_00af0bc4(u8 *arg0) {
@@ -17,7 +17,7 @@ void func_00af0bc4(u8 *arg0) {
     u8 *var_r1;
     u8 *var_r3;
 
-    func_004f6678(&sp10, arg0 + 0x10);
+    ScopedLock_ctor_004f6678(&sp10, arg0 + 0x10);
     temp_r0 = func_004f12e4();
     var_r3 = *(u8 **)(arg0 + 0x50);
     temp_r5 = var_r3;
@@ -46,5 +46,5 @@ void func_00af0bc4(u8 *arg0) {
         sp4 = spC;
         removeNode_00af7d44(&sp8, arg0 + 0x40, (void **)&sp4);
     }
-    func_004f66e4(&sp10);
+    ScopedLock_dtor_004f66e4(&sp10);
 }

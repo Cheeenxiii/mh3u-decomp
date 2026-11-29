@@ -11,13 +11,13 @@ static __inline void rel(Node *n)
     if (n->v && decRefCount(n->v) == 0) data_00ca8780->vt->free(data_00ca8780, n->v);
 }
 
-void insertNode_00af29e0(T *t, Node *x)
+void RbTree_eraseSubtree_00af29e0(T *t, Node *x)
 {
     if (x == 0) return;
     {
         Node *n; T *a = t;
         do {
-        insertNode_00af29e0(a, x->right);
+        RbTree_eraseSubtree_00af29e0(a, x->right);
         n = x;
         x = x->left;
         n->right = t->free;

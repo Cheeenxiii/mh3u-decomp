@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_005b99f4(s32);
+s32 sAinpc_getActiveNpc(s32);
 extern s32 data_00c1bc30;
 
 s32 uEm029_isVisible(s32 arg1, u8 arg2) {
@@ -24,7 +24,7 @@ loop_7:
         var_r1 = arg2;
 block_5:
         if ((u32) var_r1 < 2U) {
-            return func_005b99f4(data_00c1bc30);
+            return sAinpc_getActiveNpc(data_00c1bc30);
         }
         /* Duplicate return node #9. Try simplifying control flow for better match */
         return 0;

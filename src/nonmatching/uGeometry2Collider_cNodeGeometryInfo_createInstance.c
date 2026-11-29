@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
-u8 *func_0056500c();
+u8 *cUnit_ctor();
 extern s32 data_00b6f984;
 extern s32 data_00d9883c;
 
@@ -14,7 +14,7 @@ void uGeometry2Collider_cNodeGeometryInfo_createInstance(void) {
     temp_r0 = MtDTI_allocator(&data_00d9883c);
     temp_r3 = *(s32 *)((u8 *)(&data_00d9883c) + 0x1C);
     if ((*(s32 (**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, 0x38, 0x10, temp_r3) != 0) {
-        temp_r0_2 = func_0056500c();
+        temp_r0_2 = cUnit_ctor();
         (*(s32 *)((u8 *)(temp_r0_2) + 0x30)) = 0;
         (*(s32 **)((u8 *)(temp_r0_2) + 0)) = &data_00b6f984;
         (*(s32 *)((u8 *)(temp_r0_2) + 0x34)) = 0;

@@ -7,8 +7,8 @@ s32 clampValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_003ebeb8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_003ebf4c(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4);
 void func_00463418(u8 *arg0, s32 arg1, s32 arg2);
-void func_0093a588(void **self);
-s32 loadTexture_0093a484(s32 *arg0, s32 *arg1, s32 arg2, u32 arg3);
+void MtString_dtor(void **self);
+s32 MtString_format(s32 *arg0, s32 *arg1, s32 arg2, u32 arg3);
 extern void **data_00c406a0;
 extern s32 func_0046078c;
 extern s32 func_00460794;
@@ -31,7 +31,7 @@ void func_0046068c(uIDLobbyGuildCardView *arg0) {
                 0x3C
             );
             temp_r0 = __aeabi_uidivmod((s32)temp_r0, 0x3C);
-            loadTexture_0093a484(
+            MtString_format(
                 &sp4,
                 &func_0046078c,
                 var_r4,
@@ -55,13 +55,13 @@ void func_0046068c(uIDLobbyGuildCardView *arg0) {
                 &sp4,
                 0
             );
-            loadTexture_0093a484(&sp4, &func_00460794, 0, (u32)&sp4);
+            MtString_format(&sp4, &func_00460794, 0, (u32)&sp4);
             var_r4 = 0;
             do {
                 func_00463418((u8 *)arg0, var_r4, (s32)&sp4);
                 var_r4 += 1;
             } while (var_r4 < 0xC);
-            func_0093a588((void **)&sp4);
+            MtString_dtor((void **)&sp4);
         }
     }
 }

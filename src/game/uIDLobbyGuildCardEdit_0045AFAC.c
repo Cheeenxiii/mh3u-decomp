@@ -8,7 +8,7 @@ extern s32 func_0045bb8c(S *self);
 extern void uDrawIDGUI_setVisible(void *o, s32 v);
 extern void func_0045b668(S *self);
 extern void setState_0051ed50(void *p, u16 a, u16 b);
-void uIDLobbyGuildCardEdit_updateGuildCardEdit(S *self)
+void uIDLobbyGuildCardEdit_updatePageList(S *self)
 {
     s32 n = 0;
     u32 i;

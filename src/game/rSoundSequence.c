@@ -16,7 +16,7 @@ static __inline void delall(Obj *self)
     self->arr = 0;
     self->n = 0;
 }
-void rSoundSequence_dtor(Obj *self)
+void rSoundSequence_destroy(Obj *self)
 {
     self->vt = data_00b554b8;
     delall(self);

@@ -1,12 +1,12 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void *func_0056500c(void);
+extern void *cUnit_ctor(void);
 
 /* initSomething */
 void uCamera_uCamera(void)
 {
-    float *p = func_0056500c();
+    float *p = cUnit_ctor();
     float s0 = 0.0f;
     float s1 = 1.0f;
     float s2 = 0.0f;

@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
-s32 setString_0093a748(u8 *, s32 *);
+s32 MtString_assign(u8 *, s32 *);
 extern s32 cZoneContents_vftable;
 extern s32 data_00b35480;
 extern s32 data_00d89f68;
@@ -17,8 +17,8 @@ u8 *cZoneContents_createInstance(void) {
         (*(s32 **)((u8 *)(temp_r0) + 0)) = &cZoneContents_vftable;
         (*(s32 *)((u8 *)(temp_r0) + 4)) = 0;
         (*(s32 *)((u8 *)(temp_r0) + 8)) = 0;
-        setString_0093a748(temp_r0 + 4, &data_00b35480);
-        setString_0093a748(temp_r0 + 8, &data_00b35480);
+        MtString_assign(temp_r0 + 4, &data_00b35480);
+        MtString_assign(temp_r0 + 8, &data_00b35480);
         (*(s8 *)((u8 *)(temp_r0) + 0xC)) = 0;
     }
     return temp_r0;

@@ -5,7 +5,7 @@ extern O *func_00a2dd50(S *self, s32 a, s32 b);
 extern void disableObjects(void *p);
 extern void updateFlag(void *p);
 extern void uIDCockpitItem_setId(O *o, s32 a, s32 b);
-void func_0045b998(S *self, s32 on)
+void uIDLobbyGuildCardEdit_setListVisible(S *self, s32 on)
 {
     O *o = func_00a2dd50(self, 0x25, 1);
     s32 i;

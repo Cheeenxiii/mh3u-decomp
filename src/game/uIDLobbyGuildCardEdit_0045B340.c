@@ -7,8 +7,8 @@ extern Obj *data_00c406a0;
 extern void *func_00a2dd50(S *self, s32 a, s32 b);
 extern void *func_003e522c(void *o, s32 a);
 extern void func_003ebfbc(S *self, void *item, void *msg, s32 f);
-extern void uIDLobbyGuildCardEdit_updateScroll(S *self);
-extern void uIDLobbyGuildCardEdit_updateGuildCardEdit(S *self);
+extern void uIDLobbyGuildCardEdit_initCursorAndPageCount(S *self);
+extern void uIDLobbyGuildCardEdit_updatePageList(S *self);
 extern void uIDLobbyGuildCardEdit_draw(S *self);
 void func_0045b340(S *self)
 {
@@ -21,7 +21,7 @@ void func_0045b340(S *self)
     default: self->f23c |= 1; m = data_00c406a0->vt->vf35(data_00c406a0, 0x8d, 1); break;
     }
     func_003ebfbc(self, t, m, 0);
-    uIDLobbyGuildCardEdit_updateScroll(self);
-    uIDLobbyGuildCardEdit_updateGuildCardEdit(self);
+    uIDLobbyGuildCardEdit_initCursorAndPageCount(self);
+    uIDLobbyGuildCardEdit_updatePageList(self);
     uIDLobbyGuildCardEdit_draw(self);
 }

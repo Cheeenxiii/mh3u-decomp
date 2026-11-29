@@ -6,14 +6,14 @@ struct Obj { struct Vt *vt; };
 extern Obj *data_00c406a0;
 extern char data_00b08b50[];
 extern char data_00b08b4c[];
-extern void loadTexture_0093a484(MtString *s, const char *fmt, int v);
+extern void MtString_format(MtString *s, const char *fmt, int v);
 extern void uIDLobbyGuildCardMenu_setupTexts(void *self, const char *s, int f);
-extern void func_0093a588(MtString *s);
+extern void MtString_dtor(MtString *s);
 void uIDLobbyGuildCardMenu_setMessage(void *self)
 {
     MtString s;
     s.p = 0;
-    loadTexture_0093a484(&s, data_00b08b50, data_00c406a0->vt->vf35(data_00c406a0, 0x97, 0xd));
+    MtString_format(&s, data_00b08b50, data_00c406a0->vt->vf35(data_00c406a0, 0x97, 0xd));
     uIDLobbyGuildCardMenu_setupTexts(self, s.p ? s.p->s : data_00b08b4c, 0);
-    func_0093a588(&s);
+    MtString_dtor(&s);
 }

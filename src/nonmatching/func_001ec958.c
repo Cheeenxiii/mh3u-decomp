@@ -3,7 +3,7 @@
 
 void **MtDTI_allocator(s32 *);
 u8 *func_001ecef8();
-s32 insertNode_005a16fc(s32, s32, u8 *, s32, s32);
+s32 sUnit_addBottom(s32, s32, u8 *, s32, s32);
 extern s32 data_00ca898c;
 extern s32 data_00d51730;
 
@@ -17,5 +17,5 @@ void func_001ec958(s32 arg0) {
         var_r0 = func_001ecef8();
     }
     (*(s32 *)((u8 *)(var_r0) + 0xD5C)) = arg0;
-    insertNode_005a16fc(data_00ca898c, 0xE, var_r0, 0, 0);
+    sUnit_addBottom(data_00ca898c, 0xE, var_r0, 0, 0);
 }

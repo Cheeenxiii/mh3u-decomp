@@ -5,11 +5,11 @@ typedef float f32;
 typedef struct Node { f32 a[8]; f32 b[4]; struct Node *prev; struct Node *next; } Node;
 typedef struct { void *vt; Node *head; } S;
 typedef struct { f32 a[8]; f32 b[4]; } Data;
-extern Node *initOnce_00319b7c(S *);
+extern Node *MtPropertyList_newElement(S *);
 
 void insertNode_00319e20(S *self, Data *d)
 {
-    Node *n = initOnce_00319b7c(self);
+    Node *n = MtPropertyList_newElement(self);
     *(Data *)n = *d;
     n->prev = 0;
     n->next = 0;

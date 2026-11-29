@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 printLog(s32 *, s32 *);
+s32 fatalPrintf_00107298(s32 *, s32 *);
 s32 func_004e0384(s32 *);
 s32 unlock_005a9774(s32, s32 *);
 s32 sSaveData_initSaveData_00994d90();
@@ -24,7 +24,7 @@ s32 func_00996154(s32 arg1) {
         return temp_r0_2;
     }
     if (func_00af1d08(temp_r0) != 0) {
-        return printLog(&data_00d932f8, &data_00b14bc4);
+        return fatalPrintf_00107298(&data_00d932f8, &data_00b14bc4);
     }
     return unlock_005a9774(temp_r0, &func_009961b4);
 }

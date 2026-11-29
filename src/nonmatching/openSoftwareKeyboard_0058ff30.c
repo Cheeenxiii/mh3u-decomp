@@ -25,7 +25,7 @@ extern void func_008749b8(Cfg *c, u16 *s);
 extern void nApplet_SoftwareKeyboard_initKeyboard(void *kb, Cfg *c);
 extern void setRequest(void *kb, u16 *text, s32 a, s32 b, s32 c, void *cb);
 extern void func_005900d4(void);
-void func_0058ff30(Self *self, s32 len, void *text)
+void openSoftwareKeyboard_0058ff30(Self *self, s32 len, void *text)
 {
     Cfg cfg;
     u16 buf[0x100];

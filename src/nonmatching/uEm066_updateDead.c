@@ -9,7 +9,7 @@ s32 func_0082fe88(s32, s32);
 s32 func_00833b0c();
 s32 func_0083d18c(s32);
 s32 func_0083db24(s32);
-s32 uEm034_calcHomingPos(s32, s32, s32);
+s32 uEnemy_calcHomingPos(s32, s32, s32);
 s32 uEm066_resetScale(s32);
 s32 updateGauge_008437f4(s32, s32);
 
@@ -40,7 +40,7 @@ block_4:
         }
     }
     if (temp_r1 == 1) {
-        if (uEm034_calcHomingPos(arg0, 0, 0x80) != 0) {
+        if (uEnemy_calcHomingPos(arg0, 0, 0x80) != 0) {
             func_0082d1cc(arg0);
         }
     }

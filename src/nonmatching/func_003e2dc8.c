@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 forEach(s32 **, s32 *, s32, s32);
-s32 **func_0056500c();
+s32 **cUnit_ctor();
 extern s32 data_00b5a274;
 extern s32 func_003e28c4;
 
@@ -13,7 +13,7 @@ void func_003e2dc8(void) {
     u8 *temp_r0_2;
     u8 *temp_r3;
 
-    temp_r0 = func_0056500c();
+    temp_r0 = cUnit_ctor();
     *temp_r0 = &data_00b5a274;
     temp_r0_2 = (u8 *)forEach(temp_r0 + 0x38, &func_003e28c4, 0x18, 0x20) - 0x38;
     (*(s32 *)((u8 *)(temp_r0_2) + 0x30)) = 0;

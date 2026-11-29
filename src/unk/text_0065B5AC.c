@@ -6,7 +6,7 @@ typedef struct P { u8 p[0xd5c]; D *d; } P;
 extern void func_0065e9ec(P *self);
 extern void func_0066fa98(P *self, s32 a, s32 b, s32 c);
 extern s32 func_0091b264(O *o, s32 a);
-extern s32 isSqrtLessThanSquare(void *a, void *b, f32 r);
+extern s32 isWithinDistance(void *a, void *b, f32 r);
 
 void func_0065b5ac(P *self) {
     D **pd = &self->d;
@@ -21,7 +21,7 @@ void func_0065b5ac(P *self) {
     case 1:
         if (func_0091b264(self->d->fc, self->d->f87a)) {
             D *d = self->d;
-            if (isSqrtLessThanSquare(d->f20, d->fc->d + 0xd8, 300.0f))
+            if (isWithinDistance(d->f20, d->fc->d + 0xd8, 300.0f))
                 func_0066fa98(self, 1, 0x19, 0);
         }
         self->d->f5a1 = 0;
@@ -46,7 +46,7 @@ void updateDemoState_0065b6a8(P *self) {
     case 1:
         if (func_0091b264(self->d->fc, self->d->f87a)) {
             D *d = self->d;
-            if (isSqrtLessThanSquare(d->f20, d->fc->d + 0xd8, 300.0f))
+            if (isWithinDistance(d->f20, d->fc->d + 0xd8, 300.0f))
                 func_0066fa98(self, 1, 0x35, 0);
         }
         self->d->f5a1 = 0;

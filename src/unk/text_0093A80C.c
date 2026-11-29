@@ -5,7 +5,7 @@ struct G { GVt *vt; };
 extern G *data_00ca8780;
 extern s32 decRefCount(void *);
 extern void increment(void *);
-void **setPointer_0093a80c(void **self, void **rhs)
+void **MtString_assign_0093a80c(void **self, void **rhs)
 {
     if (*self != *rhs) {
         if (*self && decRefCount(*self) == 0)

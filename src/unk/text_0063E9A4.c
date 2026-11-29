@@ -6,7 +6,7 @@ extern void *data_00ca898c;
 extern void *func_009e2b64(u32 size, u32 align);
 extern void *func_009e2ad4(void *m);
 extern void func_009e2174(void *p, s32 a, u32 i);
-extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern void sUnit_addBottom(void *mgr, s32 n, void *p, u64 f);
 
 E *findEntryById_0063e9a4(Self *self, s32 id)
 {
@@ -25,6 +25,6 @@ void func_0063e9e8(void *self, s32 a)
         void *m = func_009e2b64(0x490, 0x10);
         void *p = m ? func_009e2ad4(m) : 0;
         func_009e2174(p, a, i);
-        insertNode_005a16fc(data_00ca898c, 0xb, p, (u64)0);
+        sUnit_addBottom(data_00ca898c, 0xb, p, (u64)0);
     }
 }

@@ -13,7 +13,7 @@ static __inline void rel(void **slot) { if (*slot) { func_0097e030(*slot); *slot
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b4efcc; removeElement_0063be7c(data_00ca8984, self); if (self->res) { void **s = &self->res; func_0097e030(*s); *s = 0; } return uGrassEffect_dtor_002ad120(self); }
 static __inline void del(void *p) { Alloc *a = MtDTI_allocator(uGrassWind_DTI); a->vt->free(a, p); }
 
-void uGrassEffect_destroy(Obj *self)
+void uGrassWind_destroy(Obj *self)
 {
     del(dtor(self));
 }

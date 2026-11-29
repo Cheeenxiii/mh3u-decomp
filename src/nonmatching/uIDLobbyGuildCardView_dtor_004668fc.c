@@ -3,7 +3,7 @@
 
 s32 uIDLobbyGuildCardView_updateView_004628b8(u8 *);
 s32 func_005375ec(u8 *);
-s32 func_0093a588(u8 *);
+s32 MtString_dtor(u8 *);
 extern s32 data_00b60238;
 extern u8 *data_00c40728;
 
@@ -19,6 +19,6 @@ void uIDLobbyGuildCardView_dtor_004668fc(u8 *arg0) {
         }
         (*(u8 *)((u8 *)(arg0) + 0x1EC)) = 0U;
     }
-    func_0093a588(arg0 + 0x400 + 0x24);
+    MtString_dtor(arg0 + 0x400 + 0x24);
     func_005375ec(arg0 + 0x1F0);
 }

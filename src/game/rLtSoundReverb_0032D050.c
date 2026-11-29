@@ -59,7 +59,7 @@ static __inline void delall(Outer *self)
             self->arr[i]->vt->dtor(self->arr[i]);
 }
 static __inline void del(void *p) { Allocator *a = MtDTI_allocator(&rLtSoundReverb_DTI); a->vt->free(a, p); }
-Outer *rLtSoundReverb_vf0(Outer *self)
+Outer *rLtSoundReverb_dtor(Outer *self)
 {
     self->vt = &data_00b55340;
     delall(self);

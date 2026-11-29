@@ -2,7 +2,7 @@ typedef struct { char pad[0xee]; unsigned char cur; } G;
 typedef union { float f; unsigned u; } FU;
 extern G *data_00c42554;
 extern void *data_00ca898c;
-extern void insertNode_005a16fc(void *mgr, int k, void *p, unsigned long long f);
+extern void sUnit_addBottom(void *mgr, int k, void *p, unsigned long long f);
 typedef struct { char pad[0xf]; unsigned char id; } O;
 extern void *func_001ad724(int size, int align);
 extern void *init_001ad6bc(void *m);
@@ -14,6 +14,6 @@ void func_001667f4(void *self, int a, int b, O *o, float x, FU y) {
         m = func_001ad724(0xc8, 0x10);
         p = m ? init_001ad6bc(m) : 0;
         func_001acfb4(p, a, b, o, x, y);
-        insertNode_005a16fc(data_00ca898c, 0xd, p, 0);
+        sUnit_addBottom(data_00ca898c, 0xd, p, 0);
     }
 }

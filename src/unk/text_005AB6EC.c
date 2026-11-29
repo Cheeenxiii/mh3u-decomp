@@ -3,7 +3,7 @@
 extern f32 data_00d61378[];
 typedef unsigned int u32; typedef float f32;
 
-f32 func_005ab6ec(f32 x) {
+f32 calcCosTable_005ab6ec(f32 x) {
     union { f32 f; s32 i; } u;
     u.f = x * 651.8986f + 12582912.0f;
     return data_00d61378[(u.i + 0x400) & 0xfff];

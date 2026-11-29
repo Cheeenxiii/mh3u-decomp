@@ -32,7 +32,7 @@ u32 MtMemoryStream_vf13(MtMemoryStream *self, void *dst, u32 len)
     return len;
 }
 
-u32 MtMemoryStream_vf19(S *self, u32 off, s32 whence) {
+u32 MtMemoryStream_seek(S *self, u32 off, s32 whence) {
     switch (whence) {
     case 0: self->pos = off; CL; return self->pos;
     case 1: self->pos += off; CL; return self->pos;

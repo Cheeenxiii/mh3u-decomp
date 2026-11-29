@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_005b99f4(s32, u32);
+s32 sAinpc_getActiveNpc(s32, u32);
 s32 func_0065d010();
 /* name: getValue */
 
@@ -17,7 +17,7 @@ s32 func_005b8e64(s32 arg0, s32 arg1) {
     if (arg1 < 0) {
         var_r4 = 0;
 loop_3:
-        if ((func_005b99f4(arg0, var_r4) != 0) && (temp_r0 = func_0065d010(), (temp_r0 > 0))) {
+        if ((sAinpc_getActiveNpc(arg0, var_r4) != 0) && (temp_r0 = func_0065d010(), (temp_r0 > 0))) {
             var_r5 = temp_r0;
         } else {
             var_r4 += 1;
@@ -27,7 +27,7 @@ loop_3:
                 goto loop_3;
             }
         }
-    } else if (func_005b99f4(arg0, (u32)arg1) != 0) {
+    } else if (sAinpc_getActiveNpc(arg0, (u32)arg1) != 0) {
         var_r5 = func_0065d010();
     }
     return var_r5;

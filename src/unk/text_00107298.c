@@ -4,7 +4,7 @@ typedef struct __va_list { void *__ap; } va_list;
 #define va_end(ap) __va_end(ap)
 typedef struct { u8 pad[0xc]; void (*cb)(char *, void *); u8 pad2[0x10]; void *f20; } S;
 extern void formatString(char *, s32, const char *, va_list);
-void printLog(S *self, const char *fmt, ...)
+void fatalPrintf_00107298(S *self, const char *fmt, ...)
 {
     char buf[0x400];
     va_list ap;

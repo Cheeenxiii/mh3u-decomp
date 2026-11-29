@@ -4,7 +4,7 @@
 extern s32 func_00783298(s32, u8);
 extern void func_0083bb88(s32, s32, s32);
 extern void calcDistance_005858f4(s32, s32);
-extern s32 uEm034_calcHomingPos(s32, s32, s32);
+extern s32 uEnemy_calcHomingPos(s32, s32, s32);
 extern void func_0082d1cc(s32);
 extern void func_0082fe88(s32, s32);
 extern void uEm066_applyDamage(s32, s32, s32, s32, s32);
@@ -48,7 +48,7 @@ void func_007872b8(s32 r5)
         }
         return;
     case 2:
-        if (uEm034_calcHomingPos(r5, 0, 0x80) != 0) {
+        if (uEnemy_calcHomingPos(r5, 0, 0x80) != 0) {
             func_0082d1cc(r5);
         }
         return;

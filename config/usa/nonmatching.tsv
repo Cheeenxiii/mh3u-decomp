@@ -132,7 +132,7 @@ nonmatching/func_00167900.c	0	0x00167900	0x00167970
 nonmatching/func_00167df0.c	0	0x00167DF0	0x00167E34
 nonmatching/sAppEffect_vf7.c	0	0x00167E34	0x00167E90
 nonmatching/func_001683b4.c	0	0x001683B4	0x0016842C
-nonmatching/init_0016894c.c	0	0x00168948	0x001689B4
+nonmatching/sCollision_SbcLockInfo_destroy.c	0	0x00168948	0x001689B4
 nonmatching/dtor.c	0	0x00168AF4	0x00168B48
 nonmatching/getElement.c	0	0x0016A10C	0x0016A140
 nonmatching/func_0016af68.c	0	0x0016AF68	0x0016AFE0
@@ -700,7 +700,7 @@ nonmatching/uUniformShadow_vf28.c	0	0x003A8E28	0x003A8E60
 nonmatching/MtCollisionUtil_MtFuncBase_dtor.c	0	0x003A9094	0x003A90E4
 nonmatching/func_003a9104.c	0	0x003A9104	0x003A912C
 nonmatching/func_003a9570.c	0	0x003A9570	0x003A95B0
-nonmatching/MtCollisionUtil_MtList_dtor.c	0	0x003ACD40	0x003ACD94
+nonmatching/MtCollisionUtil_MtList_destroy.c	0	0x003ACD40	0x003ACD94
 nonmatching/func_003adbb8.c	0	0x003ADBB8	0x003ADC10
 nonmatching/func_003adc10.c	0	0x003ADC10	0x003ADC8C
 nonmatching/MtNetObject_deleteThis.c	0	0x003ADC94	0x003ADCC4
@@ -920,8 +920,8 @@ nonmatching/isGridCellOccupied.c	0	0x004587C0	0x00458830
 nonmatching/func_00459238.c	0	0x00459238	0x004592A8
 nonmatching/release_0045963c.c	0	0x0045963C	0x00459674
 nonmatching/func_0045ae34.c	0	0x0045AE34	0x0045AE78
-nonmatching/func_0045af40.c	0	0x0045AF40	0x0045AFA0
-nonmatching/func_0045b0c0.c	0	0x0045B0C0	0x0045B124
+nonmatching/uIDLobbyGuildCardEdit_nextPage.c	0	0x0045AF40	0x0045AFA0
+nonmatching/uIDLobbyGuildCardEdit_prevPage.c	0	0x0045B0C0	0x0045B124
 nonmatching/uIDLobbyGuildCardEdit_startGuildCardEdit.c	0	0x0045B254	0x0045B324
 nonmatching/func_0045b668.c	0	0x0045B668	0x0045B6F4
 nonmatching/uIDLobbyGuildCardEdit_vf58.c	0	0x0045BE74	0x0045C08C
@@ -1094,8 +1094,8 @@ nonmatching/setState_004f5618.c	0	0x004F5618	0x004F5644
 nonmatching/release_004f5874.c	0	0x004F5874	0x004F58C8
 nonmatching/setName_004f6164.c	0	0x004F6164	0x004F61D4
 nonmatching/setString_004f61d8.c	0	0x004F61D8	0x004F624C
-nonmatching/func_004f6678.c	0	0x004F6678	0x004F66DC
-nonmatching/func_004f66e4.c	0	0x004F66E4	0x004F6750
+nonmatching/ScopedLock_ctor_004f6678.c	0	0x004F6678	0x004F66DC
+nonmatching/ScopedLock_dtor_004f66e4.c	0	0x004F66E4	0x004F6750
 nonmatching/getRemainingTime.c	0	0x004F6764	0x004F67B0
 nonmatching/func_004f67b0.c	0	0x004F67B0	0x004F6828
 nonmatching/initTimer.c	0	0x004F6828	0x004F6894
@@ -1311,7 +1311,7 @@ nonmatching/func_00581f0c.c	0	0x00581F0C	0x00582018
 nonmatching/func_005833e4.c	0	0x005833E4	0x005834EC
 nonmatching/func_00584b14.c	0	0x00584B14	0x00584B44
 nonmatching/func_00585ef0.c	0	0x00585EF0	0x00585F30
-nonmatching/calcDistSq.c	0	0x00585F30	0x00585F5C
+nonmatching/calcDistSqXZ_00585f30.c	0	0x00585F30	0x00585F5C
 nonmatching/calcAddVector_00586294.c	0	0x00586294	0x0058630C
 nonmatching/uEm041_rotatePos_005867cc.c	0	0x005867CC	0x00586834
 nonmatching/nZone_ShapeInfoArea_vf19.c	0	0x00587AEC	0x00587B58
@@ -1329,7 +1329,7 @@ nonmatching/func_0058b1b4.c	0	0x0058B1B0	0x0058B20C
 nonmatching/nZone_cAllocaterIntermediate_dtor_0058b214.c	0	0x0058B214	0x0058B25C
 nonmatching/func_0058ed98.c	0	0x0058ED98	0x0058EDE4
 nonmatching/func_0058f604.c	0	0x0058F604	0x0058F67C
-nonmatching/func_0058ff30.c	0	0x0058FF30	0x005900C0
+nonmatching/openSoftwareKeyboard_0058ff30.c	0	0x0058FF30	0x005900C0
 nonmatching/func_00590944.c	0	0x00590944	0x00590998
 nonmatching/func_005909f4.c	0	0x005909F4	0x00590A3C
 nonmatching/func_005912c8.c	0	0x005912C8	0x0059132C
@@ -2153,7 +2153,7 @@ nonmatching/updateRange_0099d5bc.c	0	0x0099D5BC	0x0099D604
 nonmatching/writeSaveData.c	0	0x0099D604	0x0099D888
 nonmatching/func_0099da0c.c	0	0x0099DA0C	0x0099DA2C
 nonmatching/addEntry_0099daa4.c	0	0x0099DAA4	0x0099DB20
-nonmatching/countActiveItems.c	0	0x0099DC2C	0x0099DC84
+nonmatching/areAllFlagsSet_0099dc2c.c	0	0x0099DC2C	0x0099DC84
 nonmatching/func_0099dc9c.c	0	0x0099DC9C	0x0099DCF4
 nonmatching/uCnsGroup_vf30.c	0	0x0099E0F0	0x0099E140
 nonmatching/uCnsGroup_vf9.c	0	0x0099E154	0x0099E1C4
@@ -2699,9 +2699,9 @@ nonmatching/setItemData.c	0	0x00AC60DC	0x00AC615C
 nonmatching/func_00ac88bc.c	0	0x00AC88BC	0x00AC8924
 nonmatching/func_00af0bc4.c	0	0x00AF0BC4	0x00AF0C74
 nonmatching/release_00af0cd0.c	0	0x00AF0CD0	0x00AF0E78
-nonmatching/func_00af1854.c	0	0x00AF1854	0x00AF18CC
+nonmatching/List_erase_00af1854.c	0	0x00AF1854	0x00AF18CC
 nonmatching/insertListNode.c	0	0x00AF1C18	0x00AF1C60
-nonmatching/pushBack_00af5160.c	0	0x00AF5160	0x00AF52A8
+nonmatching/RbTree_getNode_00af5160.c	0	0x00AF5160	0x00AF52A8
 nonmatching/insertNode_00af5934.c	0	0x00AF5934	0x00AF5C34
 nonmatching/insertNode_00af79c4.c	0	0x00AF79C4	0x00AF7D44
 nonmatching/func_00afc260.c	0	0x00AFC260	0x00AFC288

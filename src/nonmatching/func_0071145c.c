@@ -12,7 +12,7 @@ s32 func_00844a40(s32, s32, s32, s32);
 s32 func_0084c1ac(s32);
 s32 setState_0082a06c(s32, s32, s32);
 s32 uEm033_setTarget(s32, s32, s32, s32);
-s32 uEm034_calcHomingPos(s32, s32, s32);
+s32 uEnemy_calcHomingPos(s32, s32, s32);
 s32 uEm066_resetScale(s32);
 s32 updateGauge_008437f4(u8 *, s32, f32);
 
@@ -55,7 +55,7 @@ void func_0071145c(uEm066 *this, s32 arg1) {
         return;
     }
 
-    if (uEm034_calcHomingPos((s32)this, 0, 0x80) == 0) {
+    if (uEnemy_calcHomingPos((s32)this, 0, 0x80) == 0) {
         return;
     }
 

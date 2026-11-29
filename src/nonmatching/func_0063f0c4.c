@@ -9,7 +9,7 @@ typedef struct {
 extern void *func_009f28cc(u32, u32);
 extern Effect *func_0086f18c(void *);
 extern void func_009f27c0(Effect *, int, void *, void *, u8, u8, u8, u8);
-extern void insertNode_005a16fc(void *, int, Effect *, void *, int, int);
+extern void sUnit_addBottom(void *, int, Effect *, void *, int, int);
 
 extern u32 DAT_0063f148;
 extern u32 DAT_0063f14c;
@@ -25,6 +25,6 @@ void func_0063f0c4(void *param_1, int param_2, void *param_3, void *param_4,
         e = func_0086f18c(e);
         e->field_0 = DAT_0063f14c;
         func_009f27c0(e, param_2, param_3, param_4, param_5, param_6, param_7, param_8);
-        insertNode_005a16fc(*DAT_0063f150, 0xb, e, param_4, 0, 0);
+        sUnit_addBottom(*DAT_0063f150, 0xb, e, param_4, 0, 0);
     }
 }

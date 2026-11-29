@@ -7,7 +7,7 @@ typedef struct { char pad[0x14]; Line line[1]; } S;
 extern void lock_00872e5c(S *);
 extern void release_00872edc(S *);
 extern void sUnit_registUnit(S *, Unit *, u32, u32);
-s32 insertNode_005a16fc(S *self, s32 k, Unit *u, u64 f)
+s32 sUnit_addBottom(S *self, s32 k, Unit *u, u64 f)
 {
     Line *l;
     if (u == 0) return 0;

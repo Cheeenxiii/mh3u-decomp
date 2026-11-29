@@ -19,7 +19,7 @@ static __inline void reset(Obj *self) { self->f1c = self->f4 = -1; self->f18 = 0
     self->f54 = data_00d69568;
     self->f58 = data_00d69568; }
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b6c0dc; reset(self); return self; }
-void init_0016894c(Obj *self)
+void sCollision_SbcLockInfo_destroy(Obj *self)
 {
     del(dtor(self));
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_005b99f4(void);
+extern void *sAinpc_getActiveNpc(void);
 extern void func_006657fc(void *p);
 
 u16 func_005b9410(s32 arg0, s32 arg1) {
@@ -9,7 +9,7 @@ u16 func_005b9410(s32 arg0, s32 arg1) {
 
 void func_005b9420(void)
 {
-    void *p = func_005b99f4();
+    void *p = sAinpc_getActiveNpc();
     if (p)
         func_006657fc(p);
 }

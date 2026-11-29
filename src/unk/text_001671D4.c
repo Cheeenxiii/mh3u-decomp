@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x224]; u32 id; } N;
 typedef struct { u8 pad[0x3dc]; u32 next; void *head; s32 count; s32 max; } Self;
 extern N *func_00338fe8(u32, u32);
 extern N *init_00338d48(N *);
-N *incrementIndex(Self *self) {
+N *createNode_001671d4(Self *self) {
     N *m, *p;
     u32 id;
     if (self->count >= self->max) return 0;

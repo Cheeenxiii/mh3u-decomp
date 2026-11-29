@@ -5,8 +5,8 @@
 
 s32 func_0045ff48(u8 *);
 s32 func_0046068c(u8 *);
-void func_0093a588(void **self);
-s32 loadTexture_0093a484(s32 *, s32 *, s32);
+void MtString_dtor(void **self);
+s32 MtString_format(s32 *, s32 *, s32);
 s32 uIDLobbyGuildCardView_setupText(u8 *);
 s32 uIDLobbyGuildCardView_updateGuildCardSelection(u8 *);
 s32 uIDLobbyGuildCardView_updateGuildCardView();
@@ -44,9 +44,9 @@ void uIDLobbyGuildCardView_init(u8 *arg0) {
         if (var_hi) {
             var_r0 = 8;
         }
-        loadTexture_0093a484(unksp0, &func_00466418, var_r0 + 1);
+        MtString_format(unksp0, &func_00466418, var_r0 + 1);
         temp_r0 = (*(void ***)((u8 *)(arg0) + 0x308));
         (*(s32 (**)(void **, s32, s32 *))((u8 *)(*temp_r0) + 0x18C))(temp_r0, 0, unksp0);
-        func_0093a588((void **)unksp0);
+        MtString_dtor((void **)unksp0);
     }
 }

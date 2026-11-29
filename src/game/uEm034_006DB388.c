@@ -3,7 +3,7 @@ typedef struct V { f32 x, y, z, w; } V;
 typedef struct P { u8 pad[5]; u8 step; u8 pad2[0x38 - 6]; V f38; u8 pad3[0x288 - 0x48]; V f288; } P;
 typedef struct S { u8 pad[0x1a48]; P *p; } S;
 extern V *func_00842634(S *self);
-extern s32 uEm034_calcHomingPos(S *self, s32 a, s32 b);
+extern s32 uEnemy_calcHomingPos(S *self, s32 a, s32 b);
 extern s32 func_0083cbf4(S *self);
 extern void func_0082d1cc(S *self);
 extern void func_0082fe88(S *self, s32 a);
@@ -28,14 +28,14 @@ void func_006db388(S *self)
         break;
     }
     case 1:
-        if (uEm034_calcHomingPos(self, 0, 0x80) && !func_00833628(self)) {
+        if (uEnemy_calcHomingPos(self, 0, 0x80) && !func_00833628(self)) {
             self->p->step++;
             func_00828828(self, 0xb, 4, 0);
             setg(self, 0);
         }
         break;
     case 2:
-        uEm034_calcHomingPos(self, 0, 0x80);
+        uEnemy_calcHomingPos(self, 0, 0x80);
         if (func_0083cbf4(self))
             func_0082d1cc(self);
         break;

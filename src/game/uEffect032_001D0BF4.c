@@ -7,7 +7,7 @@ extern char uEffect032_DTI[];
 extern Obj *uEffectCore_dtor_00565094(Obj *self);
 extern Alloc *MtDTI_allocator(void *dti);
 
-void uEffectCore_deleteEffectCore(Obj *self)
+void uEffect032_destroy(Obj *self)
 {
     Obj *p;
     Alloc *a;

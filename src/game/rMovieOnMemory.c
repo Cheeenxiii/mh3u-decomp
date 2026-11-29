@@ -11,7 +11,7 @@ static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rMovieOnMemory_DT
 static __inline void rb(Obj *self) { if (self->buf) { Alloc *a = MtDTI_allocator(rMovie_DTI); a->vt->free(a, self->buf); self->buf = 0; } self->n = 0; }
 static __inline Obj *dtor(Obj *self) { self->vt = data_00b55418; rb(self); return cResource_dtor_0097e108(self); }
 
-void cResource_destroy_0032de20(Obj *self)
+void rMovieOnMemory_destroy(Obj *self)
 {
     del(dtor(self));
 }

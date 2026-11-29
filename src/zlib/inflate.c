@@ -73,7 +73,7 @@
  * 1.2.0        9 Mar 2003
  * - Changed inflateBack() interface to provide separate opaque descriptors
  *   for the in() and out() functions
- * - Changed inflateBack() argument and in_func typedef to swap the length
+ * - Changed inflateBack() argument and in_func typedef to RbTree_eraseSubtree_00af6450 the length
  *   and buffer address return values for the input function
  * - Check next_in and next_out for Z_NULL on entry to inflate()
  *

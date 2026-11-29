@@ -16,7 +16,7 @@ typedef struct UnkStruct {
     s32 unk10;
 } UnkStruct;
 
-void pushBack_00af5160(UnkStruct *arg0)
+void RbTree_getNode_00af5160(UnkStruct *arg0)
 {
     UnkNode *node;
     UnkNode *node2;
