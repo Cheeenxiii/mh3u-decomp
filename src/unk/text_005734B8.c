@@ -1,2 +1,0 @@
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32; typedef int s32; typedef float f32;
-s32 getWeaponTypeIndex(s32 id) { s32 r; switch (id) { case 0x302: r = 0; break; case 0x303: r = 1; break; case 0x8580: r = 2; break; case 0x8583: r = 3; break; case 0x8581: r = 4; break; case 0x8584: r = 5; break; case 0x8582: r = 6; break; case 0x8585: r = 7; break; default: r = 0; break; } return r; }

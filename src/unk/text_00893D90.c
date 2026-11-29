@@ -1,8 +1,17 @@
 #include "types.h"
 
+typedef struct S { s32 f0; u32 f4; } S;
 typedef struct C { u8 r, g, b; } C;
 extern C data_00b028a0[];
 extern C data_00b02924[];
+
+void packColor_00893d90(u8 *o, void *unused, S *s)
+{
+    o[3] = 0xff;
+    o[0] = s->f4 >> 24;
+    o[1] = s->f4 >> 16;
+    o[2] = s->f4 >> 8;
+}
 
 s32 func_00893dc0(u8 *arg0, s32 arg1, s32 arg2) {
     s32 var_r0;

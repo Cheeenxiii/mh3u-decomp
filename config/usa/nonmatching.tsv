@@ -20,7 +20,6 @@ nonmatching/svcReleaseMutex_2.c	0	0x00104794	0x001047D4
 nonmatching/svcSetThreadPriority.c	0	0x00104AF4	0x00104B24
 nonmatching/func_00105160.c	0	0x00105160	0x001051CC
 nonmatching/formatString.c	0	0x001052C4	0x0010531C
-nonmatching/rGUI_zeroMemory.c	0	0x0010560C	0x00105660
 nonmatching/svcSendSyncRequest_109.c	0	0x00105B98	0x00105BD0
 nonmatching/func_00105bd4.c	0	0x00105BD4	0x00105BFC
 nonmatching/func_00105f44.c	0	0x00105F44	0x00105F68
@@ -171,7 +170,6 @@ nonmatching/func_00194e84.c	0	0x00194E84	0x00194EDC
 nonmatching/uPlayerEquip_releaseEquipSlots.c	0	0x00196600	0x00196638
 nonmatching/func_00198774.c	0	0x00198774	0x001987F0
 nonmatching/func_001987f4.c	0	0x001987F4	0x0019884C
-nonmatching/func_00198850.c	0	0x00198850	0x001988C0
 nonmatching/func_001988f4.c	0	0x001988F4	0x00198940
 nonmatching/uEm017_getHormPos.c	0	0x00198EEC	0x00198F40
 nonmatching/func_00198f44.c	0	0x00198F44	0x00198F90
@@ -614,7 +612,6 @@ nonmatching/func_00355080.c	0	0x00355080	0x00355144
 nonmatching/func_00355144.c	0	0x00355144	0x00355208
 nonmatching/func_003552fc.c	0	0x003552FC	0x003553D4
 nonmatching/func_003553d4.c	0	0x003553D4	0x003554AC
-nonmatching/uIDCommonEquip_setFromText.c	0	0x003554AC	0x0035558C
 nonmatching/func_0035558c.c	0	0x0035558C	0x003555CC
 nonmatching/func_00355978.c	0	0x00355978	0x00355A90
 nonmatching/func_00355a90.c	0	0x00355A90	0x00355BAC
@@ -756,7 +753,6 @@ nonmatching/uIDCommonMixlist_vf58.c	0	0x003D06A0	0x003D083C
 nonmatching/uIDMakeCharacter_createEffect.c	0	0x003D0F68	0x003D0FCC
 nonmatching/uIDContinuePlate_vf58.c	0	0x003D0FD8	0x003D1020
 nonmatching/uIDLobbyMyhMyset_dtor.c	0	0x003D47C4	0x003D4824
-nonmatching/func_003d4988.c	0	0x003D4988	0x003D4A2C
 nonmatching/uIDMakeCharacter_setCharacterParam.c	0	0x003D4DF0	0x003D4E44
 nonmatching/uIDMakeCharacter_updateAngle.c	0	0x003D4E4C	0x003D4EA0
 nonmatching/updateSaveFlag.c	0	0x003D5920	0x003D5980
@@ -1188,7 +1184,6 @@ nonmatching/func_00520d88.c	0	0x00520D84	0x00520DBC
 nonmatching/sID_vf25.c	0	0x00520E08	0x00521124
 nonmatching/sID_vf35.c	0	0x00522A14	0x00522A84
 nonmatching/sID_IDStaffroll_vf8.c	0	0x00522F04	0x00522F3C
-nonmatching/removeEntry_00524210.c	0	0x00524210	0x00524280
 nonmatching/func_00524554.c	0	0x00524554	0x005245BC
 nonmatching/func_0052472c.c	0	0x0052472C	0x00524774
 nonmatching/func_00524968.c	0	0x00524968	0x00524A50
@@ -1277,8 +1272,6 @@ nonmatching/nDraw_MaterialStdRM_vf18.c	0	0x0056FDD0	0x0056FE1C
 nonmatching/nDraw_VramAllocator_dtor.c	0	0x00570388	0x005703DC
 nonmatching/func_00570d90.c	0	0x00570D90	0x00570DC8
 nonmatching/releaseObject.c	0	0x00573258	0x00573284
-nonmatching/getQualityLevel.c	0	0x005733DC	0x00573414
-nonmatching/convertKeyCodeToIndex.c	0	0x00573414	0x005734B4
 nonmatching/nDraw_Scene_dtor_00574050.c	0	0x00574050	0x005741AC
 nonmatching/func_00574320.c	0	0x00574320	0x00574350
 nonmatching/nDraw_Material_vf17.c	0	0x00578F94	0x00578FBC
@@ -1543,11 +1536,9 @@ nonmatching/func_006686c0.c	0	0x006686C0	0x0066875C
 nonmatching/func_00668de8.c	0	0x00668DE8	0x00668EE4
 nonmatching/func_006694f0.c	0	0x006694F0	0x00669538
 nonmatching/func_00669538.c	0	0x00669538	0x00669584
-nonmatching/func_00669838.c	0	0x00669838	0x00669898
 nonmatching/func_0066a190.c	0	0x0066A190	0x0066A488
 nonmatching/func_0066a490.c	0	0x0066A490	0x0066A4BC
 nonmatching/func_0066a4c0.c	0	0x0066A4C0	0x0066A534
-nonmatching/uAinpc_clearTarget.c	0	0x0066AD68	0x0066ADD0
 nonmatching/func_0066b7d4.c	0	0x0066B7D4	0x0066B85C
 nonmatching/func_0066c330.c	0	0x0066C330	0x0066C3C4
 nonmatching/uAinpc_updateAction_0066ddcc.c	0	0x0066DDCC	0x0066DED4
@@ -1709,7 +1700,6 @@ nonmatching/func_0083b0d8.c	0	0x0083B0D8	0x0083B3AC
 nonmatching/func_0083c568.c	0	0x0083C568	0x0083C5B8
 nonmatching/func_0083c7a0.c	0	0x0083C7A0	0x0083C804
 nonmatching/func_0083f588.c	0	0x0083F588	0x0083F5A8
-nonmatching/func_0084134c.c	0	0x0084134C	0x008413A8
 nonmatching/func_008425d8.c	0	0x008425D8	0x00842630
 nonmatching/uEm029_isVisible.c	0	0x008426F8	0x00842758
 nonmatching/addAndClampValue.c	0	0x00842888	0x008428D4
@@ -1802,7 +1792,6 @@ nonmatching/func_0088e77c.c	0	0x0088E77C	0x0088E7AC
 nonmatching/releaseBuffers.c	0	0x0088E7B0	0x0088E7F8
 nonmatching/func_0088e958.c	0	0x0088E958	0x0088E9B8
 nonmatching/releaseEffect_008918c8.c	0	0x008918C8	0x00891938
-nonmatching/packColor_00893d90.c	0	0x00893D90	0x00893DC0
 nonmatching/getStringLength.c	0	0x00894340	0x00894378
 nonmatching/func_00894378.c	0	0x00894378	0x008943FC
 nonmatching/getItemCategory_0089486c.c	0	0x0089486C	0x008948D0
