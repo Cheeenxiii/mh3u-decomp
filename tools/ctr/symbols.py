@@ -100,6 +100,13 @@ class SymbolTable:
         self.by_name: Dict[str, List[Symbol]] = {}
         for sym in self.symbols:
             self.by_name.setdefault(sym.name, []).append(sym)
+        # Highest end of the symbols up to each index: lets containing() stop at once when no
+        # earlier symbol reaches an address (unsized data symbols are most of a long walk back)
+        self._max_end: List[int] = []
+        top = 0
+        for sym in self.symbols:
+            top = max(top, sym.end)
+            self._max_end.append(top)
 
     @staticmethod
     def load(path: Path) -> "SymbolTable":
@@ -164,6 +171,8 @@ class SymbolTable:
             return exact
         i = bisect.bisect_right(self._addresses, addr) - 1
         while i >= 0:
+            if self._max_end[i] <= addr:
+                return None
             sym = self.symbols[i]
             if sym.address <= addr < sym.end:
                 return sym

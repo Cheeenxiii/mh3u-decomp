@@ -150,6 +150,18 @@ def split_block(unit, start, end, extra):
     return f"{unit}:\n" + "".join(rows) + f"\t.text       start:0x{start:08X} end:0x{end:08X}\n"
 
 
+def data_split_blocks():
+    """splits.txt entries of the data-only units (config/<version>/data_units.tsv, tools/datagen.py)."""
+    units = {}
+    path = CONFIG / "data_units.tsv"
+    if path.exists():
+        for line in open(path):
+            if line.strip() and not line.startswith("#"):
+                u, sec, start, end = line.rstrip("\n").split("\t")
+                units.setdefault(u, []).append(f"\t{sec:<11} start:0x{int(start, 16):08X} end:0x{int(end, 16):08X}\n")
+    return [f"{u}:\n" + "".join(rows) for u, rows in units.items()]
+
+
 def matched():
     """Addresses of every symbol inside a unit (a unit can hold several functions)."""
     syms, out = symbols(), set()
@@ -283,7 +295,7 @@ def write_tables(units, nonmatching=None):
     order = sorted({**units, **nm}.items(), key=lambda kv: kv[1][1])
     head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
     _write(CONFIG / "splits.txt", "\n".join(
-        [head] + [split_block(u, s, e, extra) for u, (fi, s, e) in order]))
+        [head] + [split_block(u, s, e, extra) for u, (fi, s, e) in order] + data_split_blocks()))
     # sizes come from matching units only: a non-matching unit's end is a copy of the symbol's size at the
     # time it was added, and writing it back undid later size fixes of symbols.txt
     sync_symbols({s: e for fi, s, e in units.values()}, units)

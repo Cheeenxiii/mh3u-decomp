@@ -235,6 +235,27 @@ config.libs = [
     },
 ]
 
+# Data that no source file defines yet: data-only units (config/<version>/data_units.tsv) whose
+# typed C is generated from the local code.bin into the build directory (tools/datagen.py)
+if args.mode == "configure" and Path(f"config/{config.version}/data_units.tsv").exists():
+    from tools import datagen
+
+    _datagen_dir = config.build_dir / config.version / "datagen"
+    datagen.ensure_layout(datagen.VersionConfig(Path(f"config/{config.version}/config.toml")))
+    datagen.generate(datagen.VersionConfig(Path(f"config/{config.version}/config.toml")), _datagen_dir)
+    config.libs.append(
+        {
+            "lib": "data",
+            "src_dir": _datagen_dir,
+            "cflags": cflags_base,
+            "progress_category": "game",
+            "objects": [
+                Object(Matching, unit, cflags=[*FLAGSETS[0], *includes])
+                for unit in datagen.load_data_units(Path(f"config/{config.version}/data_units.tsv"))
+            ],
+        }
+    )
+
 # Optional extra categories for progress tracking
 # Categories for progress tracking. Code without a source file is attributed to
 # one of these by the regions in config/<version>/config.toml.

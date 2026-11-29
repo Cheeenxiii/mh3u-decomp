@@ -158,6 +158,21 @@ class Splitter:
                 return rng, value - rng.start
         return None
 
+    def resolve_data_pointer(self, value: int) -> Optional[Tuple[Union[Symbol, SplitRange], int]]:
+        """
+        resolve_pointer for a word of data. A pointer into the unit's own data that no symbol
+        starts at is relative to the object that holds it, as `&table[i]` in C is, rather than
+        to the section.
+        """
+        resolved = self.resolve_pointer(value)
+        if resolved is not None and isinstance(resolved[0], SplitRange):
+            rng = resolved[0]
+            holders = [s for s in self.symbols.in_range(rng.start, value + 1) if s.address <= value]
+            if holders:
+                holder = self.symbols.first_at(holders[-1].address)
+                return holder, value - holder.address
+        return resolved
+
     def build(self, unit: Unit) -> elf.ElfWriter:
         writer = elf.ElfWriter()
         defined: Dict[Tuple[str, int], elf.Symbol] = {}
@@ -466,7 +481,7 @@ class Splitter:
                 struct.pack_into("<I", data, off, literals.add(contents))
                 section.relocs.append(elf.Reloc(off, elf.R_ARM_ABS32, literals.symbol))
                 continue
-            resolved = self.resolve_pointer(value)
+            resolved = self.resolve_data_pointer(value)
             if resolved is None:
                 continue
             target, addend = resolved
