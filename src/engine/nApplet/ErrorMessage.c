@@ -1,21 +1,5 @@
 #include "types.h"
-#include "ptr.h"
 
-typedef struct Allocator Allocator;
-typedef void FnFree(Allocator *self, void *p);
-typedef struct AllocatorVtbl {
-    P(void) slots[11];
-    FPTR(FnFree) free;
-} AllocatorVtbl;
-struct Allocator { P(AllocatorVtbl) vt; };
+void nApplet_ErrorMessage_createProperty(u8 *self) {
 
-extern void *nApplet_ErrorMessage_vf0(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 nApplet_ErrorMessage_DTI;
-
-void nApplet_ErrorMessage_vf1(void *self)
-{
-    void *p = nApplet_ErrorMessage_vf0(self);
-    Allocator *a = MtDTI_allocator(&nApplet_ErrorMessage_DTI);
-    CALL_FPTR(a->vt->free)(a, p);
 }

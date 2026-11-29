@@ -1,8 +1,5 @@
 #include "types.h"
 
-extern void uID_createProperty();
+void func_009a3594(u8 *self) {
 
-void uIDCommon_createProperty(void)
-{
-    uID_createProperty();
 }

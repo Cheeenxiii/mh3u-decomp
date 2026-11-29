@@ -1,13 +1,21 @@
+#include "types.h"
 
+void func_0089c7c8(u8 *self) {
 
-// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
-int func_00a3918c(void *self) { return 0; }
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState uDrawID_DTI;
+}
 
+void func_0089c7cc(void) {
 
-struct FormatState *uDrawID_getDTI(void)
-{
-    return &uDrawID_DTI;
+}
+
+void func_0089c7d0(void) {
+
+}
+
+void func_0089c7d4(void) {
+
+}
+
+void func_0089c7d8(void) {
+
 }

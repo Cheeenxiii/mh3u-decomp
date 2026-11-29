@@ -1,6 +1,10 @@
 #include "types.h"
 #include "ptr.h"
 
+void func_0073b714(u8 *self) {
+
+}
+
 s32 func_0073b718(u8 *self) {
     u8 *temp_r0;
 

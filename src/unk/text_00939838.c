@@ -27,3 +27,7 @@ void **findNodeById_0093983c(void **arg0, u8 *arg1) {
     }
     return arg0;
 }
+
+void func_0093989c(void) {
+
+}

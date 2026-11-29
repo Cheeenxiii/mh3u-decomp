@@ -20,3 +20,7 @@ s32 func_00a44384(s32 arg0) {
     }
     return var_r0;
 }
+
+void func_00a443b0(s32 arg0, s32 arg1, s32 arg2) {
+
+}

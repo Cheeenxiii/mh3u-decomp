@@ -5,6 +5,7 @@ s32 func_008a62b4(s32, s32 *, s32);
 extern s32 data_00c7e810;
 u16 *func_00895594(s32, s32);
 extern s32 data_00c40738;
+void uPlayer_updateStatusTimers_0091b62c(s32 arg0);
 
 void func_0091ba9c(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -42,4 +43,8 @@ void func_0091baf8(void *self, s32 arg1, s32 *arg2, s32 *arg3) {
     }
     *arg2 = var_r1;
     *arg3 = var_r0;
+}
+
+void func_0091bb18(s32 arg0) {
+    uPlayer_updateStatusTimers_0091b62c(arg0);
 }

@@ -1,21 +1,11 @@
 #include "types.h"
-#include "ptr.h"
 
-typedef struct Allocator Allocator;
-typedef void FnFree(Allocator *self, void *p);
-typedef struct AllocatorVtbl {
-    P(void) slots[11];
-    FPTR(FnFree) free;
-} AllocatorVtbl;
-struct Allocator { P(AllocatorVtbl) vt; };
+void uBaseModel_vf12(u8 *self, s32 arg1);
 
-extern void *uBaseModel_dtor_00197e80(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uPopChild_DTI;
+void uPopChild_createProperty(u8 *self) {
 
-void uPopChild_dtor(void *self)
-{
-    void *p = uBaseModel_dtor_00197e80(self);
-    Allocator *a = MtDTI_allocator(&uPopChild_DTI);
-    CALL_FPTR(a->vt->free)(a, p);
+}
+
+void func_009bd308(u8 *self, s32 arg1) {
+    uBaseModel_vf12(self, arg1);
 }

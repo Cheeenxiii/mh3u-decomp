@@ -18,3 +18,11 @@ void func_00862f14(u8 *arg0, s8 arg1) {
 void func_00862f1c(u8 *arg0, s8 arg1) {
     LD(s8, arg0, 0x98) = arg1;
 }
+
+void func_00862f24(void) {
+
+}
+
+void func_00862f28(u8 *arg0, s8 arg1) {
+    LD(s8, arg0, 0x97) = arg1;
+}

@@ -19,3 +19,7 @@ void enableItem(s32 arg0, s32 arg1) {
         var_r2 += 1;
     } while ((u32) var_r2 < 6U);
 }
+
+void func_005c046c(void) {
+
+}

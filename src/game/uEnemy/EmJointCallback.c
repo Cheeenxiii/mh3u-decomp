@@ -63,3 +63,15 @@ void func_008363d4(u8 *self, s32 arg1) {
         VCALL(self, 0x15, VFn15)(self, arg1);
     }
 }
+
+void func_0083640c(u8 *self) {
+
+}
+
+void func_00836410(u8 *self) {
+
+}
+
+void func_00836414(u8 *self) {
+
+}

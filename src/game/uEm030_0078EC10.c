@@ -20,3 +20,7 @@ block_8:
     }
     return var_r5;
 }
+
+void func_0078ecc0(u8 *self) {
+
+}

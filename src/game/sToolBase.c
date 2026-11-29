@@ -1,5 +1,5 @@
 #include "types.h"
 
-void func_00997454(void)
-{
+void func_0099744c(void) {
+
 }

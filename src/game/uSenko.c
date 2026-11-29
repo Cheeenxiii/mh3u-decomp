@@ -1,21 +1,13 @@
 #include "types.h"
-#include "ptr.h"
 
-typedef struct Allocator Allocator;
-typedef void FnFree(Allocator *self, void *p);
-typedef struct AllocatorVtbl {
-    P(void) slots[11];
-    FPTR(FnFree) free;
-} AllocatorVtbl;
-struct Allocator { P(AllocatorVtbl) vt; };
+void uSenko_createProperty(u8 *self) {
 
-extern void *uCoord_dtor_0068620c(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uSenko_DTI;
+}
 
-void uSenko_vf1(void *self)
-{
-    void *p = uCoord_dtor_0068620c(self);
-    Allocator *a = MtDTI_allocator(&uSenko_DTI);
-    CALL_FPTR(a->vt->free)(a, p);
+void func_0086e154(u8 *self) {
+
+}
+
+void func_0086e158(u8 *self) {
+
 }

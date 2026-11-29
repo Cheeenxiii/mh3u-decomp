@@ -16,3 +16,7 @@ s32 func_00883818(u8 *arg0, s32 arg1, u32 arg2) {
 block_6:
     return 0;
 }
+
+void func_00883840(void) {
+
+}
