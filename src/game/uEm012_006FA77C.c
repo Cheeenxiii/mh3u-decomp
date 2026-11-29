@@ -2,6 +2,9 @@
 
 s32 func_00332d8c(u8 *, s32, s32);
 u32 func_008559a4(s32, s32);
+s32 func_0082c4c8(s32 arg0);
+void func_0083c7a0(s32 arg0, s32 arg1, s32 arg2, f32 farg0);
+f32 func_00845b54(s32 arg0);
 
 s32 uEm012_vf39(s32 arg0, u8 *arg1) {
     s32 var_r4;
@@ -37,4 +40,10 @@ block_15:
         }
     }
     return var_r7;
+}
+
+void uEm012_vf59(u8 *self) {
+    if (func_0082c4c8((s32) self) != 0) {
+        func_0083c7a0((s32) self, (s32) ((f32) (*(s32 *)((u8 *)((*(void **)((u8 *)(self) + 0x1A48))) + 0x7FC)) * 0.05f), 1, func_00845b54((s32) self) - 0.05f);
+    }
 }

@@ -3,6 +3,7 @@
 s32 func_001988c4(s32);
 s32 func_008586ec(s32, s32, s32);
 s32 uEnemy_vf79();
+void func_006fd6e4(s32 arg0);
 
 s32 uEm012_vf79(s32 arg0, s32 arg1) {
     s32 var_r5;
@@ -19,4 +20,10 @@ block_5:
         }
     }
     return var_r5;
+}
+
+void func_006fc97c(u8 *self) {
+    if ((*(u8 *)((u8 *)((*(void **)((u8 *)(self) + 0x1A48))) + 3)) == 0x2D) {
+        func_006fd6e4((s32) self);
+    }
 }

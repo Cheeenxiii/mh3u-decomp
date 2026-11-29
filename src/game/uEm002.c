@@ -1,29 +1,11 @@
 #include "types.h"
 
-typedef struct P { u8 pad[0x3c]; f32 f3c; } P;
-typedef struct E { u8 pad[0x1a48]; P *p; } E;
-extern void func_00852324(E *self);
-extern void func_00844124(E *self);
-typedef struct Obj { u8 pad[0x1ee0]; void *arr[0x20]; } Obj;
-extern void func_0097e030(void *p);
+s32 func_00688ab8(u8 *self) {
+    u8 *temp_r0;
 
-void uEm002_vf58(E *self, u8 *a, u8 *b)
-{
-    *a = 0xc;
-    *b = 0;
-    self->p->f3c += 5000.0f;
-    func_00852324(self);
-    func_00844124(self);
-}
-
-void uEm002_vf46(Obj *self)
-{
-    u32 i;
-    for (i = 0; i < 0x20; i++) {
-        void **p = &self->arr[i];
-        if (*p) {
-            func_0097e030(*p);
-            *p = 0;
-        }
+    temp_r0 = (*(void **)((u8 *)((self + 0x1800)) + 0x248));
+    if (((*(u8 *)((u8 *)(temp_r0) + 0xDF)) == 0xD) && ((u32) (*(u8 *)((u8 *)(temp_r0) + 0xE0)) <= 4U)) {
+        return 1;
     }
+    return 0;
 }
