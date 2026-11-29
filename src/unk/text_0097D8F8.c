@@ -42,3 +42,19 @@ s32 func_0097d960(u8 *arg0) {
 block_5:
     return 0;
 }
+
+void clearTarget_0097d994(u8 *arg0) {
+    s32 temp_r1;
+    u8 *temp_r0;
+
+    temp_r0 = (*(void **)((u8 *)(arg0) + 0x4C));
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0xC)) & ~0x04000000);
+    if (temp_r0 != NULL) {
+        temp_r1 = (*(s32 *)((u8 *)(temp_r0) + 4)) & 7;
+        if ((temp_r1 != 2) && (temp_r1 != 1)) {
+            return;
+        }
+        (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(temp_r0) + 0))) + 0x40))(temp_r0);
+        (*(void **)((u8 *)(arg0) + 0x4C)) = NULL;
+    }
+}

@@ -1,19 +1,15 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+s32 func_0088ca54(s32 arg0, s32 arg1, s32 arg2);
+s32 func_008901d4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_009bd680(u8 *arg0, s32 arg1);
+void uQuestNpc_vf6(u8 *self);
+extern s32 data_00beb6d0;
 
-extern void *uQuestNpc_dtor_009bdc34(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uQnpc001_DTI;
-
-void uQnpc001_dtor(void *self)
-{
-    void *p = uQuestNpc_dtor_009bdc34(self);
-    Allocator *a = MtDTI_allocator(&uQnpc001_DTI);
-    a->vt->free(a, p);
+void uQnpc001_vf6(u8 *self) {
+    uQuestNpc_vf6(self);
+    func_009bd680(self, 1);
+    func_0088ca54(data_00beb6d0, (s32) self, 1);
+    func_008901d4(data_00beb6d0, (s32) self, 1, 1);
+    (*(s32 *)((u8 *)(self) + 8)) = 0x81B;
 }
