@@ -1,0 +1,8 @@
+#include "types.h"
+
+void func_003e90dc(u8 *self, s32 arg1, f32 farg0);
+void func_0094a284(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void nNetwork_nSharedMemory_MsgWrite_vf86(u8 *self, s32 arg1, s32 arg2) {
+    func_003e90dc((*(u8 **)((u8 *)(self) + 4)) + 4, 3, 0.0f);
+    func_0094a284((*(u8 **)((u8 *)(self) + 4)), 1, arg2, 0);
+}

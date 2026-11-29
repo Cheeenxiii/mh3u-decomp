@@ -1,28 +1,12 @@
 #include "types.h"
 
-/* uShadow: layout from include/game/uShadow.h (field_030, field_071, field_072). */
-typedef struct uShadow uShadow;
-typedef struct uShadow_vtbl {
-    void *slot[20];
-    void (*vf20)(uShadow *self);
-} uShadow_vtbl;
-struct uShadow {
-    uShadow_vtbl *vt;
-    u8 unk_004[0x2C];
-    s32 field_030;
-    u8 unk_034[0x3D];
-    u8 field_071;
-    u8 field_072;
-};
+extern s32 data_00ca8800;
+extern s32 data_00ca8804;
 
-void uShadow_vf6(uShadow *self)
-{
-    self->field_072 = 1;
-    if (self->field_071 == 0 && self->field_030 == 0) {
-        self->vt->vf20(self);
-    }
-}
+void func_00936f24(u8 *self, u8 *arg1) {
+    u8 *temp_r0;
 
-void func_009375f8(void)
-{
+    temp_r0 = (*(void **)((u8 *)(self) + 0x78));
+    (*(s32 *)((u8 *)(temp_r0) + 4)) = (s32) (data_00ca8804 + data_00ca8800);
+    (*(void **)((u8 *)(arg1) + 0x678)) = temp_r0;
 }
