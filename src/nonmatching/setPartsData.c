@@ -1,7 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-s32 func_0010d048(s32, u32);
 s32 restart();
 
 void setPartsData(u8 *arg0, s32 arg1, u32 arg2) {
@@ -12,7 +11,7 @@ void setPartsData(u8 *arg0, s32 arg1, u32 arg2) {
     s32 temp_r1;
     s32 temp_r2;
 
-    temp_r7 = func_0010d048((*(s32 *)((u8 *)(arg0) + 0x10)), arg2);
+    temp_r7 = (*(u32 *)((u8 *)(arg0) + 0x10)) / arg2;
     var_r4 = 0;
     var_r5 = 0;
     if (arg2 > 0U) {
