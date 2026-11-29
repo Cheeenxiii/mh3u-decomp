@@ -522,10 +522,11 @@ class PlacedObject:
             p = placement.address + off
             where = f"{self.path}: {section.name}+0x{off:X}"
 
-            replacement = self.unplaced_empty_call(section, reloc) if inline else None
-            if replacement is not None:
-                struct.pack_into("<I", data, off, replacement)
-                continue
+            if inline:
+                replacement = self.substitution(placement, reloc)
+                if replacement is not None:
+                    struct.pack_into("<I", data, off, replacement)
+                    continue
 
             strings = self._string_section(sym)
             if strings is not None:
@@ -562,16 +563,7 @@ class PlacedObject:
                 insn = struct.unpack_from("<I", data, off)[0]
                 target = (s + (arm.sext(insn & 0x00FFFFFF, 24) << 2) + 8) & 0xFFFFFFFF
                 is_call = arm.arm_is_bl(insn) or arm.arm_is_blx_imm(insn)
-                if inline and is_call:
-                    replacement = inline_call(image, insn, target, thumb)
-                    if replacement is not None:
-                        struct.pack_into("<I", data, off, replacement)
-                        continue
                 offset = target - (p + 8)
-                if offset == -4 and not thumb and arm.arm_cond(insn) == arm.COND_AL:
-                    # A branch to the next instruction
-                    struct.pack_into("<I", data, off, arm.ARM_MOV_R0_R0)
-                    continue
                 if not -0x2000000 <= offset < 0x2000000:
                     raise LinkError(f"{where}: branch to {sym.name} is out of range")
                 if thumb:
@@ -636,26 +628,55 @@ class PlacedObject:
                 result.append(reloc)
         return result
 
-    def inlined_calls(self, placement: Placement) -> List[Tuple[elf.Reloc, int]]:
-        """Calls in a section that armlink would have replaced, with their replacement."""
+    def substitution(self, placement: Placement, reloc: elf.Reloc) -> Optional[int]:
+        """
+        The instruction armlink put in place of a branch relocated by `reloc`, or None
+        if the branch stays a branch:
+
+          - a call to an empty or single instruction function: `mov r0, r0` or that
+            instruction (--inline, see inline_call and unplaced_empty_call)
+          - a branch to the instruction right after it, in practice a tail call to the
+            function placed behind the caller: `mov r0, r0` (--branchnop)
+
+        The second one needs the address of the caller, so it only applies to a placed
+        section. A reference that can not be resolved is left to relocate() to report.
+        """
+        replacement = self.unplaced_empty_call(placement.section, reloc)
+        if replacement is not None:
+            return replacement
+        if reloc.type not in (elf.R_ARM_CALL, elf.R_ARM_JUMP24, elf.R_ARM_PC24):
+            return None
         section = placement.section
-        result = []
-        for reloc in section.relocs:
-            replacement = self.unplaced_empty_call(section, reloc)
-            if replacement is not None:
-                result.append((reloc, replacement))
-                continue
-            if reloc.type not in (elf.R_ARM_CALL, elf.R_ARM_JUMP24, elf.R_ARM_PC24):
-                continue
-            insn = struct.unpack_from("<I", section.data, reloc.offset)[0]
-            if not arm.arm_is_bl(insn):
-                continue
-            try:
-                s, thumb = self.resolve(self.elf.symbols[reloc.symbol])
-            except LinkError:
-                continue
-            target = (s + (arm.sext(insn & 0x00FFFFFF, 24) << 2) + 8) & 0xFFFFFFFF
+        if reloc.offset < 0 or reloc.offset + 4 > len(section.data):
+            return None
+        insn = struct.unpack_from("<I", section.data, reloc.offset)[0]
+        is_call = arm.arm_is_bl(insn) or arm.arm_is_blx_imm(insn)
+        if not (is_call or arm.arm_is_b(insn)):
+            return None
+        sym = self.elf.symbols[reloc.symbol]
+        if self._string_section(sym) is not None:
+            return None
+        try:
+            s, thumb = self.resolve(sym)
+        except LinkError:
+            return None
+        target = (s + (arm.sext(insn & 0x00FFFFFF, 24) << 2) + 8) & 0xFFFFFFFF
+        if is_call:
             replacement = inline_call(self.ctx.image, insn, target, thumb)
+            if replacement is not None:
+                return replacement
+        placed = self.placements.get(section.index) is placement
+        if (placed and target == placement.address + reloc.offset + 4 and not thumb
+                and arm.arm_cond(insn) == arm.COND_AL):
+            # A branch to the next instruction
+            return arm.ARM_MOV_R0_R0
+        return None
+
+    def inlined_calls(self, placement: Placement) -> List[Tuple[elf.Reloc, int]]:
+        """Branches in a section that armlink would have replaced, with their replacement."""
+        result = []
+        for reloc in placement.section.relocs:
+            replacement = self.substitution(placement, reloc)
             if replacement is not None:
                 result.append((reloc, replacement))
         return result

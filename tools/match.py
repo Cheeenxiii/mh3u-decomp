@@ -8,7 +8,9 @@ Verdicts: EXACT (bytes and relocation targets identical), SIZE (other length), D
 some instructions differ), CCERR (does not compile), NOFUNC (the file does not define it). Without
 --flags every flag set of tools/flags.py is tried and the best result is printed; the diff shows the
 original on the left and the compiled code on the right, calls and globals by name, '*' on the
-differing lines. --build picks another armcc 4.1 build (default 1049; `all` tries 1049 then the others of
+differing lines. Branches armlink replaced are shown and compared as the linker leaves them: a tail call
+`b f` to the function right after this one is `mov r0, r0` (armlink --branchnop), and `bl f` to an empty
+or one-instruction function is `mov r0, r0` or that instruction (armlink --inline). --build picks another armcc 4.1 build (default 1049; `all` tries 1049 then the others of
 units.OTHER_BUILDS): some code was built with another one (zlib: b791). A match with another build needs a line
 `<unit>\t<build>` in config/usa/unit_compilers.tsv."""
 import argparse
@@ -54,9 +56,15 @@ def compare(text, name, fi, syms, build=U.DEFAULT_BUILD):
         olen = U.extent(addr, s.size)
         orig = bytearray(U.code()[addr - U.BASE:addr - U.BASE + olen])
         rm, ro = {}, {}
+        # Branches armlink replaced (a tail call to the next function, a call to an empty or
+        # one-instruction function): compared as the instruction the build puts there
+        subs = U.armlink_substitutions(obj, name)
         for r in sec.relocs:
             sym = f.symbols[r.symbol].name if isinstance(r.symbol, int) else r.symbol.name
             if r.offset + 4 > len(orig):
+                continue
+            if r.offset in subs:
+                mine[r.offset:r.offset + 4] = subs[r.offset].to_bytes(4, "little")
                 continue
             w = int.from_bytes(orig[r.offset:r.offset + 4], "little")
             if r.type == elf.R_ARM_ABS32:
@@ -65,9 +73,11 @@ def compare(text, name, fi, syms, build=U.DEFAULT_BUILD):
             else:
                 tgt = addr + r.offset + 8 + ((((w & 0xFFFFFF) ^ 0x800000) - 0x800000) << 2)
                 t = syms.first_at(tgt)
-                op = next(md.disasm(bytes(orig[r.offset:r.offset + 4]), addr + r.offset), None)
-                mn = op.mnemonic if op else "b?"
-                rm[r.offset], ro[r.offset] = f"{mn} {sym}", f"{mn} {t.name if t else hex(tgt)}"
+                op = next(md.disasm(bytes(mine[r.offset:r.offset + 4]), addr + r.offset), None)
+                rm[r.offset] = f"{op.mnemonic if op else 'b?'} {sym}"
+                if (w >> 25) & 7 == 5:  # the original has a branch there too (not one armlink replaced)
+                    op = next(md.disasm(bytes(orig[r.offset:r.offset + 4]), addr + r.offset), None)
+                    ro[r.offset] = f"{op.mnemonic if op else 'b?'} {t.name if t else hex(tgt)}"
         a, b = lines(bytes(orig), addr, ro), lines(bytes(mine), addr, rm)
         rows, bad = [], 0
         for k in range(max(len(a), len(b))):

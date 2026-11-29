@@ -19,6 +19,9 @@ nonmatching/func_001001f8.c:
 nonmatching/func_001002a4.c:
 	.text       start:0x001002A4 end:0x00100338
 
+game/unit_001011E0.c:
+	.text       start:0x001011E0 end:0x001011E4
+
 unk/text_001011E4.c:
 	.text       start:0x001011E4 end:0x001011FC
 
@@ -108,6 +111,9 @@ nonmatching/svcReleaseMutex_2.c:
 
 nonmatching/svcSetThreadPriority.c:
 	.text       start:0x00104AF4 end:0x00104B24
+
+game/unit_00104DE8.c:
+	.text       start:0x00104DE8 end:0x00104DF0
 
 nonmatching/func_00105160.c:
 	.text       start:0x00105160 end:0x001051CC
@@ -273,6 +279,9 @@ nonmatching/divMod10.c:
 
 nonmatching/getSystemInfo.c:
 	.text       start:0x0010B5A4 end:0x0010B600
+
+game/unit_0010B630.c:
+	.text       start:0x0010B630 end:0x0010B640
 
 unk/text_0010B828.c:
 	.text       start:0x0010B828 end:0x0010B838
@@ -1657,6 +1666,9 @@ game/sCollision/Param.c:
 game/sCollision/Param_0018B814.c:
 	.text       start:0x0018B814 end:0x0018B818
 
+game/unit_0018B9B0.c:
+	.text       start:0x0018B9B0 end:0x0018B9C0
+
 unk/text_0018B9C0.c:
 	.text       start:0x0018B9C0 end:0x0018B9E8
 
@@ -2847,6 +2859,9 @@ nonmatching/uEffect048_vf16.c:
 
 unk/text_001E0D64.c:
 	.text       start:0x001E0D64 end:0x001E0D68
+
+game/unit_001E2220.c:
+	.text       start:0x001E2220 end:0x001E2230
 
 game/uEffect048_001E3264.c:
 	.text       start:0x001E3264 end:0x001E3290
@@ -5829,6 +5844,9 @@ unk/text_002C93EC.c:
 
 mt/MtGeomPlaneXZ_002C9444.c:
 	.text       start:0x002C9444 end:0x002C9498
+
+game/unit_002C94B8.c:
+	.text       start:0x002C94B8 end:0x002C94C8
 
 unk/text_002C94C8.c:
 	.text       start:0x002C94C8 end:0x002C94EC
@@ -23625,6 +23643,9 @@ unk/text_0094AE1C.c:
 
 unk/text_0094B2F0.c:
 	.text       start:0x0094B2F0 end:0x0094B2F4
+
+game/unit_0094B320.c:
+	.text       start:0x0094B320 end:0x0094B330
 
 unk/text_0094B330.c:
 	.text       start:0x0094B330 end:0x0094B358

@@ -184,9 +184,34 @@ def compile_c(text, flagset, workdir, build=DEFAULT_BUILD):
     return (obj if p.returncode == 0 and obj.exists() else None), (p.stdout + p.stderr).strip()
 
 
+_LINK = []
+
+
+def armlink_substitutions(obj, name):
+    """{offset: instruction} of the branches of the object's i.<name> that armlink replaced, as the
+    project's linker reproduces them (tools/ctr/linker.py, PlacedObject.substitution): a call to an empty
+    or one-instruction function becomes `mov r0, r0` or that instruction (--inline), and a branch to the
+    next instruction, i.e. a tail call to the function placed right after, becomes `mov r0, r0`
+    (--branchnop). The section is placed at its address in symbols.txt, as the build places it."""
+    from ctr.image import Image, VersionConfig
+    from ctr.linker import LinkContext, LinkError, PlacedObject, Placement
+    try:
+        if not _LINK:
+            config = VersionConfig(CONFIG / "config.toml")
+            _LINK.append(LinkContext(config, Image.load(config), SymbolTable.load(config.symbols_path)))
+        po = PlacedObject(_LINK[0], Path(obj), None, strict=False)
+        sec = next((x for x in po.elf.sections if x.name == f"i.{name}"), None)
+        if sec is None:
+            return {}
+        pl = po.placements.get(sec.index) or Placement(sec, 0, False)
+        return {r.offset: w for r, w in po.inlined_calls(pl)}
+    except LinkError:
+        return {}
+
+
 def matches(obj, name, addr):
     """Size of the function's section if it is the only thing the object places and its bytes are
-    the original's (relocated words aside), else None."""
+    the original's (relocated words aside, branches armlink replaced as it replaced them), else None."""
     f = elf.ElfFile.load(obj)
     alloc = [s for s in f.sections if s.is_alloc and s.size]
     if [s.name for s in alloc] != [f"i.{name}"]:
@@ -196,24 +221,28 @@ def matches(obj, name, addr):
     orig = bytearray(code()[addr - BASE:addr - BASE + len(data)])
     if len(orig) != len(data):
         return None
+    subs = armlink_substitutions(obj, name)
     for r in sec.relocs:
-        if r.type == elf.R_ARM_ABS32:
+        if r.offset in subs:
+            data[r.offset:r.offset + 4] = subs[r.offset].to_bytes(4, "little")
+        elif r.type == elf.R_ARM_ABS32:
             data[r.offset:r.offset + 4] = orig[r.offset:r.offset + 4] = b"\0\0\0\0"
         else:  # branch: keep the condition and opcode, drop the offset
             data[r.offset:r.offset + 3] = orig[r.offset:r.offset + 3] = b"\0\0\0"
     if data != orig:
         return None
-    return len(data) if targets_ok(f, sec, addr) else None
+    return len(data) if targets_ok(f, sec, addr, subs) else None
 
 
 _BY_NAME = None
 
 
-def targets_ok(f, sec, addr):
+def targets_ok(f, sec, addr, skip=()):
     """Every global symbol the function refers to is in symbols.txt, at the address the original uses: the
     byte comparison masks relocated words, so a call to memcpy (not in the game: armlink would fail) or a
     pointer to the wrong global used to pass the judge and break the link afterwards. Local/section symbols
-    (string literals, the function's own data) are left to the linker."""
+    (string literals, the function's own data) are left to the linker, and so are the offsets in `skip`
+    (branches armlink replaced, compared as instructions: see armlink_substitutions)."""
     global _BY_NAME
     if _BY_NAME is None:
         _BY_NAME = {}
@@ -221,6 +250,8 @@ def targets_ok(f, sec, addr):
             _BY_NAME.setdefault(x.name, []).append(x)
     raw = code()
     for r in sec.relocs:
+        if r.offset in skip:
+            continue
         sym = f.symbols[r.symbol] if isinstance(r.symbol, int) and r.symbol < len(f.symbols) else None
         if sym is None or sym.bind == elf.STB_LOCAL or sym.type in (elf.STT_SECTION, elf.STT_FILE) or not sym.name:
             continue
