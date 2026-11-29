@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6de88;
     return d;
 }
-void func_00a8cd98(void)
+void sti_00a8cd98(void)
 {
     func_00a443b0(ctor(&cPrimTexHandle_DTI, "cPrimTexHandle", &cPrimObj_DTI, 0x20), func_0032ada4, &svcExitProcess);
 }

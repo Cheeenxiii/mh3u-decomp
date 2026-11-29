@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6e994;
     return d;
 }
-void createInstance_00a946a8(void)
+void sti_00a946a8(void)
 {
     func_00a443b0(ctor(&rCnsJointOffset_DTI, "rCnsJointOffset", &rConstraint_DTI, 0xa8), func_003b2ff8, &svcExitProcess);
 }

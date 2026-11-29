@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6e9d0;
     return d;
 }
-void func_00a947ec(void)
+void sti_00a947ec(void)
 {
     func_00a443b0(ctor(&rGeometry2Group_DTI, "rGeometry2Group", &cResource_DTI, 0x80), func_003b3978, &svcExitProcess);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c72c48;
 typedef struct MtDTI { void *vt; } MtDTI;
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
@@ -13,9 +13,9 @@ extern u8 svcExitProcess;
 extern u8 data_00c88630;
 extern u8 data_00c90520;
 
-void func_00aa74a8(void)
+void sti_00aa74a8(void)
 {
-    func_004f643c(&data_00c72c48, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c72c48, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -24,18 +24,18 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6fa88;
     return d;
 }
-void func_00aa74e8(void)
+void sti_00aa74e8(void)
 {
-    func_004f643c(&data_00c452b8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c452b8, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&uIDStartMenuOption_DTI, "uIDStartMenuOption", &uID_DTI, 0x1f0), func_0041c75c, &svcExitProcess);
 }
 
-void func_00aa7588(void)
+void sti_00aa7588(void)
 {
-    func_004f643c(&data_00c88630, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c88630, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00aa75c8(void)
+void sti_00aa75c8(void)
 {
-    func_004f643c(&data_00c90520, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c90520, 9999, 12, 31, 23, 59, 59);
 }

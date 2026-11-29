@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00ca9f18;
 extern u8 data_00c75430;
 extern u8 data_00c76540;
@@ -13,19 +13,19 @@ extern MtDTI cStateMachineBase_StateBase_DTI, data_00d6d7f4;
 extern void *data_00b6f504;
 extern u8 svcExitProcess;
 
-void func_00a9a7a0(void)
+void sti_00a9a7a0(void)
 {
-    func_004f643c(&data_00ca9f18, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00ca9f18, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a9a7e0(void)
+void sti_00a9a7e0(void)
 {
-    func_004f643c(&data_00c75430, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c75430, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a9a820(void)
+void sti_00a9a820(void)
 {
-    func_004f643c(&data_00c76540, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c76540, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -34,8 +34,8 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6f504;
     return d;
 }
-void func_00a9a860(void)
+void sti_00a9a860(void)
 {
-    func_004f643c(&data_00ca87b8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00ca87b8, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&cStateMachineBase_StateBase_DTI, "cStateMachineBase::StateBase", &data_00d6d7f4, 0x28), func_003e9638, &svcExitProcess);
 }

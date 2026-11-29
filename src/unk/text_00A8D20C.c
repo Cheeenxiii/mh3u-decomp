@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00ba1fa0;
 typedef struct MtDTI { void *vt; } MtDTI;
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
@@ -12,9 +12,9 @@ extern void *data_00b763c8;
 extern u8 svcExitProcess;
 extern u8 data_00cb8fd0;
 
-void func_00a8d20c(void)
+void sti_00a8d20c(void)
 {
-    func_004f643c(&data_00ba1fa0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00ba1fa0, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -23,13 +23,13 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b763c8;
     return d;
 }
-void func_00a8d24c(void)
+void sti_00a8d24c(void)
 {
-    func_004f643c(&data_00cb8fc8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00cb8fc8, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&nNetwork_Member_DTI, "nNetwork::Member", &data_00d6d7f4, 0xb4), func_00947cdc, &svcExitProcess);
 }
 
-void func_00a8d2ec(void)
+void sti_00a8d2ec(void)
 {
-    func_004f643c(&data_00cb8fd0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00cb8fd0, 9999, 12, 31, 23, 59, 59);
 }

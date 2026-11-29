@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6e54c;
     return d;
 }
-void func_00a8fc64(void)
+void sti_00a8fc64(void)
 {
     func_00a443b0(ctor(&uTVNoiseFilter_DTI, "uTVNoiseFilter", &uFilter_DTI, 0x80), func_003a7ee0, &svcExitProcess);
 }

@@ -6,6 +6,6 @@ extern u8 data_00d9936c;
 extern s32 func_004efedc;
 extern s32 svcExitProcess;
 
-void func_00a83b14(s32 arg0, s32 arg1, s32 arg2) {
+void sti_00a83b0c(s32 arg0, s32 arg1, s32 arg2) {
     func_00a443b0(func_004efe80(&data_00d9936c, 1, arg2), (s32) &func_004efedc, (s32) &svcExitProcess);
 }

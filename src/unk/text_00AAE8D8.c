@@ -7,7 +7,7 @@ extern void func_00470bc8(void *);
 extern MtDTI cParticleGeneratorLine_DTI, cParticleGenerator_DTI;
 extern void *data_00b701fc;
 extern u8 svcExitProcess;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c75480;
 extern u8 data_00c763d8;
 
@@ -17,17 +17,17 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b701fc;
     return d;
 }
-void func_00aae8d8(void)
+void sti_00aae8d8(void)
 {
     func_00a443b0(ctor(&cParticleGeneratorLine_DTI, "cParticleGeneratorLine", &cParticleGenerator_DTI, 0x1c0), func_00470bc8, &svcExitProcess);
 }
 
-void func_00aae94c(void)
+void sti_00aae94c(void)
 {
-    func_004f643c(&data_00c75480, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c75480, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00aae98c(void)
+void sti_00aae98c(void)
 {
-    func_004f643c(&data_00c763d8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c763d8, 9999, 12, 31, 23, 59, 59);
 }

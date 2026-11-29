@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6cfe0;
     return d;
 }
-void func_00a82f90(void)
+void sti_00a82f90(void)
 {
     func_00a443b0(ctor(&uHazeFilter_DTI, "uHazeFilter", &uFilter_DTI, 0x70), func_00273060, &svcExitProcess);
 }

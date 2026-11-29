@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c763d0;
 typedef struct MtDTI { void *vt; } MtDTI;
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
@@ -10,9 +10,9 @@ extern MtDTI nDraw_RasterizerState_DTI, nDraw_Resource_DTI;
 extern void *data_00b72f28;
 extern u8 svcExitProcess;
 
-void func_00aa92e4(void)
+void sti_00aa92e4(void)
 {
-    func_004f643c(&data_00c763d0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c763d0, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -21,7 +21,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b72f28;
     return d;
 }
-void func_00aa9324(void)
+void sti_00aa9324(void)
 {
     func_00a443b0(ctor(&nDraw_RasterizerState_DTI, "nDraw::RasterizerState", &nDraw_Resource_DTI, 0x74), func_00572148, &svcExitProcess);
 }

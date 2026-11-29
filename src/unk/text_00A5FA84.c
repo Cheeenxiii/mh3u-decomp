@@ -10,7 +10,7 @@ extern MtDTI MtThread_DTI, data_00d6d7f4;
 extern void *data_00b75794;
 extern u8 svcExitProcess;
 
-void func_00a5fa84(void) {
+void sti_00a5fa84(void) {
     data_00ca8780 = &data_00d696a8;
 }
 
@@ -20,7 +20,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b75794;
     return d;
 }
-void func_00a5fa9c(void)
+void sti_00a5fa9c(void)
 {
     func_00a443b0(ctor(&MtThread_DTI, "MtThread", &data_00d6d7f4, 0x78), func_0093a92c, &svcExitProcess);
 }

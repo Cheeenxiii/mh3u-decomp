@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b73208;
     return d;
 }
-void func_00aae9cc(void)
+void sti_00aae9cc(void)
 {
     func_00a443b0(ctor(&nDraw_DepthStencilState_DTI, "nDraw::DepthStencilState", &nDraw_Resource_DTI, 0x30), func_00572fc8, &svcExitProcess);
 }

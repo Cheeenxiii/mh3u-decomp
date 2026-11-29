@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct MtDTI { void *vt; } MtDTI;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_00455c4c(void *);
@@ -14,8 +14,8 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6ff70;
     return d;
 }
-void func_00aaacf0(void)
+void sti_00aaacf0(void)
 {
-    func_004f643c(&data_00c72a80, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c72a80, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&uIDPanelButtonCamera_DTI, "uIDPanelButtonCamera", &uIDPanelButton_DTI, 0x360), func_00455c4c, &svcExitProcess);
 }

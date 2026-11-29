@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct MtDTI { void *vt; } MtDTI;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_00193164(void *);
@@ -18,18 +18,18 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6c254;
     return d;
 }
-void func_00a6a7f0(void)
+void sti_00a6a7f0(void)
 {
-    func_004f643c(&data_00c40720, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c40720, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&sMH3GMovie_DTI, "sMH3GMovie", &sAppSystemBase_DTI, 0x20), func_00193164, &svcExitProcess);
 }
 
-void func_00a6a888(void)
+void sti_00a6a888(void)
 {
-    func_004f643c(&data_00beb9f0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00beb9f0, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a6a8c8(void)
+void sti_00a6a8c8(void)
 {
-    func_004f643c(&data_00beba10, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00beba10, 9999, 12, 31, 23, 59, 59);
 }

@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6ccf8;
     return d;
 }
-void func_00a7a154(void)
+void sti_00a7a154(void)
 {
     func_00a443b0(ctor(&rConstraint_DTI, "rConstraint", &cResource_DTI, 0x68), func_00253c6c, &svcExitProcess);
 }

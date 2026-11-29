@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6e9f8;
     return d;
 }
-void func_00a948c4(void)
+void sti_00a948c4(void)
 {
     func_00a443b0(ctor(&rMHSoundEmitter_DTI, "rMHSoundEmitter", &cResource_DTI, 0x68), func_003b428c, &svcExitProcess);
 }

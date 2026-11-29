@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6afe4;
     return d;
 }
-void func_00a668c0(void)
+void sti_00a668c0(void)
 {
     func_00a443b0(ctor(&MtGeomAABB_DTI, "MtGeomAABB", &MtGeomConvex_DTI, 0x30), func_00134ecc, &svcExitProcess);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct MtDTI { void *vt; } MtDTI;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_0051c6ac(void *);
@@ -14,8 +14,8 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b714d8;
     return d;
 }
-void func_00a6112c(void)
+void sti_00a6112c(void)
 {
-    func_004f643c(&data_00beb9a0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00beb9a0, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&cFlowManager_DTI, "cFlowManager", &data_00d6d7f4, 0x10), func_0051c6ac, &svcExitProcess);
 }

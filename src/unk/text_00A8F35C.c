@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6e4b4;
     return d;
 }
-void func_00a8f35c(void)
+void sti_00a8f35c(void)
 {
     func_00a443b0(ctor(&uOutlineFilter_DTI, "uOutlineFilter", &uFilter_DTI, 0x48), func_003a3434, &svcExitProcess);
 }

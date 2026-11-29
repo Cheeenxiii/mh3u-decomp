@@ -7,7 +7,7 @@ extern void func_003cb884(void *);
 extern MtDTI rQuestBattleData_DTI, cResource_DTI;
 extern void *data_00b6f1e4;
 extern u8 svcExitProcess;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c1bd88;
 extern u8 data_00c2e950;
 
@@ -17,17 +17,17 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6f1e4;
     return d;
 }
-void func_00a97b68(void)
+void sti_00a97b68(void)
 {
     func_00a443b0(ctor(&rQuestBattleData_DTI, "rQuestBattleData", &cResource_DTI, 0x88), func_003cb884, &svcExitProcess);
 }
 
-void func_00a97bd8(void)
+void sti_00a97bd8(void)
 {
-    func_004f643c(&data_00c1bd88, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c1bd88, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a97c18(void)
+void sti_00a97c18(void)
 {
-    func_004f643c(&data_00c2e950, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c2e950, 9999, 12, 31, 23, 59, 59);
 }

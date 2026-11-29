@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6f8ec;
     return d;
 }
-void func_00a9d7dc(void)
+void sti_00a9d7dc(void)
 {
     func_00a443b0(ctor(&cParticleGenerator_DTI, "cParticleGenerator", &cParticleManager_DTI, 0x1c0), func_00412d20, &svcExitProcess);
 }

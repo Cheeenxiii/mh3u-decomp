@@ -34801,7 +34801,7 @@ unk/text_00A50758.c:
 unk/text_00A508DC.c:
 	.text       start:0x00A508DC end:0x00A508F0
 
-nonmatching/func_00a50a74.c:
+nonmatching/sti_00a50a68.c:
 	.text       start:0x00A50A68 end:0x00A50AB8
 
 unk/text_00A50AB8.c:
@@ -34810,19 +34810,19 @@ unk/text_00A50AB8.c:
 unk/text_00A50E30.c:
 	.text       start:0x00A50E30 end:0x00A50E94
 
-nonmatching/func_00a50e94.c:
+nonmatching/sti_00a50e94.c:
 	.text       start:0x00A50E94 end:0x00A50F10
 
 unk/text_00A5100C.c:
 	.text       start:0x00A5100C end:0x00A51070
 
-nonmatching/func_00a51070.c:
+nonmatching/sti_00a51070.c:
 	.text       start:0x00A51070 end:0x00A510B8
 
 unk/text_00A511E8.c:
 	.text       start:0x00A511E8 end:0x00A51280
 
-nonmatching/func_00a513e4.c:
+nonmatching/sti_00a513e4.c:
 	.text       start:0x00A513E4 end:0x00A5142C
 
 unk/text_00A51554.c:
@@ -34831,7 +34831,7 @@ unk/text_00A51554.c:
 unk/text_00A517B8.c:
 	.text       start:0x00A517B8 end:0x00A51820
 
-nonmatching/func_00a51820.c:
+nonmatching/sti_00a51820.c:
 	.text       start:0x00A51820 end:0x00A51868
 
 unk/text_00A51884.c:
@@ -34843,10 +34843,10 @@ unk/text_00A518EC.c:
 unk/text_00A51EDC.c:
 	.text       start:0x00A51EDC end:0x00A51F1C
 
-nonmatching/func_00a525d4.c:
+nonmatching/sti_00a525d4.c:
 	.text       start:0x00A525D4 end:0x00A52650
 
-nonmatching/func_00a52694.c:
+nonmatching/sti_00a52694.c:
 	.text       start:0x00A52694 end:0x00A52710
 
 unk/text_00A5283C.c:
@@ -34858,7 +34858,7 @@ unk/text_00A52E0C.c:
 unk/text_00A52E70.c:
 	.text       start:0x00A52E70 end:0x00A52EAC
 
-nonmatching/func_00a52eac.c:
+nonmatching/sti_00a52eac.c:
 	.text       start:0x00A52EAC end:0x00A52EF4
 
 unk/text_00A5359C.c:
@@ -34879,7 +34879,7 @@ unk/text_00A53FF0.c:
 unk/text_00A54250.c:
 	.text       start:0x00A54250 end:0x00A542B8
 
-nonmatching/func_00a542b8.c:
+nonmatching/sti_00a542b8.c:
 	.text       start:0x00A542B8 end:0x00A54334
 
 unk/text_00A544DC.c:
@@ -34891,7 +34891,7 @@ unk/text_00A54540.c:
 unk/text_00A5759C.c:
 	.text       start:0x00A5759C end:0x00A57600
 
-nonmatching/func_00a578f0.c:
+nonmatching/sti_00a578f0.c:
 	.text       start:0x00A578F0 end:0x00A57938
 
 unk/text_00A57954.c:
@@ -34912,13 +34912,13 @@ unk/text_00A5B058.c:
 unk/text_00A5C244.c:
 	.text       start:0x00A5C244 end:0x00A5C2DC
 
-nonmatching/func_00a5d7f8.c:
+nonmatching/sti_00a5d7f8.c:
 	.text       start:0x00A5D7F8 end:0x00A5D874
 
 unk/text_00A5D90C.c:
 	.text       start:0x00A5D90C end:0x00A5D970
 
-nonmatching/func_00a5d970.c:
+nonmatching/sti_00a5d970.c:
 	.text       start:0x00A5D970 end:0x00A5D9B8
 
 unk/text_00A5DA38.c:
@@ -34942,13 +34942,13 @@ unk/text_00A5E814.c:
 unk/text_00A5EA6C.c:
 	.text       start:0x00A5EA6C end:0x00A5EAAC
 
-nonmatching/func_00a5eb64.c:
+nonmatching/sti_00a5eb64.c:
 	.text       start:0x00A5EB64 end:0x00A5EC08
 
 unk/text_00A5EC4C.c:
 	.text       start:0x00A5EC4C end:0x00A5ECB4
 
-nonmatching/func_00a5ecb4.c:
+nonmatching/sti_00a5ecb4.c:
 	.text       start:0x00A5ECB4 end:0x00A5ED30
 
 unk/text_00A5ED70.c:
@@ -34969,7 +34969,7 @@ unk/text_00A5F05C.c:
 unk/text_00A5F108.c:
 	.text       start:0x00A5F108 end:0x00A5F184
 
-nonmatching/func_00a5f184.c:
+nonmatching/sti_00a5f184.c:
 	.text       start:0x00A5F184 end:0x00A5F1F8
 
 unk/text_00A5F21C.c:
@@ -34990,13 +34990,13 @@ unk/text_00A5FA84.c:
 unk/text_00A5FB9C.c:
 	.text       start:0x00A5FB9C end:0x00A5FC38
 
-nonmatching/func_00a5fc38.c:
+nonmatching/sti_00a5fc38.c:
 	.text       start:0x00A5FC38 end:0x00A5FC80
 
 unk/text_00A60348.c:
 	.text       start:0x00A60348 end:0x00A603F0
 
-nonmatching/func_00a60c90.c:
+nonmatching/sti_00a60c90.c:
 	.text       start:0x00A60C90 end:0x00A60CD8
 
 unk/text_00A60CF8.c:
@@ -35008,7 +35008,7 @@ unk/text_00A60D90.c:
 unk/text_00A60DF8.c:
 	.text       start:0x00A60DF8 end:0x00A60E90
 
-nonmatching/func_00a60e90.c:
+nonmatching/sti_00a60e90.c:
 	.text       start:0x00A60E90 end:0x00A60F00
 
 unk/text_00A60FF8.c:
@@ -35032,19 +35032,19 @@ unk/text_00A6157C.c:
 unk/text_00A61614.c:
 	.text       start:0x00A61614 end:0x00A616AC
 
-nonmatching/func_00a61e30.c:
+nonmatching/sti_00a61e30.c:
 	.text       start:0x00A61E30 end:0x00A61EAC
 
-nonmatching/func_00a61f78.c:
+nonmatching/sti_00a61f70.c:
 	.text       start:0x00A61F70 end:0x00A61FD4
 
-nonmatching/func_00a621f4.c:
+nonmatching/sti_00a621f4.c:
 	.text       start:0x00A621F4 end:0x00A6224C
 
 unk/text_00A62274.c:
 	.text       start:0x00A62274 end:0x00A622F0
 
-nonmatching/func_00a62418.c:
+nonmatching/sti_00a62418.c:
 	.text       start:0x00A62418 end:0x00A62460
 
 unk/text_00A62518.c:
@@ -35056,7 +35056,7 @@ unk/text_00A62580.c:
 unk/text_00A625E8.c:
 	.text       start:0x00A625E8 end:0x00A62650
 
-nonmatching/func_00a62650.c:
+nonmatching/sti_00a62650.c:
 	.text       start:0x00A62650 end:0x00A626CC
 
 unk/text_00A62700.c:
@@ -35089,7 +35089,7 @@ unk/text_00A62E40.c:
 unk/text_00A62ED8.c:
 	.text       start:0x00A62ED8 end:0x00A62FB4
 
-nonmatching/func_00a63120.c:
+nonmatching/sti_00a63120.c:
 	.text       start:0x00A63120 end:0x00A63168
 
 unk/text_00A63188.c:
@@ -35170,10 +35170,10 @@ unk/text_00A66828.c:
 unk/text_00A668C0.c:
 	.text       start:0x00A668C0 end:0x00A66928
 
-nonmatching/func_00a66928.c:
+nonmatching/sti_00a66928.c:
 	.text       start:0x00A66928 end:0x00A66970
 
-nonmatching/func_00a669e8.c:
+nonmatching/sti_00a669e8.c:
 	.text       start:0x00A669E8 end:0x00A66A5C
 
 unk/text_00A66A8C.c:
@@ -35182,7 +35182,7 @@ unk/text_00A66A8C.c:
 unk/text_00A66B24.c:
 	.text       start:0x00A66B24 end:0x00A66BBC
 
-nonmatching/func_00a66c54.c:
+nonmatching/sti_00a66c54.c:
 	.text       start:0x00A66C54 end:0x00A66CC4
 
 unk/text_00A66DD0.c:
@@ -35197,13 +35197,13 @@ unk/text_00A68D94.c:
 unk/text_00A6912C.c:
 	.text       start:0x00A6912C end:0x00A69198
 
-nonmatching/func_00a69198.c:
+nonmatching/sti_00a69198.c:
 	.text       start:0x00A69198 end:0x00A691E0
 
 unk/text_00A69200.c:
 	.text       start:0x00A69200 end:0x00A69268
 
-nonmatching/func_00a6945c.c:
+nonmatching/sti_00a6945c.c:
 	.text       start:0x00A6945C end:0x00A694D8
 
 unk/text_00A69740.c:
@@ -35221,7 +35221,7 @@ unk/text_00A69A60.c:
 unk/text_00A69CA4.c:
 	.text       start:0x00A69CA4 end:0x00A69CE4
 
-nonmatching/func_00a6a448.c:
+nonmatching/sti_00a6a448.c:
 	.text       start:0x00A6A448 end:0x00A6A4B8
 
 unk/text_00A6A61C.c:
@@ -35236,13 +35236,13 @@ unk/text_00A6A908.c:
 unk/text_00A6AACC.c:
 	.text       start:0x00A6AACC end:0x00A6AB0C
 
-nonmatching/func_00a6aca4.c:
+nonmatching/sti_00a6aca4.c:
 	.text       start:0x00A6ACA4 end:0x00A6ACEC
 
 unk/text_00A6AD0C.c:
 	.text       start:0x00A6AD0C end:0x00A6AD74
 
-nonmatching/func_00a6ad74.c:
+nonmatching/sti_00a6ad74.c:
 	.text       start:0x00A6AD74 end:0x00A6ADBC
 
 unk/text_00A6B3B8.c:
@@ -35275,10 +35275,10 @@ unk/text_00A74FE0.c:
 unk/text_00A7544C.c:
 	.text       start:0x00A7544C end:0x00A754E4
 
-nonmatching/func_00a7656c.c:
+nonmatching/sti_00a7656c.c:
 	.text       start:0x00A7656C end:0x00A765DC
 
-nonmatching/func_00a7680c.c:
+nonmatching/sti_00a7680c.c:
 	.text       start:0x00A7680C end:0x00A76858
 
 unk/text_00A76878.c:
@@ -35296,7 +35296,7 @@ unk/text_00A77480.c:
 unk/text_00A77518.c:
 	.text       start:0x00A77518 end:0x00A775B0
 
-nonmatching/func_00a77800.c:
+nonmatching/sti_00a777f8.c:
 	.text       start:0x00A777F8 end:0x00A77870
 
 unk/text_00A77870.c:
@@ -35305,7 +35305,7 @@ unk/text_00A77870.c:
 unk/text_00A7789C.c:
 	.text       start:0x00A7789C end:0x00A778C4
 
-nonmatching/func_00a77c60.c:
+nonmatching/sti_00a77c60.c:
 	.text       start:0x00A77C60 end:0x00A77CDC
 
 unk/text_00A77D18.c:
@@ -35338,7 +35338,7 @@ unk/text_00A7A154.c:
 unk/text_00A7A348.c:
 	.text       start:0x00A7A348 end:0x00A7A3B0
 
-nonmatching/func_00a7a418.c:
+nonmatching/sti_00a7a418.c:
 	.text       start:0x00A7A418 end:0x00A7A460
 
 unk/text_00A7A480.c:
@@ -35368,10 +35368,10 @@ unk/text_00A827B8.c:
 unk/text_00A82924.c:
 	.text       start:0x00A82924 end:0x00A829BC
 
-nonmatching/func_00a829bc.c:
+nonmatching/sti_00a829bc.c:
 	.text       start:0x00A829BC end:0x00A82A38
 
-nonmatching/func_00a82aec.c:
+nonmatching/sti_00a82aec.c:
 	.text       start:0x00A82AEC end:0x00A82B60
 
 unk/text_00A82B88.c:
@@ -35401,10 +35401,10 @@ unk/text_00A83128.c:
 unk/text_00A832D8.c:
 	.text       start:0x00A832D8 end:0x00A83434
 
-nonmatching/func_00a83770.c:
+nonmatching/sti_00a83770.c:
 	.text       start:0x00A83770 end:0x00A837B8
 
-nonmatching/func_00a837dc.c:
+nonmatching/sti_00a837dc.c:
 	.text       start:0x00A837DC end:0x00A83858
 
 unk/text_00A83894.c:
@@ -35416,7 +35416,7 @@ unk/text_00A83A04.c:
 unk/text_00A83B0C.c:
 	.text       start:0x00A83B0C end:0x00A83B38
 
-nonmatching/func_00a83b38.c:
+nonmatching/sti_00a83b38.c:
 	.text       start:0x00A83B38 end:0x00A83BB0
 
 unk/text_00A83C74.c:
@@ -35431,7 +35431,7 @@ unk/text_00A83EE4.c:
 unk/text_00A842D4.c:
 	.text       start:0x00A842D4 end:0x00A84340
 
-nonmatching/func_00a84578.c:
+nonmatching/sti_00a84578.c:
 	.text       start:0x00A84578 end:0x00A845F4
 
 unk/text_00A848A4.c:
@@ -35446,7 +35446,7 @@ unk/text_00A849EC.c:
 unk/text_00A84A58.c:
 	.text       start:0x00A84A58 end:0x00A84AC4
 
-nonmatching/func_00a84ac4.c:
+nonmatching/sti_00a84ac4.c:
 	.text       start:0x00A84AC4 end:0x00A84B0C
 
 unk/text_00A84B30.c:
@@ -35464,7 +35464,7 @@ unk/text_00A85370.c:
 unk/text_00A857E8.c:
 	.text       start:0x00A857E8 end:0x00A858E8
 
-nonmatching/func_00a858e8.c:
+nonmatching/sti_00a858e8.c:
 	.text       start:0x00A858E8 end:0x00A85930
 
 unk/text_00A85958.c:
@@ -35479,7 +35479,7 @@ unk/text_00A85B5C.c:
 unk/text_00A85D44.c:
 	.text       start:0x00A85D44 end:0x00A85DB0
 
-nonmatching/func_00a85e4c.c:
+nonmatching/sti_00a85e4c.c:
 	.text       start:0x00A85E4C end:0x00A85EC8
 
 unk/text_00A85F14.c:
@@ -35518,7 +35518,7 @@ unk/text_00A865B4.c:
 unk/text_00A86700.c:
 	.text       start:0x00A86700 end:0x00A8676C
 
-nonmatching/func_00a8676c.c:
+nonmatching/sti_00a8676c.c:
 	.text       start:0x00A8676C end:0x00A867B4
 
 unk/text_00A867D8.c:
@@ -35533,10 +35533,10 @@ unk/text_00A86994.c:
 unk/text_00A86D9C.c:
 	.text       start:0x00A86D9C end:0x00A86E08
 
-nonmatching/func_00a86e08.c:
+nonmatching/sti_00a86e08.c:
 	.text       start:0x00A86E08 end:0x00A86E50
 
-nonmatching/func_00a86e74.c:
+nonmatching/sti_00a86e74.c:
 	.text       start:0x00A86E74 end:0x00A86EF0
 
 unk/text_00A86FE4.c:
@@ -35551,7 +35551,7 @@ unk/text_00A872E8.c:
 unk/text_00A873C4.c:
 	.text       start:0x00A873C4 end:0x00A87460
 
-nonmatching/func_00a87460.c:
+nonmatching/sti_00a87460.c:
 	.text       start:0x00A87460 end:0x00A874DC
 
 unk/text_00A87530.c:
@@ -35560,10 +35560,10 @@ unk/text_00A87530.c:
 unk/text_00A87754.c:
 	.text       start:0x00A87754 end:0x00A877C0
 
-nonmatching/func_00a877c0.c:
+nonmatching/sti_00a877c0.c:
 	.text       start:0x00A877C0 end:0x00A8783C
 
-nonmatching/func_00a87998.c:
+nonmatching/sti_00a87998.c:
 	.text       start:0x00A87998 end:0x00A87A14
 
 unk/text_00A87A58.c:
@@ -35575,7 +35575,7 @@ unk/text_00A89B9C.c:
 unk/text_00A89F24.c:
 	.text       start:0x00A89F24 end:0x00A89F90
 
-nonmatching/func_00a89f90.c:
+nonmatching/sti_00a89f90.c:
 	.text       start:0x00A89F90 end:0x00A8A00C
 
 unk/text_00A8A05C.c:
@@ -35638,7 +35638,7 @@ unk/text_00A8BDE4.c:
 unk/text_00A8C144.c:
 	.text       start:0x00A8C144 end:0x00A8C270
 
-nonmatching/func_00a8c270.c:
+nonmatching/sti_00a8c270.c:
 	.text       start:0x00A8C270 end:0x00A8C2EC
 
 unk/text_00A8C32C.c:
@@ -35650,7 +35650,7 @@ unk/text_00A8C398.c:
 unk/text_00A8C434.c:
 	.text       start:0x00A8C434 end:0x00A8C4A0
 
-nonmatching/func_00a8c4a0.c:
+nonmatching/sti_00a8c4a0.c:
 	.text       start:0x00A8C4A0 end:0x00A8C4E8
 
 unk/text_00A8C5E4.c:
@@ -35662,7 +35662,7 @@ unk/text_00A8C6F0.c:
 unk/text_00A8C78C.c:
 	.text       start:0x00A8C78C end:0x00A8C828
 
-nonmatching/func_00a8c9f4.c:
+nonmatching/sti_00a8c9f4.c:
 	.text       start:0x00A8C9F4 end:0x00A8CA70
 
 unk/text_00A8CABC.c:
@@ -35680,13 +35680,13 @@ unk/text_00A8CE04.c:
 unk/text_00A8D20C.c:
 	.text       start:0x00A8D20C end:0x00A8D32C
 
-nonmatching/func_00a8d32c.c:
+nonmatching/sti_00a8d32c.c:
 	.text       start:0x00A8D32C end:0x00A8D3A8
 
-nonmatching/func_00a8d400.c:
+nonmatching/sti_00a8d400.c:
 	.text       start:0x00A8D400 end:0x00A8D47C
 
-nonmatching/func_00a8d4c0.c:
+nonmatching/sti_00a8d4c0.c:
 	.text       start:0x00A8D4C0 end:0x00A8D508
 
 unk/text_00A8D5F4.c:
@@ -35776,7 +35776,7 @@ unk/text_00A8FC64.c:
 unk/text_00A90618.c:
 	.text       start:0x00A90618 end:0x00A906D8
 
-nonmatching/func_00a906d8.c:
+nonmatching/sti_00a906d8.c:
 	.text       start:0x00A906D8 end:0x00A90754
 
 unk/text_00A90794.c:
@@ -35791,7 +35791,7 @@ unk/text_00A942D8.c:
 unk/text_00A94348.c:
 	.text       start:0x00A94348 end:0x00A943E8
 
-nonmatching/func_00a94500.c:
+nonmatching/sti_00a94500.c:
 	.text       start:0x00A94500 end:0x00A94570
 
 unk/text_00A946A8.c:
@@ -35803,7 +35803,7 @@ unk/text_00A94780.c:
 unk/text_00A947EC.c:
 	.text       start:0x00A947EC end:0x00A94858
 
-nonmatching/func_00a94858.c:
+nonmatching/sti_00a94858.c:
 	.text       start:0x00A94858 end:0x00A948A0
 
 unk/text_00A948C4.c:
@@ -35872,13 +35872,13 @@ unk/text_00A95954.c:
 unk/text_00A95AEC.c:
 	.text       start:0x00A95AEC end:0x00A95B88
 
-nonmatching/func_00a95b88.c:
+nonmatching/sti_00a95b88.c:
 	.text       start:0x00A95B88 end:0x00A95BF8
 
 unk/text_00A95C24.c:
 	.text       start:0x00A95C24 end:0x00A95CE4
 
-nonmatching/func_00a95ce4.c:
+nonmatching/sti_00a95ce4.c:
 	.text       start:0x00A95CE4 end:0x00A95D60
 
 unk/text_00A95DBC.c:
@@ -35899,7 +35899,7 @@ unk/text_00A96594.c:
 unk/text_00A97A18.c:
 	.text       start:0x00A97A18 end:0x00A97A88
 
-nonmatching/func_00a97af8.c:
+nonmatching/sti_00a97af8.c:
 	.text       start:0x00A97AF8 end:0x00A97B40
 
 unk/text_00A97B68.c:
@@ -35917,13 +35917,13 @@ unk/text_00A98468.c:
 unk/text_00A98588.c:
 	.text       start:0x00A98588 end:0x00A9862C
 
-nonmatching/func_00a9862c.c:
+nonmatching/sti_00a9862c.c:
 	.text       start:0x00A9862C end:0x00A9869C
 
 unk/text_00A98770.c:
 	.text       start:0x00A98770 end:0x00A98810
 
-nonmatching/func_00a98810.c:
+nonmatching/sti_00a98810.c:
 	.text       start:0x00A98810 end:0x00A98880
 
 unk/text_00A988B0.c:
@@ -35968,7 +35968,7 @@ unk/text_00A9A7A0.c:
 unk/text_00A9A97C.c:
 	.text       start:0x00A9A97C end:0x00A9A9F8
 
-nonmatching/func_00a9a9f8.c:
+nonmatching/sti_00a9a9f8.c:
 	.text       start:0x00A9A9F8 end:0x00A9AA74
 
 unk/text_00A9AAC4.c:
@@ -35980,7 +35980,7 @@ unk/text_00A9ADB4.c:
 unk/text_00A9AFB4.c:
 	.text       start:0x00A9AFB4 end:0x00A9B024
 
-nonmatching/func_00a9b21c.c:
+nonmatching/sti_00a9b21c.c:
 	.text       start:0x00A9B21C end:0x00A9B298
 
 unk/text_00A9B478.c:
@@ -35989,13 +35989,13 @@ unk/text_00A9B478.c:
 unk/text_00A9B72C.c:
 	.text       start:0x00A9B72C end:0x00A9B7CC
 
-nonmatching/func_00a9b7cc.c:
+nonmatching/sti_00a9b7cc.c:
 	.text       start:0x00A9B7CC end:0x00A9B83C
 
 unk/text_00A9B86C.c:
 	.text       start:0x00A9B86C end:0x00A9B90C
 
-nonmatching/func_00a9ba58.c:
+nonmatching/sti_00a9ba58.c:
 	.text       start:0x00A9BA58 end:0x00A9BAC8
 
 unk/text_00A9BAF8.c:
@@ -36028,10 +36028,10 @@ unk/text_00A9C114.c:
 unk/text_00A9C254.c:
 	.text       start:0x00A9C254 end:0x00A9C2F4
 
-nonmatching/func_00a9c2f4.c:
+nonmatching/sti_00a9c2f4.c:
 	.text       start:0x00A9C2F4 end:0x00A9C33C
 
-nonmatching/func_00a9c364.c:
+nonmatching/sti_00a9c364.c:
 	.text       start:0x00A9C364 end:0x00A9C3AC
 
 unk/text_00A9D5EC.c:
@@ -36046,7 +36046,7 @@ unk/text_00A9F1E4.c:
 unk/text_00AA0BAC.c:
 	.text       start:0x00AA0BAC end:0x00AA0C1C
 
-nonmatching/func_00aa0c1c.c:
+nonmatching/sti_00aa0c1c.c:
 	.text       start:0x00AA0C1C end:0x00AA0C98
 
 unk/text_00AA693C.c:
@@ -36091,10 +36091,10 @@ unk/text_00AA767C.c:
 unk/text_00AA77AC.c:
 	.text       start:0x00AA77AC end:0x00AA786C
 
-nonmatching/func_00aa7abc.c:
+nonmatching/sti_00aa7abc.c:
 	.text       start:0x00AA7ABC end:0x00AA7B38
 
-nonmatching/func_00aa7b94.c:
+nonmatching/sti_00aa7b94.c:
 	.text       start:0x00AA7B94 end:0x00AA7C10
 
 unk/text_00AA7C74.c:
@@ -36103,7 +36103,7 @@ unk/text_00AA7C74.c:
 unk/text_00AA7E14.c:
 	.text       start:0x00AA7E14 end:0x00AA7E54
 
-nonmatching/func_00aa7e54.c:
+nonmatching/sti_00aa7e54.c:
 	.text       start:0x00AA7E54 end:0x00AA7ED0
 
 unk/text_00AA7F2C.c:
@@ -36127,7 +36127,7 @@ unk/text_00AA82EC.c:
 unk/text_00AA838C.c:
 	.text       start:0x00AA838C end:0x00AA842C
 
-nonmatching/func_00aa842c.c:
+nonmatching/sti_00aa842c.c:
 	.text       start:0x00AA842C end:0x00AA849C
 
 unk/text_00AA84CC.c:
@@ -36142,7 +36142,7 @@ unk/text_00AA86AC.c:
 unk/text_00AA8750.c:
 	.text       start:0x00AA8750 end:0x00AA87F4
 
-nonmatching/func_00aa87f4.c:
+nonmatching/sti_00aa87f4.c:
 	.text       start:0x00AA87F4 end:0x00AA8864
 
 unk/text_00AA8894.c:
@@ -36160,7 +36160,7 @@ unk/text_00AA8B18.c:
 unk/text_00AA8CE0.c:
 	.text       start:0x00AA8CE0 end:0x00AA8D08
 
-nonmatching/func_00aa8d08.c:
+nonmatching/sti_00aa8d08.c:
 	.text       start:0x00AA8D08 end:0x00AA8D84
 
 unk/text_00AA8E50.c:
@@ -36172,13 +36172,13 @@ unk/text_00AA92E4.c:
 unk/text_00AA9F64.c:
 	.text       start:0x00AA9F64 end:0x00AA9FE4
 
-nonmatching/func_00aaa514.c:
+nonmatching/sti_00aaa514.c:
 	.text       start:0x00AAA514 end:0x00AAA55C
 
-nonmatching/func_00aaa5fc.c:
+nonmatching/sti_00aaa5fc.c:
 	.text       start:0x00AAA5FC end:0x00AAA644
 
-nonmatching/func_00aaa670.c:
+nonmatching/sti_00aaa670.c:
 	.text       start:0x00AAA670 end:0x00AAA6EC
 
 unk/text_00AAA750.c:
@@ -36196,7 +36196,7 @@ unk/text_00AAA9BC.c:
 unk/text_00AAAA60.c:
 	.text       start:0x00AAAA60 end:0x00AAAB04
 
-nonmatching/func_00aaab04.c:
+nonmatching/sti_00aaab04.c:
 	.text       start:0x00AAAB04 end:0x00AAAB74
 
 unk/text_00AAABA8.c:
@@ -36214,7 +36214,7 @@ unk/text_00AAAD94.c:
 unk/text_00AAAF88.c:
 	.text       start:0x00AAAF88 end:0x00AAAFC8
 
-nonmatching/func_00aaafc8.c:
+nonmatching/sti_00aaafc8.c:
 	.text       start:0x00AAAFC8 end:0x00AAB038
 
 unk/text_00AAB06C.c:
@@ -36226,16 +36226,16 @@ unk/text_00AAB110.c:
 unk/text_00AAB1B4.c:
 	.text       start:0x00AAB1B4 end:0x00AAB258
 
-nonmatching/func_00aab258.c:
+nonmatching/sti_00aab258.c:
 	.text       start:0x00AAB258 end:0x00AAB2A0
 
 unk/text_00AAB340.c:
 	.text       start:0x00AAB340 end:0x00AAB3F4
 
-nonmatching/func_00aab3f4.c:
+nonmatching/sti_00aab3f4.c:
 	.text       start:0x00AAB3F4 end:0x00AAB470
 
-nonmatching/func_00aab4d4.c:
+nonmatching/sti_00aab4d4.c:
 	.text       start:0x00AAB4D4 end:0x00AAB51C
 
 unk/text_00AADE4C.c:
@@ -36292,7 +36292,7 @@ unk/text_00AAF1E0.c:
 unk/text_00AAF254.c:
 	.text       start:0x00AAF254 end:0x00AAF2C8
 
-nonmatching/func_00aaf2c8.c:
+nonmatching/sti_00aaf2c8.c:
 	.text       start:0x00AAF2C8 end:0x00AAF33C
 
 unk/text_00AAF374.c:
@@ -36331,7 +36331,7 @@ unk/text_00AAFBA8.c:
 unk/text_00AAFE6C.c:
 	.text       start:0x00AAFE6C end:0x00AAFEE4
 
-nonmatching/func_00aaffbc.c:
+nonmatching/sti_00aaffbc.c:
 	.text       start:0x00AAFFBC end:0x00AB0038
 
 unk/text_00AB0094.c:
@@ -36343,7 +36343,7 @@ unk/text_00AB0274.c:
 unk/text_00AB02EC.c:
 	.text       start:0x00AB02EC end:0x00AB0364
 
-nonmatching/func_00ab0364.c:
+nonmatching/sti_00ab0364.c:
 	.text       start:0x00AB0364 end:0x00AB03AC
 
 unk/text_00AB03DC.c:
@@ -36358,7 +36358,7 @@ unk/text_00AB0504.c:
 unk/text_00AB05B0.c:
 	.text       start:0x00AB05B0 end:0x00AB0660
 
-nonmatching/func_00ab0660.c:
+nonmatching/sti_00ab0660.c:
 	.text       start:0x00AB0660 end:0x00AB06A8
 
 unk/text_00AB0758.c:

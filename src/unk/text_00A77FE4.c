@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct MtDTI { void *vt; } MtDTI;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
 extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
 extern void func_002360e4(void *);
@@ -19,23 +19,23 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6cadc;
     return d;
 }
-void func_00a77fe4(void)
+void sti_00a77fe4(void)
 {
-    func_004f643c(&data_00b85590, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00b85590, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&aDLContents_DTI, "aDLContents", &aAppAreaBase_DTI, 0xcb68), func_002360e4, &svcExitProcess);
 }
 
-void func_00a78080(void)
+void sti_00a78080(void)
 {
-    func_004f643c(&data_00b85688, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00b85688, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a780c0(void)
+void sti_00a780c0(void)
 {
-    func_004f643c(&data_00b85690, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00b85690, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a78100(void)
+void sti_00a78100(void)
 {
-    func_004f643c(&data_00b856a0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00b856a0, 9999, 12, 31, 23, 59, 59);
 }

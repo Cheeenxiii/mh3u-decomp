@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b71e40;
     return d;
 }
-void func_00a9afb4(void)
+void sti_00a9afb4(void)
 {
     func_00a443b0(ctor(&nYuv_EncodeParam_DTI, "nYuv::EncodeParam", &data_00d6d7f4, 0x1c), func_0053d080, &svcExitProcess);
 }

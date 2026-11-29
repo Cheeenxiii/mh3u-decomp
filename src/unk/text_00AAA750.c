@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c06910;
 extern u8 data_00c06928;
 typedef struct MtDTI { void *vt; } MtDTI;
@@ -12,14 +12,14 @@ extern MtDTI uEnemy_EmJointCallback_DTI, uCharacter_Callback_DTI;
 extern void *data_00b74f9c;
 extern u8 svcExitProcess;
 
-void func_00aaa750(void)
+void sti_00aaa750(void)
 {
-    func_004f643c(&data_00c06910, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c06910, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00aaa790(void)
+void sti_00aaa790(void)
 {
-    func_004f643c(&data_00c06928, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c06928, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -28,8 +28,8 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b74f9c;
     return d;
 }
-void func_00aaa7d0(void)
+void sti_00aaa7d0(void)
 {
-    func_004f643c(&data_00c72918, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c72918, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&uEnemy_EmJointCallback_DTI, "uEnemy::EmJointCallback", &uCharacter_Callback_DTI, 0x8), func_00836a50, &svcExitProcess);
 }

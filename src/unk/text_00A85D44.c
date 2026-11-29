@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6d528;
     return d;
 }
-void func_00a85d44(void)
+void sti_00a85d44(void)
 {
     func_00a443b0(ctor(&uBokehFilter_DTI, "uBokehFilter", &uFilter_DTI, 0x78), func_002aaae0, &svcExitProcess);
 }

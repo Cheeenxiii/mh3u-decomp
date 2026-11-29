@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c728b8;
 extern u8 data_00c728c0;
 typedef struct MtDTI { void *vt; } MtDTI;
@@ -12,14 +12,14 @@ extern MtDTI uFakeLight_DTI, uBaseModel_DTI;
 extern void *data_00b6c90c;
 extern u8 svcExitProcess;
 
-void func_00a770cc(void)
+void sti_00a770cc(void)
 {
-    func_004f643c(&data_00c728b8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c728b8, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a7710c(void)
+void sti_00a7710c(void)
 {
-    func_004f643c(&data_00c728c0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c728c0, 9999, 12, 31, 23, 59, 59);
 }
 
 static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
@@ -28,8 +28,8 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6c90c;
     return d;
 }
-void func_00a7714c(void)
+void sti_00a7714c(void)
 {
-    func_004f643c(&data_00c9c6f0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c9c6f0, 9999, 12, 31, 23, 59, 59);
     func_00a443b0(ctor(&uFakeLight_DTI, "uFakeLight", &uBaseModel_DTI, 0x1f8), func_001f0850, &svcExitProcess);
 }

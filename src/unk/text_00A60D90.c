@@ -12,7 +12,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b76e2c;
     return d;
 }
-void func_00a60d90(void)
+void sti_00a60d90(void)
 {
     func_00a443b0(ctor(&sCapture_DTI, "sCapture", &cSystem_DTI, 0x14), func_00953e94, &svcExitProcess);
 }

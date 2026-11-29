@@ -7,7 +7,7 @@ extern void func_0030b564(void *);
 extern MtDTI uMotionCamera_DTI, uCamera_DTI;
 extern void *data_00b6dcc4;
 extern u8 svcExitProcess;
-extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
 extern u8 data_00c7d210;
 extern u8 data_00c842a8;
 extern u8 data_00c930f0;
@@ -18,22 +18,22 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b6dcc4;
     return d;
 }
-void func_00a8c144(void)
+void sti_00a8c144(void)
 {
     func_00a443b0(ctor(&uMotionCamera_DTI, "uMotionCamera", &uCamera_DTI, 0x148), func_0030b564, &svcExitProcess);
 }
 
-void func_00a8c1b0(void)
+void sti_00a8c1b0(void)
 {
-    func_004f643c(&data_00c7d210, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c7d210, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a8c1f0(void)
+void sti_00a8c1f0(void)
 {
-    func_004f643c(&data_00c842a8, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c842a8, 9999, 12, 31, 23, 59, 59);
 }
 
-void func_00a8c230(void)
+void sti_00a8c230(void)
 {
-    func_004f643c(&data_00c930f0, 9999, 12, 31, 23, 59, 59);
+    nn_fnd_DateTime_ctor(&data_00c930f0, 9999, 12, 31, 23, 59, 59);
 }

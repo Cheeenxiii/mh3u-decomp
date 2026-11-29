@@ -9,7 +9,7 @@ extern MtDTI uCamera_DTI, cUnit_DTI;
 extern void *data_00b756a4;
 extern u8 svcExitProcess;
 
-void func_00a5f108(void) {
+void sti_00a5f108(void) {
     data_00cb8f84 = 0;
 }
 
@@ -19,7 +19,7 @@ static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 si
     d->vt = &data_00b756a4;
     return d;
 }
-void func_00a5f11c(void)
+void sti_00a5f11c(void)
 {
     func_00a443b0(ctor(&uCamera_DTI, "uCamera", &cUnit_DTI, 0xd0), func_0089c6f8, &svcExitProcess);
 }
