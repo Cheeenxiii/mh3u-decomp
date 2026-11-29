@@ -1,15 +1,8 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 MtGeomSphere_DTI;
-
-void MtGeomSphere_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&MtGeomSphere_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
-}
-
-void func_002840ec(void)
-{
+void MtGeomSphere_vf6(u8 *self, void **arg1) {
+    (*(f32 *)((u8 *)(self) + 0x10)) = (*(f32 (**)(void **))((u8 *)(*arg1) + 0x20))(arg1);
+    (*(f32 *)((u8 *)(self) + 0x14)) = (*(f32 (**)(void **))((u8 *)(*arg1) + 0x20))(arg1);
+    (*(f32 *)((u8 *)(self) + 0x18)) = (*(f32 (**)(void **))((u8 *)(*arg1) + 0x20))(arg1);
+    (*(f32 *)((u8 *)(self) + 0x1C)) = (*(f32 (**)(void **))((u8 *)(*arg1) + 0x20))(arg1);
 }

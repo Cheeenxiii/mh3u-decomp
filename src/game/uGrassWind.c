@@ -1,19 +1,17 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-extern Alloc *MtDTI_allocator(void *dti);
-typedef struct { void *vt; char pad[0x7c0]; void *res; } Obj;
-extern char data_00b4efcc[];
-extern void *data_00ca8984;
-extern char uGrassWind_DTI[];
-extern void removeElement_0063be7c(void *mgr, Obj *self);
-extern void func_0097e030(void *r);
-extern Obj *uGrassEffect_dtor_002ad120(Obj *self);
-static __inline void rel(void **slot) { if (*slot) { func_0097e030(*slot); *slot = 0; } }
-static __inline Obj *dtor(Obj *self) { self->vt = data_00b4efcc; removeElement_0063be7c(data_00ca8984, self); if (self->res) { void **s = &self->res; func_0097e030(*s); *s = 0; } return uGrassEffect_dtor_002ad120(self); }
-static __inline void del(void *p) { Alloc *a = MtDTI_allocator(uGrassWind_DTI); a->vt->free(a, p); }
+#include "types.h"
 
-void uGrassWind_destroy(Obj *self)
-{
-    del(dtor(self));
+extern s32 data_00d693e8;
+
+void func_001f2568(u8 *arg0) {
+    (*(s32 *)((u8 *)(arg0) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 0));
+    (*(s32 *)((u8 *)(arg0) + 4)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 4));
+    (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 8));
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 0xC));
+}
+
+void func_001f2594(u8 *arg0) {
+    (*(s32 *)((u8 *)(arg0) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 0));
+    (*(s32 *)((u8 *)(arg0) + 4)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 4));
+    (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 8));
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) (*(s32 *)((u8 *)(&data_00d693e8) + 0xC));
 }

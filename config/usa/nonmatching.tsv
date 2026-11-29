@@ -168,13 +168,12 @@ nonmatching/uEffect002_vf16.c	0	0x001A23F8	0x001A24AC
 nonmatching/init_001a28f0.c	0	0x001A28F0	0x001A292C
 nonmatching/uEffect003_vf16.c	0	0x001A299C	0x001A2A2C
 nonmatching/setMoveTarget.c	0	0x001A4AEC	0x001A4B70
-nonmatching/func_001a564c.c	0	0x001A564C	0x001A56A0
 nonmatching/uEffect007_vf16.c	0	0x001A6A5C	0x001A6B10
 nonmatching/uEffect008_vf16.c	0	0x001A7DE4	0x001A7E98
-nonmatching/setTransform.c	0	0x001A9A24	0x001A9A5C
 nonmatching/uEffect009_vf16.c	0	0x001AA060	0x001AA114
 nonmatching/uEffect010_vf18.c	0	0x001AB670	0x001AB6D0
 nonmatching/init_001ac990.c	0	0x001AC990	0x001AC9E8
+nonmatching/uEffect012_vf9.c	0	0x001AD3BC	0x001AD488
 nonmatching/init_001ad6bc.c	0	0x001AD6BC	0x001AD6F4
 nonmatching/func_001af718.c	0	0x001AF718	0x001AF760
 nonmatching/uEffect013_vf16.c	0	0x001AF764	0x001AF818
@@ -183,7 +182,6 @@ nonmatching/uEffect014_vf9.c	0	0x001B1668	0x001B16E0
 nonmatching/uEffect016_clearParticles.c	0	0x001B3A90	0x001B3B18
 nonmatching/func_001b5180.c	0	0x001B5180	0x001B51EC
 nonmatching/func_001b62e0.c	0	0x001B62E0	0x001B6314
-nonmatching/func_001bbd18.c	0	0x001BBD18	0x001BBD70
 nonmatching/uEffect019_vf16.c	0	0x001BC83C	0x001BC8F0
 nonmatching/uEffect020_vf16.c	0	0x001C07DC	0x001C0890
 nonmatching/uEffect021_vf16.c	0	0x001C27FC	0x001C28B0
@@ -208,19 +206,15 @@ nonmatching/init_001d5558.c	0	0x001D5558	0x001D55CC
 nonmatching/func_001d5d10.c	0	0x001D5D10	0x001D5D48
 nonmatching/func_001d759c.c	0	0x001D759C	0x001D75D0
 nonmatching/init_001dccac.c	0	0x001DCCAC	0x001DCD0C
-nonmatching/func_001dcd80.c	0	0x001DCD80	0x001DCDF0
 nonmatching/func_001dd468.c	0	0x001DD468	0x001DD4A0
 nonmatching/initList.c	0	0x001DED0C	0x001DED44
-nonmatching/func_001dedb0.c	0	0x001DEDB0	0x001DEE00
 nonmatching/uEffect049_vf9.c	0	0x001E33EC	0x001E3464
 nonmatching/func_001e4614.c	0	0x001E4614	0x001E4648
-nonmatching/func_001e6de0.c	0	0x001E6DE0	0x001E6E50
 nonmatching/uEffect053_vf16.c	0	0x001E6E54	0x001E6F08
 nonmatching/func_001e9b4c.c	0	0x001E9B4C	0x001E9B74
 nonmatching/uEffect054_vf16.c	0	0x001E9DC8	0x001E9E7C
 nonmatching/func_001ea898.c	0	0x001EA898	0x001EA8C0
 nonmatching/init_001ebdf4.c	0	0x001EBDF4	0x001EBE4C
-nonmatching/uEffect060_vf6.c	0	0x001EC8D4	0x001EC94C
 nonmatching/func_001ec958.c	0	0x001EC958	0x001EC9C4
 nonmatching/uCharacter_dtor_001ecfd8.c	0	0x001ECFD4	0x001ED04C
 nonmatching/uEffect062_vf9.c	0	0x001ED6AC	0x001ED710
@@ -239,12 +233,10 @@ nonmatching/func_001f2890.c	0	0x001F2890	0x001F28C0
 nonmatching/func_001f2e40.c	0	0x001F2E40	0x001F2E80
 nonmatching/func_001f38dc.c	0	0x001F38DC	0x001F3900
 nonmatching/setTarget_001f5544.c	0	0x001F5544	0x001F5598
-nonmatching/func_001f55e8.c	0	0x001F55E8	0x001F560C
 nonmatching/func_001f5694.c	0	0x001F5694	0x001F56E4
 nonmatching/uSpotLight_dtor.c	0	0x001F5FF0	0x001F606C
 nonmatching/uSpotLight_dtor_001f607c.c	0	0x001F607C	0x001F60DC
 nonmatching/uSunFilter_FilterProperty_vf4.c	0	0x001F60E8	0x001F6534
-nonmatching/uSysIDMenu_vf9.c	0	0x001F7898	0x001F78F4
 nonmatching/MtCtrAllocator_vf1.c	0	0x001F7DCC	0x001F7E08
 nonmatching/func_001fcb48.c	0	0x001FCB48	0x001FCB70
 nonmatching/calcDistSqToPlane.c	0	0x001FE018	0x001FE094
@@ -258,7 +250,6 @@ nonmatching/setFlag_0022e57c.c	0	0x0022E57C	0x0022E5A8
 nonmatching/isFlagOn.c	0	0x0022E5AC	0x0022E5D8
 nonmatching/func_002321f8.c	0	0x002321F8	0x00232274
 nonmatching/func_002363a0.c	0	0x002363A0	0x00236414
-nonmatching/func_00236e8c.c	0	0x00236E8C	0x00236EC4
 nonmatching/cGUIObjRoot_vf4.c	0	0x00237458	0x00237708
 nonmatching/cGUIObjRoot_vf21.c	0	0x002378B8	0x00237908
 nonmatching/func_00237c04.c	0	0x00237C04	0x00237C84
@@ -282,7 +273,6 @@ nonmatching/func_00256f1c.c	0	0x00256F1C	0x00257048
 nonmatching/initStatusData.c	0	0x00257094	0x002570F4
 nonmatching/func_002570fc.c	0	0x002570FC	0x0025712C
 nonmatching/func_0025712c.c	0	0x0025712C	0x00257184
-nonmatching/func_00257184.c	0	0x00257184	0x002571E0
 nonmatching/func_002571e0.c	0	0x002571E0	0x00257238
 nonmatching/func_00257844.c	0	0x00257844	0x002578A0
 nonmatching/func_00257d30.c	0	0x00257D30	0x00257D58
@@ -294,19 +284,15 @@ nonmatching/sMH3Network_dtor.c	0	0x0025A35C	0x0025A3DC
 nonmatching/setTarget_0025a428.c	0	0x0025A428	0x0025A4A4
 nonmatching/uActorModel_dtor.c	0	0x0025ABF4	0x0025AC60
 nonmatching/remapButtonFlags.c	0	0x0025B224	0x0025B280
-nonmatching/uBaseEffect_vf33.c	0	0x0025C9B0	0x0025C9E4
 nonmatching/func_0025d040.c	0	0x0025D040	0x0025D080
 nonmatching/func_0025d734.c	0	0x0025D734	0x0025D774
 nonmatching/uConstraint_cConstraint_vf8.c	0	0x0025EFF8	0x0025F024
-nonmatching/uConstraint_cConstraint_vf7.c	0	0x0025F024	0x0025F050
 nonmatching/uConstraint_vf26.c	0	0x0025F0BC	0x0025F138
 nonmatching/uCnsMatrix_vf24.c	0	0x0025F13C	0x0025F168
 nonmatching/setModel_00260994.c	0	0x00260994	0x00260A00
 nonmatching/uDynamicSbc_vf9.c	0	0x00261C60	0x00261CD8
 nonmatching/func_00262850.c	0	0x00262850	0x00262878
-nonmatching/startAction_002628e8.c	0	0x002628E8	0x00262958
 nonmatching/uEffect055M_vf9.c	0	0x00263BA8	0x00263BF8
-nonmatching/func_002641dc.c	0	0x002641DC	0x00264210
 nonmatching/func_002644e4.c	0	0x002644E4	0x00264510
 nonmatching/startMotion_00264780.c	0	0x00264780	0x002647EC
 nonmatching/uGameCamera_updateCamera_0026953c.c	0	0x0026953C	0x00269598
@@ -332,7 +318,6 @@ nonmatching/uSysIDLobby_vf34.c	0	0x002838C4	0x0028393C
 nonmatching/func_00284128.c	0	0x00284128	0x00284148
 nonmatching/func_002842c4.c	0	0x002842C4	0x0028431C
 nonmatching/func_002843bc.c	0	0x002843BC	0x002843DC
-nonmatching/func_00284554.c	0	0x00284554	0x0028457C
 nonmatching/func_00284638.c	0	0x00284638	0x002846B4
 nonmatching/func_0028496c.c	0	0x0028496C	0x0028498C
 nonmatching/func_00284c3c.c	0	0x00284C3C	0x00284C5C
@@ -632,6 +617,7 @@ nonmatching/func_0037c98c.c	0	0x0037C984	0x0037C9CC
 nonmatching/func_0037ebc4.c	0	0x0037EBC4	0x0037EC00
 nonmatching/uIDLobbyMyhBox_vf58.c	0	0x0037EC74	0x0037ED80
 nonmatching/init_0038145c.c	0	0x0038145C	0x003814A0
+nonmatching/uIDLobbyMyhMe1_vf0.c	0	0x003816F4	0x00381850
 nonmatching/func_00385044.c	0	0x00385044	0x00385214
 nonmatching/loadTextures_00385b84.c	0	0x00385B84	0x00385EFC
 nonmatching/func_00387714.c	0	0x00387714	0x00387734
@@ -843,7 +829,9 @@ nonmatching/uIDCommonHunterNote_setupHunterNoteText.c	0	0x0042B3D8	0x0042B624
 nonmatching/uIDCommonInfoDialog_vf59.c	0	0x0042B7E0	0x0042B914
 nonmatching/uIDLobbyFisheryRoot_vf16.c	0	0x0042E154	0x0042E300
 nonmatching/func_0042ee2c.c	0	0x0042EE2C	0x0042EE7C
+nonmatching/uIDLobbyGuestHunter_updateHunterModel.c	0	0x0042EE7C	0x0042EFB4
 nonmatching/func_0042f238.c	0	0x0042F238	0x0042F2B4
+nonmatching/func_0042fb10.c	0	0x0042FB10	0x0042FBA0
 nonmatching/func_00430574.c	0	0x00430574	0x004305D4
 nonmatching/func_004305dc.c	0	0x004305D8	0x00430618
 nonmatching/func_00430e18.c	0	0x00430E18	0x00430E8C
@@ -1246,7 +1234,6 @@ nonmatching/func_0056e4fc.c	0	0x0056E4FC	0x0056E574
 nonmatching/nDraw_MaterialStdRM_vf18.c	0	0x0056FDD0	0x0056FE1C
 nonmatching/nDraw_VramAllocator_dtor.c	0	0x00570388	0x005703DC
 nonmatching/func_00570d90.c	0	0x00570D90	0x00570DC8
-nonmatching/nDraw_MaterialToonSMEM_vf15.c	0	0x00572998	0x00572A28
 nonmatching/nDraw_Scene_dtor_00574050.c	0	0x00574050	0x005741AC
 nonmatching/func_00574320.c	0	0x00574320	0x00574350
 nonmatching/func_005743b0.c	0	0x005743B0	0x0057443C
@@ -1295,6 +1282,7 @@ nonmatching/blendColor_0059b470.c	0	0x0059B470	0x0059B4DC
 nonmatching/findEntryIndexByValue.c	0	0x0059CA54	0x0059CAA4
 nonmatching/func_0059d0b8.c	0	0x0059D0B8	0x0059D138
 nonmatching/endEffect.c	0	0x0059D608	0x0059D654
+nonmatching/func_0059f3b0.c	0	0x0059F3B0	0x0059F4C8
 nonmatching/func_0059fd2c.c	2	0x0059FD2C	0x0059FDA0
 nonmatching/func_005a429c.c	0	0x005A429C	0x005A4310
 nonmatching/func_005a489c.c	0	0x005A489C	0x005A4910
@@ -1456,7 +1444,6 @@ nonmatching/func_0063ce98.c	0	0x0063CE98	0x0063CF18
 nonmatching/func_0063d13c.c	0	0x0063D13C	0x0063D19C
 nonmatching/func_0063dd44.c	0	0x0063DD44	0x0063DDC0
 nonmatching/func_0063e6a0.c	0	0x0063E6A0	0x0063E71C
-nonmatching/func_0063e898.c	0	0x0063E898	0x0063E984
 nonmatching/func_0063f0c4.c	0	0x0063F0C4	0x0063F148
 nonmatching/setItemSlot.c	0	0x0063F874	0x0063F8EC
 nonmatching/func_0063fb84.c	0	0x0063FB84	0x0063FBB4
@@ -1539,6 +1526,7 @@ nonmatching/uEm009_vf48.c	0	0x006E2750	0x006E2798
 nonmatching/uEm009_vf46.c	0	0x006E688C	0x006E68CC
 nonmatching/func_006e6b3c.c	0	0x006E6B38	0x006E6B78
 nonmatching/func_006e8218.c	0	0x006E8218	0x006E829C
+nonmatching/func_006f2a94.c	0	0x006F2A94	0x006F2BCC
 nonmatching/init_006f8f48.c	0	0x006F8F48	0x006F8F80
 nonmatching/uEm012_vf59.c	0	0x006FA810	0x006FA868
 nonmatching/func_006fe524.c	0	0x006FE524	0x006FE5F4
@@ -1580,7 +1568,6 @@ nonmatching/func_007872b8.c	0	0x007872B8	0x00787464
 nonmatching/func_0078c6f8.c	0	0x0078C6F8	0x0078C88C
 nonmatching/uEm030_vf56.c	0	0x0078D65C	0x0078D6E0
 nonmatching/func_0078ecd0.c	0	0x0078ECC4	0x0078ED2C
-nonmatching/func_007927b0.c	0	0x007927B0	0x007928E4
 nonmatching/uEm033_vf49.c	0	0x00796A50	0x00796CF4
 nonmatching/func_007970d8.c	0	0x007970D8	0x007971E4
 nonmatching/func_00799134.c	0	0x00799134	0x007991AC
@@ -1758,6 +1745,7 @@ nonmatching/func_0088e5f0.c	0	0x0088E5F0	0x0088E628
 nonmatching/func_0088e77c.c	0	0x0088E77C	0x0088E7AC
 nonmatching/func_0088e958.c	0	0x0088E958	0x0088E9B8
 nonmatching/releaseEffect_008918c8.c	0	0x008918C8	0x00891938
+nonmatching/getPartByIndex.c	0	0x008939A0	0x00893A68
 nonmatching/getStringLength.c	0	0x00894340	0x00894378
 nonmatching/func_00894378.c	0	0x00894378	0x008943FC
 nonmatching/getItemCategory_0089486c.c	0	0x0089486C	0x008948D0
@@ -1988,6 +1976,7 @@ nonmatching/uIDPanel_vf53.c	0	0x00977078	0x0097709C
 nonmatching/func_009779b8.c	0	0x009779B8	0x00977CD0
 nonmatching/uQnpc002_updateState_00978310.c	0	0x00978310	0x00978508
 nonmatching/func_00978518.c	0	0x00978518	0x009786E4
+nonmatching/uQnpc001_vf9.c	0	0x00979770	0x00979818
 nonmatching/uQnpc001_vf6.c	0	0x00979824	0x00979870
 nonmatching/uQnpc002_vf9.c	0	0x0097A418	0x0097A598
 nonmatching/checkSjisString.c	0	0x0097B610	0x0097B900
@@ -2104,9 +2093,8 @@ nonmatching/countClearedPlayers.c	0	0x009C099C	0x009C0A58
 nonmatching/func_009c1bc8.c	0	0x009C1BC8	0x009C1C44
 nonmatching/initFromManager.c	0	0x009C4730	0x009C475C
 nonmatching/func_009d11f8.c	0	0x009D11F8	0x009D125C
-nonmatching/uShell006_vf16.c	0	0x009D9BA4	0x009D9CD8
 nonmatching/uShell007_vf18.c	0	0x009DA698	0x009DA710
-nonmatching/uShell007_vf9.c	0	0x009DA92C	0x009DAA34
+nonmatching/uShell007_vf16.c	0	0x009DA888	0x009DA92C
 nonmatching/func_009db0e0.c	0	0x009DB0E0	0x009DB10C
 nonmatching/uShell011_vf9.c	0	0x009DE2B0	0x009DE380
 nonmatching/func_009de5f0.c	0	0x009DE5F0	0x009DE660
@@ -2115,6 +2103,7 @@ nonmatching/uShell012_vf9.c	0	0x009DE89C	0x009DE9B8
 nonmatching/func_009e12b0.c	0	0x009E12B0	0x009E1310
 nonmatching/func_009e783c.c	0	0x009E783C	0x009E7868
 nonmatching/uShell020_vf16.c	0	0x009E7D10	0x009E7D9C
+nonmatching/uShell022_vf16.c	0	0x009E8860	0x009E897C
 nonmatching/func_009e90ec.c	0	0x009E90EC	0x009E9150
 nonmatching/uShell023_vf16.c	0	0x009E9B1C	0x009E9BA0
 nonmatching/uShell024_vf10.c	0	0x009EAA1C	0x009EAAC8
@@ -2220,6 +2209,7 @@ nonmatching/uIDCockpitBox_createInstance.c	0	0x00A12C30	0x00A12C74
 nonmatching/uIDLobbyEShop_createInstance.c	0	0x00A12D9C	0x00A12DF4
 nonmatching/uSceneCapture_createInstance.c	0	0x00A13018	0x00A1305C
 nonmatching/cPrimTexHandle_createInstance.c	0	0x00A15808	0x00A1586C
+nonmatching/cQuestDownload_createInstance.c	0	0x00A15880	0x00A15944
 nonmatching/func_00a15c90.c	0	0x00A15C90	0x00A15D04
 nonmatching/nCollisionUtil_cOwnerSystem_createInstance.c	0	0x00A15D04	0x00A15D58
 nonmatching/rCameraListXml_createInstance.c	0	0x00A15F7C	0x00A15FF0
