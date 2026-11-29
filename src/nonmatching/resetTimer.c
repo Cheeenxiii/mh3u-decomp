@@ -1,23 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void resetTimer(void)
-{
-    u8 *p;
-    u32 *q;
-    u32 r1;
-    f64 d0;
+void resetTimer(s32 arg0) {
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+    u8 *temp_r1;
+    u8 *temp_r1_2;
 
-    p = (u8 *)0xac00 + 0x398;
-    q = (u32 *)p;
-    r1 = *q;
-    if (r1 != 0)
-    {
-        d0 = *(f64 *)0x0;
-        *(f64 *)(r1 + 0x8400 + 0x2a0) = d0;
-        r1 = *q;
-        *(f64 *)(r1 + 0x8400 + 0x298) = d0;
-        r1 = *q;
-        *(f64 *)(r1 + 0x8400 + 0x2a8) = d0;
+    temp_r0 = (u8 *) (arg0 + 0xAC00);
+    temp_r1 = LDP(void, temp_r0, 0x398);
+    if (temp_r1 != NULL) {
+        LD(f32, temp_r1, 0x86A0) = 0.0f;
+        LD(f32, temp_r1, 0x86A4) = 0.0f;
+        temp_r1_2 = LDP(void, temp_r0, 0x398);
+        LD(f32, temp_r1_2, 0x8698) = 0.0f;
+        LD(f32, temp_r1_2, 0x869C) = 0.0f;
+        temp_r0_2 = LDP(void, temp_r0, 0x398);
+        LD(f32, temp_r0_2, 0x86A8) = 0.0f;
+        LD(f32, temp_r0_2, 0x86AC) = 0.0f;
     }
 }

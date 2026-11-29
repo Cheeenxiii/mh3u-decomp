@@ -1,29 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0xd5c];
-    u32 unkD5C;
-} UnkStruct;
+void func_0066fc1c(u8 *arg0) {
+    f32 temp_s0;
+    u16 temp_r0_2;
+    u8 *temp_r0;
+    u8 *temp_r0_3;
 
-void func_0066fc1c(void)
-{
-    UnkStruct *p;
-    u32 *q;
-    u16 val;
-    u32 base;
-    u32 *r;
-    s16 s;
-
-    p = (UnkStruct *)0xc00;
-    base = *(u32 *)((u8 *)p + 0x15c);
-    q = (u32 *)(base + 0x400);
-    val = *(u16 *)((u8 *)q + 0x6c);
-    *(u16 *)((u8 *)q + 0x6a) = val;
-    r = (u32 *)(*(u32 *)((u8 *)p + 0x15c) + 0x400);
-    *(u16 *)((u8 *)r + 0x68) = val;
-    base = *(u32 *)((u8 *)p + 0x15c);
-    s = *(s16 *)((u8 *)base + 0x46e);
-    *(f32 *)((u8 *)base + 0x474) = (f32)s;
-    *(f32 *)((u8 *)base + 0x470) = (f32)s;
+    temp_r0 = LDP(void, arg0, 0xD5C);
+    temp_r0_2 = LD(u16, temp_r0, 0x46C);
+    LD(u16, temp_r0, 0x46A) = temp_r0_2;
+    LD(u16, LDP(void, (u8 *)(arg0 + 0xC00), 0x15C), 0x468) = temp_r0_2;
+    temp_r0_3 = LDP(void, (u8 *)(arg0 + 0xC00), 0x15C);
+    temp_s0 = (f32) (LD(s16, temp_r0_3, 0x46E));
+    LD(f32, temp_r0_3 + 0x470, 4) = temp_s0;
+    LD(f32, temp_r0_3, 0x470) = temp_s0;
 }

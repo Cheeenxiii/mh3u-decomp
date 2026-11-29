@@ -1,31 +1,26 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void func_0032a678(void)
-{
-    u32 r1;
-    u32 r3;
+void func_0032a678(u8 *arg0, u8 *arg1, f32 farg0) {
+    f32 var_s0;
+    s32 temp_r1;
 
-    r1 = *(u32 *)(0x0);
-    r3 = *(u32 *)(r1 + 0x44);
-    r3 = (r3 << 0x14) >> 0x1c;
-    *(u8 *)(0x0 + 0x96) = r3;
-    r1 = *(u32 *)(r1 + 0x40);
-    if (r1 & 0x10)
-    {
-        *(u32 *)(0x0 + 0x98) = 0x48;
-        *(f32 *)(0x0 + 0x9c) = 0.0f;
+    LD(s8, arg0, 0x96) = (s8) ((u32) (LD(s32, arg1, 0x44) << 0x14) >> 0x1C);
+    temp_r1 = LD(s32, arg1, 0x40);
+    if (temp_r1 & 0x10) {
+        var_s0 = 1.0f;
+        LD(s32, arg0, 0x98) = 0x48;
+
+        LD(f32, arg0, 0x9C) = var_s0;
+        return;
     }
-    else
-    {
-        if (r1 & 2)
-        {
-            *(u32 *)(0x0 + 0x98) = 0x42;
-        }
-        else
-        {
-            *(u32 *)(0x0 + 0x98) = 0x48;
-            *(f32 *)(0x0 + 0x9c) = 0.0f;
-        }
+    var_s0 = 0.0f;
+    if (temp_r1 & 2) {
+        LD(s32, arg0, 0x98) = 0x42;
+        LD(f32, arg0, 0x9C) = var_s0;
+        return;
     }
+    LD(s32, arg0, 0x98) = 0x48;
+    LD(f32, arg0, 0x9C) = 0.0f;
 }

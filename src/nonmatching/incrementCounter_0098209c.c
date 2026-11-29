@@ -1,18 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-u32 incrementCounter_0098209c(void)
-{
-    u8 *p;
-    u32 v;
+u16 incrementCounter_0098209c(s32 arg0) {
+    u16 var_r1;
+    u8 *temp_r0;
 
-    p = (u8 *)0x14;
-    v = *(u16 *)(p + 0xc);
-    v = (u16)(v + 1);
-    *(u16 *)(p + 0xc) = v;
-    if (v >= 0x1e) {
-        *(u16 *)(p + 0xc) = 0;
-        v = 0;
+    temp_r0 = (u8 *) (arg0 + 0x14);
+    var_r1 = (u16) (LD(u16, temp_r0, 0xC) + 1);
+    LD(u16, temp_r0, 0xC) = var_r1;
+    if ((u32) var_r1 >= 0xEA60U) {
+        var_r1 = 0;
+        LD(u16, temp_r0, 0xC) = 0U;
     }
-    return (u16)v;
+    return (u16) var_r1;
 }

@@ -1,25 +1,30 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: updatePartsActive */
 #include "types.h"
 
 s32 releaseAll_00261d14();
 
 void uDynamicSbc_vf9(u8 *arg0) {
-    u32 i;
-    u8 *p;
-    s32 bit;
+    u32 var_r1;
+    u8 *base;
 
-    if (*(void **)(arg0 + 0x30) != NULL) {
-        for (i = 0; i < 0x100; i++) {
-            p = arg0 + i;
-            bit = (*(s32 *)(*(u8 **)(arg0 + 0x30) + (i >> 5) * 4)) & (1 << (i & 0x1F));
-            if (bit != 0) {
-                bit = 1;
+    base = *(void **)(arg0 + 0x30);
+    if (base != NULL) {
+        var_r1 = 0;
+        do {
+            u32 idx = var_r1 >> 5;
+            u32 bit = var_r1 & 0x1F;
+            u8 *temp_ip = arg0 + var_r1;
+            s32 temp_r2 = *(s32 *)(base + (idx << 2) + 0x108);
+            var_r1 += 1;
+            temp_r2 = temp_r2 & (1 << bit);
+            if (temp_r2 != 0) {
+                temp_r2 = 1;
             }
-            *(s8 *)(p + 0x98) = bit;
-        }
+            *(s8 *)(temp_ip + 0x98) = (s8)temp_r2;
+        } while (var_r1 < 0x100U);
     }
-    if (*(u8 **)(arg0 + 0x30) != NULL && (u32)((*(s32 *)(*(u8 **)(arg0 + 0x30) + 4)) & 7) >= 3U) {
+    base = *(void **)(arg0 + 0x30);
+    if (base != NULL && ((*(s32 *)(base + 4)) & 7) >= 3) {
         *(void **)(arg0 + 0x30) = NULL;
         releaseAll_00261d14();
     }

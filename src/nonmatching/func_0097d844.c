@@ -1,38 +1,22 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u32 initDefault(void);
+s32 initDefault(u8 *arg0);
+extern s32 data_00b696e0;
 
-typedef struct {
-    u32 unk0;
-    u8 pad[0x94];
-    f32 unk98;
-    f32 unk9c;
-    f32 unka0;
-    f32 unka4;
-    f32 unka8;
-    f32 unkac;
-    f32 unkb0;
-    f32 unkb4;
-    u32 unkb8;
-} UnkStruct;
+void func_0097d844(u8 *arg0) {
+    u8 *temp_r0;
 
-void func_0097d844(void)
-{
-    UnkStruct *p;
-    u32 v;
-
-    p = (UnkStruct *)initDefault();
-    p->unk0 = 0xE1A00000;
-    p->unk98 = 0.0f;
-    p->unk9c = 0.0f;
-    p->unka0 = 0.0f;
-    p->unka4 = 0.0f;
-    p->unka8 = 0.0f;
-    p->unkac = 0.0f;
-    p->unkb0 = 0.0f;
-    p->unkb4 = 0.0f;
-    v = p->unkb8;
-    v &= ~0xF;
-    p->unkb8 = v;
+    temp_r0 = (u8 *) initDefault(arg0);
+    LDP(s32, temp_r0, 0) = &data_00b696e0;
+    LD(f32, temp_r0, 0x98) = 0.0f;
+    LD(f32, temp_r0, 0x9C) = 0.0f;
+    LD(f32, temp_r0, 0xA0) = 0.0f;
+    LD(f32, temp_r0 + 0xA0, 4) = 1.0f;
+    LD(f32, temp_r0, 0xA8) = 0.0f;
+    LD(f32, temp_r0, 0xAC) = 0.0f;
+    LD(f32, temp_r0, 0xB0) = 0.0f;
+    LD(f32, temp_r0, 0xB4) = 0.0f;
+    LD(s32, temp_r0, 0xB8) = (s32) (LD(s32, temp_r0, 0xB8) & ~0xF);
 }

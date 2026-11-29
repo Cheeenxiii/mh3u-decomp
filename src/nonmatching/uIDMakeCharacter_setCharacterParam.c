@@ -1,57 +1,24 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x630];
-    u32 unk630;
-    u32 unk634;
-    u32 unk638;
-    u8 pad63c[0xc];
-    u32 unk648;
-    u32 unk64c;
-    u32 unk650;
-    u32 unk654;
-    u32 unk658;
-} unk_struct;
+extern s32 data_00d46fe8;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u8 padc[4];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} src_struct;
+void uIDMakeCharacter_setCharacterParam(u8 *arg0, u32 arg1) {
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-} sub_struct;
+    u8 *temp_r1;
 
-void uIDMakeCharacter_setCharacterParam(void *arg0, u32 arg1)
-{
-    unk_struct *dst = (unk_struct *)arg0;
-    src_struct *src;
-    sub_struct *sub;
-    f32 zero;
-
-    if (arg1 >= 3) {
+    if (arg1 >= 3U) {
         return;
     }
+    temp_r1 = (u8 *) (&data_00d46fe8 + (arg1 << 5));
+    LD(s32, arg0, 0x630) = (s32) (LD(s32, temp_r1, 0));
+    LD(s32, arg0, 0x634) = (s32) (LD(s32, temp_r1, 4));
+    LD(s32, arg0, 0x638) = (s32) (LD(s32, temp_r1, 8));
+    LD(f32, arg0 + 0x630, 0xC) = 0.0f;
 
-    src = (src_struct *)((u8 *)0 + arg1 * 0x20);
-    dst->unk630 = src->unk0;
-    dst->unk634 = src->unk4;
-    dst->unk638 = src->unk8;
-    zero = 0.0f;
-    dst->unk648 = src->unk10;
-    dst->unk64c = src->unk14;
-    dst->unk650 = src->unk18;
-    sub = (sub_struct *)&dst->unk650;
-    sub->unk4 = src->unk14;
-    sub->unk8 = src->unk18;
-    dst->unk654 = 0;
-    dst->unk658 = 0;
+    LD(s32, arg0, 0x650) = (s32) (LD(s32, temp_r1, 0x10));
+    LD(s32, (u8 *)(arg0 + 0x650), 4) = (s32) (LD(s32, temp_r1, 0x14));
+    LD(s32, (u8 *)(arg0 + 0x650), 8) = (s32) (LD(s32, temp_r1, 0x18));
+    LD(f32, (u8 *)(arg0 + 0x650), 0xC) = 0.0f;
 }

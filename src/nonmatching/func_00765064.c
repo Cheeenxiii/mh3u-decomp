@@ -1,47 +1,57 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-#include "game/uEm066.h"
+#include "ptr.h"
 
-extern void FUN_0082fe88(int, int);
-extern void FUN_00830d24(int, unsigned int);
-extern int FUN_0083336c(int, int);
-extern void FUN_0082cee4(int, void *);
-extern unsigned short FUN_0083cbf4(int);
-extern void FUN_0082a878(uEm066 *, int, int, int);
-extern void FUN_0082b7dc(int);
+void addVelocityToPosition_0082cee4(s32 arg0, s32 arg1, f32 farg0);
+void func_00828828(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3);
+void func_0082a878(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0082b7dc(u8 *self);
+f32 func_0082fe88(s32 arg0, s32 arg1);
+s32 func_0083336c(u8 *self, s32 arg1);
+s32 func_0083cbf4(u8 *arg0);
+void resetVelocity(u8 *self);
+void uEm066_addDamage(u8 *arg0, s32 arg1, f32 farg0, f32 farg1);
+void func_00765064(u8 *arg0, s32 arg1) {
+    f32 var_s16;
+    s32 var_r1;
+    u8 *temp_r4;
+    u8 *var_r1_2;
+    u8 temp_r1;
+    u8 *temp_r0;
 
-/* updateEm066 */
-void func_00765064(uEm066 *this, int param_2)
-{
-    int *p = *(int **)((char *)this + 0x1A48);
-    char c = *(char *)((char *)p + 5);
-
-    if (c == 0) {
-        *(char *)((char *)p + 5) = 1;
-        FUN_0082fe88((int)this, 3);
-    }
-
-    if (c == 1) {
-        unsigned int uVar4;
-
-        if (param_2 == 1) {
-            uVar4 = 0x4000;
+    temp_r4 = arg0 + 0x1800;
+    temp_r0 = LDP(u8, temp_r4, 0x248);
+    temp_r1 = LD(u8, temp_r0, 5);
+    switch (temp_r1) {
+    case 1:
+        if (arg1 != 1) {
+            var_r1 = -0x4000;
         } else {
-            uVar4 = 0;
+            var_r1 = 0x4000;
         }
-
-        FUN_00830d24((int)this, uVar4);
-
-        {
-            int iVar3 = FUN_0083336c((int)this, 3);
-            if (iVar3 != 0) {
-                FUN_0082cee4((int)this, (void *)((char *)p + 0x80));
-            }
+        uEm066_addDamage(arg0, var_r1, 0.0f, 72.0f);
+        if (func_0083336c(arg0, 3) != 0) {
+            addVelocityToPosition_0082cee4((s32) arg0, (s32) (LDP(u8, temp_r4, 0x248) + 0x80), 1.0f);
         }
-
-        if (FUN_0083cbf4((int)this) != 0) {
-            FUN_0082a878(this, 8, 0, 0);
-            FUN_0082b7dc((int)this);
+        if (func_0083cbf4(arg0) != 0) {
+            func_0082a878((s32) arg0, 8, 0, 0);
+            func_0082b7dc(arg0);
+            return;
         }
+        return;
+    case 0:
+        LD(u8, temp_r0, 5) = 1U;
+        func_0082fe88((s32) arg0, 3);
+        if (arg1 != 1) {
+            var_r1_2 = (u8 *)0xF;
+            var_s16 = 50.0f;
+        } else {
+            var_r1_2 = (u8 *)0x10;
+            var_s16 = -50.0f;
+        }
+        func_00828828((s32) arg0, var_r1_2, 2, NULL);
+        resetVelocity(arg0);
+        LD(f32, LDP(u8, temp_r4, 0x248), 0x260) = var_s16;
+        break;
     }
 }

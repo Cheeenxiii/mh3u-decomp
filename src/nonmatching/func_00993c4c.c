@@ -1,24 +1,26 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void **func_009fed00(s32);
+s32 func_009fed00(u8 *arg0);
 extern s32 func_00993cb0;
 extern s32 func_00993cb8;
 extern s32 func_00993cbc;
 extern s32 func_00993cc0;
 
-s32 func_00993c4c(s32 arg1, u8 *arg2) {
-    void **temp_r0;
+typedef u8 *VFn5(s32);
+s32 func_00993c4c(u8 *self, u8 *arg1, u8 *arg2) {
+    s32 temp_r0;
 
     temp_r0 = func_009fed00(arg1);
-    *(s32 **)(arg2 + 8) = &func_00993cb8;
-    *(s32 **)(arg2 + 0) = &func_00993cb0;
+    LDP(s32, arg2, 8) = &func_00993cb8;
+    LDP(s32, arg2, 0) = &func_00993cb0;
     if (temp_r0 != 0) {
-        *(s32 **)(arg2 + 4) = *(s32 **)(*(u8 **)((u8 *)(*temp_r0) + 0x14) + 4);
-        *(void ***)(arg2 + 0xc) = temp_r0 + 8;
+        LDP(s32, arg2, 4) = (s32 *) (LDP(s32, VCALL(temp_r0, 0x5, VFn5)(temp_r0), 4));
+        LD(s32, arg2 + 4, 8) = (s32) (temp_r0 + 8);
     } else {
-        *(s32 **)(arg2 + 4) = &func_00993cc0;
-        *(s32 **)(arg2 + 8) = &func_00993cbc;
+        LDP(s32, arg2, 4) = &func_00993cc0;
+        LDP(s32, arg2 + 4, 8) = &func_00993cbc;
     }
     return 2;
 }

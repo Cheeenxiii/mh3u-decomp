@@ -1,33 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0xa0];
-    u32 *field_a0;
-    u8 pad1[0x14];
-    u32 *field_b8;
-} S;
+void func_002647ec(u8 *arg0, s32 arg1, s32 arg2);
+void func_001c2e20(u8 *arg0, u8 *arg1, s32 arg2) {
+    u8 *temp_r2;
+    u8 *temp_r2_2;
 
-extern void func_001c2e20_helper(u32 *a, u32 b);
-
-void func_001c2e20(S *s, u32 *src, u32 val)
-{
-    u32 *p;
-    u32 *q;
-    u32 *r;
-
-    s->field_b8[0] = 1;
-    s->field_a0[3] = 0x16;
-    s->field_a0[0x18] = val;
-    p = s->field_a0;
-    p[0x10] = src[0];
-    p[0x11] = src[1];
-    p[0x12] = src[2];
-    *(f32 *)&p[0x13] = 0.0f;
-    q = s->field_a0;
-    q[2] = 0;
-    r = s->field_a0;
-    *(f32 *)&r[9] = 0.0f;
-    s->field_a0[1] = 1;
-    func_001c2e20_helper(s->field_a0, 0);
+    *LDP(s32, arg0, 0xB8) = 1;
+    LD(s32, LDP(void, arg0, 0xA0), 0xC) = 0x16;
+    LD(s32, LDP(void, arg0, 0xA0), 0x60) = arg2;
+    temp_r2 = LDP(void, arg0, 0xA0);
+    temp_r2_2 = temp_r2 + 0x40;
+    LD(s32, temp_r2, 0x40) = (s32) (LD(s32, arg1, 0));
+    LD(s32, temp_r2_2, 4) = (s32) (LD(s32, arg1, 4));
+    LD(s32, temp_r2_2, 8) = (s32) (LD(s32, arg1, 8));
+    LD(f32, temp_r2_2, 0xC) = 0.0f;
+    LD(s32, LDP(void, arg0, 0xA0), 8) = 0;
+    LD(f32, LDP(void, arg0, 0xA0), 0x24) = 0.0f;
+    LD(s32, LDP(void, arg0, 0xA0), 4) = 1;
+    func_002647ec(arg0, 0, 0);
 }

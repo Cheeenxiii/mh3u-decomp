@@ -1,32 +1,35 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-/* name: destroy */
+s64 func_005021d8(u8 *arg0, s32 arg1);
 
-s32 func_005021d8(s32, s32);
+extern void releaseResources_0096e970(u8 *self);
+typedef s32 VFn5(u8 *);
+void func_0096e8ec(u8 *self) {
+    s32 *pf1;
+    u32 var_r4;
+    u8 *temp_r0_2;
+    u8 temp_r0;
 
-void func_0096e8ec(s32 *param_1) {
-    s32 count;
-    s32 object;
-    u32 index;
-    u8 state;
+    temp_r0 = LD(u8, self, 4);
+    if ((temp_r0 != 1) && (temp_r0 != 2) && (temp_r0 != 3)) {
 
-    state = *(u8 *)(param_1 + 1);
-    if ((state == 1) || (state == 2) || (state == 3)) {
-        count = param_1[0x83] & 3;
-        *(u8 *)(param_1 + 1) = 4;
-        index = 0;
-        if (count > 0) {
+    } else {
+        LD(u8, self, 4) = 4U;
+        var_r4 = 0;
+        pf1 = (s32 *)((u8 *)(self) + 0x20C);
+        if ((u32) ((*pf1) & 3) > 0U) {
             do {
-                object = param_1[index + 0x81];
-                if (object != 0) {
-                    func_005021d8(object, 1);
+                temp_r0_2 = LDP(u8, self + (var_r4 * 4), 0x204);
+                if (temp_r0_2 != NULL) {
+                    func_005021d8(temp_r0_2, 1);
                 }
-                index += 1;
-            } while (index < (u32)(param_1[0x83] & 3));
+                var_r4 += 1;
+            } while ((u32) ((*pf1) & 3) > var_r4);
         }
     }
-
-    *(u8 *)(param_1 + 1) = 0;
-    (**(s32 (**)(s32 *))((u8 *)(*param_1) + 0x14))(param_1);
+    LD(u8, self, 4) = 0U;
+    VCALL(self, 0x5, VFn5)(self);
+    releaseResources_0096e970(self);
 }

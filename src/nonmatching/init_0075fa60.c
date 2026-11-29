@@ -1,22 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void *initParam(void);
-extern u32 lbl_0075fa60_data;
-extern f32 lbl_0075fa60_float;
+s32 initParam(s32 arg0, s32);
+extern s32 data_00b658d4;
 
-void init_0075fa60(void)
-{
-    u8 *r0;
-    u32 r2;
-    f32 s0;
+void init_0075fa60(s32 arg0) {
+    u8 *temp_r0;
 
-    r0 = initParam();
-    r2 = lbl_0075fa60_data;
-    s0 = lbl_0075fa60_float;
-    *(u32 *)r0 = r2;
-    *(f32 *)(r0 + 0x1e80 + 0xc) = s0;
-    *(u32 *)(r2 + r0) = 0;
-    *(u32 *)(r2 + 4 + r0) = 0;
-    *(u32 *)(r2 + 8 + r0) = 0;
+    temp_r0 = (u8 *) initParam(arg0, data_00b658d4);
+    LDP(s32, temp_r0, 0) = &data_00b658d4;
+    LD(f32, temp_r0 + 0x1E80, 0xC) = 0.0f;
+    LD(s32, temp_r0, 0x1E90) = 0;
+    LD(s32, temp_r0, 0x1E94) = 0;
+    LD(s32, temp_r0, 0x1E98) = 0;
 }

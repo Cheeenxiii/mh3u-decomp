@@ -1,41 +1,34 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void *func_0086f18c(void);
-extern u32 g_009f3fb4_a;
-extern void *g_009f3fb4_b;
+s32 func_0086f18c(void);
+extern s32 data_00b6accc;
+extern P(u8) data_00c42538;
+extern s32 data_00c9f030;
 
-void init_009f3fb4(void)
-{
-    u8 *obj;
-    u8 *p;
-    u32 *g1;
-    void **g2;
-    u32 v;
-    u32 w;
+s32 init_009f3fb4(void) {
+    u8 *temp_r0;
+    u8 *temp_r2;
 
-    obj = (u8 *)func_0086f18c();
-    *(u32 *)obj = 0; /* placeholder vtable */
-    p = obj + 0x430;
-    *(float *)(p + 0xc) = 0.0f;
-    *(u32 *)(obj + 0x430) = 0;
-    *(u8 **)(obj + 0x45c) = p;
-    *(u32 *)(obj + 0x434) = 0;
-    *(u32 *)(obj + 0x438) = 0;
-    *(u32 *)(obj + 0x43c) = 0;
-    *(u32 *)(obj + 0x440) = 0;
-    *(u32 *)(obj + 0x444) = 0;
-    *(u32 *)(obj + 0x448) = 0;
-    *(u32 *)(obj + 0x44c) = 0;
-    *(u32 *)(obj + 0x450) = 0;
-    *(u32 *)(obj + 0x454) = 0;
-    *(u16 *)(p + 0x26) = 0;
-
-    g1 = &g_009f3fb4_a;
-    (*g1)++;
-    g2 = (void **)g_009f3fb4_b;
-    v = *(u32 *)((u8 *)g2 + 0x420);
-    *(u32 *)(obj + 0x424) = v;
-    w = *(u32 *)((u8 *)g2 + 0x4a8);
-    *(u32 *)(obj + 0x428) = w;
+    temp_r0 = (u8 *) func_0086f18c();
+    temp_r2 = temp_r0 + 0x430;
+    LDP(s32, temp_r0, 0) = &data_00b6accc;
+    LD(f32, temp_r0 + 0x430, 0xC) = 0.0f;
+    LD(s32, temp_r0, 0x430) = 0;
+    LDP(void, temp_r0, 0x45C) = temp_r2;
+    LD(s32, temp_r0, 0x434) = 0;
+    LD(s32, temp_r0, 0x438) = 0;
+    LD(s32, temp_r0, 0x43C) = 0;
+    LD(s32, temp_r0, 0x440) = 0;
+    LD(s32, temp_r0, 0x444) = 0;
+    LD(s32, temp_r0, 0x448) = 0;
+    LD(s32, temp_r0, 0x44C) = 0;
+    LD(s32, temp_r0, 0x450) = 0;
+    LD(s32, temp_r0, 0x454) = 0;
+    LD(s16, temp_r2, 0x26) = 0;
+    data_00c9f030 += 1;
+    LD(s32, temp_r0, 0x424) = (s32) (LD(s32, data_00c42538, 0x420));
+    LD(s32, temp_r0, 0x428) = (s32) (LD(s32, data_00c42538, 0x4A8));
+    return (s32) temp_r0;
 }

@@ -1,18 +1,12 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u8 data_004e378c[];
-extern u8 data_004e37a0[];
+s32 func_004e2d64();
+extern s32 data_00cb6328;
+extern s32 data_00d97518;
 
-void func_004e378c(void)
-{
-    u32 a, b, c, d, e;
-
-    e = *(u32 *)(data_004e378c + 0x24);
-    c = *(u32 *)(data_004e378c + 0x1c);
-    d = *(u32 *)(data_004e378c + 0x20);
-    a = *(u32 *)(data_004e378c + 0x14);
-    b = *(u32 *)(data_004e378c + 0x18);
-    func_004e2d64(a, b, c, d, e);
-    *(u8 *)(data_004e37a0 + 3) = 4;
+void func_004e378c(void) { s32 vv3;
+    vv3 = LD(s32, &data_00d97518, 0x1C); func_004e2d64(LD(s32, &data_00d97518, 0x14), LD(s32, &data_00d97518, 0x18), vv3, LD(s32, &data_00d97518, 0x20), LD(s32, &data_00d97518, 0x24));
+    LD(s8, &data_00cb6328, 3) = 4;
 }

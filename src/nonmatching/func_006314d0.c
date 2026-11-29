@@ -1,18 +1,18 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u32 func_003fbcf4(void);
+s32 func_003fbcf4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_006314d0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    f64 temp_d0;
+    s32 temp_r0;
+    u8 *temp_r4;
 
-void func_006314d0(void)
-{
-    u32 *p = (u32 *)((u8 *)0 + 0xac00 + 0x398);
-
-    if (*p != 0) {
-        u32 v = func_003fbcf4();
-        u32 *q = (u32 *)(*p + 0x8400);
-        f64 d = (f64)v;
-        *(f64 *)((u8 *)q + 0x298) = d;
-        q = (u32 *)(*p + 0x8400);
-        *(f64 *)((u8 *)q + 0x2a0) = d;
+    temp_r4 = (u8 *) (arg0 + 0xAC00);
+    temp_r0 = LD(s32, temp_r4, 0x398);
+    if (temp_r0 != 0) {
+        temp_d0 = (f64) (u32) func_003fbcf4(temp_r0, arg1, arg2, arg3);
+        LD(f64, LD(s32, temp_r4, 0x398), 0x8698) = temp_d0;
+        LD(f64, LD(s32, temp_r4, 0x398), 0x86A0) = temp_d0;
     }
 }

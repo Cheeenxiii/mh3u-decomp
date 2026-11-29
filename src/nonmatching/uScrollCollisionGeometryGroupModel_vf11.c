@@ -1,21 +1,16 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-void uScrollCollisionGeometryGroupModel_vf11(u8 *arg0) {
-    u32 temp_r6;
-    u32 var_r4;
-    void **temp_r0;
-
-    temp_r0 = (*(void ***)((u8 *)(arg0) + 0x34));
-    if ((temp_r0 != NULL) && ((*(s32 *)((u8 *)(temp_r0) + 0x40)) != 0)) {
-        (*(s32 (**)())((u8 *)(*(*(void ***)((u8 *)(arg0) + 0x34))) + 0x2C))();
-        temp_r6 = (*(u32 *)((u8 *)(arg0) + 0x3C));
-        var_r4 = 0;
-        if (temp_r6 > 0U) {
-            do {
-                (*(s32 (**)())((u8 *)(*(void **)((*(s32 *)((u8 *)(arg0) + 0x48)) + (var_r4 * 4))) + 0x2C))();
-                var_r4 += 1;
-            } while (temp_r6 > var_r4);
-        }
-    }
+typedef unsigned int u32;
+typedef struct Obj Obj;
+typedef void FnVf11(Obj *);
+struct ObjVt { P(void) f[11]; FPTR(FnVf11) vf11; };
+struct Obj { P(struct ObjVt) vt; char pad[0x3c]; P(void) f40; };
+typedef struct { char pad[0x34]; P(Obj) o; char pad2[4]; u32 count; char pad3[8]; P(Obj *) arr; } Grp;
+void uScrollCollisionGeometryGroupModel_vf11(Grp *self)
+{
+    u32 n, i;
+    if (self->o == 0 || self->o->f40 == 0) return;
+    CALL_FPTR(self->o->vt->vf11)(self->o);
+    n = self->count;
+    for (i = 0; i < n; i++) CALL_FPTR(self->arr[i]->vt->vf11)(self->arr[i]);
 }

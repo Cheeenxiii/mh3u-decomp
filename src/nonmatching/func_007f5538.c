@@ -1,25 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-extern void func_00199d00(void *a, s32 b);
-extern f32 func_0082d684(void);
-
-void func_007f5538(void *arg0)
+typedef struct V { f32 x, y, z, w; } V;
+typedef struct Sub { u8 pad[0x58]; s16 f58; } Sub;
+typedef struct S { u8 pad[0x1e70]; union { Sub s; struct { u8 pad[0x48]; V pos; } v; } u; } S;
+extern void func_00199d00(S *self, s32 a, V *out);
+extern f32 func_0082d684(S *self);
+static __inline void vscale(V *o, f32 k) { o->x *= k; o->y *= k; o->z *= k; }
+static __inline void vadd(V *o, const V *a) { o->x += a->x; o->y += a->y; o->z += a->z; }
+void func_007f5538(S *self)
 {
-    u8 *r4;
-    f32 *r5;
-    f32 s0;
-    f32 s16;
-    f32 s17;
-
-    r4 = (u8 *)arg0 + 0x1e70;
-    func_00199d00((u8 *)arg0 + 0x1eb8, 0x8f);
-    s0 = func_0082d684();
-    s16 = 0.0f;
-    s17 = 0.0f;
-    r5 = (f32 *)((u8 *)arg0 + 0x1eb8);
-    r5[0] = r5[0] + s16 * s0;
-    r5[1] = r5[1] + s16 * s0;
-    r5[2] = r5[2] + s17 * s0;
-    *(u16 *)(r4 + 0x58) = 0xffff;
+    Sub *s = &self->u.s;
+    V d;
+    d.x = 0.0f; d.y = 0.0f; d.z = 50.0f;
+    func_00199d00(self, 0x8f, &self->u.v.pos);
+    vscale(&d, func_0082d684(self));
+    vadd(&self->u.v.pos, &d);
+    s->f58 = -1;
 }

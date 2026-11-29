@@ -1,43 +1,38 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: resetEffect */
 #include "types.h"
-#include "game/uEffectEmitter.h"
+#include "ptr.h"
 
-void uEffectEmitter_vf16(uEffectEmitter *self)
-{
-    u32 flags;
-    void *p;
+void func_0097e030(s32 arg0);
+typedef s32 VFn10(void *);
+void uEffectEmitter_vf16(u8 *self) {
+    s32 temp_r0;
+    s32 temp_r0_3;
+    s32 temp_r1;
+    s32 temp_r1_2;
+    u8 *temp_r0_2;
 
-    flags = self->mControlFlag;
-    if ((flags & 0x2000) != 0)
-    {
-        goto skip1;
-    }
-    {
-        u32 mode = flags & 7;
-        if (mode == 2 || mode == 1)
-        {
-            self->mControlFlag = (flags & ~7) | 3;
+    temp_r0 = LD(s32, self, 4);
+    if (((u32) (temp_r0 & 0x2000) >> 0xD) == 0) {
+        temp_r1 = temp_r0 & 7;
+        if ((temp_r1 != 2) && (temp_r1 != 1)) {
+
+        } else {
+            LD(s32, self, 4) = (s32) ((temp_r0 & ~7) | 3);
         }
     }
-skip1:
-    p = *(void **)((u8 *)self + 0x58);
-    if (p != 0)
-    {
-        u32 m = *(u32 *)((u8 *)p + 4) & 7;
-        if (m == 2 || m == 1)
-        {
-            void (*fn)(void *) = *(void (**)(void *))(*(u8 **)p + 0x40);
-            fn(p);
-        }
-        *(void **)((u8 *)self + 0x58) = 0;
-    }
+    temp_r0_2 = LDP(void, self, 0x58);
+    if (temp_r0_2 != NULL) {
+        temp_r1_2 = LD(s32, temp_r0_2, 4) & 7;
+        if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
 
-    p = *(void **)((u8 *)self + 0x40);
-    if (p != 0)
-    {
-        extern void func_0x97e030(void *);
-        func_0x97e030(p);
-        *(void **)((u8 *)self + 0x40) = 0;
+        } else {
+            VCALL(temp_r0_2, 0x10, VFn10)(temp_r0_2);
+        }
+        LDP(void, self, 0x58) = NULL;
+    }
+    temp_r0_3 = LD(s32, self, 0x40);
+    if (temp_r0_3 != 0) {
+        func_0097e030(temp_r0_3);
+        LD(s32, self, 0x40) = 0;
     }
 }

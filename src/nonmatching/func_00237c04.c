@@ -1,38 +1,30 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initObject */
 #include "types.h"
+#include "ptr.h"
 
-void func_00237c04(void *self, void *arg1, void *arg2)
-{
-    u32 *p;
-    u32 v;
-    u32 hi;
-    u32 lo;
-    u32 *obj;
-    u32 (*fn)(void *);
-    u32 result;
+typedef s32 VFn12(u8 *, s32);
+void func_00237c04(u8 *arg0, u8 *arg1, s32 arg2) {
+    s32 temp_r0_2;
+    s32 var_r1;
+    u32 temp_r0;
+    u32 temp_r1;
 
-    p = (u32 *)((u8 *)self + 0xac);
-    p[0] = (u32)arg1;
-    p[1] = (u32)arg2;
-
-    obj = (u32 *)arg1;
-    v = obj[2];
-    hi = v >> 16;
-    lo = (v << 16) >> 16;
-    if (lo != 0) {
-        hi = hi << 6;
-        v = v & 0xffff;
-        v = hi + (v << 4);
-        if ((u32 *)(v + 8) != 0) {
-            fn = *(u32 (**)(void *))(*(u32 *)self + 0x48);
-            result = fn(self);
-            *(u32 *)((u8 *)self + 0xb4) = result;
-            v = *(u32 *)((u8 *)self + 0xac);
-            v = *(u32 *)(v + 8);
-            if ((v & 0xffff) != 0) {
-                *(u32 *)((u8 *)self + 0x94) = result + ((v >> 16) << 6);
-            }
+    LDP(void, arg0, 0xAC) = arg1;
+    LD(s32, arg0 + 0xAC, 4) = arg2;
+    var_r1 = 0;
+    temp_r0 = LD(u32, arg1, 8);
+    if ((temp_r0 >> 0x10) != 0) {
+        var_r1 = (temp_r0 >> 0x10) << 6;
+    }
+    if ((u16) temp_r0 != 0) {
+        var_r1 = var_r1 + ((u16) temp_r0 * 0x10) + 8;
+    }
+    if (var_r1 != 0) {
+        temp_r0_2 = VCALL(arg0, 0x12, VFn12)(arg0, var_r1);
+        LD(s32, arg0, 0xB4) = temp_r0_2;
+        temp_r1 = LD(u32, LDP(void, arg0, 0xAC), 8);
+        if ((u16) temp_r1 != 0) {
+            LD(s32, arg0, 0x94) = (s32) (temp_r0_2 + ((temp_r1 >> 0x10) << 6));
         }
     }
 }

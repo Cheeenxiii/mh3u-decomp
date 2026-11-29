@@ -1,33 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u8 unkC;
-    u8 padD[3];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-    u32 unk24;
-    u32 unk28;
-} T;
+extern s32 data_00b52f80;
+extern s32 data_00b52fb8;
 
-extern u32 lbl_002cec28_0;
-extern u32 lbl_002cec28_4;
-
-void init_002cec28(T *p)
-{
-    p->unk4 = lbl_002cec28_0;
-    p->unk8 = 0xFFFFFFFF;
-    p->unkC = 0;
-    p->unk18 = 0;
-    p->unk0 = lbl_002cec28_4;
-    p->unk1C = 0;
-    p->unk20 = 0;
-    p->unk24 = 0;
-    p->unk28 = 0;
+s32 init_002cec28(u8 *arg0) {
+    LDP(s32, arg0, 4) = &data_00b52fb8;
+    LD(s32, arg0 + 4, 4) = -1;
+    LD(s8, arg0, 0xC) = 0;
+    LD(s32, arg0, 0x18) = 0;
+    LDP(s32, arg0, 0) = &data_00b52f80;
+    LD(s32, arg0, 0x1C) = 0;
+    LD(s32, arg0, 0x20) = 0;
+    LD(s32, arg0, 0x24) = 0;
+    LD(s32, arg0, 0x28) = 0;
+    return (s32) arg0;
 }

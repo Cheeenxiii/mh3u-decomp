@@ -1,66 +1,52 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: updateBattleModeChange */
-#include "game/uEm066.h"
 #include "types.h"
+#include "ptr.h"
 
-extern void func_00853c70(uEm066 *this);
-extern int func_00839598(uEm066 *this);
-extern int func_0084512c(uEm066 *this, int a1, unsigned int a2, unsigned int a3);
-extern int uEm066_checkInScreenArea(uEm066 *this, unsigned int a1);
-extern void setState_0082a06c(uEm066 *this, int a1, int a2);
-extern void func_0082fe88(uEm066 *this, int a1);
-extern int func_006a7af4(uEm066 *this, int a1);
-extern void func_00828828(uEm066 *this, int a1, int a2, int a3);
+s32 func_006a7af4(u8 *self, s32 arg1);
+void func_00828828(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3);
+f32 func_0082fe88(s32 arg0, s32 arg1);
+s32 func_00839598(s32 arg0);
+s32 func_0084512c(u8 *self, s32 arg1, s32 arg2);
+void func_00853c70(s32 arg0);
+void setState_0082a06c(u8 *self, s32 arg1, s32 arg2);
+s32 uEm066_checkInScreenArea(s32 arg0, s32 arg1);
+void func_006ae7b0(s32 arg0) {
+    u8 temp_r0_3;
+    u8 temp_r1;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+    u8 *temp_r1_2;
+    u8 *temp_r4;
 
-void func_006ae7b0(uEm066 *this, int a1, int a2, unsigned int a3)
-{
-    u8 *pSub;
-    u8 state;
-    int result;
-
-    func_00853c70(this);
-
-    pSub = (u8 *)this->base.base.base.base.base.mpParent;
-
-    *(u16 *)(pSub + 0x8B6) &= 0x7FFF;
-
-    state = pSub[5];
-    if (state == 0)
-    {
-        pSub[5] = 1;
-        pSub[6] = 0;
-        func_0082fe88(this, 0);
-    }
-
-    if (state != 1)
+    func_00853c70(arg0);
+    temp_r4 = (u8 *) (arg0 + 0x1800);
+    temp_r0 = LDP(void, temp_r4, 0x248);
+    LD(u16, temp_r0, 0x8B6) = (u16) (LD(u16, temp_r0, 0x8B6) & ~0x8000);
+    temp_r0_2 = LDP(void, temp_r4, 0x248);
+    temp_r1 = LD(u8, temp_r0_2, 5);
+    switch (temp_r1) {
+    case 1:
+        if (func_00839598(arg0) != 0) {
+            if ((func_0084512c((u8 *) arg0, 1, (s32) (LD(u8, LDP(void, temp_r4, 0x248), 0x2B6))) != 0) && (uEm066_checkInScreenArea(arg0, (s32) (LD(u8, LDP(void, temp_r4, 0x248), 0x2B6))) != 0)) {
+                temp_r1_2 = LDP(void, temp_r4, 0x248);
+                temp_r0_3 = LD(u8, temp_r1_2, 0xE1) - 1;
+                LD(u8, temp_r1_2, 0xE1) = temp_r0_3;
+                if (temp_r0_3 != 0) {
+                    setState_0082a06c((u8 *) arg0, 9, 7);
+                    return;
+                }
+                setState_0082a06c((u8 *) arg0, 9, 8);
+                return;
+            }
+            setState_0082a06c((u8 *) arg0, 1, 8);
+            return;
+        }
         return;
-
-    result = func_00839598(this);
-    if (result == 0)
-        return;
-
-    result = func_0084512c(this, 1, pSub[0x2B6], a3);
-    if (result == 0)
-    {
-        setState_0082a06c(this, 1, 8);
-        return;
-    }
-
-    result = uEm066_checkInScreenArea(this, pSub[0x2B6]);
-    if (result == 0)
-    {
-        setState_0082a06c(this, 1, 8);
-        return;
-    }
-
-    state = pSub[0xE1] - 1;
-    pSub[0xE1] = state;
-
-    if (state == 0)
-    {
-        setState_0082a06c(this, 9, 8);
+    case 0:
+        LD(u8, temp_r0_2, 5) = 1U;
+        LD(s8, LDP(void, temp_r4, 0x248), 6) = 0;
+        func_0082fe88(arg0, 0);
+        func_00828828(arg0, (u8 *) func_006a7af4((u8 *) arg0, 0x52), 0, NULL);
         return;
     }
-
-    setState_0082a06c(this, 9, 7);
 }

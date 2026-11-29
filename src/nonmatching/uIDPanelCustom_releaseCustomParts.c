@@ -1,30 +1,31 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: releaseCustomParts */
 #include "types.h"
-#include "game/uIDPanelCustom.h"
+#include "ptr.h"
 
-void uIDPanelCustom_releaseCustomParts(uIDPanelCustom *this)
-{
-    s32 i;
-    u32 unitGroup;
-    void *parent;
+void func_00297cbc(u8 *arg0);
+void func_00391898(s32 arg0, s32 arg1, s32 arg2, s32);
+void uIDPanelCustom_releaseCustomParts(u8 *arg0) {
+    s32 temp_r6;
+    s32 var_r4;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-    unitGroup = this->base.base.base.base.base.mUnitGroup;
-    parent = 0;
-    if (unitGroup != 0) {
-        parent = this->base.base.base.base.mpParent;
-    }
-    if (unitGroup != 0 && parent != 0) {
-        for (i = 0; i < 7; i++) {
-            if (*(u8 *)((u8 *)this + i * 0x70 + 0x4eb) != 0) {
-                FUN_00297cbc((int)((u8 *)this + i * 0x70 + 0x4d0));
+    temp_r6 = LD(s32, arg0, 0xA64);
+    if ((temp_r6 != 0) && (LD(s32, arg0, 0xA28) != 0)) {
+        var_r4 = 0;
+        do {
+            temp_r0 = arg0 + (var_r4 * 0x70);
+            if (LD(u8, temp_r0, 0x4EB) != 0) {
+                func_00297cbc(temp_r0 + 0x4D0);
             }
+            var_r4 += 1;
+        } while (var_r4 < 7);
+        func_00391898((s32) arg0, temp_r6, 0, var_r4);
+        temp_r0_2 = LDP(void, arg0, 0x318);
+        if (temp_r0_2 != NULL) {
+            LD(s32, temp_r0_2, 0x70) = (s32) (LD(s32, temp_r0_2, 0x70) & ~1);
         }
-        FUN_00391898(this, unitGroup, 0);
-        if (this->base.base.base.base.base.mRno != 0) {
-            *(u32 *)(this->base.base.base.base.base.mRno + 0x70) &= ~1;
-        }
-        this->base.base.base.base.mpParent = 0;
-        this->base.base.base.base.base.mUnitParam |= 0x20;
+        LD(s32, arg0, 0xA28) = 0;
+        LD(s32, arg0, 0x7F0) = (s32) (LD(s32, arg0, 0x7F0) | 0x20);
     }
 }

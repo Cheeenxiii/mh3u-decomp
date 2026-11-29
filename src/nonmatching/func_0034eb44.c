@@ -1,21 +1,22 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
-s32 uIDCommonEquip_clearUnequippedItems(u8 *);
-s32 updateState_0054937c(u8 *);
-
+void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void uIDCommonEquip_clearUnequippedItems(s32 arg0);
+s64 updateState_0054937c(u8 *arg0, f32 farg0);
+typedef s32 VFn35(u8 *);
 void func_0034eb44(u8 *arg0) {
-    s32 temp_r0;
+    u8 *temp_r0;
 
-    (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0xD4))(arg0);
-    uIDCommonEquip_clearUnequippedItems(arg0);
-    if ((*(s32 *)((u8 *)(arg0) + 0x69C)) != 0) {
-        temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x698));
-        if (temp_r0 != 0) {
+    VCALL(arg0, 0x35, VFn35)(arg0);
+    uIDCommonEquip_clearUnequippedItems((s32) arg0);
+    if (LD(s32, arg0, 0x69C) != 0) {
+        temp_r0 = LDP(u8, arg0, 0x698);
+        if (temp_r0 != NULL) {
             uIDCockpitItem_setId(temp_r0, 0, 0);
-            updateState_0054937c(arg0);
+            updateState_0054937c(arg0, 0.0f);
         }
-        (*(s32 *)((u8 *)(arg0) + 0x69C)) = 0;
+        LD(s32, arg0, 0x69C) = 0;
     }
 }

@@ -1,31 +1,16 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern f32 func_0008f2ea0(void);
-extern u8 *func_00000000(void);
+s32 func_008f2ea0(s32 arg0, s32 arg1, s32 arg2);
+extern P(u8) data_00c3b978;
 
-void func_0091a3f8(void)
-{
-    u32 *r3;
-    u8 *ip;
-    f32 s0;
-    f32 s1;
+s32 func_0091a3f8(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *temp_r3;
 
-    ip = *(u8 **)0x0;
-    r3 = (u32 *)((u8 *)ip + 0xd5c);
-    s0 = *(f32 *)0x0;
-    s1 = *(f32 *)((u8 *)ip + 0x5e0);
-    if (s1 > s0)
-    {
-        r3 = *(u32 **)0x0;
-        if (*(u8 *)((u8 *)r3 + 0x2e) == 0)
-        {
-            if (*(u8 *)(ip + 0x9a3) == 0)
-            {
-                func_0008f2ea0();
-                return;
-            }
-        }
+    temp_r3 = LDP(void, arg0, 0xD5C);
+    if (!(LD(f32, temp_r3, 0x5E0) > 0.0f) && (LD(u8, data_00c3b978, 0x2E) == 0) && (LD(u8, temp_r3, 0x9A3) == 0)) {
+        return func_008f2ea0((s32) arg0, arg1, arg2);
     }
-    return;
+    return 0;
 }

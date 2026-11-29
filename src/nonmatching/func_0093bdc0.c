@@ -1,46 +1,21 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: copyTransform */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    f32 px;
-    f32 py;
-    f32 pz;
-    f32 pad;
-} Vec;
+void func_0093bdc0(u8 *arg0, u8 *arg1) {
+    u8 *temp_r1;
 
-void func_0093bdc0(Vec *src, Vec *dst)
-{
-    f32 zero = 0.0f;
-    f32 dx, dy, dz;
-    f32 *sp;
-    f32 *dp;
-
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-    dst->w = zero;
-    dst->px = src->px;
-    dst->py = src->py;
-    dst->pz = src->pz;
-    dst->pad = zero;
-
-    sp = &src->px;
-    dx = src->px - src->x;
-    dy = src->py - src->y;
-    dz = src->pz - src->z;
-
-    dst->x = dx;
-    dst->y = dy;
-    dst->z = dz;
-    dst->w = zero;
-    dp = &dst->px;
-    dp[0] = zero;
-    dp[1] = zero;
-    dp[2] = zero;
-    dp[3] = zero;
+    LD(f32, arg1, 0) = (f32) (LD(f32, arg0, 0));
+    LD(f32, arg1, 4) = (f32) (LD(f32, arg0, 4));
+    LD(f32, arg1, 8) = (f32) (LD(f32, arg0, 8));
+    LD(f32, arg1, 0xC) = 0.0f;
+    LD(f32, arg1, 0x10) = (f32) (LD(f32, arg0, 0x10));
+    LD(f32, arg1, 0x14) = (f32) (LD(f32, arg0, 0x14));
+    LD(s32, arg1, 0x18) = (s32) (LD(s32, arg0, 0x18));
+    LD(f32, arg1, 0x1C) = 0.0f;
+    temp_r1 = arg1 + 0x20;
+    LD(f32, arg1, 0x20) = (f32) (LD(f32, arg0, 0x10) - LD(f32, arg0, 0));
+    LD(f32, temp_r1, 0xC) = 0.0f;
+    LD(f32, temp_r1, 4) = (f32) (LD(f32, arg0, 0x14) - LD(f32, arg0, 4));
+    LD(f32, temp_r1 + 4, 4) = (f32) (LD(f32, arg0 + 0x14, 4) - LD(f32, arg0, 8));
 }

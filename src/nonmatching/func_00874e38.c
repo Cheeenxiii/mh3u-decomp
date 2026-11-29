@@ -1,30 +1,29 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void func_0508ec8(s32 *, void *);
-extern void func_0508dc8(s32 *, void *);
-extern void func_0508edc(s32 *, void *);
-extern void func_050a618(s32);
-extern void func_087f580(void *, s32);
-extern s32 *func_0508ce8(s32);
+s64 func_00508ce8(s32 arg0);
+void func_00508dc8(s32 arg0, s32 arg1);
+void func_00508ec8(s32 arg0, s32 arg1);
+void func_00508edc(s32 arg0, s32 arg1);
+void func_0050a618(s32 arg0);
+s64 func_0087f580(s32 arg0, s32 arg1);
+extern s32 data_00c9f398;
+extern s32 func_00874eac;
+extern s32 func_00875170;
+extern s32 func_00875190;
+extern s32 func_00875198;
 
-void func_00874e38(s32 *r0, s32 r1)
-{
-    s32 *r4;
-    s32 *p;
-
-    r4 = r0;
-    if (r1 == 0) {
-        p = (s32 *)0x0;
-        r4[1] = (s32)p;
+void func_00874e38(u8 *arg0, s32 arg1) {
+    if (arg1 != 0) {
+        LDP(s32, arg0, 4) = (s32 *) arg1;
     } else {
-        r4[1] = r1;
+        LDP(s32, arg0, 4) = &func_00875190;
     }
-    func_0508ec8((s32 *)0x0, r4);
-    func_0508dc8((s32 *)0x0, r4);
-    func_0508edc((s32 *)0x0, r4);
-    func_050a618(1);
-    p = (s32 *)0x0;
-    func_087f580((void *)p[0], 0);
-    func_0508ce8(1);
+    func_00508ec8((s32) &func_00875198, (s32) arg0);
+    func_00508dc8((s32) &func_00874eac, (s32) arg0);
+    func_00508edc((s32) &func_00875170, (s32) arg0);
+    func_0050a618(1);
+    func_0087f580(data_00c9f398, 0);
+    func_00508ce8(1);
 }

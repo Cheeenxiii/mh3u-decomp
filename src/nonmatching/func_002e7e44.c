@@ -1,45 +1,30 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: updateSoundState */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad[0x938];
-} Unk938;
+s32 func_002d9500(u8 *arg0);
+void func_002d9550(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 data_00b04e08;
+extern s32 data_00c406c0;
 
-typedef struct {
-    u8 pad[0x570];
-    void *unk570;
-} Obj;
+s32 func_002e7e44(u8 *arg0, s8 arg1) {
+    u8 *temp_r2;
+    u8 *temp_r1;
+    u8 *temp_r1_2;
 
-extern u8 *g_003e7f00;
-extern u8 *g_003e7f30;
+    temp_r2 = LDP(u8, arg0, 0x570);
+    temp_r1 = (u8 *) (data_00c406c0 + 0x9800);
+    temp_r1_2 = temp_r1 + 0x82;
+    if ((temp_r2 != NULL) && (LD(s32, temp_r2, 0x938) != 0)) {
+        if (LD(u8, temp_r1, 0x82) & 2) {
 
-extern void func_002d9550(void *a, void *b, s32 c, s32 d);
-extern void func_002d9500(void *a, void *b);
-
-void func_002e7e44(Obj *self, s32 arg1)
-{
-    u8 *p;
-    void *obj570;
-    s32 a, b;
-
-    obj570 = self->unk570;
-    p = g_003e7f00 + 0x9882;
-    if (obj570 != 0) {
-        if (*(void **)((u8 *)obj570 + 0x938) == 0) {
-            goto block;
+            return 0;
         }
-    } else {
-        goto block;
+        LD(s8, temp_r1_2, 1) = 0;
+        LD(s8, temp_r1_2, 3) = arg1;
+        func_002d9550((s32) (LDP(u8, arg0, 0x570)), (s32) arg0, LD(s32, &data_00b04e08, 8), LD(s32, &data_00b04e08, 0xC));
+        func_002d9500(LDP(u8, arg0, 0x570));
+        return 1;
     }
-    if (*(u8 *)p & 2) {
-        return;
-    }
-    *(u8 *)(p + 1) = 0;
-block:
-    *(u8 *)(p + 3) = (u8)arg1;
-    a = *(s32 *)(g_003e7f30 + 8);
-    b = *(s32 *)(g_003e7f30 + 12);
-    func_002d9550(self->unk570, self, a, b);
-    func_002d9500(self->unk570, 0);
+    return 0;
 }

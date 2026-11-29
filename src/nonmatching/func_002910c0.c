@@ -1,30 +1,28 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initCamera */
 #include "types.h"
+#include "ptr.h"
 
-void func_002910c0(u32 *a, u32 *b, s32 c, s32 d)
+void func_002910c0(void *param_1, void *param_2, s32 param_3, u16 param_4)
 {
+    s32 iVar1;
     u32 *p;
-    u32 ip;
-    u32 v;
+    u8 *b;
 
-    *(u32 **)((char *)a + 0x100) = b;
-    p = *(u32 **)((char *)b + 0xf4) + 0x19;
-    ip = p[0];
-    v = p[4];
-    v = (v >> 16) + ((u32)c << 2);
-    v = v + ip;
-    ip = ip + *(u32 *)v;
-    *(u32 *)((char *)a + 0x104) = ip;
-    *(u16 *)((char *)a + 0x108) = (u16)c;
-    *(u16 *)((char *)a + 0x10a) = (u16)d;
-    *(u32 *)((char *)a + 0x120) = 0;
-    *(u32 *)((char *)a + 0x124) = 0;
-    *(u32 *)((char *)a + 0x128) = 0;
-    *(u32 *)((char *)a + 0x12c) = 0;
-    *(u8 *)((char *)a + 0x10c) = 1;
-    if ((*(u32 *)(ip + 4) & 4) != 0) {
-        *(u8 *)((char *)a + 0x10c) = (u8)(*(u32 *)((char *)a + 0x10c) | 2);
-        *(u32 *)((char *)a + 0x110) &= ~0xfU;
+    LDP(void, param_1, 0x100) = param_2;
+    p = (u32 *)((u8 *)*(void **)((u8 *)param_2 + 0xf4) + 0x64);
+    iVar1 = *p;
+    iVar1 = iVar1 + *(s32 *)((LD(u32, p, 0x10) >> 0x10) + param_3 * 4 + iVar1);
+    LD(s32, param_1, 0x104) = iVar1;
+    LD(s16, param_1, 0x108) = (s16)param_3;
+    LD(u16, param_1, 0x10a) = param_4;
+    LD(u32, param_1, 0x120) = 0;
+    LD(u32, param_1, 0x124) = 0;
+    LD(u32, param_1, 0x128) = 0;
+    LD(u32, param_1, 0x12c) = 0;
+    LD(u8, param_1, 0x10c) = 1;
+    if ((*(u32 *)(iVar1 + 4) & 4) != 0) {
+        b = (u8 *)((u8 *)param_1 + 0x10c);
+        *b = *b | 2;
     }
+    LD(u32, param_1, 0x110) = LD(u32, param_1, 0x110) & 0xfffffff0;
 }

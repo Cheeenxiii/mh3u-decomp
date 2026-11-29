@@ -1,33 +1,20 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: updatePlayerState */
 #include "types.h"
+#include "ptr.h"
 
-extern u32 *func_00622884();
-extern s32 func_0053b630();
-extern void func_0050aa98();
-extern void func_00622eb8();
+void func_0050aa98();
+s32 func_0053b630(s32 arg0);
+void func_00622884(s32 arg0, s32 arg1, s32 arg2, int);
+s32 func_00622eb8(s32, s32);
+extern s32 data_00c9f3a4;
 
-void func_006212e4(s32 r4, s32 r5)
-{
-    u32 *r7;
-    s32 r6;
-    s32 r0;
-    s32 r2;
-    s32 r1;
-    s32 *r4p;
+void func_006212e4(s32 arg0, s32 arg1) {
+    u8 *temp_r4;
+    u8 *temp_r6;
 
-    r7 = func_00622884(r4);
-    r6 = r4 + (r5 << 2);
-    r2 = r5 + (r5 << 3);
-    r1 = *r7 + (r2 << 3);
-    r0 = *(s32 *)(r6 + 0xa8);
-    r0 = r0 + (r0 << 3);
-    r4p = (s32 *)(r1 + (r0 << 2) + 0x294);
-    r0 = func_0053b630(r5);
-    r2 = r0;
-    r0 = r4p[6];
-    r1 = r4p[1];
-    r4p = r4p + 1;
-    func_0050aa98(r6 + 0x78, r1, r2, (s16)r0, r4p[4]);
-    func_00622eb8(*r7, r5);
+    func_00622884(data_00c9f3a4, arg1, arg0, 0);
+    temp_r6 = (u8 *) (arg0 + (arg1 * 4));
+    temp_r4 = (u8 *) (data_00c9f3a4 + (arg1 * 0x48) + (LD(s32, temp_r6, 0xA8) * 0x24) + 0x294);
+    func_0050aa98((s32) (temp_r6 + 0x78), LD(s32, temp_r4, 4), func_0053b630(arg1), LD(s32, temp_r4 + 4, 0x10), (s32) (s16) (LD(s32, temp_r4, 0x18)));
+    func_00622eb8(data_00c9f3a4, arg1);
 }

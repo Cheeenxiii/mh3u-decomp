@@ -1,28 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern s32 func_001988c0(void);
+s32 func_001988c0(s32 arg0);
+void uPlayer_setShowJointNo(u8 *arg0, s8 arg1, f32 farg0) {
+    u8 *temp_r2;
+    u8 *temp_r4;
 
-void uPlayer_setShowJointNo(void *arg0, s32 arg1, f32 arg2)
-{
-    u8 *base;
-    u8 *p;
-    u8 *q;
-    s32 r;
-
-    base = (u8 *)arg0;
-    p = *(u8 **)(base + 0xd5c);
-    q = base + 0xc00 + 0x15c;
-    p = p + 0xeb0;
-    *(f32 *)(p + 4) = arg2;
-    *(f32 *)p = arg2;
-    p = *(u8 **)(base + 0xd5c);
-    *(u8 *)(p + 0xe9f) = arg1;
-    r = func_001988c0();
-    p = *(u8 **)q;
-    p = p + 0xe00;
-    *(u16 *)(p + 0xbc) = r;
-    p = *(u8 **)q;
-    p = p + 0xe00;
-    *(u16 *)(p + 0xbe) = 0xffff;
+    temp_r2 = LDP(void, arg0, 0xD5C);
+    temp_r4 = arg0 + 0xC00;
+    LD(f32, temp_r2 + 0xEB0, 4) = farg0;
+    LD(f32, temp_r2, 0xEB0) = farg0;
+    LD(s8, LDP(void, arg0, 0xD5C), 0xE9F) = arg1;
+    LD(s16, LDP(void, temp_r4, 0x15C), 0xEBC) = (s16) func_001988c0((s32) arg0);
+    LD(s16, LDP(void, temp_r4, 0x15C), 0xEBE) = -1;
 }

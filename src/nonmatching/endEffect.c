@@ -1,25 +1,24 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void func_000371858(void *);
-extern void func_00037b73c(void *);
-extern void func_00037ba54(void *);
+void func_00371858(u8 *arg0);
+void uIDCommonPauch_initPouch(s32 arg0);
+void uIDCommonPauch_release_0037ba54(u8 *arg0);
+void endEffect(u8 *arg0) {
+    u8 *temp_r0;
+    u8 *temp_r4;
+    u8 *temp_r5;
 
-void endEffect(void *arg0)
-{
-    u8 *r4;
-    u16 r1;
-    void *r0;
-
-    r4 = (u8 *)arg0 + 0x14;
-    r1 = *(u16 *)((u8 *)arg0 + 0x46);
-    if (r1 & 4) {
-        r0 = *(void **)((u8 *)arg0 + 0x4d8);
-        if (r0 != 0) {
-            func_000371858(r0);
+    temp_r4 = arg0 + 0x14;
+    if (LD(u16, arg0, 0x46) & 4) {
+        temp_r5 = arg0 + 0x400;
+        temp_r0 = LDP(u8, arg0, 0x4D8);
+        if (temp_r0 != NULL) {
+            func_00371858(temp_r0);
+            uIDCommonPauch_initPouch(LD(s32, temp_r5, 0xD8));
+            uIDCommonPauch_release_0037ba54((u8 *) (LD(s32, temp_r5, 0xD8)));
         }
-        func_00037b73c(*(void **)((u8 *)arg0 + 0x4d8));
-        func_00037ba54(*(void **)((u8 *)arg0 + 0x4d8));
-        *(u16 *)(r4 + 0x32) = *(u16 *)(r4 + 0x32) & ~4;
+        LD(u16, temp_r4, 0x32) = (u16) (LD(u16, temp_r4, 0x32) & ~4);
     }
 }

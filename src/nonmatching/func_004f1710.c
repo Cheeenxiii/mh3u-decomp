@@ -1,50 +1,32 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad00[0x0c];
-    void **field0c;
-    u8 pad10[0x08];
-    u32 field18;
-    u8 pad1c;
-    u8 field1c;
-    u8 field1d;
-} Func004F1710Struct;
+void func_004ee944(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s64 startThread_004f0f40(u8 *arg0);
+s32 func_004f6660(s32);
+extern s32 data_00caa13c;
+extern s32 func_004f179c;
 
-typedef struct {
-    u8 pad00[0x04];
-    u32 field04;
-} Func004F1710Global;
+s32 func_004f1710(u8 *arg0, s32 arg1) {
+    s32 var_r1;
 
-extern Func004F1710Global g_004f1794;
-extern char g_004f1798[];
-extern char g_004f179c[];
-
-extern void func_004ee944(char *, void *, u32, s32);
-extern void startThread_004f0f40(Func004F1710Struct *);
-extern void func_004f6660(s32);
-
-/* name: waitForCompletion */
-s32 func_004f1710(Func004F1710Struct *self, s32 arg1)
-{
-    self->field18 = arg1 != 0 ? arg1 : g_004f1794.field04;
-
-    if (*self->field0c != 0) {
-        func_004ee944(g_004f179c, g_004f1798, 0xe000000e, 0);
+    var_r1 = arg1;
+    if (var_r1 == 0) {
+        var_r1 = LD(s32, &data_00caa13c, 4);
+    }
+    LD(s32, arg0, 0x18) = var_r1;
+    if (*LDP(s32, arg0, 0xC) != 0) {
+        func_004ee944((s32) &func_004f179c, 0x149, -0x1FFFFFF2, 0);
         return 0;
     }
-
-    self->field1d = 0;
-    self->field1c = 1;
-    startThread_004f0f40(self);
-
-    if (self->field1d != 0) {
-        return 1;
+    LD(u8, arg0, 0x1D) = 0U;
+    LD(s8, arg0, 0x1C) = 1;
+    startThread_004f0f40(arg0);
+    if (LD(u8, arg0, 0x1D) == 0) {
+        do {
+            func_004f6660(0xA);
+        } while (LD(u8, arg0, 0x1D) == 0);
     }
-
-    do {
-        func_004f6660(10);
-    } while (self->field1d == 0);
-
     return 1;
 }

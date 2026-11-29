@@ -1,34 +1,41 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-void **MtDTI_allocator(s32 *);
-s32 **func_004355cc();
-u8 *nID_cTouchManager_ctor(s32 **);
-extern s32 data_00b6278c;
-extern s32 uIDPanelButtonMultiCrosskey_DTI;
-
-/* createInstance */
-u8 *uIDPanelButtonMultiCrosskey_createInstance(void) {
-    s32 **temp_r0_2;
-    void **temp_r0;
-    u8 *temp_r0_3;
-    u8 *temp_r4;
-    u8 *var_r0;
-    s32 temp_r5;
-
-    temp_r5 = 0x528;
-    temp_r0 = MtDTI_allocator(&uIDPanelButtonMultiCrosskey_DTI);
-    var_r0 = (*(u8 *(**)(void **, s32, s32, s32))((u8 *)(*temp_r0) + 0x24))(temp_r0, temp_r5, 0x10, (*(s32 *)((u8 *)(&uIDPanelButtonMultiCrosskey_DTI) + 0x1C)));
-    if (var_r0 != NULL) {
-        temp_r0_2 = func_004355cc();
-        *temp_r0_2++ = &data_00b6278c;
-        temp_r0_3 = nID_cTouchManager_ctor(temp_r0_2);
-        temp_r4 = (temp_r0_3 - 0x400) - 0xD8;
-        (*(void **)((u8 *)(temp_r0_3) + 4)) = temp_r4;
-        (*(s32 *)((u8 *)(temp_r4) + 0x4E0)) = (s32) ((*(s32 *)((u8 *)(temp_r4) + 0x4E0)) | 0x20);
-        (*(s32 *)((u8 *)(temp_r4) + 0x4E8)) = (s32) ((*(s32 *)((u8 *)(temp_r4) + 0x4E8)) | 0x800);
-        (*(s32 *)((u8 *)(temp_r4) + 0x520)) = 0;
-        var_r0 = temp_r4;
+#include "ptr.h"
+typedef struct Obj {
+    P(void) vt; u8 pad[0x4dc - 4]; P(void) back; u32 f4e0; u32 f4e4; u32 f4e8;
+    u8 pad2[0x520 - 0x4ec]; u32 f520;
+} Obj;
+typedef struct Sub { u8 pad[4]; P(void) back; } Sub;
+typedef struct MtDTI MtDTI;
+typedef void *FnAlloc(MtDTI *self, u32 size, u32 align, u32 x);
+typedef struct MtVt { P(void) s[9]; FPTR(FnAlloc) alloc; } MtVt;
+struct MtDTI { P(MtVt) vt; };
+typedef struct DTI { u8 pad[0x1c]; u32 f1c; } DTI;
+extern u8 uIDPanelButtonMultiCrosskey_DTI[];
+extern u8 data_00b6278c[];
+extern MtDTI *MtDTI_allocator(void *dti);
+extern Obj *func_004355cc(void *p);
+extern Sub *nID_cTouchManager_ctor(void *p);
+static void *panelAlloc(u32 align, u32 size)
+{
+    MtDTI *m = MtDTI_allocator(uIDPanelButtonMultiCrosskey_DTI);
+    return CALL_FPTR(m->vt->alloc)(m, size, align, ((DTI *)uIDPanelButtonMultiCrosskey_DTI)->f1c);
+}
+Obj *uIDPanelButtonMultiCrosskey_createInstance(void)
+{
+    Obj *p = panelAlloc(0x10, 0x528);
+    Obj *r = p;
+    if (p) {
+        p = func_004355cc(p);
+        p->vt = data_00b6278c;
+        {
+            Sub *s = nID_cTouchManager_ctor((u8 *)p + 0x4d8);
+            r = (Obj *)((u8 *)s - 0x4d8);
+            s->back = r;
+            r->f4e0 |= 0x20;
+            r->f4e8 |= 0x800;
+            r->f520 = 0;
+        }
     }
-    return var_r0;
+    return r;
 }

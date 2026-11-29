@@ -1,53 +1,28 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u8 unk4;
-    u8 pad5[3];
-    u8 *unk8;
-} S0;
+u8 *func_00a05158(u8 *arg0, u8 *arg1) {
+    u8 *temp_r1;
+    u8 *temp_r2;
+    u8 *var_r0;
 
-typedef struct {
-    u8 pad0[4];
-    u32 unk4;
-    u8 pad8[4];
-    u32 unkC;
-} S1;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    f32 unkC;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    f32 unk1C;
-} S3;
-
-extern f32 lbl_00a051f0;
-
-void func_00a05158(S0 *arg0, S3 *arg1)
-{
-    S1 *r2;
-    u8 *r0;
-
-    r2 = *(S1 **)(arg0->unk8 + 8);
-    r2 = *(S1 **)((u8 *)r2 + 0x54);
-    if (r2 == 0) {
-        return;
+    temp_r2 = LDP(void, LDP(void, arg0, 8), 0x54);
+    if (temp_r2 == NULL) {
+        return NULL;
     }
-    r0 = (u8 *)(r2->unk4 + arg0->unk4 * 0x48 * 8);
-    if (r0 == 0) {
-        return;
+    var_r0 = (u8 *) (LD(s32, temp_r2, 0xB4) + (LD(s32, arg0, 4) * 0x48));
+    if (var_r0 != NULL) {
+        LD(s32, arg1, 0) = (s32) (LD(s32, var_r0, 0));
+        LD(s32, arg1, 4) = (s32) (LD(s32, var_r0, 4));
+        LD(s32, arg1, 8) = (s32) (LD(s32, var_r0, 8));
+        LD(f32, arg1, 0xC) = 0.0f;
+        temp_r1 = arg1 + 0x10;
+        LD(s32, arg1, 0x10) = (s32) (LD(s32, var_r0, 0x10));
+        LD(s32, temp_r1, 4) = (s32) (LD(s32, var_r0, 0x14));
+        LD(s32, temp_r1, 8) = (s32) (LD(s32, var_r0, 0x18));
+        LD(f32, temp_r1, 0xC) = 0.0f;
+        var_r0 = (u8 *)1;
     }
-    arg1->unk0 = *(u32 *)r0;
-    arg1->unk4 = *(u32 *)(r0 + 4);
-    arg1->unk8 = *(u32 *)(r0 + 8);
-    arg1->unkC = lbl_00a051f0;
-    arg1->unk10 = *(u32 *)(r0 + 0x10);
-    arg1->unk14 = *(u32 *)(r0 + 0x14);
-    arg1->unk18 = *(u32 *)(r0 + 0x18);
-    arg1->unk1C = lbl_00a051f0;
+    return var_r0;
 }

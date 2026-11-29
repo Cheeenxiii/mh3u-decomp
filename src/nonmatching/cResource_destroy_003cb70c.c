@@ -1,23 +1,19 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
+typedef struct Alloc Alloc;
+typedef void FnFree(Alloc *, void *);
+struct AllocVt { P(void) f[11]; FPTR(FnFree) free; };
+struct Alloc { P(struct AllocVt) vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { P(void) vt; char pad[0x5c]; P(void) buf; } Obj;
+extern char data_00b58d94[];
+extern char rMHSoundSequence_DTI[];
+extern Obj *cResource_dtor_0097e108(Obj *self);
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(rMHSoundSequence_DTI); CALL_FPTR(a->vt->free)(a, p); }
+static __inline void fb(Obj *self) { void *b = self->buf; if (b) del(b); self->buf = 0; }
+static __inline Obj *dtor(Obj *self) { self->vt = data_00b58d94; fb(self); return cResource_dtor_0097e108(self); }
 
-void cResource_dtor_0097e108(u8 *);
-void **MtDTI_allocator(s32 *);
-extern s32 data_00cba1f0;
-
-void cResource_destroy_003cb70c(u8 *arg0, s32 arg1) {
-    s32 temp_r5;
-    void **temp_r0;
-    void **temp_r0_2;
-
-    (*(s32 *)((u8 *)(arg0) + 0)) = arg1;
-    temp_r5 = (*(s32 *)((u8 *)(arg0) + 0x60));
-    if (temp_r5 != 0) {
-        temp_r0 = MtDTI_allocator(&data_00cba1f0);
-        (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r5);
-        (*(s32 *)((u8 *)(arg0) + 0x60)) = 0;
-    }
-    cResource_dtor_0097e108(arg0);
-    temp_r0_2 = MtDTI_allocator(&data_00cba1f0);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0_2) + 0x2C))(temp_r0_2, arg1);
+void cResource_destroy_003cb70c(Obj *self)
+{
+    del(dtor(self));
 }

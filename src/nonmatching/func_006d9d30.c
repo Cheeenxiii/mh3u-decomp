@@ -1,41 +1,28 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initTargetFlags */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x15c];
-    u32 field_15c;
-} sub_15c;
+void func_0083f5c0(u8 *self, u8 *arg1, s32 arg2);
+void uEnemy_vf6(u8 *self);
+void func_006d9d30(u8 *self) {
+    u8 *temp_r1;
+    u8 *temp_r1_2;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-typedef struct {
-    u8 pad0[0x158];
-    f32 field_158;
-    u32 field_15c;
-} sub_158;
-
-extern void func_083f5c0(void *p, u32 v);
-extern void func_0856e0c(void *p);
-
-void func_006d9d30(void *self)
-{
-    u8 *p1;
-    u8 *p2;
-    sub_15c *q1;
-    sub_158 *q2;
-
-    p1 = (u8 *)self + 0xf20;
-    p2 = (u8 *)self + 0x1324;
-    func_083f5c0(p1, 0);
-    func_083f5c0(p2, 1);
-    func_0856e0c(self);
-    ((sub_15c *)self)->field_15c = 2;
-    q1 = *(sub_15c **)p1;
-    if (q1 != 0) {
-        q1->field_15c = 0x90;
+    temp_r1 = self + 0x1000;
+    func_0083f5c0(self, temp_r1 + 0xF20, 0);
+    temp_r1_2 = self + 0x1C00;
+    func_0083f5c0(self, temp_r1_2 + 0x324, 1);
+    uEnemy_vf6(self);
+    LD(s32, self, 0x15C) = 2;
+    temp_r0 = LDP(void, temp_r1, 0xF20);
+    if (temp_r0 != NULL) {
+        LD(s32, temp_r0, 0x15C) = 0x90;
     }
-    q2 = *(sub_158 **)p2;
-    if (q2 != 0) {
-        q2->field_158 = 0.0f;
-        q2->field_15c = 3;
+    temp_r0_2 = LDP(void, temp_r1_2, 0x324);
+    if (temp_r0_2 != NULL) {
+        LD(f32, temp_r0_2, 0x158) = 2.2f;
+        LD(s32, LDP(void, temp_r1_2, 0x324), 0x15C) = 3;
     }
 }

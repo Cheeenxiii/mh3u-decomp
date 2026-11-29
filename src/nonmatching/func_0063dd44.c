@@ -1,26 +1,20 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: createTask */
 #include "types.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-} Task;
+u8 * func_009f5204(s32 arg0, s32 arg1);
+void initQuestState_009f4c24();
+s32 init_009f514c(void);
+s32 sUnit_addBottom(s32, s32, u8 *, s32, s32, s32);
+extern s32 data_00ca898c;
 
-extern void *func_009f5204(u32 size);
-extern void *init_009f514c(void);
-extern void initQuestState_009f4c24(void *task, void *a, void *b, void *c, u32 d, u32 e);
-extern void sUnit_addBottom(void *a, u32 b, void *c, u32 d, u32 e);
+void func_0063dd44(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_r4;
 
-void func_0063dd44(void *a, void *b, void *c, void *d)
-{
-    Task *task;
-
-    task = func_009f5204(0x10);
-    if (task == 0) {
-        return;
+    if (func_009f5204(0x478, 0x10) == NULL) {
+        var_r4 = 0;
+    } else {
+        var_r4 = init_009f514c();
     }
-    task = init_009f514c();
-    initQuestState_009f4c24(task, a, b, c, 0xffff, 0);
-    sUnit_addBottom(*(void **)0x0, 0xb, task, 0, 0);
+    initQuestState_009f4c24((u8 *) var_r4, arg1, arg2, arg3, 0xFFFF, 0);
+    sUnit_addBottom(data_00ca898c, 0xB, (u8 *) var_r4, 0, 0, data_00ca898c);
 }

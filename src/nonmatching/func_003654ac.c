@@ -1,9 +1,10 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-/* Warning: missing "bx $lr" in last block of func_003654ac (initial). */
-
-void **func_003654ac(void **arg0) {
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0xD4))(arg0);
-    return arg0;
+extern void ** uIDCommonEquip_clearUnequippedItems(void **arg0);
+typedef s32 VFn35(void **);
+void ** func_003654ac(void **arg0) {
+    VCALL(arg0, 0x35, VFn35)(arg0);
+    return uIDCommonEquip_clearUnequippedItems(arg0);
 }

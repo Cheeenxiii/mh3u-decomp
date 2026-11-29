@@ -1,22 +1,20 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-s32 func_00328d70(u8 *, u8 *, s32);
-
-s32 func_004583d0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_r1;
-    s32 var_r2;
-    u16 temp_r3;
-    u8 *temp_r0;
-
-    temp_r0 = (*(void **)((u8 *)(arg0) + 0x68));
-    temp_r3 = (*(u16 *)((u8 *)(temp_r0) + 0x68));
-    if (((s32) temp_r3 > arg1) && ((s32) (*(u16 *)((u8 *)(temp_r0) + 0x6C)) > arg2)) {
-        var_r1 = (*(s32 *)((u8 *)(temp_r0) + 0x84)) + (((arg2 * temp_r3) + arg1) * 8);
-    } else {
-        var_r1 = 0;
-    }
-    var_r2 = func_00328d70(temp_r0, (u8 *)var_r1, 0);
-    var_r1 = *(s32 *)(arg0 + 0x6C);
-    return *(s32 *)((arg0 + 0x6C) + 8) + ((var_r1 + ((var_r2 * 0x58) + ((arg3 * 2) + 0xC))) << 5);
+typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef unsigned short u16;
+typedef struct { u32 a, b; } Cell;
+typedef struct { u8 pad[0x68]; u16 w; u16 p6a; u16 h; u8 pad2[0x84 - 0x6e]; P(Cell) cells; } Map;
+typedef struct { u8 pad[0xc]; u16 idx[0x26]; } Ent;
+typedef struct { u8 b[0x20]; } Item;
+typedef struct { u8 pad[0x68]; P(Map) map; P(Ent) ents; s32 f70; P(Item) items; } Self;
+extern s32 func_00328d70(Map *, Cell *, s32);
+static __inline Cell *cell(Map *m, s32 x, s32 y)
+{
+    if (x < m->w && y < m->h) return &m->cells[y * m->w + x];
+    return 0;
+}
+Item *func_004583d0(Self *self, s32 x, s32 y, s32 k)
+{
+    s32 i = func_00328d70(self->map, cell(self->map, x, y), 0);
+    u16 id = self->ents[i].idx[k];
+    return &self->items[id];
 }

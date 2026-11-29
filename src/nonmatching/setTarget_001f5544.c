@@ -1,30 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void rebuildEntries(void);
-extern void func_00097e030(void);
-extern void func_00097dff4(void);
+void func_0097dff4(u8 *arg0);
+void func_0097e030(s32 arg0);
+void rebuildEntries(u8 *arg0);
+void setTarget_001f5544(u8 *arg0, s32 arg1) {
+    s32 temp_r0;
 
-void setTarget_001f5544(void *a0, void *a1)
-{
-    u8 *p = (u8 *)a0;
-    void *old = *(void **)(p + 0x50);
-
-    if (old != a1) {
-        if (old != 0) {
-            func_00097e030();
+    temp_r0 = LD(s32, arg0, 0x50);
+    if (temp_r0 != arg1) {
+        if (temp_r0 != 0) {
+            func_0097e030(temp_r0);
+            LD(s32, arg0, 0x50) = 0;
         }
-        *(void **)(p + 0x50) = 0;
-        if (a1 != 0) {
-            func_00097dff4();
+        LD(s32, arg0, 0x50) = arg1;
+        if (arg1 != 0) {
+            func_0097dff4((u8 *) arg1);
         }
-        *(void **)(p + 0x50) = a1;
     }
-    {
-        f32 v0 = 0.0f;
-        f32 v1 = 0.0f;
-        *(f32 *)(p + 0x34) = v0;
-        *(f32 *)(p + 0x38) = v1;
-    }
-    rebuildEntries();
+    LD(f32, arg0, 0x34) = 0.0f;
+    LD(f32, arg0 + 0x34, 4) = -1.0f;
+    rebuildEntries(arg0);
 }

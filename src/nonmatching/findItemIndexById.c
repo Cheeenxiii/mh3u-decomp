@@ -1,29 +1,40 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: findSlotByValue */
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *g_005f56a4;
-extern u16 **g_005f56a8;
+extern P(u8) g_005f56a0;
+extern P(s16) g_005f56a4[4];
 
-s32 findItemIndexById(u16 value)
+s16 findItemIndexById(u32 unused, u16 id)
 {
     s32 i;
-    u16 *p;
-    u16 v;
+    u8 *flags;
+    s16 *entry;
 
-    for (i = 0; i < 4; i++) {
-        if (g_005f56a4[0x5c00 + 0x23c + i] == 0)
-            return -1;
-        p = g_005f56a8[i];
-        v = p[0];
-        if (v == 0)
-            return -1;
-        if (v == value)
-            return i;
-        do {
-            p++;
-            v = *p;
-        } while (v != 0);
+    flags = g_005f56a0 + 0x5e3c;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (flags[i] == 0)
+        {
+            return 0;
+        }
+
+        entry = g_005f56a4[i];
+        if (entry[0] == 0)
+        {
+            return 0;
+        }
+
+        while (entry[0] != 0)
+        {
+            if ((u16)entry[0] == id)
+            {
+                return (s16)i;
+            }
+            entry += 2;
+        }
     }
-    return -1;
+
+    return 0;
 }

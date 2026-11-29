@@ -1,30 +1,24 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u32 lbl_1C4;
-extern void func_166c10();
+void func_00166c10(u8 *self, s32 arg1);
+extern P(u8) data_00ca8920;
 
-void uShell054_vf16(u8 *arg0)
-{
-    u8 *r6;
-    u8 *r5;
-    u32 v;
+void uShell054_vf16(u8 *self) {
+    s32 temp_r0;
+    s32 temp_r1;
 
-    r6 = arg0 + 0x44c;
-    r5 = arg0 + 0x450;
-
-    func_166c10(lbl_1C4, *(u32 *)r6);
-    func_166c10(lbl_1C4, *(u32 *)r5);
-
-    *(u32 *)r6 = 0xFFFFFFFF;
-    *(u32 *)r5 = 0xFFFFFFFF;
-
-    v = *(u32 *)(arg0 + 4);
-    if ((v & 0x2000) != 0)
-        return;
-    if ((v & 7) == 2 || (v & 7) == 1)
-    {
-        v = (v & ~7) | 3;
-        *(u32 *)(arg0 + 4) = v;
+    func_00166c10(data_00ca8920, LD(s32, self, 0x44C));
+    func_00166c10(data_00ca8920, LD(s32, self, 0x450));
+    LD(s32, self + 0x400, 0x4C) = -1;
+    LD(s32, self, 0x450) = -1;
+    temp_r0 = LD(s32, self, 4);
+    if (((u32) (temp_r0 & 0x2000) >> 0xD) == 0) {
+        temp_r1 = temp_r0 & 7;
+        if ((temp_r1 != 2) && (temp_r1 != 1)) {
+            return;
+        }
+        LD(s32, self, 4) = (s32) ((temp_r0 & ~7) | 3);
     }
 }

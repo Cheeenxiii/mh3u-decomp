@@ -1,42 +1,17 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x18];
-    u32 unk18;
-} UnkStruct;
+extern s32 data_00ca894c;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    f32 unkC;
-} OutStruct;
+void func_00a182e8(u8 *arg0, u8 *arg1) {
+    u8 *temp_r1;
+    u8 *temp_r1_2;
 
-typedef struct {
-    u8 pad0[0x9000];
-    u8 pad1[0xC8];
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-} BigStruct;
-
-extern BigStruct *lbl_00a182e8_2;
-extern f32 lbl_00a182e8_3;
-
-void func_00a182e8(OutStruct *out, UnkStruct *arg1)
-{
-    u32 idx;
-    BigStruct *base;
-    f32 f;
-
-    idx = arg1->unk18;
-    f = lbl_00a182e8_3;
-    idx = idx + idx * 8;
-    base = lbl_00a182e8_2;
-    base = (BigStruct *)((u8 *)base + (idx << 4));
-    out->unk0 = *(u32 *)((u8 *)base + 0x9000);
-    out->unk4 = *(u32 *)((u8 *)base + 0x9004);
-    out->unk8 = *(u32 *)((u8 *)base + 0x9008);
-    out->unkC = f;
+    temp_r1 = (u8 *) (data_00ca894c + (LD(s32, arg1, 0x18) * 0x90) + 0x9000);
+    temp_r1_2 = temp_r1 + 0xC8;
+    LD(s32, arg0, 0) = (s32) (LD(s32, temp_r1, 0xC8));
+    LD(s32, arg0, 4) = (s32) (LD(s32, temp_r1_2, 4));
+    LD(s32, arg0, 8) = (s32) (LD(s32, temp_r1_2, 8));
+    LD(f32, arg0, 0xC) = 0.0f;
 }

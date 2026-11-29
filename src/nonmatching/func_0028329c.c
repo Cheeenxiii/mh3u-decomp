@@ -1,13 +1,15 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void func_0028329c(void *arg0)
-{
-    u32 *p;
-    void (*fn)(void);
+typedef s32 VFn10(void **, s32, u8 *);
+void func_0028329c(u8 *self) {
+    void **temp_r0;
 
-    p = *(u32 **)((u8 *)arg0 + 4);
-    fn = *(void (**)(void))(*(u32 *)p + 0x40);
-    fn();
-    *(u32 *)((u8 *)arg0 + 0xc) = 0;
+    if (LD(s32, self, 0xC) == 0) {
+        return;
+    }
+    temp_r0 = LDP(void *, self, 4);
+    VCALL(temp_r0, 0x10, VFn10)(temp_r0, LD(s32, self, 8), self);
+    LD(s32, self, 0xC) = 0;
 }

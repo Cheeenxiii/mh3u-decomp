@@ -1,15 +1,10 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void uUniformShadow_vf28(void *a0, void *a1, void *a2)
-{
-    u32 (*fp)(void *);
-    void (*fp2)(void *, void *);
-    u32 r;
-
-    fp = *(u32 (**)(void *))(*(u8 **)a0 + 8);
-    r = fp(*(void **)((u8 *)a0 + 4));
-    *(u32 *)a2 = r;
-    fp2 = *(void (**)(void *, void *))(*(u8 **)((u8 *)a0 + 4) + 8);
-    fp2(a1, *(void **)((u8 *)a0 + 4));
+typedef s32 FnField4(s32);
+typedef s32 FnField8(s32, s32);
+void uUniformShadow_vf28(u8 *self, s32 arg1, s32 *arg2) {
+    *arg2 = CALL_FPTR(LD(FPTR(FnField4), LDP(void, self, 8), 4))(LD(s32, self, 4));
+    CALL_FPTR(LD(FPTR(FnField8), LDP(void, self, 8), 8))(LD(s32, self, 4), arg1);
 }

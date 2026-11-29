@@ -1,35 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u8 D_001A0F00;
-extern f32 D_001A0F04;
-extern void func_002647ec();
+void func_002647ec(u8 *arg0, s32 arg1, s32 arg2);
+extern u8 data_00b09e6c;
 
-void func_0019f618(void *arg0, s32 arg1)
-{
-    u32 *p;
-    u8 *q;
-    f32 f;
-
-    q = (u8 *)arg0;
-    p = *(u32 **)(q + 0xd8);
-    f = D_001A0F04;
-    *p = D_001A0F00;
-    p = *(u32 **)(q + 0xa0);
-    p[2] = 0;
-    p = *(u32 **)(q + 0xa0);
-    p[0x14] = 0;
-    p = *(u32 **)(q + 0xa0);
-    p[0x15] = 0;
-    p = *(u32 **)(q + 0xa0);
-    p[0x16] = 0;
-    p = *(u32 **)(q + 0xa0);
-    *(f32 *)((u8 *)p + 0x28) = f;
-    p = *(u32 **)(q + 0xa0);
-    *(f32 *)((u8 *)p + 0x24) = f;
-    func_002647ec(arg0, 1);
-    p = *(u32 **)(q + 0xa0);
-    p[3] = 0;
-    p = *(u32 **)(q + 0xa0);
-    p[0x17] = arg1;
+void func_0019f618(u8 *arg0, s32 arg1) {
+    *LDP(s32, arg0, 0xD8) = (s32) data_00b09e6c;
+    LD(s32, LDP(void, arg0, 0xA0), 8) = 0;
+    LD(s32, LDP(void, arg0, 0xA0), 0x50) = 0;
+    LD(s32, LDP(void, arg0, 0xA0), 0x54) = 0;
+    LD(s32, LDP(void, arg0, 0xA0), 0x58) = 0;
+    LD(f32, LDP(void, arg0, 0xA0), 0x28) = 0.0f;
+    LD(f32, LDP(void, arg0, 0xA0), 0x24) = 0.0f;
+    func_002647ec(arg0, 1, 0);
+    LD(s32, LDP(void, arg0, 0xA0), 0xC) = 0;
+    LD(s32, LDP(void, arg0, 0xA0), 0x5C) = arg1;
 }

@@ -1,28 +1,29 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad[0x70];
-    u32 flags;
-} Obj;
+typedef s32 VFn36(void *);
+void func_0042ee2c(u8 *arg0) {
+    s32 temp_ip;
+    s32 var_r1;
+    void **temp_r0;
+    u8 *temp_r2;
+    u8 *temp_r3;
 
-void func_0042ee2c(void *arg0)
-{
-    s32 i;
-    Obj *p;
-    u32 *q;
-
-    for (i = 0; i < 9; i++) {
-        p = *(Obj **)((u8 *)arg0 + 0x29c + i * 4);
-        if (p != 0) {
-            p->flags = p->flags & ~1;
-            p = *(Obj **)((u8 *)arg0 + 0x29c + i * 4);
-            p->flags = p->flags & ~2;
+    var_r1 = 0;
+    do {
+        temp_r3 = arg0 + (var_r1 * 4);
+        temp_r2 = LDP(void, temp_r3, 0x29C);
+        if (temp_r2 != NULL) {
+            temp_ip = LD(s32, temp_r2, 0x70) & ~1;
+            LD(s32, temp_r2, 0x70) = temp_ip;
+            LD(s32, LDP(void, temp_r3, 0x29C), 0x70) = (s32) (temp_ip & ~2);
         }
+        var_r1 += 1;
+    } while (var_r1 < 9);
+    temp_r0 = LDP(void *, arg0, 0x2C8);
+    if (temp_r0 == NULL) {
+        return;
     }
-
-    q = *(u32 **)((u8 *)arg0 + 0x2c8);
-    if (q != 0) {
-        ((void (*)(void))q[0xd8 / 4])();
-    }
+    VCALL(temp_r0, 0x36, VFn36)(temp_r0);
 }

@@ -1,164 +1,169 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "game/uIDLobbyGuildCardEdit.h"
 
-s32 uIDLobbyGuildCardEdit_setEditMode(u8 *, s32, s32);
-s32 uIDLobbyGuildCardEdit_setupGuildCardData(u8 *);
-s32 updateState_0054937c();
+s32 uIDLobbyGuildCardEdit_setEditMode(u8 *, s32, s32, s32 *);
+s32 uIDLobbyGuildCardEdit_setupGuildCardData(u8 *, s32 *, s32, s32);
+s32 updateState_0054937c(u8 *, f32);
 
 void uIDLobbyGuildCardEdit_vf58(u8 *arg0) {
-    s32 var_r0;
-    s32 var_r1;
-    s32 var_r1_10;
-    s32 var_r1_11;
-    s32 var_r1_12;
-    s32 var_r1_13;
-    s32 var_r1_14;
-    s32 var_r1_15;
-    s32 var_r1_16;
-    s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r1_4;
-    s32 var_r1_5;
-    s32 var_r1_6;
-    s32 var_r1_7;
-    s32 var_r1_8;
-    s32 var_r1_9;
-    u32 temp_r0;
-    u8 *temp_r1;
-    u8 *temp_sb;
-    u8 *var_r0_2;
+    u32 count;
+    s32 value;
+    s32 *data;
+    s32 *table;
 
-    updateState_0054937c();
-    temp_r0 = (*(u32 *)((u8 *)(arg0) + 0x100));
-    if (temp_r0 > 0U) {
-        var_r1 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0));
+    updateState_0054937c(arg0, 0.0f);
+
+    count = *(u32 *)(arg0 + 0x100);
+    if (count > 0U) {
+        value = **(s32 **)(arg0 + 0x10C);
     } else {
-        var_r1 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2A8)) = var_r1;
-    if (temp_r0 > 1U) {
-        var_r1_2 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 4));
+    *(s32 *)(arg0 + 0x2A8) = value;
+
+    if (count > 1U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 1);
     } else {
-        var_r1_2 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2AC)) = var_r1_2;
-    if (temp_r0 > 2U) {
-        var_r1_3 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 8));
+    *(s32 *)(arg0 + 0x2AC) = value;
+
+    if (count > 2U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 2);
     } else {
-        var_r1_3 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2B0)) = var_r1_3;
-    if (temp_r0 > 3U) {
-        var_r1_4 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0xC));
+    *(s32 *)(arg0 + 0x2B0) = value;
+
+    if (count > 3U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 3);
     } else {
-        var_r1_4 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2B4)) = var_r1_4;
-    if (temp_r0 > 4U) {
-        var_r1_5 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x10));
+    *(s32 *)(arg0 + 0x2B4) = value;
+
+    if (count > 4U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 4);
     } else {
-        var_r1_5 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2B8)) = var_r1_5;
-    if (temp_r0 > 5U) {
-        var_r1_6 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x14));
+    *(s32 *)(arg0 + 0x2B8) = value;
+
+    if (count > 5U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 5);
     } else {
-        var_r1_6 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2BC)) = var_r1_6;
-    if (temp_r0 > 6U) {
-        var_r1_7 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x18));
+    *(s32 *)(arg0 + 0x2BC) = value;
+
+    if (count > 6U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 6);
     } else {
-        var_r1_7 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2C0)) = var_r1_7;
-    if (temp_r0 > 7U) {
-        var_r1_8 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x1C));
+    *(s32 *)(arg0 + 0x2C0) = value;
+
+    if (count > 7U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 7);
     } else {
-        var_r1_8 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2C4)) = var_r1_8;
-    if (temp_r0 > 8U) {
-        var_r1_9 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x20));
+    *(s32 *)(arg0 + 0x2C4) = value;
+
+    if (count > 8U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 8);
     } else {
-        var_r1_9 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2C8)) = var_r1_9;
-    if (temp_r0 > 9U) {
-        var_r1_10 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x24));
+    *(s32 *)(arg0 + 0x2C8) = value;
+
+    if (count > 9U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 9);
     } else {
-        var_r1_10 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2CC)) = var_r1_10;
-    if (temp_r0 > 0xAU) {
-        var_r1_11 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x28));
+    *(s32 *)(arg0 + 0x2CC) = value;
+
+    if (count > 10U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 10);
     } else {
-        var_r1_11 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2D0)) = var_r1_11;
-    if (temp_r0 > 0xBU) {
-        var_r1_12 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x2C));
+    *(s32 *)(arg0 + 0x2D0) = value;
+
+    if (count > 11U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 11);
     } else {
-        var_r1_12 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2D4)) = var_r1_12;
-    if (temp_r0 > 0xCU) {
-        var_r1_13 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x30));
+    *(s32 *)(arg0 + 0x2D4) = value;
+
+    if (count > 12U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 12);
     } else {
-        var_r1_13 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2D8)) = var_r1_13;
-    if (temp_r0 > 0xDU) {
-        var_r1_14 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x34));
+    *(s32 *)(arg0 + 0x2D8) = value;
+
+    if (count > 13U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 13);
     } else {
-        var_r1_14 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2DC)) = var_r1_14;
-    if (temp_r0 > 0xFU) {
-        var_r1_15 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x3C));
+    *(s32 *)(arg0 + 0x2DC) = value;
+
+    if (count > 15U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 15);
     } else {
-        var_r1_15 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2E0)) = var_r1_15;
-    if (temp_r0 > 0x11U) {
-        var_r1_16 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x44));
+    *(s32 *)(arg0 + 0x2E0) = value;
+
+    if (count > 17U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 17);
     } else {
-        var_r1_16 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2E4)) = var_r1_16;
-    if (temp_r0 > 0x10U) {
-        var_r0 = (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x10C))) + 0x40));
+    *(s32 *)(arg0 + 0x2E4) = value;
+
+    if (count > 16U) {
+        value = *(s32 *)(*(s32 *volatile *)(arg0 + 0x10C) + 16);
     } else {
-        var_r0 = 0;
+        value = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x2E8)) = var_r0;
-    (*(s32 *)((u8 *)(arg0) + 0x2EC)) = 0x15;
-    (*(s32 *)((u8 *)(arg0) + 0x2F0)) = 0x1E;
-    (*(s32 *)((u8 *)(arg0) + 0x2F4)) = 0x1F;
-    (*(s32 *)((u8 *)(arg0) + 0x2F8)) = 0x20;
-    (*(s32 *)((u8 *)(arg0) + 0x2FC)) = 0x21;
-    (*(s32 *)((u8 *)(arg0) + 0x300)) = 0x23;
-    (*(s32 *)((u8 *)(arg0) + 0x314)) = 0x2A;
-    (*(s32 *)((u8 *)((arg0 + 0x314)) + 4)) = 0x2B;
-    temp_sb = arg0 + 0x31C;
-    (*(s32 *)((u8 *)(arg0) + 0x31C)) = 0x2C;
-    (*(s32 *)((u8 *)(temp_sb) + 4)) = 0x2D;
-    (*(s32 *)((u8 *)(temp_sb) + 8)) = 0x2F;
-    (*(s32 *)((u8 *)(temp_sb) + 0xC)) = 0x38;
-    (*(s32 *)((u8 *)(temp_sb) + 0x10)) = 0x39;
-    temp_r1 = arg0 + 0x304;
-    (*(s32 *)((u8 *)(arg0) + 0x304)) = 0x26;
-    (*(s32 *)((u8 *)(temp_r1) + 4)) = 0x27;
-    (*(s32 *)((u8 *)(temp_r1) + 8)) = 0x28;
-    (*(s32 *)((u8 *)(temp_r1) + 0xC)) = 0x29;
-    uIDLobbyGuildCardEdit_setupGuildCardData(arg0);
-    var_r0_2 = (*(void **)((u8 *)(arg0) + 0xF8));
-    if (var_r0_2 != NULL) {
-        var_r0_2 = (*(void **)((u8 *)(var_r0_2) + 0x78));
-    }
-    (*(void **)((u8 *)(arg0) + 0x194)) = var_r0_2;
-    uIDLobbyGuildCardEdit_setEditMode(arg0, 0, 1);
-    (*(s8 *)((u8 *)(arg0) + 0x1EF)) = 1;
-    (*(s8 *)((u8 *)(arg0) + 0x1EE)) = 1;
-    (*(s8 *)((u8 *)(arg0) + 0x1ED)) = 1;
+    *(s32 *)(arg0 + 0x2E8) = value;
+
+    *(s32 *)(arg0 + 0x2EC) = 0x15;
+    *(s32 *)(arg0 + 0x2F0) = 0x1E;
+    *(s32 *)(arg0 + 0x2F4) = 0x1F;
+    *(s32 *)(arg0 + 0x2F8) = 0x20;
+    *(s32 *)(arg0 + 0x2FC) = 0x21;
+    *(s32 *)(arg0 + 0x300) = 0x23;
+    *(s32 *)(arg0 + 0x314) = 0x2A;
+    *(s32 *)(arg0 + 0x318) = 0x2B;
+
+    table = (s32 *)(arg0 + 0x31C);
+    table[0] = 0x2C;
+    table[1] = 0x2D;
+    table[2] = 0x2F;
+    table[3] = 0x38;
+    table[4] = 0x39;
+
+    table = (s32 *)(arg0 + 0x304);
+    table[0] = 0x26;
+    table[1] = 0x27;
+    table[2] = 0x28;
+    table[3] = 0x29;
+
+    uIDLobbyGuildCardEdit_setupGuildCardData(
+        arg0, (s32 *)(arg0 + 0x304), 0x2D, 0x2F);
+
+    data = *(s32 **)(arg0 + 0xF8);
+    *(s32 *)(arg0 + 0x194) = data != 0 ? data[0x78 / 4] : 0;
+
+    uIDLobbyGuildCardEdit_setEditMode(arg0, 0, 1, (s32 *)0x2F);
+    *(s8 *)(arg0 + 0x1EF) = 1;
+    *(s8 *)(arg0 + 0x1EE) = 1;
+    *(s8 *)(arg0 + 0x1ED) = 1;
 }

@@ -1,36 +1,36 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void *func_ac96d0(void *);
-extern void func_93a588(void *);
-extern void func_10d8d0(void *);
-extern void func_87100c(void *, void *);
-#define g_const_0029edb0 ((u32)0x0029EDB0)
+extern s32 allocEntry_00ac96d0(u32);
+extern void MtString_dtor(void *);
+extern void increment(void *);
+extern void pushBack_0087100c(u32, void *);
 
-/* name: addEntry */
-s32 func_0029ed54(void *a0, u32 a1, void *a2, u32 a3, float a4)
+extern u32 DAT_0029edd8;
+
+s32 func_0029ed54(s32 param_1, u32 param_2, u32 *param_3, u32 param_4, u32 param_5)
 {
-    void *r4;
-    void *r5;
-    u32 tmp;
+    s32 iVar1;
+    u32 uVar3;
+    u32 *p;
 
-    r4 = func_ac96d0((u8 *)a0 + 0x14);
-    if (r4 == 0) {
+    iVar1 = allocEntry_00ac96d0(param_1 + 0x14);
+    if (iVar1 == 0) {
         return 0;
     }
-    r5 = (u8 *)r4 + 4;
-    if (*(u32 *)r5 != *(u32 *)a2) {
-        func_93a588(r5);
-        tmp = *(u32 *)a2;
-        *(u32 *)r5 = tmp;
-        if (tmp != 0) {
-            func_10d8d0((void *)tmp);
+    p = (u32 *)(iVar1 + 4);
+    if (*p != *param_3) {
+        MtString_dtor(p);
+        *p = *param_3;
+        if (*param_3 != 0) {
+            increment((void *)*param_3);
         }
     }
-    *(u32 *)((u8 *)r4 + 8) = a1;
-    *(u32 *)((u8 *)r4 + 12) = a3;
-    *(float *)((u8 *)r4 + 0x10) = a4;
-    *(u32 *)((u8 *)r4 + 0x14) = g_const_0029edb0;
-    func_87100c((u8 *)a0 + 0x1400 + 0x128, r4);
+    uVar3 = DAT_0029edd8;
+    *(u32 *)(iVar1 + 8) = param_2;
+    *(u32 *)(iVar1 + 0xc) = param_4;
+    *(u32 *)(iVar1 + 0x10) = param_5;
+    *(u32 *)(iVar1 + 0x14) = uVar3;
+    pushBack_0087100c(param_1 + 0x1528, (void *)iVar1);
     return 1;
 }

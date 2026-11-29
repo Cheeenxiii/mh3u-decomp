@@ -1,28 +1,28 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-s32 func_002cebc0(void **, s32, s32);
-
-void findNode_003210e8(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    s32 sp0;
-    s32 temp_r5;
-    void **var_r0;
-    void **var_r4;
-
-    var_r4 = (*(void ***)((u8 *)(arg0) + 0x30));
-    temp_r5 = (*(s32 *)((u8 *)(arg1) + 4));
-    var_r0 = NULL;
-    if (var_r4 != NULL) {
-        do {
-            (*(s32 (**)(s32 *, void **))((u8 *)(*var_r4) + 0x18))(&sp0, var_r4);
-            if (sp0 == temp_r5) {
-                var_r0 = var_r4;
-                break;
-            }
-            var_r4 = (*(void **(**)(void **))((u8 *)(*var_r4) + 0x2C))(var_r4);
-        } while (var_r4 != NULL);
+#include "ptr.h"
+typedef struct N N;
+typedef struct { P(void) vt; s32 id; } K;
+typedef N *FnNext(N *);
+typedef K FnKey(N *);
+struct NV { P(void) s[6]; FPTR(FnKey) key; P(void) s2[4]; FPTR(FnNext) next; };
+struct N { P(struct NV) vt; };
+typedef struct { u8 pad[0x30]; P(N) head; } T;
+extern s32 func_002cebc0(N *n, s32 a, s32 b);
+static __inline N *find(T *self, K *k)
+{
+    N *n;
+    s32 id = k->id;
+    N *r = 0;
+    for (n = self->head; n; n = CALL_FPTR(n->vt->next)(n)) {
+        K t = CALL_FPTR(n->vt->key)(n);
+        if (t.id == id) { r = n; break; }
     }
-    if (var_r0 != NULL) {
-        func_002cebc0(var_r0, arg2, arg3);
-    }
+    return r;
+}
+s32 findNode_003210e8(T *self, K *k, s32 a, s32 b)
+{
+    N *n = find(self, k);
+    if (n) return func_002cebc0(n, a, b);
+    return 0;
 }

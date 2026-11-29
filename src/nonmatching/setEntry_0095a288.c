@@ -1,47 +1,37 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-/* name: setEntry */
-typedef struct {
-    u8 pad[0x5b8];
-    float min;
-    float max;
-} EntryBounds;
+void setEntry_0095a288(u8 *arg0, u8 *arg1, u32 arg2) {
+    f32 temp_s1;
+    f32 temp_s1_2;
+    f32 var_s0;
+    f32 var_s0_2;
+    u8 *temp_r2;
+    u8 *temp_r2_2;
 
-void setEntry_0095a288(s32 param_1, u32 *param_2, u32 param_3)
-{
-    float value;
-    EntryBounds *bounds;
-    u32 *entry;
-
-    bounds = (EntryBounds *)param_1;
-
-    value = *(float *)(param_2 + 5);
-    if (value < bounds->min)
-    {
-        value = bounds->min;
+    var_s0 = LD(f32, arg1, 0x14);
+    temp_s1 = LD(f32, arg0, 0x5B8);
+    if (temp_s1 > var_s0) {
+        var_s0 = temp_s1;
     }
-    bounds->min = value;
-
-    value = *(float *)(param_2 + 1);
-    if (value >= bounds->max)
-    {
-        value = bounds->max;
+    LD(f32, arg0, 0x5B8) = var_s0;
+    temp_s1_2 = LD(f32, arg0, 0x5BC);
+    var_s0_2 = LD(f32, arg1, 4);
+    if (!(temp_s1_2 > var_s0_2)) {
+        var_s0_2 = temp_s1_2;
     }
-    bounds->max = value;
-
-    if (param_3 < 0xf)
-    {
-        entry = (u32 *)(param_1 + param_3 * 0x10);
-
-        entry[0x170] = param_2[0];
-        entry[0x171] = param_2[1];
-        entry[0x172] = param_2[2];
-        *(float *)(entry + 0x173) = 0.0f;
-
-        entry[0x1ac] = param_2[4];
-        entry[0x1ad] = param_2[5];
-        entry[0x1ae] = param_2[6];
-        *(float *)(entry + 0x1af) = 0.0f;
+    LD(f32, arg0, 0x5BC) = var_s0_2;
+    if (arg2 < 0xFU) {
+        temp_r2 = arg0 + (arg2 * 0x10);
+        LD(s32, temp_r2, 0x5C0) = (s32) (LD(s32, arg1, 0));
+        LD(f32, temp_r2, 0x5C4) = (f32) (LD(f32, arg1, 4));
+        LD(s32, temp_r2, 0x5C8) = (s32) (LD(s32, arg1, 8));
+        LD(f32, temp_r2 + 0x5C0, 0xC) = 0.0f;
+        temp_r2_2 = temp_r2 + 0x6B0;
+        LD(s32, temp_r2, 0x6B0) = (s32) (LD(s32, arg1, 0x10));
+        LD(f32, temp_r2_2, 4) = (f32) (LD(f32, arg1, 0x14));
+        LD(s32, temp_r2_2, 8) = (s32) (LD(s32, arg1, 0x18));
+        LD(f32, temp_r2_2, 0xC) = 0.0f;
     }
 }

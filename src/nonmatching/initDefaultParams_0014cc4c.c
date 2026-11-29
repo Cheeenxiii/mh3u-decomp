@@ -1,48 +1,22 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u32 unk0;
-    u8 unk4;
-    u8 pad5[3];
-    u32 unk8;
-    u8 unkC;
-    u8 padD[3];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    f32 unk1C;
-    u32 unk20;
-    u32 unk24;
-    u32 unk28;
-    f32 unk2C;
-} S;
+extern s32 data_00b6b5e8;
+extern s32 data_00d6d858;
 
-typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    u32 g;
-} T;
-
-extern T D_0014cd00;
-extern f32 D_0014cd04;
-
-void initDefaultParams_0014cc4c(S *p)
-{
-    p->unk4 = 1;
-    p->unk0 = 0x00000000;
-    p->unk1C = D_0014cd04;
-    p->unk2C = D_0014cd04;
-    p->unk8 = 0;
-    p->unkC = 0;
-    p->unk10 = D_0014cd00.a;
-    p->unk14 = D_0014cd00.b;
-    p->unk18 = D_0014cd00.c;
-    p->unk20 = D_0014cd00.d;
-    p->unk24 = D_0014cd00.e;
-    p->unk28 = D_0014cd00.f;
+s32 initDefaultParams_0014cc4c(u8 *arg0) {
+    LD(s8, arg0, 4) = 1;
+    LDP(s32, arg0, 0) = &data_00b6b5e8;
+    LD(f32, arg0, 0x1C) = 0.0f;
+    LD(f32, arg0, 0x2C) = 0.0f;
+    LD(s32, arg0, 8) = 0;
+    LD(s8, arg0, 0xC) = 0;
+    LD(s32, arg0, 0x10) = (s32) (LD(s32, &data_00d6d858, 0));
+    LD(s32, arg0, 0x14) = (s32) (LD(s32, &data_00d6d858, 4));
+    LD(s32, arg0, 0x18) = (s32) (LD(s32, &data_00d6d858, 8));
+    LD(s32, arg0, 0x20) = (s32) (LD(s32, &data_00d6d858, 0x10));
+    LD(s32, arg0, 0x24) = (s32) (LD(s32, &data_00d6d858, 0x14));
+    LD(s32, arg0, 0x28) = (s32) (LD(s32, &data_00d6d858, 0x18));
+    return (s32) arg0;
 }

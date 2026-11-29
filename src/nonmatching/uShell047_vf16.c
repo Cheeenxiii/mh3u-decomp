@@ -1,38 +1,39 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: destroy */
 #include "types.h"
+#include "ptr.h"
 
-extern void FUN_0097e030(s32);
+void func_0097e030(s32 arg0);
+typedef s32 VFn10(void *);
+void uShell047_vf16(u8 *self) {
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    s32 temp_r1;
+    s32 temp_r1_2;
+    u8 *temp_r0;
 
-typedef struct {
-    u8 pad[0x4];
-    u32 flags;
-    u8 pad2[0x480 - 0x8];
-    s32 field_0x480;
-    s32 field_0x484;
-} uShell047;
+    temp_r0 = LDP(void, self, 0x484);
+    if (temp_r0 != NULL) {
+        temp_r1 = LD(s32, temp_r0, 4) & 7;
+        if ((temp_r1 != 2) && (temp_r1 != 1)) {
+            LDP(void, self, 0x484) = NULL;
+        } else if ((temp_r1 != 2) && (temp_r1 != 1)) {
 
-void uShell047_vf16(uShell047 *self)
-{
-    s32 *p;
-    u32 v;
-
-    p = (s32 *)self->field_0x484;
-    if (p != 0) {
-        v = p[1] & 7;
-        if (v == 2 || v == 1) {
-            (*(void (**)(void))(*(s32 *)p + 0x40))();
-            self->field_0x484 = 0;
         } else {
-            self->field_0x484 = 0;
+            VCALL(temp_r0, 0x10, VFn10)(temp_r0);
+            LD(s32, self + 0x400, 0x84) = 0;
         }
     }
-    if (self->field_0x480 != 0) {
-        FUN_0097e030(self->field_0x480);
-        self->field_0x480 = 0;
+    temp_r0_2 = LD(s32, self, 0x480);
+    if (temp_r0_2 != 0) {
+        func_0097e030(temp_r0_2);
+        LD(s32, self, 0x480) = 0;
     }
-    v = self->flags;
-    if ((v & 0x2000) == 0 && ((v & 7) == 2 || (v & 7) == 1)) {
-        self->flags = (v & 0xfffffff8) | 3;
+    temp_r0_3 = LD(s32, self, 4);
+    if (((u32) (temp_r0_3 & 0x2000) >> 0xD) == 0) {
+        temp_r1_2 = temp_r0_3 & 7;
+        if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
+            return;
+        }
+        LD(s32, self, 4) = (s32) ((temp_r0_3 & ~7) | 3);
     }
 }

@@ -1,21 +1,24 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern s32 func_002c62f0_helper(void *);
+u8 * findNode(u8 *arg0, u8 *arg1);
+extern u8 data_00d60c60;
+extern u8 func_002c6320;
 
-void func_002c62f0(void *a0, s32 *a1)
-{
-    s32 v;
-    s32 r;
+void func_002c62f0(u8 *arg0, s32 *arg1) {
+    s32 temp_r0;
+    u8 *temp_r0_2;
+    u8 *var_r0;
 
-    v = *a1;
-    if (v == 0) {
-        v = (s32)&func_002c62f0_helper;
+    temp_r0 = *arg1;
+    if (temp_r0 != 0) {
+        var_r0 = (u8 *) (temp_r0 + 8);
     } else {
-        v = v + 8;
+        var_r0 = &func_002c6320;
     }
-    r = func_002c62f0_helper((void *)v);
-    if (a1[1] != r) {
-        a1[1] = r;
+    temp_r0_2 = findNode(var_r0, &data_00d60c60);
+    if (LDP(u8, arg0, 4) != temp_r0_2) {
+        LDP(u8, arg0, 4) = temp_r0_2;
     }
 }

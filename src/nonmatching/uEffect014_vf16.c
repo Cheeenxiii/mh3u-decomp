@@ -1,47 +1,38 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-#include "game/uEffect014.h"
-
-typedef struct uEffect014Entry uEffect014Entry;
-
-typedef void (*uEffect014EntryVirtual)(uEffect014Entry *entry);
-
-struct uEffect014Entry {
-    uEffect014EntryVirtual *vtable;
-    u32 flags;
-};
+#include "ptr.h"
 
 typedef struct {
-    s32 count;
-    uEffect014Entry *entries[1];
-} uEffect014EntryList;
+    u8 pad[4];
+    u32 flags;
+    u8 pad2[0x160 - 8];
+    P(void *) list;
+} uEffect014;
 
-void uEffect014_vf16(uEffect014 *this)
+typedef void VFn10(void);
+void uEffect014_vf16(uEffect014 *self)
 {
     u32 flags;
-    s32 i;
-    uEffect014Entry *entry;
-    u32 entryFlags;
+    int i;
+    void **entry;
+    void *obj;
 
-    flags = *(u32 *)((u8 *)this + 4);
-    if ((flags & 0x2000) == 0 &&
-        ((flags & 7) == 2 || (flags & 7) == 1)) {
-        *(u32 *)((u8 *)this + 4) = (flags & 0xfffffff8) | 3;
+    flags = self->flags;
+    if ((flags & 0x2000) == 0 && ((flags & 7) == 2 || (flags & 7) == 1)) {
+        self->flags = (flags & 0xfffffff8) | 3;
     }
-
-    for (i = 0;
-         i < (*(uEffect014EntryList **)((u8 *)this + 0x160))->count;
-         i++) {
-        entry = (*(uEffect014EntryList **)((u8 *)this + 0x160))->entries[i];
-        if (entry != 0) {
-            entryFlags = entry->flags & 7;
-            if (entryFlags == 2 || entryFlags == 1) {
-                if (entryFlags == 2 || entryFlags == 1) {
-                    entry->vtable[0x10](entry);
-                    (*(uEffect014EntryList **)((u8 *)this + 0x160))->entries[i] = 0;
+    for (i = 0; i < *(int *)self->list; i++) {
+        entry = (void **)((int)self->list + i * 8 + 4);
+        obj = *entry;
+        if (obj != 0) {
+            flags = *(u32 *)((int)obj + 4) & 7;
+            if (flags == 2 || flags == 1) {
+                if (flags == 2 || flags == 1) {
+                    VCALL(obj, 0x10, VFn10)();
+                    *(void **)((int)self->list + i * 8 + 4) = 0;
                 }
             } else {
-                (*(uEffect014EntryList **)((u8 *)this + 0x160))->entries[i] = 0;
+                *(void **)((int)self->list + i * 8 + 4) = 0;
             }
         }
     }

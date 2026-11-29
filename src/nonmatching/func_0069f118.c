@@ -1,51 +1,50 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "game/uEm066.h"
 #include "types.h"
+#include "ptr.h"
 
-/* name: updateState */
-void FUN_00843c20(uEm066 *this);
-void FUN_0083d18c(uEm066 *this);
-void FUN_00852324(uEm066 *this);
-void FUN_00844124(uEm066 *this);
-void FUN_00828828(uEm066 *this, s32 param_1, s32 param_2, s32 param_3);
-void FUN_008437f4(uEm066 *this, s32 param_1, f32 param_2);
-void FUN_00839968(uEm066 *this);
-s32 FUN_008438e8(uEm066 *this, s32 param_1, s32 param_2);
-void FUN_00858b6c(uEm066 *this);
-void FUN_00834098(uEm066 *this, void *param_1);
+f32 addForce(s32 arg0, s32 arg1, f32 farg0);
+void func_00828828(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3);
+void func_00839968(u8 *self);
+void func_0083d18c(s32 arg0);
+void func_00844124(u8 *self, f32 farg0);
+f32 func_00852324(u8 *self);
+f32 func_00858b6c(s32 arg0);
+void uEm066_resetScale(u8 *self);
+s32 uEnemy_calcHomingPos(s32 arg0, s32 arg1, s32 arg2);
+f32 updateGauge_008437f4(s32 arg0, s32 arg1, f32 farg0);
+void func_0069f118(u8 *arg0, s32 arg1) {
+    u8 *temp_r4;
+    u8 temp_r1;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-void func_0069f118(uEm066 *this, s32 param_2)
-{
-    u8 **piVar4;
-    u8 cVar1;
-
-    if (param_2 == 1) {
-        FUN_00843c20(this);
-        FUN_0083d18c(this);
+    if (arg1 == 1) {
+        uEm066_resetScale(arg0);
+        func_0083d18c((s32) arg0);
     }
-
-    piVar4 = (u8 **)((u8 *)this + 0x1A48);
-    cVar1 = (*piVar4)[5];
-
-    if (cVar1 == 0) {
-        (*piVar4)[5] = 1;
-        FUN_00852324(this);
-        FUN_00844124(this);
-        FUN_00828828(this, 0x1B, 6, 0);
-        FUN_008437f4(this, 0, 0.0f);
-        FUN_00839968(this);
-        *(f32 *)(*piVar4 + 0x268) = 1.0f;
-        *(f32 *)(*piVar4 + 0x278) = 0.5f;
-    } else if (cVar1 == 1) {
-        if (FUN_008438e8(this, 0, 0x80) != 0) {
-            FUN_00858b6c(this);
+    temp_r4 = arg0 + 0x1800;
+    temp_r0 = LDP(u8, temp_r4, 0x248);
+    temp_r1 = LD(u8, temp_r0, 5);
+    switch (temp_r1) {
+    case 1:
+        if (uEnemy_calcHomingPos((s32) arg0, 0, 0x80) != 0) {
+            func_00858b6c((s32) arg0);
             return;
         }
-
-        FUN_00834098(this, *piVar4 + 0x80);
-
-        if (0x03700000 < *(s32 *)(*piVar4 + 0x268)) {
-            *(f32 *)(*piVar4 + 0x268) = 7.052966104933716e-37f;
+        addForce((s32) arg0, (s32) (LDP(u8, temp_r4, 0x248) + 0x80), 1.0f);
+        temp_r0_2 = LDP(u8, temp_r4, 0x248);
+        if ((s32) (LD(s32, temp_r0_2, 0x268)) > 0x42700000) {
+            LD(s32, temp_r0_2, 0x268) = 0x42700000;
         }
+        return;
+    case 0:
+        LD(u8, temp_r0, 5) = 1U;
+        func_00844124(arg0, func_00852324(arg0));
+        func_00828828((s32) arg0, (u8 *)0x1B, 6, NULL);
+        updateGauge_008437f4((s32) arg0, 0, 0.0f);
+        func_00839968(arg0);
+        LD(s32, LDP(u8, temp_r4, 0x248), 0x268) = 0x41F00000;
+        LD(f32, LDP(u8, temp_r4, 0x248), 0x278) = 0.5f;
+        return;
     }
 }

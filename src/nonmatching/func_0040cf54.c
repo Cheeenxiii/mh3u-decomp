@@ -1,33 +1,35 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-extern s32 updateProgress(void *, void *, s32);
-extern void *removeListNode(void *, void *);
-
-void func_0040cf54(void *arg0)
+#include "ptr.h"
+typedef struct Node { s32 f0; P(struct Node) next; u32 idx; } Node;
+typedef struct S { u8 pad[0x20]; P(u8) base; u8 pad24[0x18]; u32 flags; u8 pad40[0x68]; P(Node) head; u8 padac[0x10]; s32 ofs; u8 padc0[0x10]; u32 stride; } S;
+extern s32 updateProgress(S *self, Node *n, void *p);
+extern Node *removeListNode(S *self, Node *n);
+#define ELEM(p, self, n) { u32 i = (n)->idx; (p) = (self)->base + ((u16)(self)->stride * (u16)i + (self)->ofs); }
+void func_0040cf54(S *self)
 {
-    void *r5;
-    void *r4;
-    s32 r0;
-
-    r5 = arg0;
-    r4 = *(void **)((u8 *)r5 + 0xa8);
-
-    if ((*(u32 *)((u8 *)r5 + 0x3c) & 0x40000000) != 0) {
-        r0 = updateProgress(r5, r4, (s32)((u16)*(u32 *)((u8 *)r4 + 8) * (u16)*(u32 *)((u8 *)r5 + 0xd0) + *(u32 *)((u8 *)r5 + 0xbc) + *(u32 *)((u8 *)r5 + 0x20)));
-        if (r0 != 0) {
-            *(f32 *)((u16)*(u32 *)((u8 *)r4 + 8) * (u16)*(u32 *)((u8 *)r5 + 0xd0) + *(u32 *)((u8 *)r5 + 0xbc) + *(u32 *)((u8 *)r5 + 0x20)) *= *(f32 *)((u16)*(u32 *)((u8 *)r4 + 8) * (u16)*(u32 *)((u8 *)r5 + 0xd0) + *(u32 *)((u8 *)r5 + 0xbc) + *(u32 *)((u8 *)r5 + 0x20));
-        }
-        r4 = *(void **)((u8 *)r4 + 4);
-    } else {
-        r4 = removeListNode(r5, r4);
-        while (r4 != 0) {
-            r0 = updateProgress(r5, r4, (s32)((u16)*(u32 *)((u8 *)r4 + 8) * (u16)*(u32 *)((u8 *)r5 + 0xd0) + *(u32 *)((u8 *)r5 + 0xbc) + *(u32 *)((u8 *)r5 + 0x20)));
-            if (r0 != 0) {
-                r4 = *(void **)((u8 *)r4 + 4);
+    Node *n = self->head;
+    u8 *p;
+    if (self->flags & 0x40000000) {
+        while (n) {
+            ELEM(p, self, n)
+            if (updateProgress(self, n, p)) {
+                f32 *q;
+                ELEM(p, self, n)
+                q = (f32 *)p;
+                *q = *q * *q;
+                n = n->next;
             } else {
-                r4 = removeListNode(r5, r4);
+                n = removeListNode(self, n);
             }
+        }
+    } else {
+        while (n) {
+            ELEM(p, self, n)
+            if (updateProgress(self, n, p))
+                n = n->next;
+            else
+                n = removeListNode(self, n);
         }
     }
 }

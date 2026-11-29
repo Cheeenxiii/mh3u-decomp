@@ -1,22 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-s32 nn_fnd_DateTime_ctor(s32 *, s32, s32, s32, s32, s32, s32);
-s32 **MtDTI_MtDTI(s32 *, s32 *, s32 *, s32, s32, s32, s32);
-s32 func_00a443b0(s32 **, s32 *, s32 *);
-extern s32 data_00b6ffac;
-extern s32 data_00c72af8;
-extern s32 func_00456578;
-extern s32 func_00aab048;
-extern s32 svcExitProcess;
-extern s32 uIDPanelScrollBallet_DTI;
-extern s32 uIDPanelScroll_DTI;
-
-void sti_00aaafc8(void) {
-    s32 **temp_r0;
-
-    nn_fnd_DateTime_ctor(&data_00c72af8, 0x270F, 0xC, 0x1F, 0x17, 0x3B, 0x3B);
-    temp_r0 = MtDTI_MtDTI(&uIDPanelScroll_DTI, &func_00aab048, &uIDPanelScrollBallet_DTI, 0x398, 0, 0, 0);
-    *temp_r0 = &data_00b6ffac;
-    func_00a443b0(temp_r0, &func_00456578, &svcExitProcess);
+#include "ptr.h"
+typedef struct MtDTI { P(void) vt; } MtDTI;
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
+extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
+extern void func_00456578(void *);
+extern u8 data_00c72af8;
+extern MtDTI uIDPanelScrollBallet_DTI, uIDPanelScroll_DTI;
+extern P(void) data_00b6ffac;
+extern u8 svcExitProcess;
+static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
+{
+    MtDTI *d = MtDTI_MtDTI(self, name, parent, size, 0, 0, 0);
+    d->vt = &data_00b6ffac;
+    return d;
+}
+void sti_00aaafc8(void)
+{
+    nn_fnd_DateTime_ctor(&data_00c72af8, 9999, 12, 31, 23, 59, 59);
+    func_00a443b0(ctor(&uIDPanelScrollBallet_DTI, "uIDPanelScrollBallet", &uIDPanelScroll_DTI, 0x398), func_00456578, &svcExitProcess);
 }

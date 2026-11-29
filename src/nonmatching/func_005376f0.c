@@ -1,36 +1,30 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern u8 *func_005376f0_ptr1;
-extern u8 *func_005376f0_ptr2;
+extern P(u8) data_00c406a0;
+extern s32 data_00c406c0;
 
-void func_005376f0(void)
-{
-    u8 *p;
-    u8 *q;
+void func_005376f0(s8 arg0) {
+    u8 temp_r0;
+    u8 var_r0;
+    u8 *var_r2;
 
-    p = 0;
-    q = func_005376f0_ptr1;
-    if (q != 0)
-    {
-        p = q + 0x4c00;
-        p = p + 0x118;
+    var_r2 = NULL;
+    if (data_00c406c0 != 0) {
+        var_r2 = (u8 *) (data_00c406c0 + 0x4C00 + 0x118);
     }
-    q = func_005376f0_ptr2;
-    if (q[0x312] != 2)
-    {
-        if (p == 0)
-        {
-            q[0x39a] = q[0x39a] & ~4;
+    if (LD(u8, data_00c406a0, 0x312) != 2) {
+        temp_r0 = LD(u8, data_00c406a0, 0x39A);
+        if (arg0 == 0) {
+            var_r0 = temp_r0 & ~4;
+        } else {
+            var_r0 = temp_r0 | 4;
         }
-        else
-        {
-            q[0x39a] = q[0x39a] | 4;
-        }
+        LD(u8, data_00c406a0, 0x39A) = var_r0;
         return;
     }
-    if (p != 0)
-    {
-        p[8] = 0;
+    if (var_r2 != NULL) {
+        LD(s8, var_r2, 8) = arg0;
     }
 }

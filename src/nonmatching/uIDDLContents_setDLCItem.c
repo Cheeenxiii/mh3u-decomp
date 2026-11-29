@@ -1,35 +1,28 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-s32 func_00520dd8();
-s32 func_00526104(s32, s32, s16);
-s32 func_00526118(s32, s32, s16, s16);
-s32 func_0052612c(s32, s32, s16, s16, s32);
-extern s32 data_00c406a0;
-
-/* name: setDLCItem */
-void uIDDLContents_setDLCItem(u8 *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    s32 temp_r0;
-
-    temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x3C8));
-    if ((u32) (temp_r0 + 1) < 4U) {
-        if (temp_r0 == -1) {
-            (*(s32 *)((u8 *)(arg0) + 0x3C8)) = 0;
-        }
-        (*(s16 *)((u8 *)((arg0 + ((*(s32 *)((u8 *)(arg0) + 0x3C8)) * 6))) + 0x3CC)) = arg1;
-        (*(s16 *)((u8 *)((arg0 + ((*(s32 *)((u8 *)(arg0) + 0x3C8)) * 6))) + 0x3CE)) = arg2;
-        (*(s16 *)((u8 *)((arg0 + ((*(s32 *)((u8 *)(arg0) + 0x3C8)) * 6))) + 0x3D0)) = arg3;
-        if (arg3 == data_00c406a0) {
-            if (arg2 != data_00c406a0) {
-                func_00526118(data_00c406a0, -1, arg1, arg2);
-            } else if (arg1 != data_00c406a0) {
-                func_00526104(data_00c406a0, -1, arg1);
-            } else {
-                func_00520dd8();
-            }
-        } else {
-            func_0052612c(data_00c406a0, -1, arg1, arg2, (s32) arg2);
-        }
-        (*(s32 *)((u8 *)((arg0 + ((*(s32 *)((u8 *)(arg0) + 0x3C8)) * 4))) + 0x3E0)) = -1;
+typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef unsigned short u16;
+typedef struct { u16 a, b, c; } It;
+typedef struct { u8 pad[0x3c8]; s32 cur; It it[3]; u8 pad2[0x3e0 - 0x3cc - 18]; s32 f3e0[3]; } Self;
+extern P(void) data_00c406a0;
+extern void func_0052612c(void *, s32, s32, s32, s32);
+extern void func_00526118(void *, s32, s32, s32);
+extern void func_00526104(void *, s32, s32);
+extern void func_00520dd8(void *);
+void uIDDLContents_setDLCItem(Self *self, s32 a, s32 b, s32 c)
+{
+    if ((u32)(self->cur + 1) >= 4) return;
+    if (self->cur == -1) self->cur = 0;
+    self->it[self->cur].a = a;
+    self->it[self->cur].b = b;
+    self->it[self->cur].c = c;
+    if (c != 0xffff) {
+        func_0052612c(data_00c406a0, -1, a, b, b);
+    } else if (b != 0xffff) {
+        func_00526118(data_00c406a0, -1, a, b);
+    } else {
+        void *g = data_00c406a0;
+        if (a != 0xffff) func_00526104(g, -1, a);
+        else func_00520dd8(g);
     }
+    self->f3e0[self->cur] = -1;
 }

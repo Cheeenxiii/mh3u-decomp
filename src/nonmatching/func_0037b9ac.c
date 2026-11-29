@@ -1,33 +1,29 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-extern u8 *func_0037b9ac_0;
-extern void func_00000000();
-
-void func_0037b9ac(u8 *r4, u32 r1, u32 r2)
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+typedef struct { u8 f0; u8 pad[0x23]; u8 a; u8 b; } E;
+typedef struct { u8 pad[0xa]; u16 x; u16 y; } Q;
+typedef struct { u8 pad[0x4e10]; Q q; } G;
+typedef struct { u8 pad[0x228]; P(E) e; u8 sub[1]; } S;
+extern P(G) data_00c406c0;
+extern void func_0051e880(void *, u32, u32);
+void func_0037b9ac(S *self, u32 a, u32 b)
 {
-    u8 *r0;
-    u8 *r2p;
-    u8 r3;
-    u32 r1v;
-    u32 r2v;
-
-    r0 = *(u8 **)(r4 + 0x228);
-    *(u8 *)(r0 + 0x24) = r1;
-    r0 = *(u8 **)(r4 + 0x228);
-    *(u8 *)(r0 + 0x25) = r2;
-    func_00000000(r4 + 0x22c, r1 & 0xffff, r2 & 0xffff);
-    r2p = *(u8 **)(r4 + 0x228);
-    r0 = func_0037b9ac_0;
-    r3 = *(u8 *)r2p;
-    r1v = *(u8 *)(r2p + 0x24);
-    r2v = *(u8 *)(r2p + 0x25);
-    if (r3 == 5) {
-        r0 = r0 + 0x4000;
-        r1v = *(u16 *)(r0 + 0xa);
-        r2v = *(u16 *)(r0 + 0xc);
-        r1v = (r1v + 1) & 0xff;
-        r2v = r2v & 0xff;
+    u32 x, y;
+    Q *q;
+    E *e;
+    self->e->a = a;
+    self->e->b = b;
+    func_0051e880(self->sub, (u16)a, (u16)b);
+    q = &data_00c406c0->q;
+    e = self->e;
+    x = e->a;
+    y = e->b;
+    if (e->f0 == 5) {
+        x = (q->x + 1) & 0xff;
+        y = q->y & 0xff;
     }
-    func_00000000(r4 + 0x22c, r1v, r2v);
+    func_0051e880(self->sub, x, y);
 }

@@ -1,9 +1,10 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-/* Warning: missing "bx $lr" in last block of uIDPanelButton_vf70 (initial). */
-
-void **uIDPanelButton_vf70(void **arg0) {
-    (*(s32 (**)(void **))((u8 *)(*arg0) + 0x148))(arg0);
-    return arg0;
+extern void ** uIDPanel_vf70(void **self);
+typedef s32 VFn52(void **);
+void ** uIDPanelButton_vf70(void **self) {
+    VCALL(self, 0x52, VFn52)(self);
+    return uIDPanel_vf70(self);
 }

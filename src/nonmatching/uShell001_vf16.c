@@ -1,32 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u32 flags;
-    u8 pad8[0x28];
-    u8 *p30;
-    u8 pad34[0x3f8];
-    u32 field42c;
-} uShell001;
+void func_00166c10(u8 *self, s32 arg1);
+void func_0086e750(u8 *arg0);
+extern P(u8) data_00ca8920;
 
-extern void func_86e750(uShell001 *);
-extern u32 lbl_166c10;
-extern void func_166c10(u32);
+void uShell001_vf16(u8 *self) {
+    s32 temp_r0;
+    s32 temp_r1;
 
-void uShell001_vf16(uShell001 *self)
-{
-    u32 f;
-    self->p30[4] = 3;
-    self->p30[1] = 0;
-    func_86e750(self);
-    func_166c10(lbl_166c10);
-    f = self->flags;
-    if (((f & 0x2000) >> 0xd) != 0) {
-        return;
+    LD(s8, LDP(void, self, 0x30), 4) = 3;
+    LD(s8, LDP(void, self, 0x30), 1) = 0;
+    func_0086e750(self);
+    func_00166c10(data_00ca8920, LD(s32, self, 0x42C));
+    temp_r0 = LD(s32, self, 4);
+    if (((u32) (temp_r0 & 0x2000) >> 0xD) == 0) {
+        temp_r1 = temp_r0 & 7;
+        if ((temp_r1 != 2) && (temp_r1 != 1)) {
+            return;
+        }
+        LD(s32, self, 4) = (s32) ((temp_r0 & ~7) | 3);
     }
-    if ((f & 7) != 2 && (f & 7) != 1) {
-        return;
-    }
-    self->flags = (f & ~7) | 3;
 }

@@ -1,40 +1,41 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: checkCollision */
 #include "types.h"
-#include "game/sAppCollision.h"
+#include "ptr.h"
 
-extern u8 func_00641410(void *arg, u32 idx);
-extern void *DAT_002db864;
+s32 func_00641410(s32 arg0, s32 arg1);
+extern s32 data_00c42554;
 
-u32 sAppCollision_vf11(sAppCollision *self, u32 param_1, u32 *param_2)
-{
-    u32 uVar3;
-    u32 uVar2;
-    u32 uVar4;
-    u32 uVar5;
-    u8 bVar1;
+s32 sAppCollision_vf11(u8 *self, s32 arg1, u8 *arg2) {
+    s32 temp_r0;
+    s32 temp_r3;
+    s32 temp_r5;
+    s32 temp_r6;
+    s32 temp_r7;
+    s32 var_r1;
 
-    uVar3 = param_2[0];
-    uVar2 = param_2[1];
-    uVar4 = param_2[3];
-    if (uVar2 == 0) {
-        uVar2 = 0x20;
+    temp_r3 = LD(s32, arg2, 0);
+    var_r1 = LD(s32, arg2, 4);
+    temp_r6 = temp_r3 & 0x40000000;
+    temp_r7 = LD(s32, arg2 + 4, 8);
+    if (var_r1 == 0) {
+        var_r1 = 0x20;
     }
-    uVar5 = uVar3 & 0x3fffffff;
-    if ((uVar2 & self->base.mAdjPosSinkIn2AdjConvexNum) != 0) {
-        bVar1 = func_00641410(DAT_002db864, (u32)self->base.mFlgRunColliderInSystem);
-        if ((bVar1 & ((uVar4 & 0xffff) >> 8)) == 0) {
-            uVar2 = uVar5 & param_1 & 0x3fffffff;
-            if ((uVar3 & 0x40000000) == 0) {
-                if (uVar2 == 0xffffffff) {
-                    return 1;
-                }
-            } else {
-                if (uVar2 == 0) {
-                    return 1;
-                }
+    temp_r5 = temp_r3 & ~0xC0000000;
+    if ((var_r1 & LD(s32, self, 0x50A0)) && !(func_00641410(data_00c42554, (s32) (LD(u8, self, 0x50A4))) & ((u32) (temp_r7 << 0x10) >> 0x18))) {
+        temp_r0 = temp_r5 & (arg1 & ~0xC0000000);
+        if (temp_r6 != 0) {
+            if (temp_r0 != 0) { } else {
+
+                return 1;
             }
+
+            return 0;
         }
+        if (temp_r0 != -1) {
+
+            return 0;
+        }
+        return 1;
     }
     return 0;
 }

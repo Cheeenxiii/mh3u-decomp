@@ -1,42 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u8 *unk4;
-    u8 *unk8;
-    u8 padC[0x40 - 0xC];
-    f32 unk40;
-} S;
+extern s32 data_00ca8618;
 
-void func_00297ff4(S *s, u8 *out)
-{
-    f32 a, b;
-    f32 c, d;
-    f32 e, f;
-    s32 x, y;
-    f32 g, h;
+void func_00297ff4(u8 *arg0, u8 *arg1) {
+    f32 temp_s5;
+    s32 var_s0;
+    s32 var_s1;
+    u8 *temp_r2;
+    u8 *temp_r2_2; s32 vv1;
 
-    a = *(f32 *)0;
-    b = *(f32 *)((u8 *)0 + 4);
-
-    if (s->unk4 != 0) {
-        a = *(f32 *)(s->unk4 + 0xa8);
-        b = *(f32 *)(s->unk4 + 0xac);
+    vv1 = LD(s32, &data_00ca8618, 0); var_s0 = vv1;
+    var_s1 = LD(s32, &data_00ca8618, 4);
+    temp_r2 = LDP(void, arg1, 4);
+    if (temp_r2 != NULL) {
+        var_s0 = (s32) (LD(f32, temp_r2, 0xA8));
+        var_s1 = (s32) (LD(f32, temp_r2 + 0xA8, 4));
     }
-    x = (s32)a;
-    y = (s32)b;
-
-    c = *(f32 *)(s->unk8 + 0xcc);
-    d = *(f32 *)(s->unk8 + 0xd0);
-    e = s->unk40;
-
-    g = (f32)x;
-    h = (f32)y;
-
-    g = g + c * e;
-    h = h + d * e;
-
-    *(s32 *)out = (s32)g;
-    *(s32 *)(out + 4) = (s32)h;
+    temp_r2_2 = LDP(void, arg1, 8);
+    temp_s5 = LD(f32, arg1, 0x40);
+    LD(s32, arg0, 0) = (s32) ((f32) var_s0 + (0.5f * (LD(f32, temp_r2_2, 0xCC) * temp_s5)));
+    LD(s32, arg0, 4) = (s32) ((f32) var_s1 + (0.5f * (LD(f32, temp_r2_2 + 0xCC, 4) * temp_s5)));
 }

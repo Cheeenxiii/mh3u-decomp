@@ -1,40 +1,21 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-} UnkStruct;
+u8 * func_00165e60(u8 *self, s32 arg1);
+extern s32 data_00b01070;
+extern s32 data_00b914f0;
+extern P(u8) data_00ca8920;
 
-extern UnkStruct* D_00000000;
-extern void* D_00000004;
-extern void* func_000165E0(void*);
-
-void uEm026_vf37(void* r4, u32 r2)
-{
-    UnkStruct* src;
-    void* r0;
-    void* r1;
-    f32 s0;
-
-    src = D_00000000;
-    ((UnkStruct*)r4)->unk0 = src->unk0;
-    ((UnkStruct*)r4)->unk4 = src->unk4;
-    ((UnkStruct*)r4)->unk8 = src->unk8;
-    ((UnkStruct*)r4)->unkC = src->unkC;
-    ((UnkStruct*)r4)->unk10 = src->unk10;
-
-    if (r2 == 4) {
-        r0 = D_00000004;
-        r0 = *(void**)r0;
-        r0 = func_000165E0(r0);
-        r1 = (void*)1;
-        s0 = *(f32*)0x00000000;
-        *(void**)r4 = r0;
-        *((void**)r4 + 1) = r1;
-        *((f32*)r4 + 4) = s0;
+void uEm026_vf37(u8 *self, s32 arg1, s32 arg2) {
+    LDP(u8, self, 0) = (u8 *) (LDP(u8, &data_00b914f0, 0));
+    LD(s32, self, 4) = (s32) (LD(s32, &data_00b914f0, 4));
+    LD(s32, self, 8) = (s32) (LD(s32, &data_00b914f0, 8));
+    LD(s32, self, 0xC) = (s32) (LD(s32, &data_00b914f0, 0xC));
+    LD(s32, self, 0x10) = (s32) (LD(s32, &data_00b914f0, 0x10));
+    if (arg2 == 4) {
+        LDP(u8, self, 0) = func_00165e60(data_00ca8920, data_00b01070);
+        LD(s32, self, 4) = 1;
+        LD(s32, self, 0x10) = 0x3E4CCCCD;
     }
 }

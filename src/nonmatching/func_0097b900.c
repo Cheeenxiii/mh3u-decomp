@@ -1,31 +1,14 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-    u32 unk24;
-    u8 unk28;
-} Struct;
-
-void func_0097b900(Struct *dst, u32 *src1, u32 *src2, u8 val)
+typedef unsigned char u8; typedef unsigned u32; typedef float f32;
+typedef struct W3 { u32 x, y, z; } W3;
+typedef struct Box { W3 a; f32 aw; W3 b; f32 bw; f32 r0, r1; u8 flag; } Box;
+void func_0097b900(Box *o, const W3 *p, const W3 *q, u32 flag, f32 s0, f32 s1)
 {
-    dst->unk0 = src1[0];
-    dst->unk4 = src1[1];
-    dst->unk8 = src1[2];
-    dst->unkC = 0;
-    dst->unk10 = src2[0];
-    dst->unk14 = src2[1];
-    dst->unk18 = src2[2];
-    dst->unk1C = 0;
-    dst->unk20 = 0;
-    dst->unk24 = 0;
-    dst->unk28 = val;
+    o->a.x = p->x; o->a.y = p->y; o->a.z = p->z;
+    o->aw = 0.0f;
+    o->b.x = q->x; o->b.y = q->y; o->b.z = q->z;
+    o->bw = 0.0f;
+    o->r0 = s0;
+    o->r1 = s1;
+    o->flag = flag;
 }

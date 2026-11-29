@@ -1,36 +1,34 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-s32 isInRange_004e4350(u8 *p)
-{
-    u8 *q;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 v;
+s32 isInRange_004e4350(u8 *arg0, s32 arg1) {
+    s32 temp_r2;
+    s32 temp_r3_2;
+    s32 var_ge;
+    u8 *temp_r3;
 
-    q = *(u8 **)(p + 8);
-    a = *(s32 *)(q + 8);
-    if (a > 0) {
-        b = *(s32 *)(q + 0);
-        c = *(s32 *)(q + 4);
-        v = *(s32 *)p;
-        if (b < c) {
-            if (b <= v && v <= c) {
-                return 0;
+    temp_r3 = LDP(void, arg0, 8);
+    if ((s32) (LD(s32, temp_r3, 8)) > 0) {
+        temp_r2 = LD(s32, temp_r3, 0);
+        temp_r3_2 = LD(s32, temp_r3, 4);
+        if (temp_r2 < temp_r3_2) {
+            var_ge = temp_r2 >= arg1;
+            if (temp_r2 <= arg1) {
+                var_ge = temp_r3_2 <= arg1;
             }
-        } else {
-            if (v >= 0) {
-                if (v >= c) {
-                    if (b > v) {
-                        return 0;
-                    }
-                }
+            if (!var_ge) {
+
+                return 1;
             }
+
+            return 0;
         }
-        if (*(s32 *)(p + 4) > v) {
+        if (((arg1 >= 0) && (arg1 < temp_r3_2)) || ((temp_r2 <= arg1) && ((s32) (LD(s32, arg0, 4)) > arg1))) {
             return 1;
         }
+
+        return 0;
     }
     return 0;
 }

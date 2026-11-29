@@ -1,47 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void* allocMemory(u32 size);
-extern int cParticleGeneratorPolygonStrip_sub_405c24(void* self, int arg);
+s32 func_00405c24(u8 *arg0, s32 arg1);
+s32 func_0089ff0c(u8 *arg0, s32 arg1);
+s32 cParticleGeneratorPolygonStrip_vf15(u8 *self) {
+    s32 var_r0;
+    s32 var_r1;
+    u32 temp_r0;
 
-int cParticleGeneratorPolygonStrip_vf15(void* self)
-{
-    u32 val;
-    u32 r2;
-    u32 ip;
-    u32 r1;
-    u32 r0;
-    void* p;
-
-    val = *(u32*)((char*)self + 0x30);
-    val = *(u32*)((char*)val + 0x170);
-
-    r2 = val & 0xff;
-    ip = val >> 24;
-    r2 = r2 + r2 * 4;
-    ip = ip << 4;
-    ip = ip + 0x10;
-    r2 = ip + (r2 << 2);
-
-    r1 = 0xf;
-    r1 = r1 + (r2 << 1);
-    r1 = r1 & ~0xf;
-
-    if (val & 0xf000) {
-        r0 = 0x780 & (val >> 5);
-        r0 = r0 + 0x200;
-        r0 = r0 + 0xf;
-        r0 = r0 & ~0xf;
-        r1 = r1 + r0;
+    temp_r0 = LD(u32, LDP(void, self, 0x30), 0x170);
+    var_r1 = (((((temp_r0 >> 0x18) * 0x10) + 0x10 + ((u8) temp_r0 * 0x14)) * 2) + 0xF) & ~0xF;
+    if (temp_r0 & 0xF000) {
+        var_r1 += ((0x780 & (temp_r0 >> 5)) + 0x200 + 0xF) & ~0xF;
     }
-
-    p = allocMemory(r1);
-    if (p == 0) {
-        return 0;
+    var_r0 = func_0089ff0c(LDP(u8, self, 4), var_r1);
+    if (var_r0 != 0) {
+        var_r0 = func_00405c24(self, 0);
+        if (var_r0 != 0) {
+            var_r0 = 1;
+        }
     }
-    r0 = cParticleGeneratorPolygonStrip_sub_405c24(self, 0);
-    if (r0 != 0) {
-        return 1;
-    }
-    return 0;
+    return var_r0;
 }

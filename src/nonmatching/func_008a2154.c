@@ -1,24 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void func_025b85c(void *a0, void *a1, u64 a2, u32 a3, u32 a4);
+void updateRotation();
+typedef s32 VFn1B(s32, s32);
+void func_008a2154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+    u8 *temp_lr;
 
-/* name: initSomething */
-void func_008a2154(void *a0, void *a1, u32 a2, u32 a3, u32 a4, u32 a5, u64 a6, u32 a7, u32 a8)
-{
-    void **vt;
-    func_025b85c(a0, (void *)a4, a6, a7, a8);
-    *(u32 *)((u8 *)a0 + 0x1d0) = 0;
-    *(u32 *)((u8 *)a0 + 0x1c4) = ~0u;
-    *(u32 *)((u8 *)a0 + 0x1c8) = a2;
-    *(u32 *)((u8 *)a0 + 0x1cc) = a3;
-    *((u8 *)a0 + 0x1bb) = 0;
-    vt = *(void ***)a0;
-    ((void (*)(void *, void *))vt[0x6c / 4])(a0, a1);
-    {
-        u32 v = *(u32 *)((u8 *)a0 + 0x114);
-        v &= ~0x0f000000u;
-        v |= 0x06000000u;
-        *(u32 *)((u8 *)a0 + 0x114) = v;
-    }
+    updateRotation(arg0, arg4, arg5, arg6, arg7, arg8);
+    temp_lr = (u8 *) (arg0 + 0x1C4);
+    LD(s32, arg0, 0x1D0) = 0;
+    LD(s32, arg0, 0x1C4) = -1;
+    LD(s32, temp_lr, 4) = arg2;
+    LD(s32, temp_lr, 8) = arg3;
+    LD(s8, arg0, 0x1BB) = 0;
+    VCALL(arg0, 0x1B, VFn1B)(arg0, arg1);
+    LD(s32, arg0, 0x114) = (s32) ((LD(s32, arg0, 0x114) & ~0x0F000000) | 0x06000000);
 }

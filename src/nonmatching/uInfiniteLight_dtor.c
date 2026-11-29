@@ -1,19 +1,20 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
+typedef struct Alloc Alloc;
+typedef void FnFree(Alloc *, void *);
+struct AllocVt { P(void) f[11]; FPTR(FnFree) free; };
+struct Alloc { P(struct AllocVt) vt; };
+extern Alloc *MtDTI_allocator(void *dti);
+typedef struct { P(void) vt; char pad[0xec]; char arr[4]; } Obj;
+extern char data_00b5a780[];
+extern char uAppInfiniteLight_DTI[];
+extern void func_003ea68c(void);
+extern void forEachReverse(void *arr, void (*fn)(void), int size, int n);
+extern Obj *uInfiniteLight_dtor_003a2a14(Obj *self);
+static __inline Obj *dtor(Obj *self) { self->vt = data_00b5a780; forEachReverse(self->arr, func_003ea68c, 0x18, 6); return uInfiniteLight_dtor_003a2a14(self); }
+static __inline void del(void *p) { Alloc *a = MtDTI_allocator(uAppInfiniteLight_DTI); CALL_FPTR(a->vt->free)(a, p); }
 
-void **MtDTI_allocator(s32 *);
-s32 forEachReverse(u8 *, s32 *, s32, s32);
-s32 uInfiniteLight_dtor_003a2a14(s32 *);
-extern s32 data_00d58558;
-extern s32 func_003ea68c;
-
-void uInfiniteLight_dtor(s32 *arg0, s32 arg1) {
-    s32 temp_r4;
-    void **temp_r0;
-
-    *arg0 = arg1;
-    forEachReverse((u8 *)arg0 + 0xF0, &func_003ea68c, 0x18, 6);
-    temp_r4 = uInfiniteLight_dtor_003a2a14(arg0);
-    temp_r0 = MtDTI_allocator(&data_00d58558);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4);
+void uInfiniteLight_dtor(Obj *self)
+{
+    del(dtor(self));
 }

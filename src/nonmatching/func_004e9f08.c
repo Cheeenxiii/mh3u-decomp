@@ -1,21 +1,14 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[8];
-    void *unk8;
-} UnkStruct;
+s32 callSystemService();
+extern s32 data_00ca8db0;
 
-extern UnkStruct *func_004e9f08_unk;
-
-void func_004e9f08(void *r0, void *r1, void *r2, void *r3)
-{
-    UnkStruct *p = func_004e9f08_unk;
-    void *ip = p->unk8;
-    void *r4 = r0;
-    if (ip == 0) {
-        *(u16 *)r3 = 0;
-    } else {
-        callSystemService(ip, r4, 0, r1, r2, r3);
+s32 func_004e9f08(s32 arg0, s32 arg1, s32 arg2, s16 *arg3) {
+    if (LDP(u8, &data_00ca8db0, 8) == NULL) {
+        *arg3 = 0;
+        return -0x375F5808;
     }
+    return callSystemService(LDP(u8, &data_00ca8db0, 8), arg0, NULL, arg1, arg2, arg3);
 }

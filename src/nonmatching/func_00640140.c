@@ -1,35 +1,31 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x389];
-    u8 unk389;
-    u8 unk38a;
-} UnkStruct;
+s32 func_005aed6c(s32 arg0, s32 arg1);
+extern P(u8) data_00c3b978;
 
-typedef struct {
-    u8 pad0[8];
-    f32 unk8;
-    f32 unkC;
-} UnkStruct2;
+void func_00640140(s32 arg0, u8 *arg1) {
+    s32 temp_r0;
+    s32 var_gt;
+    u8 temp_r1;
+    u8 *temp_r0_2;
+    u8 *temp_r0_3;
 
-extern UnkStruct **func_00640140_unk;
-
-void func_00640140(u32 *r0, u32 *r1)
-{
-    UnkStruct *s;
-    UnkStruct2 *p;
-    u32 v;
-
-    s = *func_00640140_unk;
-    v = func_005aed6c(s->unk389);
-    s = *func_00640140_unk;
-    if (v != 0 && *(u8 *)v > s->unk38a) {
-        p = (UnkStruct2 *)(*(u32 *)(v + 4) + s->unk38a * 4);
-        if (p != 0) {
-            p->unk8 = *(f32 *)r1;
-            p->unkC = *(f32 *)(r1 + 1);
-            p->unk8 = *(f32 *)(r1 + 2);
+    temp_r0 = func_005aed6c(arg0, (s32) (LD(u8, data_00c3b978, 0x389)));
+    var_gt = temp_r0 > 0;
+    temp_r1 = LD(u8, data_00c3b978, 0x38A);
+    if (temp_r0 != 0) {
+        var_gt = (s32) (LD(u8, temp_r0, 0)) > (s32) temp_r1;
+    }
+    if (var_gt) {
+        temp_r0_2 = (u8 *)(*(s32 *)(LD(s32, temp_r0, 4) + (temp_r1 * 4)));
+        if (temp_r0_2 != NULL) {
+            temp_r0_3 = temp_r0_2 + 8;
+            LD(s32, temp_r0_2, 8) = (s32) (LD(s32, arg1, 0));
+            LD(s32, temp_r0_3, 4) = (s32) (LD(s32, arg1, 4));
+            LD(s32, temp_r0_3, 8) = (s32) (LD(s32, arg1, 8));
+            LD(f32, temp_r0_3, 0xC) = 0.0f;
         }
     }
 }

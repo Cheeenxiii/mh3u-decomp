@@ -1,50 +1,44 @@
+#include "ptr.h"
 /* Not matching yet: equivalent code, a few instructions differ. */
-#include "types.h"
-
-u32 func_004f12e4();
-s32 ScopedLock_ctor_004f6678(s32 *, u8 *);
-s32 ScopedLock_dtor_004f66e4(s32 *);
-s32 removeNode_00af7d44(s32 *, u8 *, void **);
-
-void func_00af0bc4(u8 *arg0) {
-    u8 *sp4;
-    s32 sp8;
-    u8 *spC;
-    s32 sp10;
-    s32 var_r2;
-    u32 temp_r0;
-    u8 *temp_r5;
-    u8 *var_r1;
-    u8 *var_r3;
-
-    ScopedLock_ctor_004f6678(&sp10, arg0 + 0x10);
-    temp_r0 = func_004f12e4();
-    var_r3 = *(u8 **)(arg0 + 0x50);
-    temp_r5 = var_r3;
-    var_r1 = *(u8 **)(var_r3 + 4);
-    if (var_r1 != NULL) {
-        do {
-            if ((u32) (*(u32 *)(var_r1 + 0x10)) >= temp_r0) {
-                var_r2 = 0;
-            } else {
-                var_r2 = 1;
-            }
-            if (var_r2 != 0) {
-                var_r1 = *(u8 **)(var_r1 + 0xC);
-            } else {
-                var_r3 = var_r1;
-                var_r1 = *(u8 **)(var_r1 + 8);
-            }
-        } while (var_r1 != NULL);
+// NEAR (7 register-only lines) at flag set 0, armcc build 561: y/e registers swapped (r3/r5) and cmp operand order in the final test
+typedef int s32;
+typedef unsigned int u32;
+typedef struct Node { s32 color; struct Node *parent, *left, *right; u32 key; } Node;
+typedef struct { char pad[0x10]; P(Node) head; s32 count; } T;
+typedef struct { char pad0[0x10]; char cs[0x30]; T tree; } S;
+typedef struct { s32 a[3]; } Lock;
+typedef struct { P(Node) n; } It;
+extern void ScopedLock_ctor_004f6678(Lock *, void *);
+extern void ScopedLock_dtor_004f66e4(Lock *);
+extern u32 func_004f12e4(void);
+extern void removeNode_00af7d44(It *, T *, It *);
+static __inline s32 less(u32 a, u32 b) { return a < b; }
+static __inline void find(It *out, T *t, u32 k)
+{
+    Node *e = t->head; Node *y = e; Node *x = e->parent;
+    while (x != 0) {
+        if (!less(x->key, k)) { y = x; x = x->left; }
+        else x = x->right;
     }
-    if ((var_r3 != temp_r5) && (temp_r0 >= (u32) (*(u32 *)(var_r3 + 0x10)))) {
-        spC = var_r3;
-    } else {
-        spC = temp_r5;
+    if (y != e && k >= y->key) out->n = y; else out->n = e;
+}
+void func_00af0bc4(S *self)
+{
+    Lock lk;
+    It res;
+    It *volatile o; u32 k;
+    T *t;
+    ScopedLock_ctor_004f6678(&lk, self->cs);
+    t = &self->tree;
+    k = func_004f12e4(); o = &res; find(o, t, k);
+    {
+        It e2; e2.n = self->tree.head;
+        if (res.n != e2.n) {
+            It r, it; T *t2;
+            it.n = res.n;
+            t2 = &self->tree;
+            removeNode_00af7d44(&r, t2, &it);
+        }
     }
-    if (spC != *(u8 **)(arg0 + 0x50)) {
-        sp4 = spC;
-        removeNode_00af7d44(&sp8, arg0 + 0x40, (void **)&sp4);
-    }
-    ScopedLock_dtor_004f66e4(&sp10);
+    ScopedLock_dtor_004f66e4(&lk);
 }

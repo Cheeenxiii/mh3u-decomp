@@ -1,29 +1,27 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0xac];
-    s32 unkAC;
-    u8 padB0[0x1c];
-    s32 unkCC;
-    u8 padD0[0x8];
-    s32 unkD8;
-} unkStruct;
+u8 * func_00264fc4(u8 *self);
+extern s32 data_00b4ee60;
 
-extern void func_001efe04_helper(void *);
+s32 init_001efe04(u8 *arg0) {
+    u8 *temp_r0;
 
-void init_001efe04(void)
-{
-    unkStruct *p;
-    s32 *q;
-    s32 i;
-
-    func_001efe04_helper(&p);
-    p->unkAC = 0x43;
-    p->unkCC = 0;
-    q = (s32 *)&p->padB0[0];
-    p->unkD8 = (s32)q;
-    for (i = 0; i < 10; i++) {
-        q[i] = 0;
-    }
+    temp_r0 = func_00264fc4(arg0);
+    LDP(s32, temp_r0, 0) = &data_00b4ee60;
+    LD(s32, temp_r0, 0xCC) = 0;
+    LDP(u8, temp_r0, 0xD8) = (u8 *) (temp_r0 + 0xB0);
+    LD(s32, temp_r0, 0xB0) = 0;
+    LD(s32, temp_r0, 0xB4) = 0;
+    LD(s32, temp_r0, 0xB8) = 0;
+    LD(s32, temp_r0, 0xBC) = 0;
+    LD(s32, temp_r0, 0xC0) = 0;
+    LD(s32, temp_r0, 0xC4) = 0;
+    LD(s32, temp_r0, 0xC8) = 0;
+    LD(s32, temp_r0, 0xCC) = 0;
+    LD(s32, temp_r0, 0xD0) = 0;
+    LD(s32, temp_r0, 0xD4) = 0;
+    LD(s32, temp_r0, 0xAC) = 0x43;
+    return (s32) temp_r0;
 }

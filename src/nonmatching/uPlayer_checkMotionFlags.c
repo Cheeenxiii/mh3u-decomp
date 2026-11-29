@@ -1,13 +1,9 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-#include "game/uPlayer.h"
 
-s32 func_008b075c(s32, s32);
-enum { DAT_0091ce1c = 0x904 };
-
-/* name: checkMotionFlags */
-u64 uPlayer_checkMotionFlags(s32 arg0) {
-    u64 var_r4;
+s32 func_008b075c(u8 *arg0, s32 arg1);
+s64 uPlayer_checkMotionFlags(u8 *arg0) {
+    s64 var_r4;
 
     var_r4 = 0;
     if (func_008b075c(arg0, 0xD1) != 0) {
@@ -28,7 +24,7 @@ u64 uPlayer_checkMotionFlags(s32 arg0) {
     if (func_008b075c(arg0, 0xED) != 0) {
         var_r4 |= 0x80;
     }
-    if (func_008b075c(arg0, DAT_0091ce1c) != 0) {
+    if (func_008b075c(arg0, 0x109) != 0) {
         var_r4 |= 0x100;
     }
     return var_r4;

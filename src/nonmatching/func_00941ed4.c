@@ -1,24 +1,16 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-s32 clearMatchingFlags(s32, u8 *);
-extern u8 *data_00ca8950;
+void clearMatchingFlags(s32 arg0, s32 arg1);
+extern P(u8) data_00ca8950;
 
+typedef s32 VFn1(void *);
 void func_00941ed4(u8 *arg0) {
     s32 temp_r0;
-    void **temp;
 
-    temp = *(void ***)(arg0 + 0x8C8);
-    if (temp != NULL) {
-        temp_r0 = *(s32 *)(data_00ca8950 + 0x60);
-        if (temp_r0 != 0) {
-            clearMatchingFlags(temp_r0, arg0 + 0x8C0);
-            temp = *(void ***)(arg0 + 0x8C8);
-            if (temp == NULL) {
-                return;
-            }
-        }
-        (*(s32 (**)())((u8 *)(*temp) + 4))();
-        *(void ***)(arg0 + 0x8C8) = NULL;
+    if ((LDP(void *, arg0, 0x8C8) != NULL) && ((temp_r0 = LD(s32, data_00ca8950, 0x60), (temp_r0 == 0)) || (clearMatchingFlags(temp_r0, (s32) (arg0 + 0x8C0)), (LDP(void *, arg0, 0x8C8) != NULL)))) {
+        VCALL(LDP(void *, arg0, 0x8C8), 0x1, VFn1)(LDP(void *, arg0, 0x8C8));
+        LDP(void *, arg0, 0x8C8) = NULL;
     }
 }

@@ -1,31 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u32 unk0;
-    s32 unk4;
-    f32 unk8;
-    u32 unkC;
-    u32 unk10;
-} Swing;
+u8 * MtDTI_allocator(u8 *arg0);
+extern s32 data_00b63c00;
+extern u8 data_00d8c4d0;
 
-extern void *func_105828(void);
-extern u32 lbl_1C(void);
+typedef u8 *VFn9(u8 *, s32, s32, s32, s32);
+void cSwing_createInstance(void) {
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-void cSwing_createInstance(void)
-{
-    Swing *p;
-    void *obj;
-    u32 (*fn)(u32, u32, u32);
-
-    obj = func_105828();
-    fn = *(u32 (**)(u32, u32, u32))(*(u32 *)obj + 0x24);
-    p = (Swing *)fn(0x14, 0x10, lbl_1C());
-    if (p != 0) {
-        p->unkC = 0;
-        p->unk0 = lbl_1C();
-        p->unk10 = 0;
-        p->unk8 = 0.0f;
-        p->unk4 = -1;
+    temp_r0 = MtDTI_allocator(&data_00d8c4d0);
+    temp_r0_2 = VCALL(temp_r0, 0x9, VFn9)(temp_r0, 0x14, 0x10, LD(s32, &data_00d8c4d0, 0x1C), data_00b63c00);
+    if (temp_r0_2 != NULL) {
+        LD(s32, temp_r0_2, 0xC) = 0;
+        LDP(s32, temp_r0_2, 0) = &data_00b63c00;
+        LD(s32, temp_r0_2, 0x10) = 0;
+        LD(f32, temp_r0_2, 8) = 1000.0f;
+        LD(s32, temp_r0_2, 4) = -1;
     }
 }

@@ -1,23 +1,20 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initTask */
 #include "types.h"
 
-extern void *func_9d3bf0(u32 size, u32 align);
-extern void *func_9d3b5c(void);
-extern void func_9d39e4(void *obj, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_5a16fc(void *a, u32 b, void *c, u32 d, u32 e);
+s32 func_009d3b5c(void);
+u8 * func_009d3bf0(s32 arg0, s32 arg1);
+void startQuest_009d39e4();
+s32 sUnit_addBottom(s32, s32, u8 *, s32, s32, s32);
+extern s32 data_00ca898c;
 
-void func_0063e6a0(u32 a, u32 b, u32 c)
-{
-    void *mem;
-    void *obj;
+void func_0063e6a0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 var_r4;
 
-    mem = func_9d3bf0(0x490, 0x10);
-    if (mem == 0) {
-        obj = 0;
+    if (func_009d3bf0(0x490, 0x10) == NULL) {
+        var_r4 = 0;
     } else {
-        obj = func_9d3b5c();
-        func_9d39e4(obj, b, c, a, 0xffff, 0);
-        func_5a16fc(*(void **)0x0, 0xb, obj, 0, 0);
+        var_r4 = func_009d3b5c();
     }
+    startQuest_009d39e4((u8 *) var_r4, arg1, arg2, arg3, 0xFFFF, 0);
+    sUnit_addBottom(data_00ca898c, 0xB, (u8 *) var_r4, 0, 0, data_00ca898c);
 }

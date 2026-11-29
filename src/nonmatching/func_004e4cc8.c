@@ -1,22 +1,16 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_004e4cc8(u32 *p, s32 val)
+void func_004e4cc8(u32 *p, s32 v)
 {
-    s32 tmp;
+    u32 val;
+    u32 tmp;
 
-    if (val != 0)
-    {
-        val = -2;
-    }
-    else
-    {
-        val = -1;
-    }
-
-    do
-    {
+    val = (v != 0) ? 0xFFFFFFFE : 0xFFFFFFFF;
+    do {
         tmp = __ldrex(p);
-        __strex(val, p);
-    } while (tmp != 0);
+    } while (0);
+    while (__strex(val, p) != 0) {
+        __ldrex(p);
+    }
 }

@@ -1,17 +1,11 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u32 flags;
-} uIDFont;
-
-extern void func_9a6084(uIDFont *);
-
-void uIDFont_vf12(uIDFont *self, s32 arg)
-{
-    vldr_s0(1.0f);
-    bl_54937c(arg);
-    self->flags = (self->flags & ~0x3000000 & ~0xff0000) | 0x30000;
-    func_9a6084(self);
+void uIDCommon_vf12(s32 arg0, s32 arg1);
+s64 updateState_0054937c(u8 *arg0, f32 farg0);
+void uIDFont_vf12(u8 *self, s32 arg1) {
+    updateState_0054937c(self, 1.0f);
+    LD(s32, self, 4) = (s32) ((LD(s32, self, 4) & ~0x03000000 & ~0xFF0000) | 0x30000);
+    uIDCommon_vf12((s32) self, arg1);
 }

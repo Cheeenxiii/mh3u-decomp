@@ -1,30 +1,31 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initCustomPanelData */
-#include "game/uIDPanelCustom.h"
+#include "types.h"
+#include "ptr.h"
 
-void func_0038edfc(s32);
-s32 func_00999054(s32, u32);
+void func_0038edfc(s32 arg0);
+s32 func_00999054(s32 arg0, s32 arg1);
+void uIDPanelCustom_updateGridLayout(s32 arg0, s32 arg1);
 extern s32 data_00c43360;
 
-void func_00389b38(uIDPanelCustom *this, u32 arg1, u16 *arg2) {
-    u16 *temp_r6;
-    u16 *var_r1;
+void func_00389b38(u8 *arg0, u32 arg1, u8 *arg2) {
+    s32 temp_r6;
+    s32 var_r1;
 
-    temp_r6 = *(u16 **)((u8 *)this + 0xA68);
+    temp_r6 = LD(s32, arg0, 0xA68);
     if ((arg2 != NULL) && (arg1 < 6U)) {
-        func_0038edfc((s32)this);
+        func_0038edfc((s32) arg0);
         if (arg1 == 0) {
             var_r1 = temp_r6;
         } else {
-            var_r1 = (u16 *)func_00999054(data_00c43360, (u8)arg1);
+            var_r1 = func_00999054(data_00c43360, (s32) (u8) arg1);
         }
-        *(u8 *)((u8 *)arg2 + 0xC) = *(u8 *)((u8 *)var_r1 + 0xC);
-        arg2[0] = var_r1[0];
-        arg2[1] = var_r1[1];
-        arg2[2] = var_r1[2];
-        arg2[3] = var_r1[3];
-        arg2[4] = var_r1[4];
-        arg2[5] = var_r1[5];
-        func_0038edfc((s32)this);
+        LD(u8, arg2, 0xC) = (u8) (LD(u8, var_r1, 0xC));
+        LD(u16, arg2, 0) = (u16) (LD(u16, var_r1, 0));
+        LD(u16, arg2, 2) = (u16) (LD(u16, var_r1, 2));
+        LD(u16, arg2, 4) = (u16) (LD(u16, var_r1, 4));
+        LD(u16, arg2, 6) = (u16) (LD(u16, var_r1, 6));
+        LD(u16, arg2, 8) = (u16) (LD(u16, var_r1, 8));
+        LD(u16, arg2, 0xA) = (u16) (LD(u16, var_r1, 0xA));
+        uIDPanelCustom_updateGridLayout((s32) arg0, var_r1);
     }
 }

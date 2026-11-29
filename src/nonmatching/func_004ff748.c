@@ -1,24 +1,20 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void func_004ff748(void)
-{
-    u8 *p;
-    f32 z;
-
-    p = (u8 *)0;
-    z = 0.0f;
-    *(f32 *)p = z;
-    *(f32 *)(p + 0x54) = z;
-    *(f32 *)(p + 0x44) = z;
-    *(f32 *)(p + 0x34) = z;
-    *(f32 *)(p + 0x58) = z;
-    *(f32 *)(p + 0x48) = z;
-    *(f32 *)(p + 0x38) = z;
-    *(f32 *)(p + 0x5c) = z;
-    *(f32 *)(p + 0x4c) = z;
-    *(f32 *)(p + 0x3c) = z;
-    *(f32 *)(p + 0x60) = z;
-    *(f32 *)(p + 0x50) = z;
-    *(f32 *)(p + 0x40) = z;
+s32 func_004ff748(u8 *arg0, s32 arg1) {
+    LD(s32, arg0, 0) = arg1;
+    LD(f32, arg0, 0x54) = 0.0f;
+    LD(f32, arg0, 0x44) = 0.0f;
+    LD(f32, arg0, 0x34) = 0.0f;
+    LD(f32, arg0, 0x58) = 0.0f;
+    LD(f32, arg0, 0x48) = 0.0f;
+    LD(f32, arg0, 0x38) = 0.0f;
+    LD(f32, arg0, 0x5C) = 0.0f;
+    LD(f32, arg0, 0x4C) = 0.0f;
+    LD(f32, arg0, 0x3C) = 0.0f;
+    LD(f32, arg0, 0x60) = 0.0f;
+    LD(f32, arg0, 0x50) = 0.0f;
+    LD(f32, arg0, 0x40) = 0.0f;
+    return (s32) arg0;
 }

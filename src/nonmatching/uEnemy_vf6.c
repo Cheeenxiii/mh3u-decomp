@@ -1,30 +1,20 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[3];
-    u8 unk3;
-    u8 pad4[6];
-    u8 unkA;
-} UnkStruct;
+void func_0082d6a0(u8 *arg0);
+s32 func_00a33b50(u8 *self, s32 arg1, s32 arg2);
+extern P(u8) data_00c1bff8;
 
-extern UnkStruct *D_00000000[];
-extern u32 D_00000000b;
-extern void *func_0xa33b50(u32, u8, u8);
-extern void func_0x82d6a0(void *);
+void uEnemy_vf6(u8 *self) {
+    s32 temp_r0_2;
+    u8 *temp_r0;
 
-void uEnemy_vf6(void *r4)
-{
-    UnkStruct *p;
-    void *q;
-
-    p = D_00000000[(u32)r4];
-    q = func_0xa33b50(D_00000000b, p->unk3, p->unkA);
-    if (q != 0) {
-        if (*(u32 *)q & 1) {
-            *(u32 *)((u8 *)r4 + 4) = (*(u32 *)((u8 *)r4 + 4) | 0x400) & ~0x800;
-            return;
-        }
+    temp_r0 = LDP(void, self, 0x1A48);
+    temp_r0_2 = func_00a33b50(data_00c1bff8, (s32) (LD(u8, temp_r0, 3)), (s32) (LD(u8, temp_r0, 0xA)));
+    if ((temp_r0_2 != 0) && (*(s32 *)temp_r0_2 & 1)) {
+        LD(s32, self, 4) = (s32) ((LD(s32, self, 4) | 0x400) & ~0x800);
+        return;
     }
-    func_0x82d6a0(r4);
+    func_0082d6a0(self);
 }

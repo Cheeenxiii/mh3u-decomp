@@ -1,19 +1,16 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void uPlayer_startMotion_0091c0f4(void *, s32, s32, s32, s32);
+void uPlayer_startMotion_0091c0f4();
+s32 func_0092160c(s32 arg0) {
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-void func_0092160c(void *r0)
-{
-    u8 *r4;
-    u8 *r0b;
-    f32 s0;
-
-    r4 = r0;
-    uPlayer_startMotion_0091c0f4(r0, 0, 4, 0, 0);
-    r0b = *(u8 **)(r4 + 0xd5c);
-    s0 = 0.0f;
-    r0b = r0b + 0x580;
-    *(f32 *)(r0b + 4) = s0;
-    *(f32 *)r0b = s0;
+    uPlayer_startMotion_0091c0f4(arg0, 0, 4, 0, 0);
+    temp_r0_2 = LDP(void, arg0, 0xD5C);
+    temp_r0 = temp_r0_2 + 0x580;
+    LD(f32, temp_r0, 4) = 2.0f;
+    LD(f32, temp_r0_2, 0x580) = 2.0f;
+    return (s32) temp_r0;
 }

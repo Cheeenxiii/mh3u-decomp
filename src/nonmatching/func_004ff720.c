@@ -1,16 +1,15 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern f32 func_005021b0(void *);
+void func_005021b0(u8 *arg0, f32 farg0);
+void func_004ff720(u8 *arg0, f32 farg0) {
+    f32 var_s1;
 
-void func_004ff720(void *arg0)
-{
-    f32 s2 = *(f32 *)&arg0;
-    f32 s1 = 0.0f;
-
-    if (s2 < s1) {
-        s1 = s2;
+    var_s1 = 0.0f;
+    if (farg0 >= 0.0f) {
+        var_s1 = farg0;
     }
-    *(f32 *)((u8 *)arg0 + 0x1c) = s1;
-    func_005021b0(*(void **)((u8 *)arg0 + 0x68));
+    LD(f32, arg0, 0x1C) = var_s1;
+    func_005021b0(LDP(u8, arg0, 0x68), farg0);
 }

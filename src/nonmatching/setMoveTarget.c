@@ -1,41 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-extern void func_2647EC(void *, int, int);
+void func_002647ec(u8 *arg0, s32 arg1, s32 arg2);
+void setMoveTarget(u8 *arg0, u8 *arg1, s32 arg2, f32 farg0) {
+    u8 *temp_r2;
+    u8 *temp_r2_2;
 
-void setMoveTarget(void *r0, void *r1, int r2, float s0)
-{
-    void **p;
-    void **q;
-    int *ip;
-    float *fp;
-
-    p = *(void **)((char *)r0 + 0xbc);
-    *p = (void *)1;
-    p = *(void **)((char *)r0 + 0xbc);
-    *(float *)((char *)p + 8) = s0;
-
-    q = *(void **)((char *)r0 + 0xa0);
-    *(int *)((char *)q + 0xc) = 5;
-    q = *(void **)((char *)r0 + 0xa0);
-    *(int *)((char *)q + 8) = 1;
-    q = *(void **)((char *)r0 + 0xa0);
-    *(int *)((char *)q + 0x5c) = 0;
-    q = *(void **)((char *)r0 + 0xa0);
-    *(int *)((char *)q + 0x60) = r2;
-
-    q = *(void **)((char *)r0 + 0xa0);
-    ip = (int *)((char *)q + 0x40);
-    *ip = *(int *)r1;
-    ip[1] = *(int *)((char *)r1 + 4);
-    ip[2] = *(int *)((char *)r1 + 8);
-    fp = (float *)((char *)q + 0x40);
-    fp[3] = s0;
-
-    q = *(void **)((char *)r0 + 0xa0);
-    *(float *)((char *)q + 0x24) = s0;
-    q = *(void **)((char *)r0 + 0xa0);
-    *(float *)((char *)q + 0x28) = s0;
-
-    func_2647EC(r0, 1, 0);
+    LD(s32, LDP(void, arg0, 0xBC), 0) = 1;
+    LD(f32, LDP(void, arg0, 0xBC), 8) = farg0;
+    LD(s32, LDP(void, arg0, 0xA0), 0xC) = 5;
+    LD(s32, LDP(void, arg0, 0xA0), 8) = 1;
+    LD(s32, LDP(void, arg0, 0xA0), 0x5C) = 0;
+    LD(s32, LDP(void, arg0, 0xA0), 0x60) = arg2;
+    temp_r2 = LDP(void, arg0, 0xA0);
+    temp_r2_2 = temp_r2 + 0x40;
+    LD(s32, temp_r2, 0x40) = (s32) (LD(s32, arg1, 0));
+    LD(s32, temp_r2_2, 4) = (s32) (LD(s32, arg1, 4));
+    LD(s32, temp_r2_2, 8) = (s32) (LD(s32, arg1, 8));
+    LD(f32, temp_r2_2, 0xC) = 0.0f;
+    LD(f32, LDP(void, arg0, 0xA0), 0x24) = 0.0f;
+    LD(f32, LDP(void, arg0, 0xA0), 0x28) = 0.0f;
+    func_002647ec(arg0, 1, 0);
 }

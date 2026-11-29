@@ -1,61 +1,45 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: handleButtonState */
-#include "game/uIDPanelButton.h"
 #include "types.h"
+#include "ptr.h"
 
-extern void FUN_00140a0c(int, int, int);
-extern int FUN_00a17264(int);
-extern u32 DAT_00388f58;
+s32 func_00a17264(u8 *arg0);
+void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+typedef s32 VFn26(u8 *, s32, s32);
+void uIDPanelButton_vf73(u8 *self) {
+    s32 temp_r1;
+    s32 temp_r1_2;
+    s32 temp_r1_3;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-void uIDPanelButton_vf73(uIDPanelButton *this)
-{
-    int iVar1;
-    int iVar3;
-    u32 uVar2;
-    int r5_val;
-
-    if (((*(u32 *)((char *)this + 0x298) & 2) != 0) || (iVar1 = FUN_00a17264((int)this), iVar1 != 1))
-    {
-        uVar2 = *(u32 *)((char *)this + 0x17c);
-        if ((uVar2 == 0xd) && (((u8 *)this)[0x320] == 1) && (*(int *)((char *)this + 0x2a8) != 0))
-        {
-            FUN_00140a0c(*(int *)((char *)this + 0x2a8), 1, 0);
-        }
-        if (*(int *)((char *)this + 0x2b8) != 0)
-        {
-            (**(void (***)(void *, int, int))this)(this, *(int *)((char *)this + 0x2b8), 1);
-        }
-        if ((*(u32 *)((char *)this + 0x298) & 1) == 0)
-        {
-            iVar1 = FUN_00a17264((int)this);
-            iVar3 = *(int *)((char *)this + 0x2a8);
-            if (iVar1 == 0)
-            {
-                if (iVar3 != 0)
-                {
-                    if (*(int *)(iVar3 + 0xc) != 2)
-                    {
-                        iVar1 = *(int *)((char *)this + 0x2c4);
-                        if (iVar1 != 0)
-                        {
-                            (**(void (***)(void *, int, int))this)(this, iVar1, 1);
-                        }
-                    }
-                    FUN_00140a0c(iVar3, 2, 0);
-                }
-                *(u32 *)((char *)this + 0x2b4) = DAT_00388f58;
+    if ((LD(s32, self, 0x298) & 2) || (func_00a17264(self) != 1)) {
+        if ((LD(s32, self, 0x17C) == 0xD) && (LD(u8, self, 0x320) == 1)) {
+            temp_r0 = LDP(u8, self, 0x2A8);
+            if (temp_r0 != NULL) {
+                uIDCockpitItem_setId(temp_r0, 1, 0);
             }
-            else if (iVar3 != 0)
-            {
-                if (*(int *)(iVar3 + 0xc) != 0x24)
-                {
-                    iVar1 = *(int *)((char *)this + 0x2c8);
-                    if (iVar1 != 0)
-                    {
-                        (**(void (***)(void *, int, int))this)(this, iVar1, 1);
+        }
+        temp_r1 = LD(s32, self, 0x2B8);
+        if (temp_r1 != 0) {
+            VCALL(self, 0x26, VFn26)(self, temp_r1, 1);
+        }
+        if (!(LD(s32, self, 0x298) & 1)) {
+            temp_r0_2 = LDP(u8, self, 0x2A8);
+            if (func_00a17264(self) != 0) {
+                if (temp_r0_2 != NULL) {
+                    if ((LD(s32, temp_r0_2, 0xC) != 0x24) && (temp_r1_2 = LD(s32, self, 0x2C8), (temp_r1_2 != 0))) {
+                        VCALL(self, 0x26, VFn26)(self, temp_r1_2, 1);
                     }
+                    uIDCockpitItem_setId(LDP(u8, self, 0x2A8), 0x24, 0);
                 }
-                FUN_00140a0c(iVar3, 0x24, 0);
+            } else {
+                if (temp_r0_2 != NULL) {
+                    if ((LD(s32, temp_r0_2, 0xC) != 2) && (temp_r1_3 = LD(s32, self, 0x2C4), (temp_r1_3 != 0))) {
+                        VCALL(self, 0x26, VFn26)(self, temp_r1_3, 1);
+                    }
+                    uIDCockpitItem_setId(LDP(u8, self, 0x2A8), 2, 0);
+                }
+                LD(f32, self, 0x2B4) = 0.0f;
             }
         }
     }

@@ -1,24 +1,14 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u32 flags;
-} UnkStruct;
-
-extern void func_0x54937c(f32);
-extern void func_0xa2dd74(void *, s32);
-extern void func_0x140a0c(void *, s32, s32);
-
-void uIDStartMenuCommonBG_vf58(void *arg0)
-{
-    UnkStruct *s = (UnkStruct *)arg0;
-    void (*fn)(void *);
-
-    func_0x54937c(0.0f);
-    s->flags = (s->flags & ~0x3000000 & ~0xff0000) | 0x20000 | 0x4000;
-    fn = *(void (**)(void *))(*(u8 **)arg0 + 0x70);
-    fn(arg0);
-    func_0xa2dd74(arg0, 5);
-    func_0x140a0c(arg0, 0, 0);
+u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
+void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+s64 updateState_0054937c(u8 *arg0, f32 farg0);
+typedef s32 VFn1C(u8 *, s32);
+void uIDStartMenuCommonBG_vf58(u8 *self) {
+    updateState_0054937c(self, 1.0f);
+    LD(s32, self, 4) = (s32) ((LD(s32, self, 4) & ~0x03000000 & ~0xFF0000) | 0x24000);
+    VCALL(self, 0x1C, VFn1C)(self, 1);
+    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 5), 0, 0);
 }

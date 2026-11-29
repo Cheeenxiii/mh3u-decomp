@@ -1,19 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void **MtDTI_allocator(s32 *);
-s32 func_0097e030();
+u8 * MtDTI_allocator(u8 *arg0);
+void func_0097e030(s32 arg0);
 extern s32 data_00b54a80;
-extern s32 data_00d8c370;
+extern u8 uMotionCamera_DTI;
 
-void uMotionCamera_dtor(u8 *arg0) {
-    void **temp_r0;
+typedef s32 VFnB(u8 *, u8 *);
+void uMotionCamera_dtor(u8 *self) {
+    s32 temp_r0;
+    u8 *temp_r0_2;
 
-    (*(s32 **)((u8 *)(arg0) + 0)) = &data_00b54a80;
-    if ((*(s32 *)((u8 *)(arg0) + 0x138)) != 0) {
-        func_0097e030();
-        (*(s32 *)((u8 *)(arg0) + 0x138)) = 0;
+    temp_r0 = LD(s32, self, 0x138);
+    LDP(s32, self, 0) = &data_00b54a80;
+    if (temp_r0 != 0) {
+        func_0097e030(temp_r0);
+        LD(s32, self, 0x138) = 0;
     }
-    temp_r0 = MtDTI_allocator(&data_00d8c370);
-    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+    temp_r0_2 = MtDTI_allocator(&uMotionCamera_DTI);
+    VCALL(temp_r0_2, 0xB, VFnB)(temp_r0_2, self);
 }

@@ -1,26 +1,21 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-} S;
+void func_005ab858();
+extern s32 data_00ca8788;
+extern s32 data_00d89a1c;
 
-extern S lbl_0061a1b0;
-extern S lbl_0061a1c0;
+s32 checkMagic(u8 *arg0) {
+    s32 temp_r1;
+    s32 temp_r2;
+    s32 temp_r3;
 
-void func_005ab858(void);
-
-void checkMagic(u32 *arg0)
-{
-    u32 a = arg0[0];
-    u32 b = arg0[1];
-
-    if ((lbl_0061a1b0.unk0 ^ a) | (lbl_0061a1b0.unk4 ^ b)) {
-        func_005ab858();
+    temp_r2 = LD(s32, arg0, 0);
+    temp_r3 = LD(s32, arg0, 4);
+    temp_r1 = (LD(s32, &data_00ca8788, 4) ^ temp_r3) | (LD(s32, &data_00ca8788, 0) ^ temp_r2);
+    if (temp_r1 != 0) {
+        func_005ab858(arg0, (u8 *) temp_r1, /* s64+0x0 */ temp_r2, /* s64+0x4 */ temp_r3);
     }
-    lbl_0061a1c0.unk10 = lbl_0061a1c0.unk10 + 1;
+    return (LD(s32, &data_00d89a1c, 0x10)) + 1;
 }

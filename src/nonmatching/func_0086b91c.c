@@ -1,39 +1,19 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x88];
-    s32 unk88;
-    u8 pad8c[0xc8 - 0x8c];
-    s32 unkC8;
-    u8 padcc[0x114 - 0xcc];
-    u8 unk114;
-} UnkStruct;
+void func_00502270(u8 *arg0, f32 farg0);
+void func_0086b91c(u8 *arg0, f32 farg0) {
+    f32 var_s0;
+    u8 *temp_r1;
 
-typedef struct {
-    u8 pad0[0x188];
-    f32 unk188;
-    u8 pad18c[0x1a4 - 0x18c];
-    UnkStruct *unk1a4;
-} UnkStruct2;
-
-extern f32 func_00502270(s32);
-
-void func_0086b91c(UnkStruct2 *arg0)
-{
-    f32 temp;
-
-    temp = arg0->unk188;
-    if (temp < 0.0f) {
-        temp = 0.0f;
+    var_s0 = farg0;
+    temp_r1 = LDP(void, arg0, 0x1A4);
+    if ((var_s0 > 0.0f)) { } else {
+        var_s0 = 0.0f;
     }
-    arg0->unk188 = temp;
-
-    if (arg0->unk1a4 != 0) {
-        if (arg0->unk1a4->unk114 != 0) {
-            if (arg0->unk1a4->unk88 >= 0) {
-                func_00502270(arg0->unk1a4->unkC8);
-            }
-        }
+    LD(f32, arg0, 0x188) = var_s0;
+    if ((temp_r1 != NULL) && (LD(u8, temp_r1, 0x114) != 0) && ((s32) (LD(s32, temp_r1, 0x88)) >= 0)) {
+        func_00502270(LDP(u8, temp_r1, 0xC8), var_s0);
     }
 }

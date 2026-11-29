@@ -1,18 +1,11 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void cGUIInstMessage_vf10(void *self)
-{
-    u32 *s;
-    u32 flags;
-    void (*fn)(void *);
-
-    s = (u32 *)self;
-    flags = s[0xec / 4];
-    if (flags & 0x10000)
-    {
-        fn = (void (*)(void *))s[0x5c / 4];
-        fn(self);
-        s[0xec / 4] = flags & ~0x10000;
+typedef s32 VFn17(u8 *);
+void cGUIInstMessage_vf10(u8 *self) {
+    if (LD(s32, self, 0xEC) & 0x10000) {
+        VCALL(self, 0x17, VFn17)(self);
+        LD(s32, self, 0xEC) = (s32) (LD(s32, self, 0xEC) & ~0x10000);
     }
 }

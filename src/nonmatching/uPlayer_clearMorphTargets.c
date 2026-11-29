@@ -1,24 +1,27 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-s32 func_00166c10(s32);
-extern s32 data_00ca8920;
+void func_00166c10(u8 *self, s32 arg1);
+extern P(u8) data_00ca8920;
 
 void uPlayer_clearMorphTargets(s32 arg0) {
-    s32 i;
-    u8 *base;
-    u8 *p;
+    s32 temp_r1;
+    s32 var_r5;
+    u8 *temp_r4;
+    u8 *temp_r4_2;
 
-    i = 0;
-    base = (u8 *)arg0;
+    var_r5 = 0;
     do {
-        p = base + i * 0xC + 0x2580;
-        if (*(s32 *)p != -1) {
-            func_00166c10(data_00ca8920);
+        temp_r4 = (u8 *) (arg0 + (var_r5 * 0xC));
+        temp_r4_2 = temp_r4 + 0x2580;
+        temp_r1 = LD(s32, temp_r4, 0x2580);
+        if (temp_r1 != -1) {
+            func_00166c10(data_00ca8920, temp_r1);
         }
-        *(s32 *)p = -1;
-        i += 1;
-        *(s8 *)(p + 8) = 0;
-        *(s32 *)(p + 4) = 0;
-    } while (i < 0x10);
+        LD(s32, temp_r4, 0x2580) = -1;
+        var_r5 += 1;
+        LD(s8, temp_r4_2, 8) = 0;
+        LD(s32, temp_r4_2, 4) = 0;
+    } while (var_r5 < 0x10);
 }

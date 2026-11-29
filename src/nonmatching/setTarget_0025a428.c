@@ -1,34 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: setActiveSlot */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[4];
-    u8 *unk4;
-    u8 pad8[4];
-    u32 unkC;
-} S;
+void func_008627bc();
+void setTarget_0025a428(u8 *arg0, s32 arg1) {
+    u8 temp_r1;
+    u8 temp_r1_2;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
 
-typedef struct {
-    u8 pad0[0x20c];
-    u8 *unk20c;
-    u8 *unk210;
-} T;
-
-void setTarget_0025a428(S *s, u32 a, u32 b)
-{
-    T *t;
-    u8 v;
-
-    t = (T *)s->unk4;
-    v = t->unk210[s->unkC];
-    if (v != 0xff) {
-        func_0025a428_helper(t->unk20c + ((v * 23) << 3), 0);
+    temp_r0 = LDP(u8, arg0, 4);
+    temp_r1 = *(u8 *)(LD(s32, temp_r0, 0x210) + (u8) (LD(s32, arg0, 0xC)));
+    if (temp_r1 != 0xFF) {
+        func_008627bc(LD(s32, temp_r0, 0x20C) + (temp_r1 * 0xA8), 0);
     }
-    s->unkC = a;
-    t = (T *)s->unk4;
-    v = t->unk210[a];
-    if (v != 0xff) {
-        func_0025a428_helper(t->unk20c + ((v * 23) << 3), s);
+    LD(s32, arg0, 0xC) = arg1;
+    temp_r0_2 = LDP(u8, arg0, 4);
+    temp_r1_2 = *(u8 *)(LD(s32, temp_r0_2, 0x210) + (u8) arg1);
+    if (temp_r1_2 != 0xFF) {
+        func_008627bc(LD(s32, temp_r0_2, 0x20C) + (temp_r1_2 * 0xA8), (s32) arg0);
     }
 }

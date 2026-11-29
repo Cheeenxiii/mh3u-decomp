@@ -1,12 +1,13 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void func_0031a060(u32 *param_1);
+u8 * func_0031a060();
+void func_00289f78(s32 arg0) {
+    u8 *temp_r0;
 
-void func_00289f78(void) {
-    u32 temp_r0;
-
-    func_0031a060(&temp_r0);
-    *(u32 *)(temp_r0 - 4 + 0xC) = 0;
-    *(u8 *)(temp_r0 - 4 + 0x10) = 1;
+    temp_r0 = func_0031a060(arg0 + 4) - 4;
+    LD(s32, temp_r0, 0) = 0;
+    LD(s32, temp_r0, 0xC) = 0;
+    LD(s8, temp_r0, 0x10) = 1;
 }

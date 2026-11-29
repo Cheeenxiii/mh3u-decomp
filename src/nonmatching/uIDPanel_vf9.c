@@ -1,13 +1,13 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-/* Warning: missing "bx $lr" in last block of uIDPanel_vf9 (._m2c_cc_19). */
+void uIDPanel_update(u8 *arg0);
 
-s32 uIDPanel_update(u8 *);
-
-u8 *uIDPanel_vf9(u8 *arg0) {
-    if ((!((*(s32 *)((u8 *)(arg0) + 4)) & 0x4000) || (((*(u8 *)((u8 *)(arg0) + 0x279)) == 0xA) && ((*(u8 *)((u8 *)(arg0) + 0x278)) == 1) && (uIDPanel_update(arg0), (((*(s32 *)((u8 *)(arg0) + 4)) & 0x4000) == 0)))) && ((*(s32 *)((u8 *)(arg0) + 0x280)) != 0)) {
-        (*(s32 *)((u8 *)(arg0) + 0x280)) = 0xC;
+extern u8 * uID_vf9(u8 *self);
+u8 * uIDPanel_vf9(u8 *self) {
+    if ((!(LD(s32, self, 4) & 0x4000) || ((LD(u8, self, 0x279) == 0xA) && (LD(u8, self, 0x278) == 1) && (uIDPanel_update(self), ((LD(s32, self, 4) & 0x4000) == 0)))) && (LD(s32, self, 0x280) != 0)) {
+        LD(s32, self, 0x280) = 0xC;
     }
-    return arg0;
+    return uID_vf9(self);
 }

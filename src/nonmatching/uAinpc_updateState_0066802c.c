@@ -1,42 +1,55 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: updateState */
-#include "game/uAinpc.h"
+#include "types.h"
+#include "ptr.h"
 
-void uAinpc_updateState_0066802c(uAinpc *self, s32 param_2)
-{
-    s32 *d;
-    u8 step;
+void func_0065e9ec(u8 *self);
+void func_00669150(u8 *arg0);
+void func_0066fa98(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void uAinpcPreview_clearPreviewFlags(u8 *arg0);
+void uAinpc_updateState_0066802c(u8 *arg0, s32 arg1) {
+    u8 *temp_r5;
+    u8 temp_r2;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+    u8 *temp_r0_3;
+    u8 *temp_r0_4;
+    u8 *temp_r0_5;
+    u8 *temp_r1;
 
-    d = (s32 *)self->base.mBillboard;
-    step = *(u8 *)((u8 *)d + 0xa0);
-    if (step == 0) {
-        *(u32 *)((u8 *)d + 0x88) = 0x3f800000;
-        if (param_2 == 2) {
-            uAinpc_setMotion_0066fa98(self, 2, 0x1a, 0);
+    temp_r5 = arg0 + 0xC00;
+    temp_r0 = LDP(void, arg0, 0xD5C);
+    temp_r2 = LD(u8, temp_r0, 0xA0);
+    switch (temp_r2) {
+    case 3:
+        func_0065e9ec(arg0);
+        uAinpcPreview_clearPreviewFlags(arg0);
+        return;
+    case 0:
+        LD(f32, temp_r0, 0x88) = 30.0f;
+        if (arg1 != 2) {
+            func_0066fa98((s32) arg0, 2, 0x13, 0);
         } else {
-            uAinpc_setMotion_0066fa98(self, 2, 0x13, 0);
+            func_0066fa98((s32) arg0, 2, 0x1A, 0);
         }
-        d = (s32 *)self->base.mBillboard;
-        *(u8 *)((u8 *)d + 0xa0) = *(u8 *)((u8 *)d + 0xa0) + 1;
-    } else if (step == 1) {
-        s32 *other = (s32 *)(*(s32 *)((u8 *)d + 0xc));
-        s32 *od;
-        od = (s32 *)other[0xd5c / 4];
-        *(u32 *)((u8 *)d + 0x78) = *(u32 *)((u8 *)od + 0xd8);
-        *(u32 *)((u8 *)d + 0x7c) = *(u32 *)((u8 *)od + 0xdc);
-        *(u32 *)((u8 *)d + 0x80) = *(u32 *)((u8 *)od + 0xe0);
-        *(u32 *)((u8 *)d + 0x84) = 0x3f800000;
-        uAinpc_setMotion_0066fa98(self, 2, 0x10, 0);
-        d = (s32 *)self->base.mBillboard;
-        *(u8 *)((u8 *)d + 0xa0) = *(u8 *)((u8 *)d + 0xa0) + 1;
-    } else if (step == 2) {
-        uAinpc_00669150(self);
-        d = (s32 *)self->base.mBillboard;
-        *(u8 *)((u8 *)d + 0x47c) = 0;
-        d = (s32 *)self->base.mBillboard;
-        *(u8 *)((u8 *)d + 0xa0) = *(u8 *)((u8 *)d + 0xa0) + 1;
-    } else if (step == 3) {
-        uAinpc_0065e9ec(self);
-        uAinpc_0066d9c8(self);
+        temp_r0_2 = LDP(void, arg0, 0xD5C);
+        LD(u8, temp_r0_2, 0xA0) = (u8) (LD(u8, temp_r0_2, 0xA0) + 1);
+        return;
+    case 1:
+        temp_r1 = LDP(void, LDP(void, temp_r0, 0xC), 0xD5C);
+        temp_r0_3 = temp_r0 + 0x78;
+        LD(s32, temp_r0, 0x78) = (s32) (LD(s32, temp_r1, 0xD8));
+        LD(s32, temp_r0_3, 4) = (s32) (LD(s32, temp_r1, 0xDC));
+        LD(s32, temp_r0_3, 8) = (s32) (LD(s32, temp_r1, 0xE0));
+        LD(f32, temp_r0_3, 0xC) = 0.0f;
+        func_0066fa98((s32) arg0, 2, 0x10, 0);
+        temp_r0_4 = LDP(void, temp_r5, 0x15C);
+        LD(u8, temp_r0_4, 0xA0) = (u8) (LD(u8, temp_r0_4, 0xA0) + 1);
+        return;
+    case 2:
+        func_00669150(arg0);
+        LD(s8, LDP(void, arg0, 0xD5C), 0x47C) = 0;
+        temp_r0_5 = LDP(void, temp_r5, 0x15C);
+        LD(u8, temp_r0_5, 0xA0) = (u8) (LD(u8, temp_r0_5, 0xA0) + 1);
+        return;
     }
 }

@@ -1,18 +1,11 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void func_003253d8(void *self, void *other)
-{
-    u8 *s = (u8 *)self;
-    u8 *o = (u8 *)other;
-
-    if (*(f32 *)(s + 0xcc) == *(f32 *)(o + 0))
-    {
-        if (*(f32 *)(s + 0xd0) != *(f32 *)(o + 4))
-        {
-            *(u32 *)(s + 0xcc) = *(u32 *)(o + 0);
-            *(u32 *)(s + 0xd0) = *(u32 *)(o + 4);
-            *(u16 *)(s + 0x7a) = (u16)(3 | (*(u32 *)(s + 0x78) >> 16));
-        }
+void func_003253d8(u8 *arg0, u8 *arg1) {
+    if ((LD(f32, arg0, 0xCC) != LD(f32, arg1, 0)) || (LD(f32, arg0, 0xD0) != LD(f32, arg1, 4))) {
+        LD(f32, arg0, 0xCC) = (f32) (LD(f32, arg1, 0));
+        LD(f32, arg0, 0xD0) = (f32) (LD(f32, arg1, 4));
+        LD(s16, arg0, 0x7A) = (s16) (3 | ((u32) (LD(u32, arg0, 0x78)) >> 0x10));
     }
 }

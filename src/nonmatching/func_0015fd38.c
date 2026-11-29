@@ -1,37 +1,26 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: sendData */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad[0xEE];
-    u8 field_EE;
-} Data;
+void func_001c2e20(u8 *arg0, u8 *arg1, s32 arg2);
+u8 * func_001c32e8(s32 arg0, s32 arg1);
+s32 init_001c3288(s32 arg0);
+s32 sUnit_addBottom(s32, s32, u8 *, s32, s32);
+extern P(u8) data_00c42554;
+extern s32 data_00ca898c;
 
-extern Data *g_0015fdb0;
-extern void *func_001c32e8(u32 size, u32 align);
-extern void *init_001c3288(void);
-extern void func_001c2e20(void *dst, void *src, u32 len);
-extern void sUnit_addBottom(u32 a, u32 b, void *c, u32 d, u32 e);
+void func_0015fd38(s32 arg0, u8 *arg1, s32 arg2) {
+    s32 var_r5;
+    u8 *temp_r0;
 
-void func_0015fd38(void *src, u32 len, u32 arg2)
-{
-    void *buf;
-
-    if (g_0015fdb0->field_EE != arg2)
-    {
-        return;
+    if (LD(u8, data_00c42554, 0xEE) == arg2) {
+        temp_r0 = func_001c32e8(0xC0, 0x10);
+        if (temp_r0 == NULL) {
+            var_r5 = 0;
+        } else {
+            var_r5 = init_001c3288((s32) temp_r0);
+        }
+        func_001c2e20((u8 *) var_r5, arg1, arg2);
+        sUnit_addBottom(data_00ca898c, 0xD, (u8 *) var_r5, 0, 0);
     }
-
-    buf = func_001c32e8(0xC0, 0x10);
-    if (buf == 0)
-    {
-        buf = 0;
-    }
-    else
-    {
-        buf = init_001c3288();
-        func_001c2e20(buf, src, arg2);
-    }
-
-    sUnit_addBottom(0xD, (u32)buf, 0, 0, 0);
 }

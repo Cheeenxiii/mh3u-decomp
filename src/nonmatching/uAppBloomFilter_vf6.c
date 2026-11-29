@@ -1,34 +1,34 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-#include "game/uAppBloomFilter.h"
+#include "ptr.h"
 
-s32 func_00a345ec(s32);
-s32 isBelowThreshold(s32);
+s32 func_00a345ec(s32 arg0);
+s32 isBelowThreshold(u8 *self);
+void uAppBloomFilter_updateIntensity(u8 *arg0, f32 farg0);
+void uGeometry2Collider_cNodeGeometryInfo_vf6(u8 *self);
 s32 uAppBloomFilter_setBloomParam(u8 *, u8 *);
-void uAppBloomFilter_updateIntensity(u8 *, f32);
-s32 uGeometry2Collider_cNodeGeometryInfo_vf6(u8 *);
-extern s32 data_00c3b9cc;
+extern P(u8) data_00c3b9cc;
 extern s32 data_00c42554;
 
-/* name: updateBloomFilter */
-void uAppBloomFilter_vf6(uAppBloomFilter *this) {
-    s32 var_r0;
+void uAppBloomFilter_vf6(u8 *self) {
+    s8 var_r0;
     u8 *var_r1;
 
-    var_r0 = func_00a345ec(data_00c42554) != 0 &&
-             isBelowThreshold(data_00c3b9cc) != 0;
-    (*(s8 *)((u8 *)this + 0x17C)) = var_r0;
-
-    if (var_r0 == 1) {
-        uAppBloomFilter_updateIntensity((u8 *)this, this->base.base.base.mDeltaTime);
-        this->base.mBlurCount = *(u32 *)((u8 *)this + 0x1BC);
-        var_r1 = (u8 *)this + 0x1A8;
+    if ((func_00a345ec(data_00c42554) != 0) && (isBelowThreshold(data_00c3b9cc) != 0)) {
+        var_r0 = 1;
     } else {
-        uAppBloomFilter_updateIntensity((u8 *)this, this->base.base.base.mDeltaTime);
-        this->base.mBlurCount = *(u32 *)((u8 *)this + 0x19C);
-        var_r1 = (u8 *)this + 0x188;
+        var_r0 = 0;
     }
-
-    uAppBloomFilter_setBloomParam((u8 *)this, var_r1);
-    uGeometry2Collider_cNodeGeometryInfo_vf6((u8 *)this);
+    LD(s8, self, 0x17C) = var_r0;
+    if (var_r0 != 1) {
+        uAppBloomFilter_updateIntensity(self, LD(f32, self, 0x198));
+        LD(s32, self, 0x6C) = (s32) (LD(s32, self, 0x19C));
+        var_r1 = self + 0x188;
+    } else {
+        uAppBloomFilter_updateIntensity(self, LD(f32, self, 0x1B8));
+        LD(s32, self, 0x6C) = (s32) (LD(s32, self, 0x1BC));
+        var_r1 = self + 0x1A8;
+    }
+    uAppBloomFilter_setBloomParam(self, var_r1);
+    uGeometry2Collider_cNodeGeometryInfo_vf6(self);
 }

@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-u32 convertKeyCode(u32 arg1) {
+u32 convertKeyCode(s32 arg0, u32 arg1) {
     u32 var_r0;
 
     var_r0 = 0xFF;

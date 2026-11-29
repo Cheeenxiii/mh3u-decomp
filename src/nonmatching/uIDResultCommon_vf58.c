@@ -1,24 +1,18 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x17c];
-    s32 unk17c;
-    u8 pad180[0x1e8 - 0x180];
-    s32 unk1e8;
-} unkStruct;
+void func_00a2dd50(u8 *self, int);
+s64 updateState_0054937c(u8 *arg0, f32 farg0);
+s32 func_003e522c();
 
-extern void updateState_0054937c(f32);
-extern void func_00a2dd50(u8 *arg0);
-extern s32 func_003e522c(u8 *arg0, s32 arg1);
-
-void uIDResultCommon_vf58(unkStruct *r4)
-{
-    updateState_0054937c(0.0f);
-    if (r4->unk17c == 3) {
-        func_00a2dd50((u8 *)r4);
-        r4->unk1e8 = func_003e522c((u8 *)r4, 0xab);
-        (*(void (**)(u8 *, s32))(*(u32 *)r4 + 0x70))((u8 *)r4, 0);
-        *(u32 *)((u8 *)r4 + 4) &= ~0x4000;
+typedef s32 VFn1C(u8 *, s32);
+void uIDResultCommon_vf58(u8 *self) {
+    updateState_0054937c(self, 1.0f);
+    if (LD(s32, self, 0x17C) == 3) {
+        func_00a2dd50(self, 3);
+        LD(s32, self, 0x1E8) = func_003e522c();
+        VCALL(self, 0x1C, VFn1C)(self, 0);
+        LD(s32, self, 4) = (s32) (LD(s32, self, 4) & ~0x4000);
     }
 }

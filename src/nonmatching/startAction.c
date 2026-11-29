@@ -1,52 +1,24 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: initEffect */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    u8 pad0[0x40];
-    f32 unk40;
-    u8 pad44[0x1c];
-    f32 unk60;
-    u8 pad64[0x3c];
-    u32 unkA0;
-    u8 padA4[0x14];
-    u32 unkB8;
-} Effect;
+void func_002647ec(u8 *arg0, s32 arg1, s32 arg2);
+void startAction(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    u8 *temp_r3;
+    u8 *temp_r3_2;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-} Sub;
-
-void startAction(Effect *self, u32 a, u32 *b);
-
-void startAction(Effect *self, u32 a, u32 *b)
-{
-    u32 *p;
-    Sub *s;
-    u32 *q;
-    f32 zero;
-
-    zero = 0.0f;
-    *(u32 *)self->unkB8 = 1;
-    p = (u32 *)self->unkA0;
-    p[3] = 0x16;
-    p = (u32 *)self->unkA0;
-    p[0x18] = a;
-    s = (Sub *)((u8 *)self->unkA0 + 0x40);
-    s->unk0 = b[0];
-    s->unk4 = b[1];
-    s->unk8 = b[2];
-    *(f32 *)&s->unkC = zero;
-    p = (u32 *)self->unkA0;
-    p[2] = 1;
-    p = (u32 *)self->unkA0;
-    *(f32 *)&p[9] = zero;
-    p = (u32 *)self->unkA0;
-    p[1] = 1;
-    p = (u32 *)self->unkA0;
-    p[0x17] = a;
-    startAction(self, 0, 0);
+    *LDP(s32, arg0, 0xB8) = 1;
+    LD(s32, LDP(void, arg0, 0xA0), 0xC) = 0x16;
+    LD(s32, LDP(void, arg0, 0xA0), 0x60) = arg3;
+    temp_r3 = LDP(void, arg0, 0xA0);
+    temp_r3_2 = temp_r3 + 0x40;
+    LD(f32, temp_r3, 0x40) = (f32) (LD(f32, arg2, 0));
+    LD(s32, temp_r3_2, 4) = (s32) (LD(s32, arg2, 4));
+    LD(s32, temp_r3_2, 8) = (s32) (LD(s32, arg2, 8));
+    LD(f32, temp_r3_2, 0xC) = 0.0f;
+    LD(s32, LDP(void, arg0, 0xA0), 8) = 1;
+    LD(f32, LDP(void, arg0, 0xA0), 0x24) = 0.0f;
+    LD(s32, LDP(void, arg0, 0xA0), 4) = 1;
+    LD(s32, LDP(void, arg0, 0xA0), 0x5C) = arg1;
+    func_002647ec(arg0, 0, 0);
 }

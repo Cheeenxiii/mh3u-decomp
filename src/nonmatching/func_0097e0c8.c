@@ -1,19 +1,18 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 data_00d89ee8;
+u8 * MtDTI_allocator(u8 *arg0);
+extern u8 cResource_DTI;
+extern s32 cResource_vftable;
 
-void func_0097e0c8(u8 *arg0, s32 arg2) {
-    void **temp_r0;
-    u8 *r4;
-    s32 zero;
+typedef s32 VFnB(u8 *, u8 *);
+void func_0097e0c8(u8 *arg0) {
+    u8 *temp_r0;
 
-    zero = 0;
-    *(s32 *)arg0 = arg2;
-    *(s16 *)(arg0 + 4) = zero;
-    *(s16 *)(arg0 + 6) = zero;
-    r4 = arg0;
-    temp_r0 = MtDTI_allocator(&data_00d89ee8);
-    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0) + 0x2C))(temp_r0, r4);
+    LDP(s32, arg0, 0) = &cResource_vftable;
+    LD(s16, arg0, 4) = 0;
+    LD(s16, arg0, 6) = 0;
+    temp_r0 = MtDTI_allocator(&cResource_DTI);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, arg0);
 }

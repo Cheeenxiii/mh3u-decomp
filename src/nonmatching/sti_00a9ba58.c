@@ -1,22 +1,23 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
-
-s32 nn_fnd_DateTime_ctor(s32 *, s32, s32, s32, s32, s32, s32);
-s32 **MtDTI_MtDTI(s32 *, s32 *, s32 *, s32, s32, s32, s32);
-s32 func_00a443b0(s32 **, s32 *, s32 *);
-extern s32 data_00b6f680;
-extern s32 data_00c44ec0;
-extern s32 func_003ede18;
-extern s32 func_00a9bad8;
-extern s32 svcExitProcess;
-extern s32 uIDLBase_DTI;
-extern s32 uIDLobbyShoPaper1_DTI;
-
-void sti_00a9ba58(void) {
-    s32 **temp_r0;
-
-    nn_fnd_DateTime_ctor(&data_00c44ec0, 0x270F, 0xC, 0x1F, 0x17, 0x3B, 0x3B);
-    temp_r0 = MtDTI_MtDTI((s32 *)0x4c444975, &uIDLBase_DTI, &uIDLobbyShoPaper1_DTI, 0x260, 0, 0, 0);
-    *temp_r0 = &data_00b6f680;
-    func_00a443b0(temp_r0, &svcExitProcess, &func_003ede18);
+#include "ptr.h"
+typedef struct MtDTI { P(void) vt; } MtDTI;
+extern void *nn_fnd_DateTime_ctor(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
+extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
+extern void func_003ede18(void *);
+extern u8 data_00c44ec0;
+extern MtDTI uIDLobbyShoPaper1_DTI, uIDLBase_DTI;
+extern P(void) data_00b6f680;
+extern u8 svcExitProcess;
+static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
+{
+    MtDTI *d = MtDTI_MtDTI(self, name, parent, size, 0, 0, 0);
+    d->vt = &data_00b6f680;
+    return d;
+}
+void sti_00a9ba58(void)
+{
+    nn_fnd_DateTime_ctor(&data_00c44ec0, 9999, 12, 31, 23, 59, 59);
+    func_00a443b0(ctor(&uIDLobbyShoPaper1_DTI, "uIDLobbyShoPaper1", &uIDLBase_DTI, 0x260), func_003ede18, &svcExitProcess);
 }

@@ -1,59 +1,59 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-s32 findEntryIndex_00a2dd74(u8 *, s32);
-s32 func_004349e0(u8 *);
-s32 func_00535fa8(u8 *, s32, s32);
-s32 func_00a2dd50(u8 *, s32, s32);
-s32 uIDCockpitItem_setId(s32, s32, s32);
-s32 updateState_0054937c();
-
-void uIDPanelButtonGuild_vf58(u8 *arg0) {
+u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
+void func_004349e0(u8 *arg0);
+void func_00535fa8(u8 *self, s32 arg1, s32 arg2);
+s32 func_00a2dd50(u8 *self);
+void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+s64 updateState_0054937c(u8 *arg0, f32 farg0);
+void uIDPanelButtonGuild_vf58(u8 *self) {
     s32 temp_r0;
-    s32 temp_r0_2;
+    u8 *temp_r0_2;
 
-    updateState_0054937c();
-    temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x17C));
+    updateState_0054937c(self, 1.0f);
+    temp_r0 = LD(s32, self, 0x17C);
     switch (temp_r0) {
     case 0x6B:
-        func_004349e0(arg0);
+        func_004349e0(self);
         return;
     case 0x6D:
     case 0x6E:
-        if ((*(s32 *)((u8 *)(arg0) + 0x17C)) != 0x6D) {
-            if ((*(s32 *)((u8 *)(arg0) + 0x17C)) != 0x6E) {
+        if (LD(s32, self, 0x17C) != 0x6D) {
+            if (LD(s32, self, 0x17C) != 0x6E) {
 
             } else {
-                (*(s32 *)((u8 *)(arg0) + 0x33C)) = func_00a2dd50(arg0, 0x2B, 1);
-                func_00535fa8(arg0, 0x25, 0);
-                (*(s32 *)((u8 *)(arg0) + 0x364)) = findEntryIndex_00a2dd74(arg0, 9);
+                LD(s32, self, 0x33C) = func_00a2dd50(self);
+                func_00535fa8(self, 0x25, 0);
+                LDP(u8, self, 0x364) = findEntryIndex_00a2dd74(self, 9);
             }
         } else {
-            (*(s32 *)((u8 *)(arg0) + 0x33C)) = func_00a2dd50(arg0, 0x2A, 1);
-            func_00535fa8(arg0, 0x29, 0);
-            (*(s32 *)((u8 *)(arg0) + 0x364)) = findEntryIndex_00a2dd74(arg0, 9);
+            LD(s32, self, 0x33C) = func_00a2dd50(self);
+            func_00535fa8(self, 0x29, 0);
+            LDP(u8, self, 0x364) = findEntryIndex_00a2dd74(self, 9);
         }
-        (*(s32 *)((u8 *)(arg0) + 0x190)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x33C));
-        (*(void **)((u8 *)((arg0 + 0x2D8)) + 4)) = arg0;
-        uIDCockpitItem_setId((*(s32 *)((u8 *)(arg0) + 0x364)), 2, 0);
+        LD(s32, self, 0x190) = (s32) (LD(s32, self, 0x33C));
+        LDP(u8, self + 0x2D8, 4) = self;
+        uIDCockpitItem_setId(LDP(u8, self, 0x364), 2, 0);
         return;
     case 0x6C:
-        if ((*(s32 *)((u8 *)(arg0) + 0x180)) != 5) {
-            if ((*(s32 *)((u8 *)(arg0) + 0x180)) == 6) {
-                (*(s32 *)((u8 *)(arg0) + 0x33C)) = func_00a2dd50(arg0, 0x23, 1);
-                func_00535fa8(arg0, 0x23, 1);
-                func_00535fa8(arg0, 0x27, 0);
+        if (LD(s32, self, 0x180) != 5) {
+            if (LD(s32, self, 0x180) == 6) {
+                LD(s32, self, 0x33C) = func_00a2dd50(self);
+                func_00535fa8(self, 0x23, 1);
+                func_00535fa8(self, 0x27, 0);
             }
         } else {
-            (*(s32 *)((u8 *)(arg0) + 0x33C)) = func_00a2dd50(arg0, 0x27, 1);
-            func_00535fa8(arg0, 0x23, 0);
-            func_00535fa8(arg0, 0x27, 1);
+            LD(s32, self, 0x33C) = func_00a2dd50(self);
+            func_00535fa8(self, 0x23, 0);
+            func_00535fa8(self, 0x27, 1);
         }
-        (*(s32 *)((u8 *)(arg0) + 0x190)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x33C));
-        func_00535fa8(arg0, 0x29, 0);
-        func_00535fa8(arg0, 0x25, 0);
-        temp_r0_2 = findEntryIndex_00a2dd74(arg0, 9);
-        (*(s32 *)((u8 *)(arg0) + 0x364)) = temp_r0_2;
+        LD(s32, self, 0x190) = (s32) (LD(s32, self, 0x33C));
+        func_00535fa8(self, 0x29, 0);
+        func_00535fa8(self, 0x25, 0);
+        temp_r0_2 = findEntryIndex_00a2dd74(self, 9);
+        LDP(u8, self, 0x364) = temp_r0_2;
         uIDCockpitItem_setId(temp_r0_2, 2, 0);
         return;
     case 0x1F:

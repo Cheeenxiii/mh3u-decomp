@@ -1,40 +1,25 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
+#include "ptr.h"
 
-typedef struct {
-    s32 x;
-    s32 y;
-} Unk;
+extern s32 data_00d538d8;
+extern s32 data_00d693e8;
 
-typedef struct {
-    s32 x;
-    s32 y;
-    f32 z;
-    f32 w;
-} Unk2;
+void func_0039b9a8(u8 *arg0, u8 *arg1) {
+    u32 temp_r1;
+    u8 *temp_r1_2;
 
-extern Unk2 D_0039ba3c;
-extern Unk D_0039ba1c[];
-
-void func_0039b9a8(Unk2 *r0, Unk *r1)
-{
-    s32 r2;
-    s32 r1v;
-
-    r2 = r1->x;
-    r1v = r1->y;
-    r2 = r2 + r2 * 2;
-    r1v = r1v + r2;
-    if ((u32)r1v < 6) {
-        Unk *p = &D_0039ba1c[r1v];
-        r0->x = p->x;
-        r0->y = p->y;
-        r0->z = 0.0f;
-        r0->w = 0.0f;
-    } else {
-        r0->x = D_0039ba3c.x;
-        r0->y = D_0039ba3c.y;
-        r0->z = D_0039ba3c.z;
-        r0->w = D_0039ba3c.w;
+    temp_r1 = LD(s32, arg1, 4) + (LD(s32, arg1, 0) * 3);
+    if (temp_r1 < 6U) {
+        temp_r1_2 = (u8 *) (&data_00d538d8 + (temp_r1 * 8));
+        LD(s32, arg0, 0) = (s32) (LD(s32, temp_r1_2, 0));
+        LD(s32, arg0, 4) = (s32) (LD(s32, temp_r1_2, 4));
+        LD(s32, arg0, 8) = 0;
+        LD(s32, arg0, 0xC) = 0;
+        return;
     }
+    LD(s32, arg0, 0) = (s32) (LD(s32, &data_00d693e8, 0));
+    LD(s32, arg0, 4) = (s32) (LD(s32, &data_00d693e8, 4));
+    LD(s32, arg0, 8) = (s32) (LD(s32, &data_00d693e8, 8));
+    LD(s32, arg0, 0xC) = (s32) (LD(s32, &data_00d693e8, 0xC));
 }

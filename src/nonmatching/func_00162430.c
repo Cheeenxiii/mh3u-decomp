@@ -1,21 +1,22 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-extern void *func_001ebe7c(u32 size, u32 align);
-extern void *init_001ebdf4(void);
-extern void func_001ebd64(void *dst, void *src, u32 size);
-extern void sUnit_addBottom(u32 a, u32 b, void *c, u64 d);
+void func_001ebd64(u8 *arg0, u8 *arg1, s32 arg2);
+u8 * func_001ebe7c(s32 arg0, s32 arg1);
+s32 init_001ebdf4(s32 arg0);
+s32 sUnit_addBottom(s32, s32, u8 *, s32, s32);
+extern s32 data_00ca898c;
 
-void func_00162430(void *r1, u32 r2)
-{
-    void *r4;
-    u64 val;
+void func_00162430(s32 arg0, u8 *arg1, s32 arg2) {
+    s32 var_r4;
+    u8 *temp_r0;
 
-    r4 = func_001ebe7c(0xe8, 0x10);
-    if (r4 != 0) {
-        r4 = init_001ebdf4();
-        func_001ebd64(r4, r1, r2);
-        val = 0x8000000;
-        sUnit_addBottom(*(u32 *)0x0, 0xd, r4, val);
+    temp_r0 = func_001ebe7c(0xE8, 0x10);
+    if (temp_r0 == NULL) {
+        var_r4 = 0;
+    } else {
+        var_r4 = init_001ebdf4((s32) temp_r0);
     }
+    func_001ebd64((u8 *) var_r4, arg1, arg2);
+    sUnit_addBottom(data_00ca898c, 0xD, (u8 *) var_r4, 0x08000000, 0);
 }
