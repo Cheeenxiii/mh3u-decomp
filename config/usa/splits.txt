@@ -4,6 +4,9 @@ Sections:
 	.data       type:data align:4
 	.bss        type:bss align:4
 
+unk/text_00100000.c:
+	.text       start:0x00100000 end:0x00100020
+
 nonmatching/callAllCallbacks.c:
 	.text       start:0x00100160 end:0x0010018C
 
@@ -4279,8 +4282,8 @@ game/aGalleryMenu.c:
 unk/text_0028F17C.c:
 	.text       start:0x0028F17C end:0x0028F180
 
-game/aGalleryMenu_0028F200.c:
-	.text       start:0x0028F200 end:0x0028F22C
+game/aGalleryMenu_0028F180.c:
+	.text       start:0x0028F180 end:0x0028F22C
 
 game/aHarborGuild.c:
 	.text       start:0x0028F238 end:0x0028F23C
@@ -4516,6 +4519,9 @@ game/rStageCamera/AreaCameraData.c:
 unk/text_0029E1A0.c:
 	.text       start:0x0029E1A0 end:0x0029E1D8
 
+game/rStageCamera.c:
+	.text       start:0x0029E1D8 end:0x0029E290
+
 game/rStageCamera/StageCameraData.c:
 	.text       start:0x0029E290 end:0x0029E344
 
@@ -4528,7 +4534,7 @@ nonmatching/dtorArray.c:
 unk/text_0029E3CC.c:
 	.text       start:0x0029E3CC end:0x0029E404
 
-game/rStageCamera.c:
+game/rStageCamera_0029E4EC.c:
 	.text       start:0x0029E4EC end:0x0029E518
 
 game/rStageCamera_0029E518.c:
@@ -5418,6 +5424,9 @@ nonmatching/func_002cebc0.c:
 
 nonmatching/init_002cec28.c:
 	.text       start:0x002CEC28 end:0x002CEC60
+
+game/cBVHCollision_002CEC68.c:
+	.text       start:0x002CEC68 end:0x002CECD4
 
 nonmatching/func_002cecd4.c:
 	.text       start:0x002CECD4 end:0x002CED24
@@ -9406,9 +9415,6 @@ nonmatching/func_003f5890.c:
 nonmatching/uIDMakeAppearance_vf58.c:
 	.text       start:0x003F59E0 end:0x003F5A1C
 
-nonmatching/func_003f5bec.c:
-	.text       start:0x003F5BEC end:0x003F5CC8
-
 nonmatching/func_003f5cd0.c:
 	.text       start:0x003F5CD0 end:0x003F5D08
 
@@ -9994,8 +10000,8 @@ game/cGUIMessageAnalyzer.c:
 unk/text_004245B0.c:
 	.text       start:0x004245B0 end:0x00424660
 
-game/cGUIMessageAnalyzer_00424888.c:
-	.text       start:0x00424888 end:0x004248E8
+game/cGUIMessageAnalyzer_00424810.c:
+	.text       start:0x00424810 end:0x004248E8
 
 game/rDemoListeningPoint/ListeningPoint.c:
 	.text       start:0x00425C08 end:0x00425C30
@@ -11196,9 +11202,6 @@ unk/text_004743B8.c:
 
 unk/text_0047456C.c:
 	.text       start:0x0047456C end:0x004745A4
-
-nonmatching/uIDLobbyGuildCardUpper_vf59.c:
-	.text       start:0x004745A4 end:0x004746C4
 
 game/uIDLobbyGuildCardUpper.c:
 	.text       start:0x00474CDC end:0x00474D0C
@@ -14562,6 +14565,9 @@ engine/nDraw/BlendState.c:
 
 unk/text_00566050.c:
 	.text       start:0x00566050 end:0x0056608C
+
+nonmatching/nDraw_DMABufferEx_dtor.c:
+	.text       start:0x0056612C end:0x005661A8
 
 unk/text_005661B0.c:
 	.text       start:0x005661B0 end:0x00566274
@@ -18925,6 +18931,9 @@ nonmatching/func_0084c56c.c:
 unk/text_0084C594.c:
 	.text       start:0x0084C594 end:0x0084C5A4
 
+game/uEm046_0084C5A4.c:
+	.text       start:0x0084C5A4 end:0x0084C6A8
+
 nonmatching/func_0084c6a8.c:
 	.text       start:0x0084C6A8 end:0x0084C6D4
 
@@ -20478,6 +20487,9 @@ nonmatching/func_008faaf8.c:
 
 unk/text_008FAC8C.c:
 	.text       start:0x008FAC8C end:0x008FACA8
+
+nonmatching/uPlayer_updateLightReceiver.c:
+	.text       start:0x008FB038 end:0x008FB110
 
 game/uPlayer_008FB110.c:
 	.text       start:0x008FB110 end:0x008FB184

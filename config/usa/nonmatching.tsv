@@ -825,7 +825,6 @@ nonmatching/uIDMakeAppearance_vf59.c	0	0x003F3DC0	0x003F3E28
 nonmatching/func_003f57e8.c	0	0x003F57E8	0x003F588C
 nonmatching/func_003f5890.c	0	0x003F5890	0x003F59D8
 nonmatching/uIDMakeAppearance_vf58.c	0	0x003F59E0	0x003F5A1C
-nonmatching/func_003f5bec.c	0	0x003F5BEC	0x003F5CC8
 nonmatching/func_003f5cd0.c	0	0x003F5CD0	0x003F5D08
 nonmatching/uIDLobbyPost_processMessage.c	0	0x003F60DC	0x003F64B8
 nonmatching/uID.c	0	0x003F6624	0x003F665C
@@ -953,7 +952,6 @@ nonmatching/MtCtrPhysicalAllocator_vf12.c	0	0x0046C3FC	0x0046C44C
 nonmatching/cParticleGeneratorLine_vf15.c	0	0x0046D10C	0x0046D178
 nonmatching/func_00471d90.c	0	0x00471D90	0x00471DCC
 nonmatching/func_00471eac.c	0	0x00471EAC	0x00471FAC
-nonmatching/uIDLobbyGuildCardUpper_vf59.c	0	0x004745A4	0x004746C4
 nonmatching/func_00474d78.c	0	0x00474D78	0x00474DFC
 nonmatching/setBgmRequest.c	0	0x00474E00	0x00474E74
 nonmatching/uIDLobbyMyhGalleryRoot_vf59.c	0	0x00474F34	0x00474FCC
@@ -1281,6 +1279,7 @@ nonmatching/func_00559b4c.c	0	0x00559B4C	0x00559B8C
 nonmatching/aBoot_vf7.c	0	0x0055A50C	0x0055A5B8
 nonmatching/func_0055afc8.c	0	0x0055AFC4	0x0055AFF8
 nonmatching/func_0055bc18.c	0	0x0055BC18	0x0055BC9C
+nonmatching/nDraw_DMABufferEx_dtor.c	0	0x0056612C	0x005661A8
 nonmatching/openStream.c	0	0x005662FC	0x00566420
 nonmatching/nDraw_InputLayout_dtor.c	0	0x00567AC8	0x00567B14
 nonmatching/func_0056e330.c	0	0x0056E330	0x0056E3A4
@@ -1886,6 +1885,7 @@ nonmatching/func_008f3f48.c	0	0x008F3F48	0x008F3FA0
 nonmatching/func_008fa1ec.c	0	0x008FA1EC	0x008FA25C
 nonmatching/func_008fa3a4.c	0	0x008FA3A4	0x008FA488
 nonmatching/func_008faaf8.c	0	0x008FAAF8	0x008FAC04
+nonmatching/uPlayer_updateLightReceiver.c	0	0x008FB038	0x008FB110
 nonmatching/func_008fb5a4.c	0	0x008FB5A4	0x008FB624
 nonmatching/func_008fba84.c	0	0x008FBA84	0x008FBACC
 nonmatching/func_008fbacc.c	0	0x008FBACC	0x008FBAF0
