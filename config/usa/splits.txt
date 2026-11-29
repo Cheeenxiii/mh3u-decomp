@@ -18208,8 +18208,8 @@ nonmatching/func_00833900.c:
 unk/text_00833A04.c:
 	.text       start:0x00833A04 end:0x00833A44
 
-nonmatching/uEm046_setMode.c:
-	.text       start:0x00833A44 end:0x00833A88
+game/uEm046_00833A44.c:
+	.text       start:0x00833A44 end:0x00833A8C
 
 unk/text_00833ADC.c:
 	.text       start:0x00833ADC end:0x00833B2C
