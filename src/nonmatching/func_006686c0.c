@@ -1,25 +1,26 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: isMotionLinkValid */
 #include "types.h"
 #include "game/uAinpc.h"
 
-extern u32 uAinpc_isSameState(uAinpc *a, s32 b, s32 c);
-extern f32 calcSqDist(void);
+extern s32 uAinpc_isSameState(uAinpc *self, s32 a, s32 b);
+extern void calcSqDist(void *a, void *b);
 extern f32 DAT_0066875c;
 
-s32 func_006686c0(uAinpc *this, char *param_2)
+s32 func_006686c0(uAinpc *self, uAinpc *other)
 {
-    char *pcVar1;
-    s32 bVar2;
+    u8 *p;
+    u8 *q;
 
-    pcVar1 = (char *)this->base.mBillboard;
-    if (*pcVar1 != '\0' && param_2 != (char *)0) {
-        bVar2 = (pcVar1[0x54] == ((char *)*(s32 *)(param_2 + 0xd5c))[0x56]);
-        if (bVar2) {
-            pcVar1 = *(char **)(pcVar1 + 0xc);
-        }
-        if (bVar2 && pcVar1 == param_2) {
-            if ((uAinpc_isSameState(this, 1, 0x58) || uAinpc_isSameState(this, 1, 0x59)) && (calcSqDist(), DAT_0066875c > 0.0f)) {
-                /* placeholder compare handled below */
+    p = (u8 *)self->base.mBillboard;
+    if (*p != 0 && other != 0) {
+        q = (u8 *)other->base.mBillboard;
+        if (p[0x54] == q[0x56] && *(uAinpc **)(p + 0xc) == other) {
+            if (uAinpc_isSameState(self, 1, 0x58) || uAinpc_isSameState(self, 1, 0x59)) {
+                calcSqDist((u8 *)self->base.mBillboard + 0x20,
+                           (u8 *)other->base.mBillboard + 0xd8);
+                if (DAT_0066875c < 0.0f)
+                    return 1;
             }
         }
     }
