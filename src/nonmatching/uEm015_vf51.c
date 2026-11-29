@@ -1,198 +1,221 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: updateState */
 #include "types.h"
+#include "game/uEm015.h"
 
-s32 func_0082adb0(u8 *);
-s32 func_0082c4c8(u8 *);
-s32 func_00844100(u8 *);
+u8 func_0082adb0(s32 arg0);
+s32 func_0082c4c8(s32 arg0);
+s32 func_00844100(s32 arg0);
 
 void uEm015_vf51(u8 *arg0, u8 *arg1, u8 *arg2) {
-    u8 temp_r0;
-    u8 temp_r0_2;
-    u8 temp_r0_3;
-    u8 temp_r0_4;
-    u8 var_r0;
+    u8 c;
+    u8 b;
 
-    temp_r0 = *arg1;
-    switch (temp_r0) {                              /* switch 1; irregular */
-    case 7:                                         /* switch 1 */
-        temp_r0_2 = *arg2;
-        switch (temp_r0_2) {                        /* switch 2; irregular */
-        case 0x7:                                   /* switch 2 */
-        case 0xF:                                   /* switch 2 */
-            if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0x1A48))) + 3)) == 0x45) {
-                if (func_0082adb0(arg0) != 0) {
-                    *arg2 = 0x53;
+    c = *arg1;
+    if (c == 2) {
+        b = *arg2;
+        if (b == 9) {
+            if (func_0082c4c8((s32)arg0) == 0) {
+                return;
+            }
+            b = 10;
+        } else if (b < 9) {
+            if (b == 0 || b == 3) {
+                if (func_0082c4c8((s32)arg0) != 0) {
+                    *arg2 = 4;
                 }
-            }
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x18;
-block_24:
-                *arg2 = var_r0;
                 return;
             }
-            return;
-        case 0x40:                                  /* switch 2 */
-        case 0x39:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x3B;
-                goto block_24;
+            if (b == 5) {
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 7;
+            } else {
+                if (b != 6) {
+                    return;
+                }
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 8;
             }
-            return;
-        case 0x47:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x46;
-                goto block_24;
-            }
-            return;
-        case 0x5B:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x5C;
-                goto block_24;
-            }
-            return;
-        case 0x6:                                   /* switch 2 */
-            if (func_00844100(arg0) == 0) {
+        } else {
+            if (b == 0xc) {
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                *arg2 = 0xd;
                 return;
             }
-            *arg2 = 0x17;
-            return;
-        case 0x38:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x3A;
-                goto block_24;
+            if (b == 0x13) {
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0x14;
+            } else {
+                if (b == 0x16) {
+                    if (func_0082c4c8((s32)arg0) == 0) {
+                        return;
+                    }
+                    *arg2 = 0x17;
+                    return;
+                }
+                if (b != 0x18) {
+                    return;
+                }
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0x19;
             }
+        }
+    } else if (c == 5) {
+        b = *arg2;
+        if (b == 0x1f) {
+            if (func_0082c4c8((s32)arg0) == 0) {
+                return;
+            }
+            b = 0x20;
+        } else if (b < 0x1f) {
+            if (b == 2) {
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                *arg2 = 0xd;
+                return;
+            }
+            if (b == 10) {
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0xe;
+            } else {
+                if (b != 0xb) {
+                    return;
+                }
+                if (func_0082c4c8((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0xf;
+            }
+        } else if (b == 0x24) {
+            if (func_0082c4c8((s32)arg0) == 0) {
+                return;
+            }
+            b = 0x25;
+        } else {
+            if (b != 0x28) {
+                return;
+            }
+            if (func_0082c4c8((s32)arg0) == 0) {
+                return;
+            }
+            b = 0x29;
+        }
+    } else {
+        if (c != 7) {
             return;
-        case 0x22:                                  /* switch 2 */
-            if (func_0082c4c8(arg0) != 0) {
+        }
+        b = *arg2;
+        if (b == 0x40) {
+            if (func_00844100((s32)arg0) == 0) {
+                return;
+            }
+            b = 0x3b;
+            *arg2 = b;
+            return;
+        }
+        if (b > 0x3f) {
+            if (b == 0x49) {
+                if (func_00844100((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0x48;
+            } else if (b < 0x49) {
+                if (b == 0x43) {
+                    if (func_00844100((s32)arg0) == 0) {
+                        return;
+                    }
+                    b = 0x42;
+                } else if (b == 0x45) {
+                    if (func_00844100((s32)arg0) == 0) {
+                        return;
+                    }
+                    b = 0x44;
+                } else {
+                    if (b != 0x47) {
+                        return;
+                    }
+                    if (func_00844100((s32)arg0) == 0) {
+                        return;
+                    }
+                    b = 0x46;
+                }
+            } else {
+                if (b == 0x4b) {
+                    if (func_0082c4c8((s32)arg0) != 0) {
+                        *arg1 = 2;
+                        *arg2 = 0xd;
+                    }
+                    return;
+                }
+                if (b != 0x5b) {
+                    return;
+                }
+                if (func_00844100((s32)arg0) == 0) {
+                    return;
+                }
+                b = 0x5c;
+            }
+            *arg2 = b;
+            return;
+        }
+        if (b == 0x22) {
+            if (func_0082c4c8((s32)arg0) != 0) {
                 *arg1 = 2;
                 *arg2 = 4;
-            } else {
-                return;
-            }
-            break;
-        case 0x4B:                                  /* switch 2 */
-            if (func_0082c4c8(arg0) != 0) {
-                *arg1 = 2;
-                *arg2 = 0xD;
-            } else {
-                return;
-            }
-            break;
-        case 0x43:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x42;
-                goto block_24;
-            }
-            return;
-        case 0x45:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x44;
-                goto block_24;
-            }
-            return;
-        case 0x49:                                  /* switch 2 */
-            if (func_00844100(arg0) != 0) {
-                var_r0 = 0x48;
-                goto block_24;
             }
             return;
         }
-        break;
-    case 2:                                         /* switch 1 */
-        temp_r0_3 = *arg2;
-        switch (temp_r0_3) {                        /* switch 3; irregular */
-        case 0:                                     /* switch 3 */
-        case 3:                                     /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                *arg2 = 4;
-            }
-            return;
-        case 6:                                     /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 8;
-                goto block_24;
-            }
-            break;
-        case 24:                                    /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0x19;
-                goto block_24;
-            }
-            return;
-        case 5:                                     /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 7;
-                goto block_24;
-            }
-            return;
-        case 9:                                     /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0xA;
-                goto block_24;
-            }
-            return;
-        case 12:                                    /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                *arg2 = 0xD;
-                return;
-            }
-            break;
-        case 19:                                    /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0x14;
-                goto block_24;
-            }
-            return;
-        case 22:                                    /* switch 3 */
-            if (func_0082c4c8(arg0) != 0) {
-                /* Duplicate return node #48. Try simplifying control flow for better match */
+        if (b < 0x22) {
+            if (b == 6) {
+                if (func_00844100((s32)arg0) == 0) {
+                    return;
+                }
                 *arg2 = 0x17;
                 return;
             }
-            break;
-        }
-        break;
-    case 5:                                         /* switch 1 */
-        temp_r0_4 = *arg2;
-        switch (temp_r0_4) {                        /* switch 4; irregular */
-        case 11:                                    /* switch 4 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0xF;
-                goto block_24;
-            }
-            return;
-        case 40:                                    /* switch 4 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0x29;
-                goto block_24;
-            }
-            return;
-        case 2:                                     /* switch 4 */
-            if (func_0082c4c8(arg0) == 0) {
+            if (b != 7 && b != 0xf) {
                 return;
             }
-            /* Duplicate return node #43. Try simplifying control flow for better match */
-            *arg2 = 0xD;
-            return;
-        case 10:                                    /* switch 4 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0xE;
-                goto block_24;
+            if ((*(u8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A48)) + 3)) == 0x45) {
+                if (func_0082adb0((s32)arg0) != 0) {
+                    *arg2 = 0x53;
+                }
             }
-            return;
-        case 31:                                    /* switch 4 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0x20;
-                goto block_24;
+            if (func_00844100((s32)arg0) == 0) {
+                return;
             }
-            return;
-        case 36:                                    /* switch 4 */
-            if (func_0082c4c8(arg0) != 0) {
-                var_r0 = 0x25;
-                goto block_24;
-            }
+            b = 0x18;
+            *arg2 = b;
             return;
         }
-        break;
+        if (b == 0x38) {
+            if (func_00844100((s32)arg0) == 0) {
+                return;
+            }
+            b = 0x3a;
+            *arg2 = b;
+            return;
+        }
+        if (b != 0x39) {
+            return;
+        }
+        if (func_00844100((s32)arg0) == 0) {
+            return;
+        }
+        b = 0x3b;
     }
+    *arg2 = b;
 }
