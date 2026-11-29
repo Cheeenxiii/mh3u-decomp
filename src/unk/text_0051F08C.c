@@ -1,6 +1,24 @@
 #include "types.h"
 
+typedef struct { u8 pad[0xc]; s32 fc; } I;
+typedef struct { u8 pad[0x14]; I *f14; I *f18; } S;
+extern void uIDCockpitItem_setId(I *, s32, s32);
 extern s32 cMenuPage_vftable;
+
+void func_0051f08c(S *self, s32 k)
+{
+    if (k == 4) {
+        if (self->f14) {
+            if (self->f14->fc == 2) uIDCockpitItem_setId(self->f14, 0, 0);
+            uIDCockpitItem_setId(self->f14, 2, 0);
+        }
+    } else if (k == 8) {
+        if (self->f18) {
+            if (self->f18->fc == 2) uIDCockpitItem_setId(self->f18, 0, 0);
+            uIDCockpitItem_setId(self->f18, 2, 0);
+        }
+    }
+}
 
 void func_0051f11c(u8 *arg0) {
     (*(s32 *)((u8 *)(arg0) + 4)) = 0;

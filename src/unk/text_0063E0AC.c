@@ -1,0 +1,26 @@
+typedef unsigned char u8; typedef int s32; typedef unsigned int u32; typedef float f32; typedef unsigned long long u64;
+typedef struct { f32 x, y, z, w; } V3;
+typedef struct { u8 pad[0x30]; V3 f30; u8 p2[0x20]; V3 f60; } E;
+extern void *data_00ca898c;
+extern void *func_009c4790(u32 size, u32 align);
+extern void *initFromManager(void *m);
+extern E *func_009c44e8(void *p, void *a, s32 b, s32 d, f32 x);
+extern void insertNode_005a16fc(void *mgr, s32 n, void *p, u64 f);
+extern V3 *func_00a37714(void *a, s32 c);
+extern void addScaledVector(V3 *, V3 *);
+static __inline V3 *set(V3 *o, const V3 *s) { o->x = s->x; o->y = s->y; o->z = s->z; o->w = 0.0f; return o; }
+static __inline E *spawn(void *a, s32 b, s32 d, f32 x) {
+    void *m = func_009c4790(0x430, 0x10);
+    void *p = m ? initFromManager(m) : 0;
+    E *e = func_009c44e8(p, a, b, d, x);
+    insertNode_005a16fc(data_00ca898c, 0xb, p, (u64)0);
+    return e;
+}
+void func_0063e0ac(void *self, void *a, s32 b, s32 c, f32 x, s32 un, s32 d)
+{
+    E *e = spawn(a, b, d, x);
+    if (e) {
+        addScaledVector(&e->f30, func_00a37714(a, c));
+        set(&e->f60, &e->f30);
+    }
+}

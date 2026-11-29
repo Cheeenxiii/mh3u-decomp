@@ -1,5 +1,14 @@
 #include "types.h"
 
+typedef unsigned int u32; typedef float f32;
+extern f32 data_00d61378[];
+
+f32 func_005ab724(f32 x) {
+    union { f32 f; u32 u; } v;
+    v.f = x * 651.8986f + 12582912.0f;
+    return data_00d61378[v.u & 0xfff];
+}
+
 void add(u8 *arg0, u8 *arg1) {
     (*(s32 *)((u8 *)(arg0) + 0)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0)) + (*(s32 *)((u8 *)(arg1) + 0)));
     (*(s32 *)((u8 *)(arg0) + 8)) = (s32) ((*(s32 *)((u8 *)(arg0) + 8)) + (*(s32 *)((u8 *)(arg1) + 0)));
