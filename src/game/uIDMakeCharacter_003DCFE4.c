@@ -4,7 +4,7 @@ typedef struct T { s32 v[4]; } T;
 typedef struct D { u8 pad[0x9c]; T t; } D;
 extern const D data_00b097d4;
 extern void *findEntryIndex_00a2dd74(S *self, s32 id);
-extern void uIDCockpitItem_setId(void *o, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *o, s32 a, s32 b);
 extern void updateState_0054937c(S *self, f32 t);
 void func_003dcfe4(S *self)
 {
@@ -16,10 +16,10 @@ void func_003dcfe4(S *self)
             s32 id = t.v[i];
             void *o = findEntryIndex_00a2dd74(self, id);
             if (o) {
-                if (id == 0x29 && self->f610 == 0) uIDCockpitItem_setId(o, 3, 0);
-                else if (id == 0x2f && self->f614 == 0) uIDCockpitItem_setId(o, 3, 0);
-                else if (id == cur) uIDCockpitItem_setId(o, 1, 0);
-                else uIDCockpitItem_setId(o, 0, 0);
+                if (id == 0x29 && self->f610 == 0) cGUIInst_playSequence(o, 3, 0);
+                else if (id == 0x2f && self->f614 == 0) cGUIInst_playSequence(o, 3, 0);
+                else if (id == cur) cGUIInst_playSequence(o, 1, 0);
+                else cGUIInst_playSequence(o, 0, 0);
             }
         }
         updateState_0054937c(self, 0.0f);

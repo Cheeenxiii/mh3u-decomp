@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 typedef s32 VFn36(void **);
 void uIDLobbyPost_setState(u8 *arg0, s32 arg1, s32 arg2) {
@@ -15,7 +15,7 @@ void uIDLobbyPost_setState(u8 *arg0, s32 arg1, s32 arg2) {
     }
     temp_r0 = LDP(u8, arg0, 0x24C);
     if (temp_r0 != NULL) {
-        uIDCockpitItem_setId(temp_r0, arg1, 0);
+        cGUIInst_playSequence(temp_r0, arg1, 0);
     }
     if (arg1 == 2) {
         LD(s8, arg0, 0x3C0) = 0;

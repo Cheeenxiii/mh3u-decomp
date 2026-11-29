@@ -7,7 +7,7 @@ void func_00392330(u8 *, s32);
 void func_00392438(u8 *, s32, s32);
 s32 func_003937dc(u8 *, u8);
 void func_00398508(u8 *, s32);
-void uIDCockpitItem_setId(u8 *, s32, s32);
+void cGUIInst_playSequence(u8 *, s32, s32);
 void uIDPanelHunter_updateVisibility(u8 *);
 void uIDPanelHunter_updateWeaponOffset(u8 *, s32);
 void uIDPanelHunter_update_00396f48(u8 *);
@@ -35,7 +35,7 @@ void uIDPanelHunter_vf61(u8 *arg0) {
     if ((*(u8 *)(arg0 + 0x57A) != temp_r5) || (temp_r5 == 3)) {
         temp_r6 = *(s32 *)(arg0 + 0x34C);
         if (temp_r6 != 0) {
-            uIDCockpitItem_setId((u8 *)temp_r6, func_003937dc(arg0, temp_r5), 0);
+            cGUIInst_playSequence((u8 *)temp_r6, func_003937dc(arg0, temp_r5), 0);
             *(u8 *)(arg0 + 0x578) = temp_r5;
             *(u8 *)(arg0 + 0x57A) = temp_r5;
         }
@@ -45,7 +45,7 @@ void uIDPanelHunter_vf61(u8 *arg0) {
     if ((*(u8 *)(arg0 + 0x57B) != temp_r5_2) || (temp_r5_2 == 3)) {
         temp_r7 = *(s32 *)(arg0 + 0x350);
         if (temp_r7 != 0) {
-            uIDCockpitItem_setId((u8 *)temp_r7, func_003937dc(arg0, temp_r5_2), 0);
+            cGUIInst_playSequence((u8 *)temp_r7, func_003937dc(arg0, temp_r5_2), 0);
             *(u8 *)(arg0 + 0x579) = temp_r5_2;
             *(u8 *)(arg0 + 0x57B) = temp_r5_2;
         }

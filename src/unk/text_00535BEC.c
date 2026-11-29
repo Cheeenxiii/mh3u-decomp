@@ -9,7 +9,7 @@ struct Obj { P(Vt) vt; };
 extern u32 strlen_00105564(const char *s);
 extern void func_003ae1e0(Obj *o, const char *s, u32 n);
 void func_00535b90(u32 param_1, u32 param_2, u32 *param_3);
-extern void uIDCockpitItem_setId(void *o, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *o, s32 a, s32 b);
 
 static void set(Obj *o, const char *s)
 {
@@ -23,5 +23,5 @@ void setText_00535bec(void *self, Obj *o, const char *s)
 
 void func_00535c34(void *self, void *o, s32 a, s32 b)
 {
-    if (o) uIDCockpitItem_setId(o, a, b);
+    if (o) cGUIInst_playSequence(o, a, b);
 }

@@ -4,7 +4,7 @@
 s32 func_00324680(s32, s32 *);
 s32 func_005cee58(s32 arg0);
 s32 *setColor_008717c8(s32 *, s32, s32, s32);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 extern s32 data_00c406c0;
 extern s32 data_00c40728;
 
@@ -64,7 +64,7 @@ void func_0045d690(s32 arg0) {
             } else {
                 var_r1_2 = 0x12;
             }
-            uIDCockpitItem_setId((u8 *)temp_r0, var_r1_2, 0);
+            cGUIInst_playSequence((u8 *)temp_r0, var_r1_2, 0);
         }
 
         var_r4 += 1;

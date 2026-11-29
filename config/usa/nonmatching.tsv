@@ -545,7 +545,7 @@ nonmatching/uIDPanelScrollGuild_vf54.c	0	0x00436A24	0x00436AF4
 nonmatching/func_004371e0.c	0	0x004371E0	0x0043730C
 nonmatching/func_00438008.c	0	0x00438008	0x0043808C
 nonmatching/func_00438398.c	0	0x00438398	0x0043841C
-nonmatching/func_0043b4a8.c	0	0x0043B4A8	0x0043B4C8
+nonmatching/nnOs_getTickFrequency.c	0	0x0043B4A8	0x0043B4C8
 nonmatching/setFlags.c	0	0x0043DC24	0x0043DC48
 nonmatching/cEffectUnitGenerator_vf6.c	0	0x0043DDBC	0x0043DEC4
 nonmatching/cGUIInstAnimVariable_createProperty.c	0	0x0043F2D0	0x0043F3E4
@@ -1128,7 +1128,7 @@ nonmatching/func_00876b70.c	0	0x00876B70	0x00876BEC
 nonmatching/rGrass2_dtor.c	0	0x0087E738	0x0087E7D4
 nonmatching/sAppPad_AppPad_vf14.c	0	0x0087F434	0x0087F498
 nonmatching/createThread_0087f49c.c	0	0x0087F49C	0x0087F508
-nonmatching/setFlag_00884a1c.c	0	0x00884A1C	0x00884A3C
+nonmatching/sEffect_setEffectFpsEnable.c	0	0x00884A1C	0x00884A3C
 nonmatching/func_00884a3c.c	0	0x00884A3C	0x00884A6C
 nonmatching/sEffect_dtor_0088508c.c	0	0x0088508C	0x008850E8
 nonmatching/func_00887e7c.c	0	0x00887E7C	0x00887EDC

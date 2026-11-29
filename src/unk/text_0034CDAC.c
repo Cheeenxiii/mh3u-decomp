@@ -12,7 +12,7 @@ struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uIDCockpitSign_DTI;
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 
 void *func_0034cdac(u32 size, u32 align)
@@ -27,7 +27,7 @@ void setTargetValue(u8 *arg0, s32 arg1) {
     if (LD(s32, arg0, 0x69C) != arg1) {
         temp_r0 = LDP(u8, arg0, 0x698);
         if (temp_r0 != NULL) {
-            uIDCockpitItem_setId(temp_r0, arg1, 0);
+            cGUIInst_playSequence(temp_r0, arg1, 0);
             updateState_0054937c(arg0, 0.0f);
         }
         LD(s32, arg0, 0x69C) = arg1;

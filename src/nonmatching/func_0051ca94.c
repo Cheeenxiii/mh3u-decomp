@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s32 findEntryIndex_00a2dd74(s32, s32);
 
 void func_0051ca94(u8 *arg0, u8 *arg1) {
@@ -24,7 +24,7 @@ void func_0051ca94(u8 *arg0, u8 *arg1) {
     if (temp_r0_2 == 0) {
         goto skip;
     }
-    uIDCockpitItem_setId((u8 *)temp_r0_2, temp_r6, 0);
+    cGUIInst_playSequence((u8 *)temp_r0_2, temp_r6, 0);
 skip:
     (*(void **)(arg0 + 0x1C)) = arg1;
 }

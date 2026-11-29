@@ -2,7 +2,7 @@
 #include "ptr.h"
 
 s32 func_00534dc8(u8 *arg0);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 extern P(u8) data_00c406a0;
 
@@ -141,7 +141,7 @@ void uIDCommonMixlist_vf58(u8 *self) {
     }
     LDP(u8, self, 0x208) = var_r0_3;
     if (var_r0_3 != NULL) {
-        uIDCockpitItem_setId(var_r0_3, 0, 0);
+        cGUIInst_playSequence(var_r0_3, 0, 0);
     }
     LD(s32, self, 0x254) = func_00534dc8(data_00c406a0);
     VCALL(self, 0x36, VFn36)(self);

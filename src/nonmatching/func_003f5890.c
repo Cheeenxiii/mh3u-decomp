@@ -6,7 +6,7 @@
 s32 func_0051c5bc(s32, u8);
 s32 func_00535800(u8 *, s32);
 s32 insertNode_00894cd4(s32, u8 *);
-void uIDCockpitItem_setId(u8 *, s32, s32);
+void cGUIInst_playSequence(u8 *, s32, s32);
 extern s32 data_00c406a0;
 extern s32 data_00c40738;
 
@@ -54,7 +54,7 @@ void func_003f5890(uIDLobbyPost *arg0, s32 arg1, s32 arg2) {
                 return;
             }
             if (func_00535800(*(u8 **)((u8 *)arg0 + 0x498), arg2) == 0) {
-                uIDCockpitItem_setId(*(u8 **)((u8 *)arg0 + 0x4E0), 0, 0);
+                cGUIInst_playSequence(*(u8 **)((u8 *)arg0 + 0x4E0), 0, 0);
                 return;
             }
             if (arg1 != 7) {

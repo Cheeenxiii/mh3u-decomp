@@ -6,7 +6,7 @@ typedef struct S { u8 pad[0x10]; P(T) tbl; u8 pad2[0x18c]; u32 f1a0; P(void) f1a
 extern P(void) data_00ca8948;
 extern u8 data_00b3c9ec[], data_00b3c790[];
 extern M *func_00990df0(void *g, void *p, u32 sub);
-void setMotion_00560394(S *self, u32 id, u32 sub)
+void cDraw_setTechnique(S *self, u32 id, u32 sub)
 {
     M *m;
     if (self->id == id && sub == self->sub) return;

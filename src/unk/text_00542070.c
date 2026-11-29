@@ -274,12 +274,12 @@ extern P(sStage_) data_00c42554;
 /* RTL helpers under their symbol-table names (softfp: doubles in r0:r1). */
 __softfp f64 aeabi_l2d(s64 v);                      /* (f64)v */
 u64 svcGetSystemTick_0010e880(void);
-u64 func_0043b4a8(void);                             /* tick frequency */
+u64 nnOs_getTickFrequency(void);                             /* tick frequency */
 __softfp s64 func_00afdfa4(f64 v);                   /* (s64)v */
 __softfp f32 convertS64ToF32(s64 v);                 /* (f32)v */
 __softfp u64 floatToInt(f32 v);                              /* (u64)v */
-s64 mul64(s64 a, s64 b);                             /* a / b (__aeabi_ldivmod) */
-u64 func_0010c314(u64 a, u64 b);                     /* a / b (__aeabi_uldivmod) */
+s64 aeabi_ldivmod(s64 a, s64 b);                             /* a / b (__aeabi_ldivmod) */
+u64 aeabi_uldivmod(u64 a, u64 b);                     /* a / b (__aeabi_uldivmod) */
 void func_0010951c(u64 ns);                          /* sleep */
 
 /* Game-side singletons used by the event demo (fields as far as known). */
@@ -293,11 +293,11 @@ extern P(sGame_) data_00c3b978;
 extern P(void) data_00c42f28;
 
 /* sMain / sEffect / sEvDemo methods used here. */
-void func_00591588(sMain *main, s32 fixedStep);             /* sMain::setFixedStep: also resets delta and budget */
-void func_00883978(sEffect *effect, f32 fps);                /* sEffect::setFps (mEffectFps, under lock) */
-void setFlag_00884a1c(sEffect *effect, s32 enable);          /* sEffect::setFpsEnable (mEffectFpsEnable) */
+void sMain_setFixedStep(sMain *main, s32 fixedStep);             /* sMain::setFixedStep: also resets delta and budget */
+void sEffect_setEffectFps(sEffect *effect, f32 fps);                /* sEffect::setFps (mEffectFps, under lock) */
+void sEffect_setEffectFpsEnable(sEffect *effect, s32 enable);          /* sEffect::setFpsEnable (mEffectFpsEnable) */
 s32 onMessage_00887f24(sEvDemo *self, sEvDemo_Entry *entry);
-s32 func_0088594c(sEvDemo *self);                            /* sEvDemo::updateRequest */
+s32 sEvDemo_updateRequest(sEvDemo *self);                            /* sEvDemo::updateRequest */
 void func_009979c0(void *obj, s32 id);
 void func_00590318(void *game, s32 a);
 
@@ -331,8 +331,8 @@ u8 func_004ec7e0(u8 v);
 s32 updateTouchState(void *reader, sPad_HidWork *work);
 s32 func_004ed62c(void);
 void func_004ed59c(void);
-void uMovie_Player_AsyncReader_release(void *cs);
-void uMovie_Player_AsyncReader_release_0010a724(void *cs);
+void MtCriticalSection_enter(void *cs);
+void MtCriticalSection_leave(void *cs);
 void func_00105dc4(void *event);
 s32 func_004ec7f0(void *cpp, void *out);
 void updatePosition(void *accReader);
@@ -340,8 +340,8 @@ void func_0053bda4(void *gyroReader);
 extern u8 data_00b37e88[];
 
 /* 0x10a690 / 0x10a724 are MtCriticalSection::enter / leave (misnamed in the table). */
-#define CS_ENTER uMovie_Player_AsyncReader_release
-#define CS_LEAVE uMovie_Player_AsyncReader_release_0010a724
+#define CS_ENTER MtCriticalSection_enter
+#define CS_LEAVE MtCriticalSection_leave
 
 static __inline void sPad_stopCppSearch(sPad_CppSearch *s) {
     CS_ENTER(s);
@@ -362,7 +362,7 @@ static __inline void sPad_startCppSearch(sPad_CppSearch *s) {
     CS_LEAVE(s);
 }
 
-s32 func_00542070(sPad *self, sPad_Pad *pad, sPad_HidWork *work) {
+s32 sPad_readHid(sPad *self, sPad_Pad *pad, sPad_HidWork *work) {
     s32 ok = 0;
 
     if (pad->Pad_no == 0) {

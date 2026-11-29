@@ -11,7 +11,7 @@ s32 func_00527000(void **);
 s32 isFlag(s32, s32);
 s32 setFlags_00535d70(u8 *, s32, s32);
 s32 strlen_00105564();
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 extern P(void *) data_00c406a0;
 extern s32 data_00c43360;
 
@@ -97,7 +97,7 @@ void loadTextures_00385b84(u8 *arg0) {
         setFlags_00535d70(r5, LD(s32, temp_r6, 0x1EC), 1);
         temp_r0_6 = LD(s32, temp_r6, 0x204);
         if (temp_r0_6 != 0) {
-            uIDCockpitItem_setId(temp_r0_6, 0, 0);
+            cGUIInst_playSequence(temp_r0_6, 0, 0);
         }
         var_r4 += 1;
     } while (var_r4 < 4);
@@ -116,13 +116,13 @@ void loadTextures_00385b84(u8 *arg0) {
     if (temp_r4_6 == 0) {
         temp_r0_8 = LD(s32, r5, 0x204);
         if (temp_r0_8 != 0) {
-            uIDCockpitItem_setId(temp_r0_8, 3, 0);
+            cGUIInst_playSequence(temp_r0_8, 3, 0);
         }
     }
     if (temp_r0_7 == 0) {
         temp_r0_9 = LD(s32, r5, 0x208);
         if (temp_r0_9 != 0) {
-            uIDCockpitItem_setId(temp_r0_9, 3, 0);
+            cGUIInst_playSequence(temp_r0_9, 3, 0);
         }
     }
     temp_r0_10 = LD(s32, r5, 0x5C8);
@@ -148,7 +148,7 @@ void loadTextures_00385b84(u8 *arg0) {
     }
     temp_r0_11 = LD(s32, r5 + (LD(s32, r5, 0x23C) * 4), 0x204);
     if (temp_r0_11 != 0) {
-        uIDCockpitItem_setId(temp_r0_11, 1, 0);
+        cGUIInst_playSequence(temp_r0_11, 1, 0);
     }
     LD(s32, r5, 0x248) = (s32) (LD(s32, r5, 0x23C));
     setFlags_00535d70(r5, LD(s32, r5, 0x1F8), 0);

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "game/uIDLobbyShoTrade2.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 void func_00535fa8(void *self, s32 a, s32 on);
 u8 *func_00a2dd50(u8 *arg0, s32 arg1);
 void **findEntryIndex_00a2dd74(u8 *arg0, s32 arg1);
@@ -105,6 +105,6 @@ void uIDLobbyShoTrade2_vf58(u8 *arg0) {
     }
 LAB:
     *(u8 **)(arg0 + 0x2a8) = piVar1;
-    if (piVar1 != 0) uIDCockpitItem_setId(piVar1, 0, 0);
+    if (piVar1 != 0) cGUIInst_playSequence(piVar1, 0, 0);
     func_00535fa8(arg0, 0x88, 0);
 }

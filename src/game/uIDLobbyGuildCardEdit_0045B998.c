@@ -5,7 +5,7 @@ typedef struct S { u8 pad[0x238]; s32 f238; u8 p0[2]; s8 pages; u8 p1[0x1d]; u8 
 extern O *func_00a2dd50(S *self, s32 a, s32 b);
 extern void disableObjects(void *p);
 extern void updateFlag(void *p);
-extern void uIDCockpitItem_setId(O *o, s32 a, s32 b);
+extern void cGUIInst_playSequence(O *o, s32 a, s32 b);
 void uIDLobbyGuildCardEdit_setListVisible(S *self, s32 on)
 {
     O *o = func_00a2dd50(self, 0x25, 1);
@@ -19,8 +19,8 @@ void uIDLobbyGuildCardEdit_setListVisible(S *self, s32 on)
     if (on && self->f238 == 1) {
         updateFlag(self->f394);
         if (self->pages > 1) {
-            if (self->f2e4) uIDCockpitItem_setId(self->f2e4, 0, 0);
-            if (self->f2e8) uIDCockpitItem_setId(self->f2e8, 0, 0);
+            if (self->f2e4) cGUIInst_playSequence(self->f2e4, 0, 0);
+            if (self->f2e8) cGUIInst_playSequence(self->f2e8, 0, 0);
         }
         for (j = 0; j < 8; j++) {
             o = self->btn[j];

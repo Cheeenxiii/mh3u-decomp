@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 func_00387448(u8 *);
-void uIDCockpitItem_setId(u8 *, s32, s32);
+void cGUIInst_playSequence(u8 *, s32, s32);
 s32 updateTimer_0038854c(u8 *);
 
 void uIDPanelButtonExchangeTopMenu_vf75(u8 *arg0) {
@@ -19,7 +19,7 @@ void uIDPanelButtonExchangeTopMenu_vf75(u8 *arg0) {
                     (temp_r1 = (*(s32 *)((u8 *)(arg0) + 0x2C8)), (temp_r1 != 0))) {
                     (*(s32 (**)(u8 *, s32, s32))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x98))(arg0, temp_r1, 1);
                 }
-                uIDCockpitItem_setId(temp_r0, id, 0);
+                cGUIInst_playSequence(temp_r0, id, 0);
             }
             func_00387448(arg0);
         } else {

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 s32 setFlags_00535d70(u8 *, s32, s32);
 
 void uIDLobbyFarmFarm1_resetFarmState(u8 *arg0) {
@@ -16,7 +16,7 @@ void uIDLobbyFarmFarm1_resetFarmState(u8 *arg0) {
         }
         var_r4 += 1;
     } while (var_r4 < 0xC);
-    uIDCockpitItem_setId(LD(s32, arg0, 0x234), 0x14, 0);
+    cGUIInst_playSequence(LD(s32, arg0, 0x234), 0x14, 0);
     setFlags_00535d70(arg0, LD(s32, arg0, 0x238), 1);
     setFlags_00535d70(arg0, LD(s32, arg0, 0x23C), 0);
     setFlags_00535d70(arg0, LD(s32, arg0, 0x240), 0);

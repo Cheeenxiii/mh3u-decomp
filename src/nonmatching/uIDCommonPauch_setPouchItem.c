@@ -6,7 +6,7 @@ s32 func_0051f194(u8 *, s32, u16);
 s32 func_00535c80(u8 *, u8 *, s32);
 s32 func_00535f7c(u8 *, u8 *, s32);
 s32 func_0057ab4c();
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 s32 uIDCommonPauch_setFlag(u8 *, s32, s32);
 s32 uIDCommonPauch_setPouchTexture(u8 *, u8 *, u8 *, s32);
 extern void **data_00c406a0;
@@ -52,7 +52,7 @@ void uIDCommonPauch_setPouchItem(u8 *arg0, u16 *arg1) {
     func_00535f7c(arg0, temp_r4, 1);
     temp_r0 = (*(s32 *)((u8 *)(arg0) + 0x3D4));
     if (temp_r0 != 0) {
-        uIDCockpitItem_setId(temp_r0, 0x1E, 0);
+        cGUIInst_playSequence(temp_r0, 0x1E, 0);
     }
     if (arg1 != NULL) {
         if (*arg1 != 0) {

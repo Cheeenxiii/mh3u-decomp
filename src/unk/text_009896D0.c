@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-/* sLtRender output merger (sLtRender_setDrawCommand). */
+/* sLtRender output merger (sLtRender_applyOutputMerger). */
 /* PICA command header: reg | mask << 16 | (extra params) << 20 | consecutive << 31 */
 #define PICA_HDR(reg, mask)              ((u32)(reg) | ((u32)(mask) << 16))
 #define PICA_HDR_SEQ(reg, mask, n)       (PICA_HDR(reg, mask) | ((u32)((n) - 1) << 20) | 0x80000000u)
@@ -88,7 +88,7 @@ static __inline u32 *ltCmdReserve(LtRenderCtx *ctx, s32 words) {
 /* GL compare func index -> PICA func (ALPHA_TEST bits 4-6) */
 extern u32 data_00b3773c[];
 
-void sLtRender_setDrawCommand(void *self, LtRenderCtx *ctx, LtOMBlock *om) {
+void sLtRender_applyOutputMerger(void *self, LtRenderCtx *ctx, LtOMBlock *om) {
     LtBlendRegs *bs;
     LtDepthStencilRegs *ds;
     LtRasterVariant *rs;

@@ -5,7 +5,7 @@ extern const T data_00b0975c;
 extern void rGUI_copyMemory(void *, const void *, s32);
 extern void *findEntryIndex_00a2dd74(S *self, s32 id);
 extern void func_003d8a28(S *self, s32 on);
-extern void uIDCockpitItem_setId(void *o, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *o, s32 a, s32 b);
 void func_003dc8d8(S *self)
 {
     T t;
@@ -18,11 +18,11 @@ void func_003dc8d8(S *self)
             void *o = findEntryIndex_00a2dd74(self, id);
             if (o) {
                 if (id == cur) {
-                    if (id != 0x43) uIDCockpitItem_setId(o, 9, 0);
-                    else { func_003d8a28(self, 1); uIDCockpitItem_setId(o, 0xa, 0); }
+                    if (id != 0x43) cGUIInst_playSequence(o, 9, 0);
+                    else { func_003d8a28(self, 1); cGUIInst_playSequence(o, 0xa, 0); }
                 } else {
-                    if (id != 0x43) uIDCockpitItem_setId(o, 8, 0);
-                    else { func_003d8a28(self, 0); uIDCockpitItem_setId(o, 0, 0); }
+                    if (id != 0x43) cGUIInst_playSequence(o, 8, 0);
+                    else { func_003d8a28(self, 0); cGUIInst_playSequence(o, 0, 0); }
                 }
             }
         }

@@ -2,7 +2,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s32 uIDLobbyGuildCardEdit_isEditValueChanged(u8 *self, s32 arg1);
 s32 uIDLobbyGuildCardEdit_isSlotRegistered(s32 arg0, s32 arg1);
 
@@ -25,7 +25,7 @@ u8 * func_0045b668(u8 *arg0, s32 arg1, s32 arg2) {
             } else {
                 var_r1 = 0;
             }
-            uIDCockpitItem_setId(LDP(u8, temp_r6, 0x2A8), var_r1, 0);
+            cGUIInst_playSequence(LDP(u8, temp_r6, 0x2A8), var_r1, 0);
         }
         var_r4 += 1;
     } while (var_r4 <= 0xD);

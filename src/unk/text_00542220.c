@@ -3,8 +3,8 @@
 
 void func_00105dc4(u8 *arg0);
 s32 func_004ed59c(void);
-void uMovie_Player_AsyncReader_release(s32 arg0);
-void uMovie_Player_AsyncReader_release_0010a724(u8 *arg0);
+void MtCriticalSection_enter(s32 arg0);
+void MtCriticalSection_leave(u8 *arg0);
 void setActive_00542220(u8 *arg0, s32 arg1) {
     s32 saved_reg_r4;
     s32 temp_r1;
@@ -22,13 +22,13 @@ void setActive_00542220(u8 *arg0, s32 arg1) {
     LD(s32, arg0, 0x230) = var_r1;
     if (arg1 != 0) {
         var_r4 = arg0 + 0xD8;
-        uMovie_Player_AsyncReader_release((s32) var_r4);
+        MtCriticalSection_enter((s32) var_r4);
         if ((LD(u8, var_r4, 0x7D) == 0) && (LD(u8, var_r4, 0x7C) == 0)) {
             LD(u8, var_r4, 0x7C) = 1U;
             func_00105dc4(var_r4 + 0x78);
         }
     } else {
-        uMovie_Player_AsyncReader_release((s32) var_r4);
+        MtCriticalSection_enter((s32) var_r4);
         if ((LD(u8, var_r4, 0x7D) == 0) && (LD(u8, var_r4, 0x7C) == 0)) {
 
         } else {
@@ -37,5 +37,5 @@ void setActive_00542220(u8 *arg0, s32 arg1) {
             func_004ed59c();
         }
     }
-    uMovie_Player_AsyncReader_release_0010a724(var_r4);
+    MtCriticalSection_leave(var_r4);
 }

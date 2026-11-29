@@ -5,7 +5,7 @@
 void func_002d44c8(s32 *, s32);
 void func_003f3bc4(u8 *, s32);
 void func_0051c5bc(s32, s32);
-s32 nID_cTouchManager_update(u8 *, s32 *);
+s32 cTouchManager_update(u8 *, s32 *);
 void func_00535c34(u8 *, s32, s32, s32);
 void func_00535c4c(u8 *, u8 *, s32);
 void uIDLobbyPost_sendLobbyPostData(u8 *, u8);
@@ -40,7 +40,7 @@ void uIDLobbyPost_processMessage(u8 *arg0) {
     func_003f3bc4(arg0, 7);
     sp0 = 0;
     if ((*(u8 *)(temp_r5 + 0x39F) == 2) || (*(u8 *)(temp_r5 + 0x39C) != 1)) {
-        temp_r0_2 = nID_cTouchManager_update(arg0 + 0x538, &sp0) - 2;
+        temp_r0_2 = cTouchManager_update(arg0 + 0x538, &sp0) - 2;
         switch (temp_r0_2) {
         default:
             break;

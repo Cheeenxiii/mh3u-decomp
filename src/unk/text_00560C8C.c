@@ -30,7 +30,7 @@ typedef struct cDraw {
 extern void *data_00ca8944;  /* sLtRender */
 extern u8 *readRingBuffer_0098c1b4(void *render, u32 size, u32 *got);
 
-void addNode_00560c8c(cDraw *ctx, void *displayBuffer, u32 srcSurface, u8 eye, u32 a, u32 b)
+void cDraw_addDisplayOutput(cDraw *ctx, void *displayBuffer, u32 srcSurface, u8 eye, u32 a, u32 b)
 {
     DisplayOutCmd *cmd;
     SortEntry *e;

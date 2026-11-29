@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 
 void func_00493e48(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_r1;
@@ -25,5 +25,5 @@ void func_00493e48(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 block_10:
         var_r1 = 3;
     }
-    uIDCockpitItem_setId(temp_r0, var_r1, 0);
+    cGUIInst_playSequence(temp_r0, var_r1, 0);
 }

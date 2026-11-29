@@ -3,7 +3,7 @@
 #include "ptr.h"
 
 void func_0038edfc(s32 arg0);
-s32 func_00999054(s32 arg0, s32 arg1);
+s32 sUserData_getPanelPreset(s32 arg0, s32 arg1);
 void uIDPanelCustom_updateGridLayout(s32 arg0, s32 arg1);
 extern s32 data_00c43360;
 
@@ -17,7 +17,7 @@ void func_00389b38(u8 *arg0, u32 arg1, u8 *arg2) {
         if (arg1 == 0) {
             var_r1 = temp_r6;
         } else {
-            var_r1 = func_00999054(data_00c43360, (s32) (u8) arg1);
+            var_r1 = sUserData_getPanelPreset(data_00c43360, (s32) (u8) arg1);
         }
         LD(u8, arg2, 0xC) = (u8) (LD(u8, var_r1, 0xC));
         LD(u16, arg2, 0) = (u16) (LD(u16, var_r1, 0));

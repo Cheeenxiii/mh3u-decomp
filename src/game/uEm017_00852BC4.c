@@ -1,4 +1,4 @@
-/* name: setMotionState */
+/* name: cDraw_setLayer */
 #include "types.h"
 #include "ptr.h"
 #include "game/uEm017.h"

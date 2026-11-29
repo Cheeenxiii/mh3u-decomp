@@ -9,7 +9,7 @@ void func_00434324(s32 arg0);
 void func_00535938(u8 *arg0, f32 farg0);
 s32 func_00535ef8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00a2dd50(u8 *self);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 void uIDPanelButtonArrow_vf58(u8 *self, s32 arg1) {
     s32 temp_r0;
@@ -39,7 +39,7 @@ void uIDPanelButtonArrow_vf58(u8 *self, s32 arg1) {
             temp_r0_2 = findEntryIndex_00a2dd74(self, 9);
             LDP(u8, self, 0x2A8) = temp_r0_2;
             if (temp_r0_2 != NULL) {
-                uIDCockpitItem_setId(temp_r0_2, 0, 0);
+                cGUIInst_playSequence(temp_r0_2, 0, 0);
             }
             LDP(u8, self, 0x2B8) = findItemById_00a2df8c(self, 0x19);
             LDP(u8, self, 0x2BC) = findItemById_00a2df8c(self, 0x15);
@@ -53,7 +53,7 @@ void uIDPanelButtonArrow_vf58(u8 *self, s32 arg1) {
             temp_r0_3 = findEntryIndex_00a2dd74(self, 9);
             LDP(u8, self, 0x2A8) = temp_r0_3;
             if (temp_r0_3 != NULL) {
-                uIDCockpitItem_setId(temp_r0_3, 0, 0);
+                cGUIInst_playSequence(temp_r0_3, 0, 0);
             }
             LDP(u8, self, 0x2B8) = findItemById_00a2df8c(self, 0x19);
             LDP(u8, self, 0x2BC) = findItemById_00a2df8c(self, 0x15);

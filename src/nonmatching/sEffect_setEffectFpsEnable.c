@@ -4,7 +4,7 @@
 s32 lock_00872e5c();
 s32 release_00872edc(u8 *);
 
-void setFlag_00884a1c(u8 *arg0, s8 arg1) {
+void sEffect_setEffectFpsEnable(u8 *arg0, s8 arg1) {
     s8 v;
     u8 *p;
 

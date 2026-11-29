@@ -3,7 +3,7 @@
 #include "ptr.h"
 
 void uDrawIDGUI_setVisible(u8 *self, s32 arg1);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 typedef s32 VFn17(void *);
 void releaseResources_003488d0(u8 *arg0) {
     s32 var_r1;
@@ -26,11 +26,11 @@ void releaseResources_003488d0(u8 *arg0) {
                 } else {
                     var_r1 = 6;
                 }
-                uIDCockpitItem_setId(LDP(u8, temp_r4, 0x14), var_r1, 0);
+                cGUIInst_playSequence(LDP(u8, temp_r4, 0x14), var_r1, 0);
             } else {
                 uDrawIDGUI_setVisible(temp_r0_2, 0);
                 uDrawIDGUI_setVisible(LDP(u8, temp_r4, 0x10), 0);
-                uIDCockpitItem_setId(LDP(u8, temp_r4, 0x14), 1, 0);
+                cGUIInst_playSequence(LDP(u8, temp_r4, 0x14), 1, 0);
             }
             VCALL(LDP(void *, temp_r0, 0x1FC), 0x17, VFn17)(LDP(void *, temp_r0, 0x1FC));
             LD(s32, temp_r4, 0x18) = 0;

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2) {
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
     s32 *temp_r2;
 

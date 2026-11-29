@@ -8,7 +8,7 @@ s32 func_00535ef8(u8 *, s32, s32);
 s32 *func_00af1ec4(u8 *, s32 *, s32);
 s32 *func_00af2124(u8 *, s32);
 s32 setFlags_00535d70(u8 *, s32 *, s32);
-s32 uIDCockpitItem_setId(s32 *, s32, s32);
+s32 cGUIInst_playSequence(s32 *, s32, s32);
 s32 uIDPanelButton_findButtonByID(u8 *, s32);
 
 void uIDPanelButtonExchangeTopMenu_setupParts(u8 *arg0) {
@@ -23,7 +23,7 @@ void uIDPanelButtonExchangeTopMenu_setupParts(u8 *arg0) {
     temp_r0_2 = (s32 *)func_00af2124(arg0, 9);
     LDP(s32, arg0, 0x2A8) = temp_r0_2;
     if (temp_r0_2 != 0) {
-        uIDCockpitItem_setId(temp_r0_2, 0, 0);
+        cGUIInst_playSequence(temp_r0_2, 0, 0);
     }
     LDP(s32, arg0, 0x2AC) = func_00af1ec4(arg0, findNodeByType_00af1fbc(arg0, 0x28), 2);
     temp_r0_3 = findNodeByType_00af1fbc(arg0, 0x27);

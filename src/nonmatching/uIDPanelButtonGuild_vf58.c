@@ -6,7 +6,7 @@ u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
 void func_004349e0(u8 *arg0);
 void func_00535fa8(u8 *self, s32 arg1, s32 arg2);
 s32 func_00a2dd50(u8 *self);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 void uIDPanelButtonGuild_vf58(u8 *self) {
     s32 temp_r0;
@@ -35,7 +35,7 @@ void uIDPanelButtonGuild_vf58(u8 *self) {
         }
         LD(s32, self, 0x190) = (s32) (LD(s32, self, 0x33C));
         LDP(u8, self + 0x2D8, 4) = self;
-        uIDCockpitItem_setId(LDP(u8, self, 0x364), 2, 0);
+        cGUIInst_playSequence(LDP(u8, self, 0x364), 2, 0);
         return;
     case 0x6C:
         if (LD(s32, self, 0x180) != 5) {
@@ -54,7 +54,7 @@ void uIDPanelButtonGuild_vf58(u8 *self) {
         func_00535fa8(self, 0x25, 0);
         temp_r0_2 = findEntryIndex_00a2dd74(self, 9);
         LDP(u8, self, 0x364) = temp_r0_2;
-        uIDCockpitItem_setId(temp_r0_2, 2, 0);
+        cGUIInst_playSequence(temp_r0_2, 2, 0);
         return;
     case 0x1F:
         return;

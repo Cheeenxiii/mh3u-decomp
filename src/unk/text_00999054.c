@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_00999054(s32 arg0, u32 arg1) {
+s32 sUserData_getPanelPreset(s32 arg0, u32 arg1) {
     s32 temp;
 
     temp = arg0 + 0x18;

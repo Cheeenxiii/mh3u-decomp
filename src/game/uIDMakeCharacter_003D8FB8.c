@@ -6,7 +6,7 @@ extern T data_00b09734;
 extern void rGUI_copyMemory(void *d, const void *s, u32 n);
 extern void func_00480088(void *p, s32 a);
 extern void *findEntryIndex_00a2dd74(S *self, s32 id);
-extern void uIDCockpitItem_setId(void *e, s32 on, s32 b);
+extern void cGUIInst_playSequence(void *e, s32 on, s32 b);
 extern void func_0047fbd4(void *p);
 extern void func_0047ffa4(void *p);
 extern void func_002bf310(void *p);
@@ -36,7 +36,7 @@ void uIDMakeCharacter_updateMakeCharacter_003d8fb8(S *self)
     for (i = 0; i < 10; i++) {
         s32 id = t.v[i];
         void *e = findEntryIndex_00a2dd74(self, id);
-        if (e) { if (id == sel) uIDCockpitItem_setId(e, 1, 0); else uIDCockpitItem_setId(e, 0, 0); }
+        if (e) { if (id == sel) cGUIInst_playSequence(e, 1, 0); else cGUIInst_playSequence(e, 0, 0); }
     }
     if (sel == -1) {
         func_0047ffa4(self->fa08);

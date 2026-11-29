@@ -4,7 +4,7 @@ typedef struct T { s32 v[0xe]; } T;
 extern const T data_00b098f8;
 extern void rGUI_copyMemory(void *, const void *, s32);
 extern void *findEntryIndex_00a2dd74(S *self, s32 id);
-extern void uIDCockpitItem_setId(void *o, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *o, s32 a, s32 b);
 extern void updateState_0054937c(S *self, f32 t);
 void uIDMakeCharacter_updateMakeCharacter_003dce50(S *self)
 {
@@ -16,7 +16,7 @@ void uIDMakeCharacter_updateMakeCharacter_003dce50(S *self)
         for (i = 0; i < 0xe; i++) {
             s32 id = t.v[i];
             void *o = findEntryIndex_00a2dd74(self, id);
-            if (o) { if (id == cur) uIDCockpitItem_setId(o, 0x6c, 0); else uIDCockpitItem_setId(o, 0x6b, 0); }
+            if (o) { if (id == cur) cGUIInst_playSequence(o, 0x6c, 0); else cGUIInst_playSequence(o, 0x6b, 0); }
         }
         updateState_0054937c(self, 0.0f);
     }

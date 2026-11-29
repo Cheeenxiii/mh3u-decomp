@@ -1,7 +1,7 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 extern s32 data_00d69378;
 
 typedef struct {
@@ -34,7 +34,7 @@ void reset_002d47bc(u8 *arg0) {
     *(s8 *)(arg0 + 0x3E) = 0;
 
     if (*(s32 *)(arg0 + 0xC) != 0) {
-        uIDCockpitItem_setId(*(u8 **)(arg0 + 0xC), 0, 0);
+        cGUIInst_playSequence(*(u8 **)(arg0 + 0xC), 0, 0);
     }
     *(s16 *)(arg0 + 0x70) = 0;
 }

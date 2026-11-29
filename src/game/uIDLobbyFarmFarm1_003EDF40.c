@@ -2,13 +2,13 @@
 #include "ptr.h"
 
 void setFlags_00535d70(u8 *self, u8 *arg1, s32 arg2);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 void uIDLobbyFarmFarm1_clearFlags(s32 arg0);
 void uIDLobbyFarmFarm1_showFarm(u8 *arg0) {
     u8 *temp_r0;
     u8 *temp_r0_2;
 
-    uIDCockpitItem_setId(LDP(u8, arg0, 0x228), 0, 0);
+    cGUIInst_playSequence(LDP(u8, arg0, 0x228), 0, 0);
     uIDLobbyFarmFarm1_clearFlags((s32) arg0);
     setFlags_00535d70(arg0, LDP(u8, arg0, 0x22C), 1);
     temp_r0 = LDP(void, arg0, 0x258);

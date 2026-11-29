@@ -4,7 +4,7 @@
 #include "game/uIDLobbyFarmFarm1.h"
 
 s32 setFlags_00535d70(u8 *, s32, s32);
-void uIDCockpitItem_setId(u8 *, s32, s32);
+void cGUIInst_playSequence(u8 *, s32, s32);
 s32 uIDLobbyFarmFarm1_clearFlags(u8 *);
 
 void func_003ecf70(uIDLobbyFarmFarm1 *arg0, s32 arg1) {
@@ -12,7 +12,7 @@ void func_003ecf70(uIDLobbyFarmFarm1 *arg0, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r0_2;
 
-    uIDCockpitItem_setId(LDP(u8, arg0, 0x228), 0x28, 0);
+    cGUIInst_playSequence(LDP(u8, arg0, 0x228), 0x28, 0);
     uIDLobbyFarmFarm1_clearFlags((u8 *)arg0);
     setFlags_00535d70((u8 *)arg0, LD(s32, arg0, 0x230), 1);
     temp_r0 = LDP(u8, arg0, 0x258);
@@ -39,15 +39,15 @@ void func_003ecf70(uIDLobbyFarmFarm1 *arg0, s32 arg1) {
     temp_r0_3 = LDP(u8, arg0, 0x254);
     if (temp_r0_3 != NULL) {
         if (arg1 == 0) {
-            uIDCockpitItem_setId(temp_r0_3, 0, 0);
+            cGUIInst_playSequence(temp_r0_3, 0, 0);
             return;
         }
         if (arg1 == 1) {
-            uIDCockpitItem_setId(temp_r0_3, 0x14, 0);
+            cGUIInst_playSequence(temp_r0_3, 0x14, 0);
             return;
         }
         if (arg1 == 2) {
-            uIDCockpitItem_setId(temp_r0_3, 0x28, 0);
+            cGUIInst_playSequence(temp_r0_3, 0x28, 0);
             return;
         }
     }

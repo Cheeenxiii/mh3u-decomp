@@ -9,7 +9,7 @@ typedef signed int s32;
 typedef signed long long s64;
 typedef float f32;
 typedef double f64;
-void func_00883978(void *self, f32 x)
+void sEffect_setEffectFps(void *self, f32 x)
 {
   int new_var3;
   u8 *new_var;

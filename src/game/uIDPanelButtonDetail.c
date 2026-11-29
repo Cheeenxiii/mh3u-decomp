@@ -3,7 +3,7 @@
 
 extern void uIDPanel_createProperty();
 u8 * findEntryIndex_00a2dd74(u8 *self, s32 arg1);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 s64 updateState_0054937c(u8 *arg0, f32 farg0);
 
 void uIDPanelButtonDetail_createProperty(void)
@@ -20,6 +20,6 @@ void uIDPanelButtonDetail_vf58(u8 *self) {
     temp_r0 = findEntryIndex_00a2dd74(self, 9);
     LDP(u8, self, 0x2A8) = temp_r0;
     if (temp_r0 != NULL) {
-        uIDCockpitItem_setId(temp_r0, 0, 0);
+        cGUIInst_playSequence(temp_r0, 0, 0);
     }
 }

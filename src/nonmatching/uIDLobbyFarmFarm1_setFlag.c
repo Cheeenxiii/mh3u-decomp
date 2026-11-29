@@ -2,7 +2,7 @@
 #include "types.h"
 
 s32 setFlags_00535d70(u8 *, s32, s32);
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 extern s32 data_00b08cb0;
 
 void uIDLobbyFarmFarm1_setFlag(u8 *arg0) {
@@ -11,7 +11,7 @@ void uIDLobbyFarmFarm1_setFlag(u8 *arg0) {
     u8 *temp_r1_3;
     u8 *temp_r1_4;
 
-    uIDCockpitItem_setId((*(s32 *)((u8 *)(arg0) + 0x234)), 0x28, 0);
+    cGUIInst_playSequence((*(s32 *)((u8 *)(arg0) + 0x234)), 0x28, 0);
     setFlags_00535d70(arg0, (*(s32 *)((u8 *)(arg0) + 0x238)), 0);
     setFlags_00535d70(arg0, (*(s32 *)((u8 *)(arg0) + 0x23C)), 1);
     setFlags_00535d70(arg0, (*(s32 *)((u8 *)(arg0) + 0x240)), 1);

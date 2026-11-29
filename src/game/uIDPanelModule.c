@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void func_00398ef8(u8 *arg0);
+void uIDPanel_updateModules(u8 *arg0);
 void func_0039a808(u8 *self) {
     s32 temp_r1_2;
     u8 *temp_r1;
@@ -14,6 +14,6 @@ void func_0039a808(u8 *self) {
         }
     }
     if (LD(s32, self, 0x158) & 1) {
-        func_00398ef8(self);
+        uIDPanel_updateModules(self);
     }
 }

@@ -11503,7 +11503,7 @@ mt/MtMemoryCachedStream_0043B3C8.c:
 mt/MtMemoryCachedStream_0043B3D0.c:
 	.text       start:0x0043B3D0 end:0x0043B3E4
 
-nonmatching/func_0043b4a8.c:
+nonmatching/nnOs_getTickFrequency.c:
 	.text       start:0x0043B4A8 end:0x0043B4C8
 
 mt/MtPerformanceCounter.c:
@@ -21919,7 +21919,7 @@ unk/text_00883A34.c:
 unk/text_00884870.c:
 	.text       start:0x00884870 end:0x0088488C
 
-nonmatching/setFlag_00884a1c.c:
+nonmatching/sEffect_setEffectFpsEnable.c:
 	.text       start:0x00884A1C end:0x00884A3C
 
 nonmatching/func_00884a3c.c:

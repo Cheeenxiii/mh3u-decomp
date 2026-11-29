@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 
 void func_002fe29c(u8 *arg0, s32 arg1) {
     s32 temp_r0;
@@ -16,5 +16,5 @@ void func_002fe29c(u8 *arg0, s32 arg1) {
     if (arg1 > 0x34) {
         return;
     }
-    uIDCockpitItem_setId(temp_r0, arg1, 0);
+    cGUIInst_playSequence(temp_r0, arg1, 0);
 }

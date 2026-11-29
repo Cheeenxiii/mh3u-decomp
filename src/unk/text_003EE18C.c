@@ -12,7 +12,7 @@ struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uIDLobbyShoPaper1_DTI;
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 
 void *func_003ee18c(u32 size, u32 align)
 {
@@ -21,5 +21,5 @@ void *func_003ee18c(u32 size, u32 align)
 }
 
 void func_003ee1c4(u8 *arg0) {
-    uIDCockpitItem_setId(LD(s32, arg0, 0x1EC), 0x14, 0);
+    cGUIInst_playSequence(LD(s32, arg0, 0x1EC), 0x14, 0);
 }

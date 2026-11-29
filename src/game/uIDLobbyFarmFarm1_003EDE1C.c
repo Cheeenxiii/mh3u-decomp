@@ -1,12 +1,12 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 s32 uIDLobbyFarmFarm1_clearFlags(u8 *);
 s32 setFlags_00535d70(u8 *, s32, s32);
 
 void func_003ede1c(u8 *arg0) {
-    uIDCockpitItem_setId(LD(s32, arg0, 0x228), 0x14, 0);
+    cGUIInst_playSequence(LD(s32, arg0, 0x228), 0x14, 0);
     uIDLobbyFarmFarm1_clearFlags(arg0);
     setFlags_00535d70(arg0, LD(s32, arg0, 0x22C), 1);
     setFlags_00535d70(arg0, LD(s32, arg0, 0x1EC), 1);

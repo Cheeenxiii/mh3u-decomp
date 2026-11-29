@@ -6,7 +6,7 @@ s32 func_00323098(void **, s32, s32);
 s32 setString_00535ba4(u8 *, s32, s32);
 s32 strlen_00105564();
 s32 uDrawIDGUI_setVisible(void **, s32);
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 extern u8 *data_00c179d0;
 extern void **data_00c406a0;
 
@@ -37,7 +37,7 @@ void uIDLobbyTop_changeTab(u8 *arg0, u8 arg1) {
                     var_r2 = 0;
                     var_r1 = 5;
                 }
-                uIDCockpitItem_setId(temp_r0, var_r1, var_r2);
+                cGUIInst_playSequence(temp_r0, var_r1, var_r2);
                 setString_00535ba4(arg0, (*(s32 *)((u8 *)(arg0) + 0x3D4)), (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x8A, 0xA));
                 temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x3E4));
                 if (temp_r0_2 != NULL) {
@@ -60,7 +60,7 @@ void uIDLobbyTop_changeTab(u8 *arg0, u8 arg1) {
                     var_r2_2 = 0;
                     var_r1_2 = 7;
                 }
-                uIDCockpitItem_setId(temp_r0, var_r1_2, var_r2_2);
+                cGUIInst_playSequence(temp_r0, var_r1_2, var_r2_2);
                 setString_00535ba4(arg0, (*(s32 *)((u8 *)(arg0) + 0x3D4)), (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x8A, 0xA));
                 func_00277560(arg0, 4);
                 break;
@@ -74,7 +74,7 @@ void uIDLobbyTop_changeTab(u8 *arg0, u8 arg1) {
                         var_r2_3 = 0;
                         var_r1_3 = 4;
                     }
-                    uIDCockpitItem_setId(temp_r0, var_r1_3, var_r2_3);
+                    cGUIInst_playSequence(temp_r0, var_r1_3, var_r2_3);
                     setString_00535ba4(arg0, (*(s32 *)((u8 *)(arg0) + 0x3D4)), (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x8A, 9));
                 } else {
                     if (temp_r1 == 2) {
@@ -84,7 +84,7 @@ void uIDLobbyTop_changeTab(u8 *arg0, u8 arg1) {
                         var_r2_4 = 0;
                         var_r1_4 = 6;
                     }
-                    uIDCockpitItem_setId(temp_r0, var_r1_4, var_r2_4);
+                    cGUIInst_playSequence(temp_r0, var_r1_4, var_r2_4);
                     setString_00535ba4(arg0, (*(s32 *)((u8 *)(arg0) + 0x3D4)), (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x8A, 0x1B));
                 }
                 func_00277560(arg0, (*(s8 *)((u8 *)(arg0) + 0x698)));

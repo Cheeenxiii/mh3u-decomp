@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 s32 func_00535fa8(s32, s32, s32);
 s32 findEntryIndex_00a2dd74(s32, s32);
 u8 *init_00537520();
@@ -12,7 +12,7 @@ void func_00468b70(void)
 }
 
 void func_00468b74(s32 arg0) {
-    uIDCockpitItem_setId(findEntryIndex_00a2dd74(arg0, 9), 2, 0);
+    cGUIInst_playSequence(findEntryIndex_00a2dd74(arg0, 9), 2, 0);
     func_00535fa8(arg0, 0x19, 1);
 }
 

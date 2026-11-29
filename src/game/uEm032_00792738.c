@@ -4,7 +4,7 @@
 u32 func_00a347bc(void *self, u32 i);
 extern s32 data_00c42554;
 
-/* name: setMotionState */
+/* name: cDraw_setLayer */
 s32 uEm032_vf67(uEm032 *this) {
     u8 *temp_r4;
     u32 temp_r0;

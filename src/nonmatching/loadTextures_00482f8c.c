@@ -7,7 +7,7 @@ s32 func_00323098(void **, s32 *, s32);
 s32 printDebugMessage(s32, s32, s32);
 s32 strlen_00105564(s32 *);
 s32 uDrawIDGUI_setVisible(s32, s32);
-void uIDCockpitItem_setId(u8 *arg0, s32 arg1, s32 arg2);
+void cGUIInst_playSequence(u8 *arg0, s32 arg1, s32 arg2);
 extern void **data_00c406a0;
 extern s32 data_00c409d0;
 
@@ -19,7 +19,7 @@ void loadTextures_00482f8c(u8 *arg0) {
     uDrawIDGUI_setVisible((*(s32 *)((u8 *)(arg0) + 0x5D0)), 0);
     uDrawIDGUI_setVisible((*(s32 *)((u8 *)(arg0) + 0x5D4)), 1);
     uDrawIDGUI_setVisible((*(s32 *)((u8 *)(arg0) + 0x5D8)), 1);
-    uIDCockpitItem_setId((u8 *)(*(s32 *)((u8 *)(arg0) + 0x634)), 0x28, 1);
+    cGUIInst_playSequence((u8 *)(*(s32 *)((u8 *)(arg0) + 0x634)), 0x28, 1);
 
     temp_r5 = (*(void ***)((u8 *)(arg0) + 0x5FC));
     temp_r0 = (*(s32 *(**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 3, 0x1CD);

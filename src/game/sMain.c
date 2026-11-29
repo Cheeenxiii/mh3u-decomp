@@ -9,7 +9,7 @@ struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI sMain_DTI;
-extern void *func_00592720(void *self);
+extern void *sMain_ctor(void *self);
 
 static void *opnew(u32 size, u32 align)
 {
@@ -19,7 +19,7 @@ static void *opnew(u32 size, u32 align)
 void *sMain_createInstance(void)
 {
     void *p = opnew(0x288, 0x10);
-    if (p) return func_00592720(p);
+    if (p) return sMain_ctor(p);
     return p;
 }
 

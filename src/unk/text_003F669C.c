@@ -1,7 +1,7 @@
 #include "types.h"
 extern void *findEntryIndex_00a2dd74(void *self, s32 a);
-extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *self, s32 a, s32 b);
 void func_003f669c(void *self)
 {
-    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 9), 1, 0);
+    cGUIInst_playSequence(findEntryIndex_00a2dd74(self, 9), 1, 0);
 }

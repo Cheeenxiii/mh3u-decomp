@@ -13,7 +13,7 @@ typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI uIDLobbyShoNew_DTI;
 extern void *findEntryIndex_00a2dd74(void *self, s32 a);
-extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *self, s32 a, s32 b);
 
 void *func_00386cb0(u32 size, u32 align)
 {
@@ -23,5 +23,5 @@ void *func_00386cb0(u32 size, u32 align)
 
 void func_00386ce8(void *self)
 {
-    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 9), 1, 0);
+    cGUIInst_playSequence(findEntryIndex_00a2dd74(self, 9), 1, 0);
 }

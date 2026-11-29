@@ -4,7 +4,7 @@
 
 extern s32 data_00ca9ff8;
 
-s64 func_0043b4a8(void) {
+s64 nnOs_getTickFrequency(void) {
     s32 var_r0;
 
     var_r0 = LD(s32, &data_00ca9ff8, 0);

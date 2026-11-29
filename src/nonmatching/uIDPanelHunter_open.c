@@ -4,7 +4,7 @@
 s32 func_00394430(u8 *, s32);
 s32 func_005358a4(u8 *, s32, s32);
 s32 setFlags_00535d70(u8 *, s32, s32);
-s32 uIDCockpitItem_setId(s32, s8, s32);
+s32 cGUIInst_playSequence(s32, s8, s32);
 s32 uIDPanelHunter_updateState(u8 *, s32);
 s32 uIDPanelHunter_updateText(u8 *);
 s32 updateState_0054937c(u8 *);
@@ -24,7 +24,7 @@ void uIDPanelHunter_open(u8 *arg0) {
     }
     temp_r0_2 = (*(s32 *)((u8 *)(arg0) + 0x358));
     if (temp_r0_2 != 0) {
-        uIDCockpitItem_setId(temp_r0_2, 0xC, 0);
+        cGUIInst_playSequence(temp_r0_2, 0xC, 0);
     }
     temp_r5 = (*(s32 *)((u8 *)(arg0) + 0x2A0));
     if (temp_r5 != 0) {
@@ -45,7 +45,7 @@ void uIDPanelHunter_open(u8 *arg0) {
     if ((*(u8 *)((u8 *)(arg0) + 0x6C8)) == 1) {
         temp_r0_4 = (*(s32 *)((u8 *)(arg0) + 0x344));
         if (temp_r0_4 != 0) {
-            uIDCockpitItem_setId(temp_r0_4, (*(s8 *)((u8 *)(arg0) + 0x5AA)), 0);
+            cGUIInst_playSequence(temp_r0_4, (*(s8 *)((u8 *)(arg0) + 0x5AA)), 0);
         }
         updateState_0054937c(arg0);
         func_005358a4(arg0, 1, 0);

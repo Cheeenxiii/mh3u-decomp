@@ -1,14 +1,14 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 uIDCockpitItem_setId(s32, s32, s32);
+s32 cGUIInst_playSequence(s32, s32, s32);
 u8 *func_00974308();
 extern s32 uIDLobbyStamp_vftable;
 
 typedef s32 VFn37(u8 *);
 void func_0030377c(u8 *arg0) {
     VCALL(arg0, 0x37, VFn37)(arg0);
-    uIDCockpitItem_setId(LD(s32, arg0, 0x1EC), 2, 0);
+    cGUIInst_playSequence(LD(s32, arg0, 0x1EC), 2, 0);
 }
 
 void func_003037a8(void) {

@@ -8,7 +8,7 @@ struct T { P(struct TV) vt; struct { u32 a : 14; u32 b14 : 1; u32 c : 1; u32 st 
 extern void updateState_0054937c(T *self, f32 a);
 extern void func_00535fa8(T *self, s32 a, s32 b);
 extern void *findEntryIndex_00a2dd74(void *self, s32 a);
-extern void uIDCockpitItem_setId(void *self, s32 a, s32 b);
+extern void cGUIInst_playSequence(void *self, s32 a, s32 b);
 extern void *func_00a2dd50(void *self, s32 a, s32 b);
 extern void setPositionIfChanged(void *self, V4 *v);
 /* the bit-14 clear must sit in its own basic block: an if folded after inlining */
@@ -23,7 +23,7 @@ void uIDOptGameLoad_vf58(T *self)
     updateState_0054937c(self, 1.0f);
     func_00535fa8(self, 4, 0);
     { f32 x = 160.0f, y = 70.0f; v.x = x; v.y = y; }
-    uIDCockpitItem_setId(findEntryIndex_00a2dd74(self, 0xc), 100, 0);
+    cGUIInst_playSequence(findEntryIndex_00a2dd74(self, 0xc), 100, 0);
     setPositionIfChanged(func_00a2dd50(self, 0x18, 1), &v);
     self->b.st = 2;
     setB14(self, 1);

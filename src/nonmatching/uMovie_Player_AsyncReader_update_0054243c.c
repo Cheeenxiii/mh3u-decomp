@@ -8,8 +8,8 @@ s32 func_004ed5c4(s32, s32);
 s32 func_004ed62c();
 u64 func_0093a930(void *, u32);
 s32 lock_0010b640(u8 *);
-s32 uMovie_Player_AsyncReader_release(u8 *);
-s32 uMovie_Player_AsyncReader_release_0010a724(u8 *);
+s32 MtCriticalSection_enter(u8 *);
+s32 MtCriticalSection_leave(u8 *);
 
 void uMovie_Player_AsyncReader_update_0054243c(u8 *arg0) {
     s32 r;
@@ -23,7 +23,7 @@ void uMovie_Player_AsyncReader_update_0054243c(u8 *arg0) {
         if (*(u8 *)(arg0 + 0x7E) != 0) {
             return;
         }
-        uMovie_Player_AsyncReader_release(arg0);
+        MtCriticalSection_enter(arg0);
         if (*(u8 *)(arg0 + 0x7C) != 0) {
             if (func_004ed62c() == 2) {
                 func_004ed59c();
@@ -34,7 +34,7 @@ void uMovie_Player_AsyncReader_update_0054243c(u8 *arg0) {
                 *(u8 *)(arg0 + 0x7C) = 0;
             }
         }
-        uMovie_Player_AsyncReader_release_0010a724(arg0);
+        MtCriticalSection_leave(arg0);
         if (*(u8 *)(arg0 + 0x7D) == 0) {
             func_0093a930(arg0, 0x1F4);
         }

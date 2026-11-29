@@ -1,5 +1,5 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: setMotionState */
+/* name: cDraw_setLayer */
 #include "types.h"
 
 s32 func_00659070(u8 *arg0);

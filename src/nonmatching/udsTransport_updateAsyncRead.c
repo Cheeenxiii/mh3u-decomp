@@ -8,7 +8,7 @@ void udsTransport_updateAsyncRead(uMovie_Player_AsyncReader *this, int *param_2,
     int iVar2;
     long long uVar3;
 
-    uMovie_Player_AsyncReader_release(this);
+    MtCriticalSection_enter(this);
     iVar1 = 0xd1611004;
     if (*(int *)((char *)this + 0xa4) == 1) {
         *(int *)((char *)this + 0xc8) = 0;
@@ -28,5 +28,5 @@ void udsTransport_updateAsyncRead(uMovie_Player_AsyncReader *this, int *param_2,
     if (param_2 != 0) {
         *param_2 = iVar2;
     }
-    uMovie_Player_AsyncReader_release_0010a724(this);
+    MtCriticalSection_leave(this);
 }
