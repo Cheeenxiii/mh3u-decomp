@@ -1,119 +1,104 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: sEnemy_searchTargetEnemy */
-#include "game/sEnemy.h"
+/* name: searchTargetEnemy */
 #include "types.h"
+#include "game/sEnemy.h"
 
 s32 func_005bd81c(void *self, s32 a, s32 b);
 u8 func_0069d558(u8 *arg0);
 s32 func_0083582c(s32 arg0);
 extern s32 data_00c30538;
 
-s32 sEnemy_searchTargetEnemy_005c13f8(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
+s32 sEnemy_searchTargetEnemy_005c13f8(sEnemy *self, u8 *arg1, s32 arg2, s32 arg3) {
     s32 sp0;
-    s32 temp_r1_2;
-    s32 var_r0_3;
-    s32 var_r8;
-    u8 *temp_r1_3;
-    u8 *var_r0_2;
-    u8 *var_r4;
-    u8 temp_r0_2;
-    u8 temp_r7_2;
-    u8 var_r0;
-    u8 var_r1;
-    u8 *temp_fp;
-    u8 *temp_r0;
-    u8 *temp_r0_3;
-    u8 *temp_r1;
-    u8 *temp_r4;
-    u8 *temp_r7;
+    s32 i;
+    u8 *info;
+    u8 *enemy;
+    u8 *list;
+    u8 *node;
+    u8 *arr;
+    u8 b;
+    u8 c;
+    s32 k;
+    u32 m;
 
     sp0 = 2;
-    temp_fp = *(u8 **)(&data_00c30538 + (*arg1 * 4));
-    if ((temp_fp != NULL) && ((*(u8 *)(temp_fp + 2)) != 0)) {
-        var_r8 = 0;
-loop_4:
-        temp_r0 = (u8 *)(arg0 + (var_r8 * 4));
-        temp_r1 = *(u8 **)(temp_r0 + 0x14);
-        if (temp_r1 != NULL) {
-            temp_r1_2 = (*(s32 *)(temp_r1 + 4)) & 7;
-            if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
-                *(u8 **)(temp_r0 + 0x14) = NULL;
-                temp_r1 = NULL;
+    info = (u8 *)(*(s32 *)((u8 *)&data_00c30538 + ((*(u8 *)arg1) * 4)));
+    if (info == NULL || *(u8 *)(info + 2) == 0) {
+        return 2;
+    }
+    for (i = 0; i < 0x20; i++) {
+        enemy = *(u8 **)((u8 *)self + 0x14 + i * 4);
+        if (enemy != NULL) {
+            m = *(u32 *)(enemy + 4) & 7;
+            if (m != 2 && m != 1) {
+                *(u32 *)((u8 *)self + 0x14 + i * 4) = 0;
             }
         }
-        temp_r4 = *(u8 **)(temp_r0 + 0x14);
-        if ((temp_r4 != NULL) && (func_0083582c((s32)temp_r4) == 0)) {
-            temp_r0_2 = *(u8 *)(temp_r4 + 0xE3F);
-            if ((temp_r0_2 != 0xB) && (temp_r0_2 != 0xE)) {
-                if ((arg3 == 1) && (*(u8 *)(temp_r4 + 0xD63) == 3)) {
-                    if (func_0069d558(temp_r4) == 0) {
-                        goto block_19;
-                    }
-                    goto block_44;
+        enemy = *(u8 **)((u8 *)self + 0x14 + i * 4);
+        if (enemy == NULL) {
+            continue;
+        }
+        if (func_0083582c((s32)enemy) != 0) {
+            continue;
+        }
+        if (enemy[0xe3f] == 0xb || enemy[0xe3f] == 0xe) {
+            continue;
+        }
+        if (arg3 == 1) {
+            if (enemy[0xd63] == 3) {
+                if (func_0069d558(enemy) != 0) {
+                    continue;
                 }
-block_19:
-                if (!((*(u8 *)(temp_fp + 2)) & ~(*(u32 *)(temp_r4 + 0xDEC))) && (*(u8 *)(temp_r4 + 0xD63) != *(u8 *)(temp_fp + 1))) {
-                    temp_r7_2 = *(u8 *)(temp_r4 + 0xE3B);
-                    if (temp_r7_2 == arg2) {
-                        sp0 = 0;
-                    } else {
-                        temp_r0_3 = *(u8 **)(&data_00c30538 + (*arg1 * 4));
-                        if ((temp_r0_3 != NULL) && (var_r4 = *(u8 **)(temp_r0_3 + 8), (var_r4 != NULL)) && (var_r0 = *var_r4, (var_r0 != 0xFF))) {
-loop_28:
-                            if (func_005bd81c((void *)arg0, *(u8 *)(arg1 + 0x17), var_r0) != 0) {
-                                if ((*var_r4) != 0xFF) {
-                                    var_r0_2 = *(u8 **)(var_r4 + 4);
-                                    var_r1 = *var_r0_2;
-                                    if (var_r1 != 0xFF) {
-loop_31:
-                                        if (var_r1 != arg2) {
-                                            var_r0_2 += 8;
-                                            var_r1 = *var_r0_2;
-                                            if (var_r1 == 0xFF) {
-
-                                            } else {
-                                                goto loop_31;
+            }
+        }
+        if ((*(u8 *)(info + 2) & ~*(u32 *)(enemy + 0xdec)) != 0) {
+            continue;
+        }
+        if (enemy[0xd63] == *(u8 *)(info + 1)) {
+            continue;
+        }
+        b = enemy[0xe3b];
+        if (b == arg2) {
+            return 0;
+        }
+        list = (u8 *)(*(s32 *)((u8 *)&data_00c30538 + ((*(u8 *)arg1) * 4)));
+        if (list != NULL) {
+            node = *(u8 **)(list + 8);
+            if (node != NULL) {
+                c = *node;
+                if (c != 0xff) {
+                    do {
+                        if (func_005bd81c(self, *(u8 *)(arg1 + 0x17), c) != 0) {
+                            if (*node != 0xff) {
+                                node = *(u8 **)(node + 4);
+                                c = *node;
+                                if (c != 0xff) {
+                                    while (c != arg2) {
+                                        node += 8;
+                                        c = *node;
+                                        if (c == 0xff) {
+                                            break;
+                                        }
+                                    }
+                                    if (c == arg2 && node != NULL) {
+                                        arr = *(u8 **)(node + 4);
+                                        k = 0;
+                                        while (arr[k] != 0xff) {
+                                            if (arr[k] == b) {
+                                                sp0 = 1;
+                                                break;
                                             }
-                                        } else if ((var_r1 != 0xFF) && (var_r0_2 != NULL)) {
-                                            temp_r1_3 = *(u8 **)(var_r0_2 + 4);
-                                            var_r0_3 = 0;
-                                            if (*temp_r1_3 != 0xFF) {
-loop_41:
-                                                if (*(temp_r1_3 + var_r0_3) == temp_r7_2) {
-                                                    sp0 = 1;
-                                                } else {
-                                                    var_r0_3 += 1;
-                                                    if (*(temp_r1_3 + var_r0_3) != 0xFF) {
-                                                        goto loop_41;
-                                                    }
-                                                }
-                                            }
+                                            k++;
                                         }
                                     }
                                 }
-                            } else {
-                                var_r4 += 8;
-                                var_r0 = *var_r4;
-                                if (var_r0 == 0xFF) {
-
-                                } else {
-                                    goto loop_28;
-                                }
                             }
+                            break;
                         }
-                        goto block_44;
-                    }
-                } else {
-                    goto block_44;
+                        node += 8;
+                        c = *node;
+                    } while (c != 0xff);
                 }
-            } else {
-                goto block_44;
-            }
-        } else {
-block_44:
-            var_r8 += 1;
-            if (var_r8 < 0x20) {
-                goto loop_4;
             }
         }
     }

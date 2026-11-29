@@ -1,6 +1,6 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_002b6820(void)
+void aHarborSquare_vf9(void)
 {
 }

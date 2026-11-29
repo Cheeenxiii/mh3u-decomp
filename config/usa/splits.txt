@@ -4978,9 +4978,6 @@ nonmatching/func_002b5d68.c:
 nonmatching/showMessageByType.c:
 	.text       start:0x002B679C end:0x002B681C
 
-nonmatching/func_002b6820.c:
-	.text       start:0x002B6820 end:0x002B6918
-
 nonmatching/uIDLobbyPost_updateLobbyFlags.c:
 	.text       start:0x002B69AC end:0x002B6A58
 
@@ -5377,8 +5374,14 @@ game/aDevelopStage_002CAF40.c:
 game/aHarborSquare.c:
 	.text       start:0x002CAF78 end:0x002CAF7C
 
+nonmatching/aHarborSquare_vf7.c:
+	.text       start:0x002CAF7C end:0x002CB038
+
 unk/text_002CB5DC.c:
 	.text       start:0x002CB5DC end:0x002CB5E0
+
+nonmatching/aHarborSquare_vf9.c:
+	.text       start:0x002CB5E0 end:0x002CB684
 
 game/aHarborSquare_002CB698.c:
 	.text       start:0x002CB698 end:0x002CB6C4
@@ -6991,6 +6994,9 @@ nonmatching/func_0034fdfc.c:
 unk/text_0034FE68.c:
 	.text       start:0x0034FE68 end:0x0034FE74
 
+nonmatching/func_0035010c.c:
+	.text       start:0x0035010C end:0x00350198
+
 game/uIDCommonEquip_00350780.c:
 	.text       start:0x00350780 end:0x003507A8
 
@@ -7110,6 +7116,9 @@ unk/text_00365E18.c:
 
 nonmatching/setGraphicsMode.c:
 	.text       start:0x00367A24 end:0x00367A6C
+
+nonmatching/uIDCommonPauch_setFlag.c:
+	.text       start:0x003683E0 end:0x003684D0
 
 game/uIDLobbyFarmFarm1_003684D0.c:
 	.text       start:0x003684D0 end:0x00368630
@@ -8725,9 +8734,6 @@ nonmatching/func_003d7224.c:
 nonmatching/uIDMakeCharacter_incrementColorIndex.c:
 	.text       start:0x003D72F4 end:0x003D735C
 
-nonmatching/uIDMakeCharacter_update_003d77e4.c:
-	.text       start:0x003D77E4 end:0x003D7968
-
 game/uIDMakeCharacter_003D7980.c:
 	.text       start:0x003D7980 end:0x003D79E4
 
@@ -10126,7 +10132,7 @@ game/uIDCommonModuleRoot.c:
 game/uIDLobbyCanteenRoot.c:
 	.text       start:0x0042CD94 end:0x0042CD98
 
-nonmatching/func_0042cfc0.c:
+unk/text_0042CFC0.c:
 	.text       start:0x0042CFC0 end:0x0042D004
 
 unk/text_0042D2C0.c:
@@ -10983,6 +10989,9 @@ nonmatching/func_00464384.c:
 
 nonmatching/uIDLobbyGuildCardView_vf53.c:
 	.text       start:0x0046440C end:0x004644A0
+
+nonmatching/uIDLobbyGuildCardView_vf54.c:
+	.text       start:0x004644A0 end:0x00464544
 
 game/uIDLobbyGuildCardView_00464550.c:
 	.text       start:0x00464550 end:0x0046456C
@@ -16483,9 +16492,6 @@ nonmatching/func_006212e4.c:
 unk/text_00621484.c:
 	.text       start:0x00621484 end:0x00621488
 
-nonmatching/uMovie_Player_AsyncReader_update_00621488.c:
-	.text       start:0x00621488 end:0x00621588
-
 nonmatching/func_00621c00.c:
 	.text       start:0x00621C00 end:0x00621C44
 
@@ -17320,6 +17326,9 @@ nonmatching/func_0069d558.c:
 game/uEm003_0069E74C.c:
 	.text       start:0x0069E74C end:0x0069E750
 
+nonmatching/func_0069e750.c:
+	.text       start:0x0069E750 end:0x0069E794
+
 game/uEm003_0069E9A0.c:
 	.text       start:0x0069E9A0 end:0x0069E9EC
 
@@ -17955,9 +17964,6 @@ game/uEm026_00780CA4.c:
 
 unk/text_00781454.c:
 	.text       start:0x00781454 end:0x00781550
-
-nonmatching/func_00783298.c:
-	.text       start:0x00783298 end:0x00783460
 
 game/uEm027.c:
 	.text       start:0x0078399C end:0x00783A80
@@ -20133,6 +20139,9 @@ unk/text_008A59CC.c:
 
 game/uKemuri.c:
 	.text       start:0x008A5A20 end:0x008A5A4C
+
+nonmatching/func_008a60b0.c:
+	.text       start:0x008A60B0 end:0x008A6178
 
 game/uPlayer_008A62B4.c:
 	.text       start:0x008A62B4 end:0x008A6348

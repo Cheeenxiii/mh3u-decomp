@@ -433,7 +433,6 @@ nonmatching/uIDLobbyPost_setState.c	0	0x002B3B5C	0x002B3BE4
 nonmatching/func_002b4704.c	1	0x002B4704	0x002B4750
 nonmatching/func_002b5d68.c	0	0x002B5D68	0x002B5E7C
 nonmatching/showMessageByType.c	0	0x002B679C	0x002B681C
-nonmatching/func_002b6820.c	0	0x002B6820	0x002B6918
 nonmatching/uIDLobbyPost_updateLobbyFlags.c	0	0x002B69AC	0x002B6A58
 nonmatching/func_002b6a5c.c	0	0x002B6A5C	0x002B6AF4
 nonmatching/func_002b6afc.c	0	0x002B6AFC	0x002B6B40
@@ -467,6 +466,8 @@ nonmatching/MtGeomPlaneXZ_vf52.c	0	0x002C9444	0x002C9490
 nonmatching/func_002c9bc0.c	0	0x002C9BC0	0x002C9C60
 nonmatching/dtor_002ca48c.c	0	0x002CA488	0x002CA4F8
 nonmatching/MtGeomPlaneXZ_vf64.c	0	0x002CA4FC	0x002CA564
+nonmatching/aHarborSquare_vf7.c	0	0x002CAF7C	0x002CB038
+nonmatching/aHarborSquare_vf9.c	0	0x002CB5E0	0x002CB684
 nonmatching/cAIFSMCluster_vf6.c	0	0x002CBD5C	0x002CBD9C
 nonmatching/cAIFSMCluster_dtor.c	0	0x002CBDD4	0x002CBE14
 nonmatching/releaseChildren.c	0	0x002CBF64	0x002CBFE4
@@ -614,6 +615,7 @@ nonmatching/func_0034df68.c	0	0x0034DF68	0x0034DFA8
 nonmatching/func_0034eb44.c	0	0x0034EB44	0x0034EBA0
 nonmatching/func_0034fd9c.c	0	0x0034FD9C	0x0034FDF8
 nonmatching/func_0034fdfc.c	0	0x0034FDFC	0x0034FE64
+nonmatching/func_0035010c.c	0	0x0035010C	0x00350198
 nonmatching/func_0035116c.c	0	0x0035116C	0x00351220
 nonmatching/uIDCommonEquip_createFromData.c	0	0x00354DBC	0x00354E80
 nonmatching/func_00355080.c	0	0x00355080	0x00355144
@@ -632,6 +634,7 @@ nonmatching/func_0035bff8.c	0	0x0035BFF8	0x0035C0E4
 nonmatching/func_00363d88.c	0	0x00363D88	0x00363DEC
 nonmatching/func_003654ac.c	0	0x003654AC	0x003654D0
 nonmatching/setGraphicsMode.c	0	0x00367A24	0x00367A6C
+nonmatching/uIDCommonPauch_setFlag.c	0	0x003683E0	0x003684D0
 nonmatching/func_00368da4.c	0	0x00368DA4	0x00368DF8
 nonmatching/uIDCommonPauch_setPouchItem.c	0	0x0036A840	0x0036AAA8
 nonmatching/uIDCommonFrame_dtor.c	0	0x0036F818	0x0036F87C
@@ -775,7 +778,6 @@ nonmatching/uIDMakeCharacter_setVisible.c	0	0x003D5C84	0x003D5CD4
 nonmatching/func_003d6d54.c	0	0x003D6D54	0x003D7098
 nonmatching/func_003d7224.c	0	0x003D7224	0x003D7278
 nonmatching/uIDMakeCharacter_incrementColorIndex.c	0	0x003D72F4	0x003D735C
-nonmatching/uIDMakeCharacter_update_003d77e4.c	0	0x003D77E4	0x003D7968
 nonmatching/func_003d79e4.c	0	0x003D79E4	0x003D7D30
 nonmatching/func_003d9650.c	0	0x003D9650	0x003D998C
 nonmatching/func_003d99a0.c	0	0x003D99A0	0x003D99D0
@@ -870,7 +872,6 @@ nonmatching/initStatus_0042a4c4.c	0	0x0042A4C4	0x0042A514
 nonmatching/uIDCommonCustomRoot_vf58.c	0	0x0042A600	0x0042A670
 nonmatching/uIDCommonHunterNote_setupHunterNoteText.c	0	0x0042B3D8	0x0042B624
 nonmatching/uIDCommonInfoDialog_vf59.c	0	0x0042B7E0	0x0042B914
-nonmatching/func_0042cfc0.c	0	0x0042CFC0	0x0042D004
 nonmatching/uIDLobbyFisheryRoot_vf16.c	0	0x0042E154	0x0042E300
 nonmatching/func_0042ee2c.c	0	0x0042EE2C	0x0042EE7C
 nonmatching/func_0042f238.c	0	0x0042F238	0x0042F2B4
@@ -937,6 +938,7 @@ nonmatching/func_0046325c.c	0	0x0046325C	0x004632D8
 nonmatching/uIDLobbyGuildCardView_vf58.c	0	0x00463E90	0x00464064
 nonmatching/func_00464384.c	0	0x00464384	0x00464408
 nonmatching/uIDLobbyGuildCardView_vf53.c	0	0x0046440C	0x004644A0
+nonmatching/uIDLobbyGuildCardView_vf54.c	0	0x004644A0	0x00464544
 nonmatching/uIDLobbyGuildCardView_updateCursor.c	0	0x00464570	0x0046478C
 nonmatching/uIDLobbyGuildCardView_init.c	0	0x00466350	0x00466418
 nonmatching/func_00466444.c	0	0x00466444	0x00466488
@@ -1495,7 +1497,6 @@ nonmatching/func_0061ed88.c	0	0x0061ED88	0x0061EDC0
 nonmatching/func_0061ee94.c	0	0x0061EE94	0x0061EEEC
 nonmatching/func_00620098.c	0	0x00620098	0x006200FC
 nonmatching/func_006212e4.c	0	0x006212E4	0x00621358
-nonmatching/uMovie_Player_AsyncReader_update_00621488.c	0	0x00621488	0x00621588
 nonmatching/func_00621c00.c	0	0x00621C00	0x00621C44
 nonmatching/func_00621fb0.c	0	0x00621FB0	0x00621FF4
 nonmatching/func_00621ff8.c	0	0x00621FF8	0x00622034
@@ -1594,6 +1595,7 @@ nonmatching/func_0068ea80.c	0	0x0068EA7C	0x0068EABC
 nonmatching/updateDemoSequence_0069322c.c	0	0x0069322C	0x00693368
 nonmatching/uEm003_vf79.c	0	0x0069D43C	0x0069D554
 nonmatching/func_0069d558.c	0	0x0069D558	0x0069D580
+nonmatching/func_0069e750.c	0	0x0069E750	0x0069E794
 nonmatching/func_006a1ce8.c	0	0x006A1CE8	0x006A1DAC
 nonmatching/func_006a4d00.c	0	0x006A4D00	0x006A4D24
 nonmatching/uEm004_vf66.c	0	0x006A9714	0x006A9798
@@ -1651,7 +1653,6 @@ nonmatching/func_00779214.c	0	0x00779214	0x00779354
 nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
 nonmatching/func_0077eb54.c	0	0x0077EB54	0x0077EC00
 nonmatching/func_0077f104.c	0	0x0077F104	0x0077F238
-nonmatching/func_00783298.c	0	0x00783298	0x00783460
 nonmatching/uEm027_vf46.c	0	0x00785324	0x00785368
 nonmatching/uEm027_vf6.c	0	0x00785524	0x00785568
 nonmatching/func_007872b8.c	0	0x007872B8	0x00787464
@@ -1854,6 +1855,7 @@ nonmatching/init_008a21d4.c	0	0x008A21D4	0x008A2234
 nonmatching/uIDFont_removeGlyph.c	0	0x008A5318	0x008A537C
 nonmatching/uIDFont_vf12.c	0	0x008A5754	0x008A578C
 nonmatching/uIDFont_dtor.c	0	0x008A595C	0x008A59C0
+nonmatching/func_008a60b0.c	0	0x008A60B0	0x008A6178
 nonmatching/uPlayer_startMotion_008a6348.c	0	0x008A6348	0x008A64DC
 nonmatching/func_008a64dc.c	0	0x008A64DC	0x008A64FC
 nonmatching/func_008a6f0c.c	0	0x008A6F0C	0x008A6F40
