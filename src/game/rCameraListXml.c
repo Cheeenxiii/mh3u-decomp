@@ -1,5 +1,7 @@
 #include "types.h"
 
+// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent2/b5/func_001E536C.cpp
+int func_0032c0e0(void *self) { return 1; }
 void **MtDTI_allocator(s32 *);
 s32 forEachReverse(u8 *, s32 *, s32, s32);
 s32 rCameraListXml_vf15(u8 *);
@@ -9,6 +11,7 @@ extern s32 rCameraListXml_vftable;
 extern s32 rCameraList_DTI;
 extern s32 rCameraListXml_DTI;
 extern s32 rCameraListXml_CameraInfo_vf0;
+
 
 void rCameraListXml_vf1(u8 *arg0) {
     s32 temp_r4;

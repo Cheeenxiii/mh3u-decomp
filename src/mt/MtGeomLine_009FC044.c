@@ -9,6 +9,8 @@ extern void calcSphereIntersection(void *line, void *a, void *b, void *c, void *
 extern void intersectRayPlane_00209720(void *line, void *a, void *b, void *c, void *d);
 extern void calcSphereHitPos(void *line, void *a, void *b, void *c, void *d);
 extern void intersectsSphere(void *line, void *a, void *b, void *c, void *d);
+// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
+int func_009fc0e0(void *self) { return 0; }
 
 struct FormatState *func_009fc044(void)
 {
@@ -44,3 +46,4 @@ void MtGeomLine_vf41(u8 *self, void *a, void *b, void *c)
 {
     intersectsSphere(self + 8, a, 0, c, 0);
 }
+

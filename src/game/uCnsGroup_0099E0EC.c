@@ -1,5 +1,9 @@
 #include "types.h"
 
+// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
+int func_0099e140(void *self) { return 0; }
+int func_0099e148(void *self) { return 0; }
+
 void func_0099e0ec(void)
 {
 }
@@ -21,4 +25,10 @@ void uCnsGroup_vf30(u8 *arg0, s32 arg1) {
         return;
     }
     (*(s32 (**)(u8 *))((u8 *)(temp_r0_2) + 0x64))(arg0);
+}
+
+
+
+void func_0099e150(void)
+{
 }

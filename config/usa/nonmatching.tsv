@@ -353,7 +353,6 @@ nonmatching/aHarborGuild_vf7.c	0	0x0028F23C	0x0028F314
 nonmatching/aHarborGuild_vf8.c	0	0x0028F75C	0x0028F894
 nonmatching/aVillageFarm_vf8.c	0	0x0028FC00	0x0028FCB4
 nonmatching/func_002910c0.c	0	0x002910C0	0x00291140
-nonmatching/cGUIInstText_vf20.c	0	0x00294650	0x00294778
 nonmatching/release_00295624.c	0	0x00295624	0x00295668
 nonmatching/cGUIInstText_vf36.c	0	0x00295D00	0x00295D70
 nonmatching/destroy_00297620.c	0	0x0029761C	0x00297664
@@ -613,7 +612,6 @@ nonmatching/func_00389b38.c	0	0x00389B38	0x00389BC8
 nonmatching/func_00389f28.c	0	0x00389F28	0x00389F74
 nonmatching/uIDPanelCustom_isInTouchArea.c	0	0x0038B544	0x0038B5D8
 nonmatching/uIDPanelCustom_releaseCustomParts.c	0	0x0038B730	0x0038B7BC
-nonmatching/uIDPanelCustom_isUniqueId.c	0	0x0038EEA8	0x0038EF14
 nonmatching/uIDPanelCustom_closePanel.c	0	0x0038F174	0x0038F294
 nonmatching/func_0038f2a4.c	0	0x0038F2A4	0x0038F3A0
 nonmatching/func_003904e0.c	0	0x003904E0	0x00390614
@@ -779,7 +777,6 @@ nonmatching/cParticleGenerator_update.c	0	0x004063B0	0x004064A0
 nonmatching/func_00407368.c	0	0x00407368	0x004073B0
 nonmatching/func_0040b4ac.c	0	0x0040B4AC	0x0040B4F8
 nonmatching/func_0040cf54.c	0	0x0040CF54	0x0040D048
-nonmatching/cParticleGenerator_spawnParticle_0040d4c8.c	0	0x0040D4C8	0x0040D538
 nonmatching/func_0040f240.c	0	0x0040F240	0x0040F280
 nonmatching/cParticleGeneratorLine_vf19.c	0	0x00411E5C	0x00411E7C
 nonmatching/uIDCockpitShareBox_vf59.c	0	0x00418350	0x004183C8
@@ -814,7 +811,6 @@ nonmatching/uIDPanelButtonMulti_vf69.c	0	0x00435314	0x00435360
 nonmatching/uIDPanelButtonMultiCrosskey_addEntry.c	0	0x00435548	0x0043559C
 nonmatching/uIDPanelScrollGuild_vf54.c	0	0x00436A24	0x00436AF4
 nonmatching/func_004371e0.c	0	0x004371E0	0x0043730C
-nonmatching/uMaterialVjobPatAnm_vf18.c	0	0x00437F00	0x00437F48
 nonmatching/func_00438008.c	0	0x00438008	0x0043808C
 nonmatching/func_00438398.c	0	0x00438398	0x0043841C
 nonmatching/func_0043b4a8.c	0	0x0043B4A8	0x0043B4C8
@@ -966,7 +962,6 @@ nonmatching/func_004e5c94.c	0	0x004E5C94	0x004E5CC0
 nonmatching/func_004e5dac.c	0	0x004E5DAC	0x004E5DE8
 nonmatching/func_004e63bc.c	0	0x004E63BC	0x004E63FC
 nonmatching/getInstance_004e77f0.c	0	0x004E77F0	0x004E785C
-nonmatching/func_004e7afc.c	0	0x004E7AFC	0x004E7C10
 nonmatching/func_004e80dc.c	0	0x004E80DC	0x004E814C
 nonmatching/svcSendSyncRequest_127.c	0	0x004E87E8	0x004E8824
 nonmatching/svcSendSyncRequest_3.c	0	0x004E89AC	0x004E89E4
@@ -1015,7 +1010,6 @@ nonmatching/init_004f4270.c	0	0x004F4270	0x004F42AC
 nonmatching/updateDownloadTask.c	0	0x004F484C	0x004F4A58
 nonmatching/svcCloseHandle_9.c	0	0x004F4B84	0x004F4BC4
 nonmatching/setState_004f5618.c	0	0x004F5618	0x004F5644
-nonmatching/release_004f5874.c	0	0x004F5874	0x004F58C8
 nonmatching/setName_004f6164.c	0	0x004F6164	0x004F61D4
 nonmatching/setString_004f61d8.c	0	0x004F61D8	0x004F624C
 nonmatching/ScopedLock_ctor_004f6678.c	0	0x004F6678	0x004F66DC
@@ -1341,7 +1335,6 @@ nonmatching/getInstance_00616b04.c	0	0x00616B04	0x00616B5C
 nonmatching/updateTimers.c	0	0x00616E3C	0x00616EA8
 nonmatching/checkAnySlotFree.c	0	0x00616F24	0x00617014
 nonmatching/func_0061713c.c	0	0x0061713C	0x00617188
-nonmatching/release_00617188.c	0	0x00617188	0x006171D8
 nonmatching/func_00617448.c	0	0x00617448	0x006174B4
 nonmatching/func_0061d654.c	0	0x0061D654	0x0061D694
 nonmatching/func_0061ecb0.c	0	0x0061ECB0	0x0061ED00
@@ -1404,7 +1397,6 @@ nonmatching/func_00648b48.c	0	0x00648B48	0x00648B80
 nonmatching/uAinpc_playMotion.c	0	0x0064A170	0x0064A1C8
 nonmatching/func_0065470c.c	0	0x0065470C	0x0065483C
 nonmatching/func_00655974.c	0	0x00655974	0x006559E0
-nonmatching/func_00658930.c	0	0x00658930	0x006589CC
 nonmatching/func_006617ec.c	0	0x006617EC	0x00661834
 nonmatching/func_00666144.c	0	0x00666144	0x00666164
 nonmatching/uAinpc_updateState_0066802c.c	0	0x0066802C	0x00668144
@@ -1486,7 +1478,6 @@ nonmatching/uEm019_vf49.c	0	0x00738298	0x0073853C
 nonmatching/uEm019_vf46.c	0	0x0073EEC8	0x0073EF50
 nonmatching/uEm019_vf67.c	0	0x0073EF50	0x0073F170
 nonmatching/uEm020_vf45.c	0	0x0074C0C4	0x0074C108
-nonmatching/uEm020_vf68.c	0	0x0074C7C0	0x0074C814
 nonmatching/uEm020_vf9.c	0	0x0074C8D0	0x0074C9B0
 nonmatching/func_0074fb14.c	0	0x0074FB14	0x0074FB78
 nonmatching/uEm022_vf45.c	0	0x007553D4	0x00755448
@@ -1502,13 +1493,11 @@ nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
 nonmatching/func_0077eb54.c	0	0x0077EB54	0x0077EC00
 nonmatching/func_0077f104.c	0	0x0077F104	0x0077F238
 nonmatching/func_00783298.c	0	0x00783298	0x00783460
-nonmatching/uEm027_vf46.c	0	0x00785324	0x00785368
 nonmatching/uEm027_vf6.c	0	0x00785524	0x00785568
 nonmatching/func_007872b8.c	0	0x007872B8	0x00787464
 nonmatching/func_0078c6f8.c	0	0x0078C6F8	0x0078C88C
 nonmatching/uEm030_vf56.c	0	0x0078D65C	0x0078D6E0
 nonmatching/func_0078ecd0.c	0	0x0078ECC4	0x0078ED2C
-nonmatching/func_00794674.c	0	0x00794674	0x0079478C
 nonmatching/uEm033_vf49.c	0	0x00796A50	0x00796CF4
 nonmatching/func_007970d8.c	0	0x007970D8	0x007971E4
 nonmatching/func_00799134.c	0	0x00799134	0x007991AC
@@ -1899,7 +1888,6 @@ nonmatching/pushElement_00989bfc.c	0	0x00989BFC	0x00989C44
 nonmatching/sLtRender_isDisplayActive.c	0	0x0098C584	0x0098C5E0
 nonmatching/func_0098cd54.c	0	0x0098CD54	0x0098CD8C
 nonmatching/func_00990da4.c	0	0x00990DA4	0x00990DD0
-nonmatching/func_00991338.c	0	0x00991338	0x009913EC
 nonmatching/setName_009917e4.c	0	0x009917E4	0x0099181C
 nonmatching/sResource_addResource.c	0	0x00991F1C	0x00991FA4
 nonmatching/checkThreadId.c	0	0x009934A0	0x0099350C

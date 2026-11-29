@@ -1,9 +1,2 @@
-#include "types.h"
-
-extern s32 cResource_vftable;
-
-void cResource_dtor_0097e108(u8 *arg0) {
-    (*(s32 **)((u8 *)(arg0) + 0)) = &cResource_vftable;
-    (*(s16 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s16 *)((u8 *)(arg0) + 6)) = 0;
-}
+// From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
+int func_0097dfe8(void *self) { return 0; }

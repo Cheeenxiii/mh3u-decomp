@@ -1,8 +1,8 @@
-// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
-struct FormatState;
-extern struct FormatState sCollision_Collider_DTI;
-
-struct FormatState *func_00a070f8(void)
-{
-    return &sCollision_Collider_DTI;
+// From albw-decomp-ai (MIT, (c) its authors): src/work7/gpt20/func_0048E8AC.cpp
+extern void *data_00b6c148[];
+extern void **MtArray_dtor_0087169c(void **);
+void **sCollision_Collider_dtor_0018d7c0(void **self) {
+    void **p = self;
+    *p++ = data_00b6c148;
+    return MtArray_dtor_0087169c(p) - 1;
 }

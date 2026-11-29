@@ -26,6 +26,8 @@ extern struct FormatState data_00c130e8;
 extern struct FormatState data_00c13a10;
 extern struct FormatState data_00c14698;
 extern struct FormatState data_00c15be8;
+// From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_00102C24.cpp
+void *func_005aed0c(void) { return (void *)0xc16b80; }
 
 struct FormatState *func_005aebec(void)
 {
@@ -146,3 +148,4 @@ struct FormatState *func_005aed00(void)
 {
     return &data_00c15be8;
 }
+
