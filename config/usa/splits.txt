@@ -3805,6 +3805,9 @@ unk/text_002705A8.c:
 unk/text_00270700.c:
 	.text       start:0x00270700 end:0x00270728
 
+nonmatching/uGameEffect_vf9.c:
+	.text       start:0x00270728 end:0x0027078C
+
 unk/text_002707A8.c:
 	.text       start:0x002707A8 end:0x002707AC
 
@@ -4080,6 +4083,9 @@ mt/MtGeomSphere_002846BC.c:
 
 nonmatching/func_0028496c.c:
 	.text       start:0x0028496C end:0x0028498C
+
+nonmatching/MtNetRanking_vf13.c:
+	.text       start:0x00284994 end:0x00284A24
 
 mt/MtNetRanking.c:
 	.text       start:0x00284C1C end:0x00284C3C
@@ -10279,7 +10285,7 @@ nonmatching/func_0043471c.c:
 nonmatching/uIDPanelButtonGuild_vf68.c:
 	.text       start:0x004347E0 end:0x0043482C
 
-nonmatching/func_004348cc.c:
+unk/text_004348CC.c:
 	.text       start:0x004348CC end:0x004348F4
 
 game/uIDPanelButtonGuild.c:
@@ -11116,11 +11122,8 @@ unk/text_0046C3D4.c:
 nonmatching/nDraw_VramAllocator_appendNodeToList.c:
 	.text       start:0x0046C3D8 end:0x0046C3FC
 
-nonmatching/MtCtrPhysicalAllocator_vf12.c:
-	.text       start:0x0046C3FC end:0x0046C44C
-
 mt/MtCtrPhysicalAllocator.c:
-	.text       start:0x0046C44C end:0x0046C460
+	.text       start:0x0046C3FC end:0x0046C460
 
 mt/MtCtrPhysicalAllocator_0046C460.c:
 	.text       start:0x0046C460 end:0x0046C474
@@ -13993,6 +13996,9 @@ unk/text_00537988.c:
 unk/text_005379BC.c:
 	.text       start:0x005379BC end:0x005379DC
 
+nonmatching/func_00537a80.c:
+	.text       start:0x00537A80 end:0x00537AE8
+
 nonmatching/init_00537bbc.c:
 	.text       start:0x00537BBC end:0x00537BEC
 
@@ -14274,6 +14280,9 @@ unk/text_005422B8.c:
 
 unk/text_00542438.c:
 	.text       start:0x00542438 end:0x0054243C
+
+nonmatching/uMovie_Player_AsyncReader_update_0054243c.c:
+	.text       start:0x0054243C end:0x005424FC
 
 nonmatching/init_005431b8.c:
 	.text       start:0x005431B4 end:0x0054321C
@@ -15492,6 +15501,9 @@ nonmatching/checkMagic.c:
 
 unk/text_005ABE68.c:
 	.text       start:0x005ABE68 end:0x005ABE6C
+
+mt/MtTree/Node.c:
+	.text       start:0x005ABF48 end:0x005ABFD4
 
 unk/text_005ABFD4.c:
 	.text       start:0x005ABFD4 end:0x005ABFD8
@@ -17884,6 +17896,9 @@ unk/text_0077E9D8.c:
 game/uEm026.c:
 	.text       start:0x0077F03C end:0x0077F054
 
+nonmatching/func_0077f104.c:
+	.text       start:0x0077F104 end:0x0077F238
+
 game/uEm026_00780CA4.c:
 	.text       start:0x00780CA4 end:0x00780D54
 
@@ -19291,6 +19306,9 @@ unk/text_0086ABD4.c:
 unk/text_0086AD10.c:
 	.text       start:0x0086AD10 end:0x0086AD14
 
+nonmatching/func_0086ad14.c:
+	.text       start:0x0086AD14 end:0x0086ADE8
+
 nonmatching/func_0086b91c.c:
 	.text       start:0x0086B91C end:0x0086B960
 
@@ -20329,6 +20347,9 @@ unk/text_008EC1AC.c:
 game/uPlayerTest_008EC1F4.c:
 	.text       start:0x008EC1F4 end:0x008EC228
 
+nonmatching/func_008ec228.c:
+	.text       start:0x008EC228 end:0x008EC2C4
+
 game/uPlayer_008ECC88.c:
 	.text       start:0x008ECC88 end:0x008ECCB8
 
@@ -20470,8 +20491,14 @@ game/uPlayer_008F9590.c:
 game/uPlayer_008F96C8.c:
 	.text       start:0x008F96C8 end:0x008F97D0
 
+nonmatching/uPlayerPreview_setUnitParam.c:
+	.text       start:0x008F98E8 end:0x008F99AC
+
 unk/text_008F9B54.c:
 	.text       start:0x008F9B54 end:0x008F9B98
+
+nonmatching/uPlayerPreview_setupUnit.c:
+	.text       start:0x008F9E50 end:0x008F9EE0
 
 game/uPlayerPreview_008F9F8C.c:
 	.text       start:0x008F9F8C end:0x008FA04C
@@ -20616,6 +20643,9 @@ unk/text_00907F74.c:
 
 game/uPlayer_00907FA4.c:
 	.text       start:0x00907FA4 end:0x00908040
+
+nonmatching/func_00908040.c:
+	.text       start:0x00908040 end:0x009080CC
 
 game/uPlayerPreview_00908114.c:
 	.text       start:0x00908114 end:0x00908178
@@ -21368,6 +21398,9 @@ engine/nNetwork/Transport/ConnectConfig.c:
 	.text       start:0x0094D40C end:0x0094D440
 
 engine/nNetwork/Transport/BroadcastConfig.c:
+	.text       start:0x0094D830 end:0x0094D8E4
+
+engine/nNetwork/Transport/BroadcastConfig_0094D8E8.c:
 	.text       start:0x0094D8E8 end:0x0094D91C
 
 unk/text_0094E0C0.c:

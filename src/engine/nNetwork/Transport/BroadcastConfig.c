@@ -1,14 +1,13 @@
-typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-extern Alloc *MtDTI_allocator(void *dti);
-typedef struct { void *vt; } Obj;
-extern char data_00b76a74[];
-extern char nNetwork_Transport_BroadcastConfig_DTI[];
-static __inline Obj *dtor(Obj *self) { self->vt = data_00b76a74; return self; }
-static __inline void del(Obj *p) { Alloc *a = MtDTI_allocator(nNetwork_Transport_BroadcastConfig_DTI); a->vt->free(a, p); }
+#include "types.h"
+#include "engine/nNetwork/Transport/BroadcastConfig.h"
+extern void *initData(void *, void *, const char *, void *, s32, s32);
+extern void insertNode_00319e20(void *, void *);
 
-void func_0094d8ec(Obj *self)
+
+void nNetwork_Transport_BroadcastConfig_vf4(u8 *self, void *list)
 {
-    del(dtor(self));
+    s32 prop[14];
+    insertNode_00319e20(list, initData(prop, self, "mSequence", self + 0x224, 0, 0));
+    insertNode_00319e20(list, initData(prop, self, "Interval", self + 0x210, 0, 0));
+    insertNode_00319e20(list, initData(prop, self, "Rate", self + 0x214, 0, 0));
 }

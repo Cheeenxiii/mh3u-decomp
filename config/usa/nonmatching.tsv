@@ -323,6 +323,7 @@ nonmatching/func_002641dc.c	0	0x002641DC	0x00264210
 nonmatching/func_002644e4.c	0	0x002644E4	0x00264510
 nonmatching/startMotion_00264780.c	0	0x00264780	0x002647EC
 nonmatching/uGameCamera_updateCamera_0026953c.c	0	0x0026953C	0x00269598
+nonmatching/uGameEffect_vf9.c	0	0x00270728	0x0027078C
 nonmatching/func_002726b8.c	0	0x002726B8	0x002726D8
 nonmatching/uStageScheduler_dtor_002726e4.c	0	0x002726E0	0x0027271C
 nonmatching/uHazeFilter_dtor.c	0	0x002733E4	0x00273464
@@ -348,6 +349,7 @@ nonmatching/func_002843bc.c	0	0x002843BC	0x002843DC
 nonmatching/func_00284554.c	0	0x00284554	0x0028457C
 nonmatching/func_00284638.c	0	0x00284638	0x002846B4
 nonmatching/func_0028496c.c	0	0x0028496C	0x0028498C
+nonmatching/MtNetRanking_vf13.c	0	0x00284994	0x00284A24
 nonmatching/func_00284c3c.c	0	0x00284C3C	0x00284C5C
 nonmatching/func_00285ea8.c	0	0x00285EA8	0x00285ED8
 nonmatching/MtNetObject_destroy.c	0	0x00285F88	0x00285FCC
@@ -876,7 +878,6 @@ nonmatching/uIDLobbyFarmFarm1_setFarmState_004316e8.c	0	0x004316E8	0x00431788
 nonmatching/uIDPanelButtonArrow_vf58.c	0	0x004343E0	0x0043459C
 nonmatching/func_0043471c.c	0	0x0043471C	0x00434754
 nonmatching/uIDPanelButtonGuild_vf68.c	0	0x004347E0	0x0043482C
-nonmatching/func_004348cc.c	0	0x004348CC	0x004348F4
 nonmatching/setVisible_00434974.c	0	0x00434974	0x004349E0
 nonmatching/uIDPanelButtonGuild_vf67.c	0	0x00434B04	0x00434B50
 nonmatching/uIDPanelButtonGuild_vf58.c	0	0x00434B54	0x00434D4C
@@ -949,7 +950,6 @@ nonmatching/nDraw_VramAllocator_unlink.c	0	0x0046C0A4	0x0046C0D8
 nonmatching/removeTimer.c	0	0x0046C0DC	0x0046C3A4
 nonmatching/nDraw_VramAllocator_unlink_0046c3a4.c	0	0x0046C3A4	0x0046C3D4
 nonmatching/nDraw_VramAllocator_appendNodeToList.c	0	0x0046C3D8	0x0046C3FC
-nonmatching/MtCtrPhysicalAllocator_vf12.c	0	0x0046C3FC	0x0046C44C
 nonmatching/cParticleGeneratorLine_vf15.c	0	0x0046D10C	0x0046D178
 nonmatching/func_00471d90.c	0	0x00471D90	0x00471DCC
 nonmatching/func_00471eac.c	0	0x00471EAC	0x00471FAC
@@ -1238,6 +1238,7 @@ nonmatching/uID_vf55.c	0	0x005371F8	0x00537238
 nonmatching/func_005376f0.c	0	0x005376F0	0x00537740
 nonmatching/func_00537868.c	0	0x00537868	0x00537898
 nonmatching/func_00537898.c	0	0x00537898	0x005378BC
+nonmatching/func_00537a80.c	0	0x00537A80	0x00537AE8
 nonmatching/init_00537bbc.c	0	0x00537BBC	0x00537BEC
 nonmatching/func_00537d10.c	0	0x00537D10	0x00537D78
 nonmatching/func_00537ef0.c	0	0x00537EF0	0x00537F48
@@ -1257,6 +1258,7 @@ nonmatching/func_0053ff50.c	0	0x0053FF50	0x0053FF8C
 nonmatching/pop_0053ff8c.c	0	0x0053FF8C	0x0053FFD4
 nonmatching/sGUI_vf18.c	0	0x005403D8	0x00540420
 nonmatching/func_00541900.c	0	0x00541900	0x0054196C
+nonmatching/uMovie_Player_AsyncReader_update_0054243c.c	0	0x0054243C	0x005424FC
 nonmatching/init_005431b8.c	0	0x005431B4	0x0054321C
 nonmatching/sPad_dtor_00543960.c	0	0x00543960	0x00543ABC
 nonmatching/func_005453b0.c	0	0x005453B0	0x00545400
@@ -1637,6 +1639,7 @@ nonmatching/uEm025_vf72.c	0	0x00775318	0x00775364
 nonmatching/uEm025_vf16.c	0	0x00775DA4	0x00775DF4
 nonmatching/func_00779214.c	0	0x00779214	0x00779354
 nonmatching/uEm026_vf37.c	0	0x0077E228	0x0077E28C
+nonmatching/func_0077f104.c	0	0x0077F104	0x0077F238
 nonmatching/uEm027_vf46.c	0	0x00785324	0x00785368
 nonmatching/uEm027_vf6.c	0	0x00785524	0x00785568
 nonmatching/func_007872b8.c	0	0x007872B8	0x00787464
@@ -1775,6 +1778,7 @@ nonmatching/func_00867884.c	0	0x00867884	0x008678E0
 nonmatching/reserve_008679a4.c	0	0x008679A4	0x00867A04
 nonmatching/func_008686f8.c	0	0x008686F8	0x00868744
 nonmatching/uMovie_Player_Decoder_stop.c	0	0x00869BF4	0x00869C70
+nonmatching/func_0086ad14.c	0	0x0086AD14	0x0086ADE8
 nonmatching/func_0086b91c.c	0	0x0086B91C	0x0086B960
 nonmatching/waitEvent_0086b964.c	0	0x0086B964	0x0086B9B8
 nonmatching/destroy_0086ba9c.c	0	0x0086BA9C	0x0086BAF0
@@ -1869,6 +1873,7 @@ nonmatching/func_008ea914.c	0	0x008EA914	0x008EAA7C
 nonmatching/uPlayer_calcMoveDirection.c	0	0x008EAE10	0x008EAF08
 nonmatching/func_008eb2c0.c	0	0x008EB2C0	0x008EB370
 nonmatching/func_008ec0c8.c	0	0x008EC0C8	0x008EC14C
+nonmatching/func_008ec228.c	0	0x008EC228	0x008EC2C4
 nonmatching/func_008ed524.c	0	0x008ED524	0x008ED54C
 nonmatching/uPlayer_getMotionCategory.c	0	0x008ED550	0x008ED678
 nonmatching/uPlayer_setTransform.c	0	0x008EF480	0x008EF514
@@ -1884,6 +1889,8 @@ nonmatching/func_008f35a8.c	0	0x008F35A8	0x008F35F8
 nonmatching/func_008f3bc8.c	0	0x008F3BC8	0x008F3CDC
 nonmatching/func_008f3cfc.c	0	0x008F3CFC	0x008F3DAC
 nonmatching/func_008f3f48.c	0	0x008F3F48	0x008F3FA0
+nonmatching/uPlayerPreview_setUnitParam.c	0	0x008F98E8	0x008F99AC
+nonmatching/uPlayerPreview_setupUnit.c	0	0x008F9E50	0x008F9EE0
 nonmatching/func_008fa1ec.c	0	0x008FA1EC	0x008FA25C
 nonmatching/func_008fa3a4.c	0	0x008FA3A4	0x008FA488
 nonmatching/func_008faaf8.c	0	0x008FAAF8	0x008FAC04
@@ -1904,6 +1911,7 @@ nonmatching/uPlayer_clearMorphTargets.c	0	0x009040F4	0x00904144
 nonmatching/clearEntries_00904148.c	0	0x00904148	0x009041AC
 nonmatching/uPlayerPreview_applyUnitParam.c	0	0x009055F4	0x00905680
 nonmatching/func_009062a0.c	0	0x009062A0	0x00906314
+nonmatching/func_00908040.c	0	0x00908040	0x009080CC
 nonmatching/func_0090820c.c	0	0x0090820C	0x00908240
 nonmatching/uPlayer_update_00908244.c	0	0x00908244	0x009082EC
 nonmatching/func_00909394.c	0	0x00909394	0x00909464
