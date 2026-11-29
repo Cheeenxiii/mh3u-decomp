@@ -1,11 +1,24 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 rSoundAttributeSe_cSoundAttributeSeData_DTI;
-
-void rSoundAttributeSe_cSoundAttributeSeData_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&rSoundAttributeSe_cSoundAttributeSeData_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void func_003e9fcc(u8 *self, u8 *arg1) {
+    if (arg1 != NULL) {
+        (*(s32 *)((u8 *)(self) + 4)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
+        (*(s32 *)((u8 *)(self) + 8)) = (s32) (*(s32 *)((u8 *)(arg1) + 8));
+        (*(s32 *)((u8 *)(self) + 0xC)) = (s32) (*(s32 *)((u8 *)(arg1) + 0xC));
+        (*(s32 *)((u8 *)(self) + 0x10)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x10));
+        (*(s32 *)((u8 *)(self) + 0x14)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x14));
+        (*(s32 *)((u8 *)(self) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x18));
+        (*(s32 *)((u8 *)(self) + 0x1C)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x1C));
+        (*(s32 *)((u8 *)(self) + 0x20)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x20));
+        (*(s32 *)((u8 *)(self) + 0x24)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x24));
+        (*(s32 *)((u8 *)(self) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x28));
+        (*(s32 *)((u8 *)(self) + 0x2C)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x2C));
+        (*(s32 *)((u8 *)(self) + 0x30)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x30));
+        (*(s32 *)((u8 *)(self) + 0x34)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x34));
+        (*(s32 *)((u8 *)(self) + 0x38)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x38));
+        (*(s32 *)((u8 *)(self) + 0x3C)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x3C));
+        (*(s32 *)((u8 *)(self) + 0x40)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x40));
+        (*(s32 *)((u8 *)(self) + 0x44)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x44));
+        (*(u8 *)((u8 *)(self) + 0x48)) = (u8) (*(u8 *)((u8 *)(arg1) + 0x48));
+    }
 }

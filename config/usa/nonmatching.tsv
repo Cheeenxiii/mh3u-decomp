@@ -643,7 +643,6 @@ nonmatching/func_003adbb8.c	0	0x003ADBB8	0x003ADC10
 nonmatching/func_003adc10.c	0	0x003ADC10	0x003ADC8C
 nonmatching/MtNetObject_deleteThis.c	0	0x003ADC94	0x003ADCC4
 nonmatching/isFlagSet.c	0	0x003AE048	0x003AE094
-nonmatching/cGUIInstMessage_vf22.c	0	0x003AE268	0x003AE298
 nonmatching/cGUIInstMessage_vf10.c	0	0x003AFAC0	0x003AFAF8
 nonmatching/setSlot.c	0	0x003B1828	0x003B1888
 nonmatching/func_003b1f40.c	0	0x003B1F40	0x003B1FB4
@@ -665,11 +664,8 @@ nonmatching/uEffect013_Mahi_vf16.c	0	0x003B7D24	0x003B7DF0
 nonmatching/func_003b8918.c	0	0x003B8918	0x003B896C
 nonmatching/func_003b9114.c	0	0x003B9114	0x003B9140
 nonmatching/releaseEntries_003b91ac.c	0	0x003B91AC	0x003B91F8
-nonmatching/func_003ba6e8.c	0	0x003BA6E8	0x003BA718
 nonmatching/uIDLobbyMyhRoot_vf16.c	0	0x003BE200	0x003BE398
-nonmatching/uIDLobbyShoCha3_vf54.c	0	0x003C1940	0x003C1998
 nonmatching/uIDLobbyShoCha6_vf54.c	0	0x003C3254	0x003C32D0
-nonmatching/uIDOptPanelMode_vf58.c	0	0x003C3838	0x003C386C
 nonmatching/updatePartsState.c	0	0x003C3AEC	0x003C3BAC
 nonmatching/uIDResultCommon_vf58.c	0	0x003C401C	0x003C4078
 nonmatching/uStageAnimation_vf4.c	0	0x003C46D0	0x003C4BA0
@@ -686,8 +682,6 @@ nonmatching/func_003c6c1c.c	0	0x003C6C1C	0x003C6C5C
 nonmatching/init_003c71fc.c	0	0x003C71FC	0x003C7268
 nonmatching/cMHSoundSequence_dtor_003c72d8.c	0	0x003C72D8	0x003C7324
 nonmatching/cParticleManager_dtor.c	0	0x003C8D98	0x003C8DE4
-nonmatching/func_003c8e30.c	0	0x003C8E30	0x003C8E64
-nonmatching/func_003c96a4.c	0	0x003C96A4	0x003C96D8
 nonmatching/func_003c9cb8.c	0	0x003C9CB8	0x003C9CE8
 nonmatching/cResource_allocEntries.c	0	0x003C9D04	0x003C9D4C
 nonmatching/rAIConditionTree_ConstStringNode_dtor.c	0	0x003CA9A8	0x003CAA14
@@ -700,9 +694,7 @@ nonmatching/processLobbyMessage.c	0	0x003CC974	0x003CCAF4
 nonmatching/uCrossFadeFilter_dtor.c	0	0x003CE15C	0x003CE1B0
 nonmatching/func_003ce69c.c	0	0x003CE69C	0x003CE6C0
 nonmatching/initState_003cea68.c	0	0x003CEA68	0x003CEAB4
-nonmatching/uGameEffectModel_vf10.c	0	0x003CF224	0x003CF290
 nonmatching/init_003cf290.c	0	0x003CF290	0x003CF300
-nonmatching/uIDCommonMixlist_vf58.c	0	0x003D06A0	0x003D083C
 nonmatching/uIDMakeCharacter_createEffect.c	0	0x003D0F68	0x003D0FCC
 nonmatching/uIDContinuePlate_vf58.c	0	0x003D0FD8	0x003D1020
 nonmatching/uIDLobbyKakoRoot_vf16.c	0	0x003D3284	0x003D339C
@@ -736,7 +728,6 @@ nonmatching/uMultiBlurFilter_vf23.c	0	0x003E2EC4	0x003E2F20
 nonmatching/MtClipboardStream_vf16.c	0	0x003E3F8C	0x003E3FFC
 nonmatching/RpcNetSystem_Core_vf1.c	0	0x003E44F0	0x003E4548
 nonmatching/getColor.c	0	0x003E48CC	0x003E4944
-nonmatching/cGUIInstAnimVariable_setSpeed.c	0	0x003E4AFC	0x003E4B38
 nonmatching/cGUIInstAnimation_vf11.c	0	0x003E5A64	0x003E5AD8
 nonmatching/cGUIObjTextureSet_vf4.c	0	0x003E5C98	0x003E5DAC
 nonmatching/setAllFlags.c	0	0x003E64B8	0x003E652C
@@ -747,23 +738,19 @@ nonmatching/func_003e963c.c	0	0x003E963C	0x003E96A0
 nonmatching/rSoundAttributeSe_dtor.c	0	0x003EA34C	0x003EA3C0
 nonmatching/uInfiniteLight_dtor.c	0	0x003EA8F4	0x003EA93C
 nonmatching/uAppUniformShadow_vf6.c	0	0x003EAA28	0x003EAA70
-nonmatching/uIDLobbyEShopRoot_vf58.c	0	0x003EB3FC	0x003EB46C
 nonmatching/uIDLobbyEShopRoot_vf16.c	0	0x003EB470	0x003EB508
 nonmatching/uIDLobbyFarmFarm1_vf58.c	0	0x003EB790	0x003EB8FC
 nonmatching/uIDLobbyFarmFarm2_vf58.c	0	0x003EBD00	0x003EBD60
-nonmatching/func_003ebdb8.c	0	0x003EBDB8	0x003EBDF4
 nonmatching/func_003ec058.c	0	0x003EC058	0x003EC144
 nonmatching/init_003ee08c.c	0	0x003EE08C	0x003EE104
 nonmatching/uIDLobbyShoPaper1_dtor.c	0	0x003EE108	0x003EE184
 nonmatching/uIDLobbyShoPaper2_vf58.c	0	0x003EE3BC	0x003EE43C
 nonmatching/uIDLobbyShoPaper3_vf57.c	0	0x003EE4C0	0x003EE538
 nonmatching/func_003ee53c.c	0	0x003EE53C	0x003EE584
-nonmatching/func_003ee91c.c	0	0x003EE91C	0x003EE99C
 nonmatching/uIDLobbyFarmFarm1_setFlag.c	0	0x003EFBAC	0x003EFCCC
 nonmatching/uIDLobbyShoTrade2_vf58.c	0	0x003F064C	0x003F08F0
 nonmatching/uIDLobbyShoTrade4_vf58.c	0	0x003F178C	0x003F1824
 nonmatching/uIDLobbyShoTrade4_vf53.c	0	0x003F182C	0x003F189C
-nonmatching/func_003f3bc4.c	0	0x003F3BC4	0x003F3C0C
 nonmatching/uIDMakeAppearance_vf59.c	0	0x003F3DC0	0x003F3E28
 nonmatching/func_003f57e8.c	0	0x003F57E8	0x003F588C
 nonmatching/func_003f5890.c	0	0x003F5890	0x003F59D8
@@ -777,7 +764,6 @@ nonmatching/RpcNetSystem_Entry_vf7.c	0	0x003FC4C4	0x003FC500
 nonmatching/RpcNetSystem_Entry_vf6.c	0	0x003FC504	0x003FC544
 nonmatching/setTarget_003fc7b4.c	0	0x003FC7B0	0x003FC824
 nonmatching/cColliderNodeParam_dtor.c	0	0x003FD0D8	0x003FD138
-nonmatching/func_003ffef0.c	0	0x003FFEF0	0x003FFF58
 nonmatching/func_00403b14.c	0	0x00403B14	0x00403B40
 nonmatching/func_00407368.c	0	0x00407368	0x004073B0
 nonmatching/func_0040b4ac.c	0	0x0040B4AC	0x0040B4F8
@@ -785,7 +771,6 @@ nonmatching/func_0040cf54.c	0	0x0040CF54	0x0040D048
 nonmatching/cParticleGenerator_spawnParticle_0040d4c8.c	0	0x0040D4C8	0x0040D538
 nonmatching/func_0040f240.c	0	0x0040F240	0x0040F280
 nonmatching/cParticleGeneratorLine_vf19.c	0	0x00411E5C	0x00411E7C
-nonmatching/checkState.c	0	0x00415AE8	0x00415B50
 nonmatching/uIDCockpitShareBox_vf59.c	0	0x00418350	0x004183C8
 nonmatching/uIDLobbyChachaRoot_dtor_0041a9cc.c	0	0x0041A9CC	0x0041ACEC
 nonmatching/func_0041b760.c	0	0x0041B760	0x0041B784
@@ -1842,7 +1827,6 @@ nonmatching/uPlayerPreview_update_0093539c.c	0	0x0093539C	0x00935564
 nonmatching/uPlayer_dtor_00936958.c	0	0x00936958	0x00936B30
 nonmatching/uPopSub_vf16.c	0	0x00936B80	0x00936C10
 nonmatching/resizeBuffer.c	0	0x00936E68	0x00936ED4
-nonmatching/func_00937008.c	0	0x00937008	0x00937028
 nonmatching/uShadow_vf27.c	0	0x009384E8	0x00938548
 nonmatching/unpackColorToFloat.c	0	0x00938550	0x009385C0
 nonmatching/func_0093938c.c	0	0x0093938C	0x009393F0

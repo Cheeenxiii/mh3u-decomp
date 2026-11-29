@@ -1,15 +1,11 @@
 #include "types.h"
 
-s32 cGUIMessageAnalyzer_dtor_00424888(s32 *);
-s32 func_00422c74(s32 *, s32);
-s32 init_00424738(s32 *, u8 *);
+f64 collectItemIds(s32 arg0, u8 *arg1);
+extern s32 data_00ca8924;
 
-void cGUIInstMessage_vf23(u8 *arg0) {
-    s32 sp0[26];
-
-    if ((*(s32 *)((u8 *)(arg0) + 0xDC)) != 0) {
-        init_00424738(sp0, arg0);
-        func_00422c74(sp0, (*(s32 *)((u8 *)(arg0) + 0xDC)));
-        cGUIMessageAnalyzer_dtor_00424888(sp0);
-    }
+void cGUIInstMessage_vf22(u8 *self) {
+    collectItemIds(data_00ca8924, self + 0xDC);
+    (*(s32 *)((u8 *)(self) + 0xDC)) = 0;
+    (*(f32 *)((u8 *)(self) + 0xE0)) = 0.0f;
+    (*(f32 *)((u8 *)(self) + 0xE4)) = 0.0f;
 }
