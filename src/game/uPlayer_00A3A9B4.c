@@ -24,3 +24,7 @@ s32 uPlayer_isJointNoEqual(u8 *arg0, s32 arg1, s32 arg2) {
 u8 func_00a3a9e0(u8 *arg0) {
     return (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x56));
 }
+
+f32 func_00a3a9ec(u8 *self) {
+    return (*(f32 *)((u8 *)((*(void **)((u8 *)(self) + 0xD5C))) + 0x120));
+}

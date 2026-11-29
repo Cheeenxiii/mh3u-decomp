@@ -9,3 +9,11 @@ s32 func_00862ee4(u8 *arg0) {
     }
     return (*(s32 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xA0))) + 0x20C)) + (temp_r1 * 0xA8);
 }
+
+void func_00862f14(u8 *arg0, s8 arg1) {
+    (*(s8 *)((u8 *)(arg0) + 0x95)) = arg1;
+}
+
+void func_00862f1c(u8 *arg0, s8 arg1) {
+    (*(s8 *)((u8 *)(arg0) + 0x98)) = arg1;
+}

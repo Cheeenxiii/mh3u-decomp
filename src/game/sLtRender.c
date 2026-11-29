@@ -1,6 +1,8 @@
 #include "types.h"
 
-void func_0098e8ac(u8 *self) {
-    (*(s32 *)((u8 *)((self + 0x6800)) + 0x3C4)) = 0;
-    (*(s32 *)((u8 *)((self + 0x4000)) + 0x2BC0)) = 0;
+void sLtRender_render_00989464(s32 arg0);
+void func_0098e064(u8 *arg0) {
+    if (!((*(s32 *)((u8 *)(arg0) + 0x6BB0)) & 0x400)) {
+        sLtRender_render_00989464((s32) arg0);
+    }
 }

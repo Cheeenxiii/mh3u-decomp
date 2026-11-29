@@ -14,3 +14,7 @@ s32 func_00a29dd8(u8 *arg0) {
     }
     return -1;
 }
+
+s32 func_00a29dfc(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0xD0)) & 1;
+}

@@ -1,0 +1,41 @@
+#include "types.h"
+
+typedef struct MtDTI { void *vt; } MtDTI;
+extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
+extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
+extern void func_002ea25c(void *);
+extern u8 data_00c45470;
+extern MtDTI uAinpcPreview_DTI, uAinpc_DTI;
+extern void *data_00b6da18;
+extern u8 svcExitProcess;
+extern u8 data_00c45598;
+extern u8 data_00c45828;
+extern u8 data_00c45830;
+
+static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
+{
+    MtDTI *d = MtDTI_MtDTI(self, name, parent, size, 0, 0, 0);
+    d->vt = &data_00b6da18;
+    return d;
+}
+void func_00a8b194(void)
+{
+    func_004f643c(&data_00c45470, 9999, 12, 31, 23, 59, 59);
+    func_00a443b0(ctor(&uAinpcPreview_DTI, "uAinpcPreview", &uAinpc_DTI, 0x16d0), func_002ea25c, &svcExitProcess);
+}
+
+void func_00a8b234(void)
+{
+    func_004f643c(&data_00c45598, 9999, 12, 31, 23, 59, 59);
+}
+
+void func_00a8b274(void)
+{
+    func_004f643c(&data_00c45828, 9999, 12, 31, 23, 59, 59);
+}
+
+void func_00a8b2b4(void)
+{
+    func_004f643c(&data_00c45830, 9999, 12, 31, 23, 59, 59);
+}

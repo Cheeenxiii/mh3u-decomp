@@ -1,3 +1,5 @@
+#include "types.h"
+
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef int s32;
 typedef struct { u8 type; u8 val; u16 id; } Key;
 typedef struct { u8 pad[0x94]; u8 **tbl; } S;
@@ -5,6 +7,8 @@ typedef struct { u8 pad[0xd]; u8 fd; } EA;
 typedef struct { u8 pad[0x14]; u8 f14; u8 pad2[7]; } EB;
 typedef struct { u8 pad[0x11]; u8 f11; u8 pad2[0x52]; } EC;
 extern EA *func_00893008(S *self, u32 type, u32 id);
+u8 * func_0057ab30(s32 arg0);
+
 static __inline EB *getB(S *self, u8 type, u16 id)
 {
     u8 **t = self->tbl;
@@ -53,4 +57,8 @@ u8 func_00894d64(S *self, Key *k)
     }
     if (r > 3) r = 0;
     return r;
+}
+
+u8 func_00894e7c(s32 arg0, s32 arg1) {
+    return *func_0057ab30(arg1);
 }

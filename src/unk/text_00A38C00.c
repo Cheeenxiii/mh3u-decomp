@@ -9,3 +9,6 @@ s32 func_00a38c00(u8 *arg0) {
     return (*(s32 *)((u8 *)(arg0) + 0x14));
 }
 
+u32 func_00a38c10(u8 *arg0) {
+    return (u32) ((*(s32 *)((u8 *)(arg0) + 0x1A0)) << 8) >> 0x18;
+}

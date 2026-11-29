@@ -22,3 +22,11 @@ s32 func_00a3c50c(u8 *self) {
     }
     return temp_r1 - temp_r0;
 }
+
+s32 func_00a3c534(u8 *self) {
+    return ((*(s32 *)((u8 *)(self) + 8)) - ((*(s32 *)((u8 *)(self) + 0x550)) + (*(s32 *)((u8 *)((self + 0x550)) + 4)))) - 9;
+}
+
+s32 func_00a3c550(u8 *self) {
+    return (*(s32 *)((u8 *)(self) + 0x550));
+}

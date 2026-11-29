@@ -14,3 +14,6 @@ void func_0097dff4(void *a)
     func_009936c0(data_00ca8980, a);
 }
 
+void func_0097e010(u8 *arg0, s32 arg1) {
+    (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) (((u32) ((*(s32 *)((u8 *)(arg0) + 0x50)) << 0x15) >> 0x15) | (arg1 << 0xB));
+}

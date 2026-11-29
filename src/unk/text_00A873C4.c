@@ -1,0 +1,21 @@
+#include "types.h"
+typedef struct MtDTI { void *vt; } MtDTI;
+extern void *func_004f643c(void *self, s32 year, s32 month, s32 day, s32 hour, s32 min, s32 sec);
+extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
+extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
+extern void func_002cba94(void *);
+extern u8 data_00b85640;
+extern MtDTI aVillageHouse_DTI, aAppAreaBase_DTI;
+extern void *data_00b6d83c;
+extern u8 svcExitProcess;
+static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
+{
+    MtDTI *d = MtDTI_MtDTI(self, name, parent, size, 0, 0, 0);
+    d->vt = &data_00b6d83c;
+    return d;
+}
+void func_00a873c4(void)
+{
+    func_004f643c(&data_00b85640, 9999, 12, 31, 23, 59, 59);
+    func_00a443b0(ctor(&aVillageHouse_DTI, "aVillageHouse", &aAppAreaBase_DTI, 0x20), func_002cba94, &svcExitProcess);
+}

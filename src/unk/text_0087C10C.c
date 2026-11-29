@@ -1,4 +1,4 @@
-
+#include "types.h"
 
 typedef int s32; typedef unsigned char u8; typedef unsigned int u32; typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
@@ -54,3 +54,6 @@ V4 updateLerp(Self *self, f32 t) {
     return e->sample(key, trk->param, 0.0f);
 }
 
+f32 func_0087c2ac(u8 *arg0) {
+    return (f32) (*(u32 *)((u8 *)(arg0) + 0xC));
+}

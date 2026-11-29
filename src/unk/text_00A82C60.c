@@ -1,0 +1,18 @@
+#include "types.h"
+typedef struct MtDTI { void *vt; } MtDTI;
+extern MtDTI *MtDTI_MtDTI(MtDTI *self, const char *name, MtDTI *parent, u32 size, u32 a, u32 b, u32 c);
+extern int func_00a443b0(void *obj, void (*dtor)(void *), void *dso);
+extern void func_00266bd0(void *);
+extern MtDTI uFreeCamera_DTI, uCamera_DTI;
+extern void *data_00b6cf7c;
+extern u8 svcExitProcess;
+static __inline MtDTI *ctor(MtDTI *self, const char *name, MtDTI *parent, u32 size)
+{
+    MtDTI *d = MtDTI_MtDTI(self, name, parent, size, 0, 0, 0);
+    d->vt = &data_00b6cf7c;
+    return d;
+}
+void func_00a82c60(void)
+{
+    func_00a443b0(ctor(&uFreeCamera_DTI, "uFreeCamera", &uCamera_DTI, 0x100), func_00266bd0, &svcExitProcess);
+}

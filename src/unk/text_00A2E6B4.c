@@ -19,3 +19,7 @@ s32 func_00a2e6d8(u8 *arg0) {
     }
     return 1;
 }
+
+s32 func_00a2e6f4(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 4)) & 7;
+}

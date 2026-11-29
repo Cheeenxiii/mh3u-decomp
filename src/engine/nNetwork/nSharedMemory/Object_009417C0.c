@@ -13,3 +13,7 @@ void nNetwork_nSharedMemory_Object_vf13(s32 arg0, u8 *arg1) {
         var_r4 += 1;
     } while (var_r4 < 0x10);
 }
+
+s32 func_00941818(u8 *self) {
+    return (s32) (self + 0x60);
+}

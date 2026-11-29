@@ -14,3 +14,7 @@ struct FormatState *func_00a34a0c(void)
 u8 func_00a34a18(u8 *arg0) {
     return (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xD5C))) + 0x54));
 }
+
+f32 func_00a34a24(u8 *self) {
+    return (*(f32 *)((u8 *)((*(void **)((u8 *)(self) + 0xD5C))) + 0x4C));
+}

@@ -9,3 +9,7 @@ s32 func_00a37b3c(u8 *arg0) {
     }
     return var_r0;
 }
+
+f32 func_00a37b4c(u8 *arg0) {
+    return (*(f32 *)((u8 *)(arg0) + 0x50));
+}

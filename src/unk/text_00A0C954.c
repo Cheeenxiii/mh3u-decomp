@@ -13,3 +13,11 @@ void func_00a0c97c(u8 *arg0, u8 *arg1) {
     (*(s32 *)((u8 *)(arg0) + 8)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x168));
     (*(f32 *)((u8 *)(arg0) + 0xC)) = 0.0f;
 }
+
+s32 func_00a0c9a4(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0x10C));
+}
+
+u16 func_00a0c9ac(u8 *arg0) {
+    return (u16) (*(s32 *)((u8 *)(arg0) + 0x114));
+}

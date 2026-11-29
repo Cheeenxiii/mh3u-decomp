@@ -9,3 +9,11 @@ s32 func_00a128f0(void **arg0) {
     }
     return -1;
 }
+
+s32 func_00a12910(u8 *arg0) {
+    return (*(s32 *)((u8 *)(arg0) + 0x178));
+}
+
+s32 func_00a12918(s32 arg0) {
+    return arg0 + 0x860;
+}

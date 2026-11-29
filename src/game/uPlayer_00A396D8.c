@@ -8,3 +8,7 @@ s32 func_00a396d8(u8 *arg0) {
     }
     return 0;
 }
+
+f32 func_00a39700(u8 *self) {
+    return (*(f32 *)((u8 *)((*(void **)((u8 *)(self) + 0xD5C))) + 0x124));
+}
