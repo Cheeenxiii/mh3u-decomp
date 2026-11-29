@@ -1,4 +1,4 @@
-
+#include "types.h"
 
 typedef unsigned int u32; typedef int s32; typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u8 f0; u8 pad[0x1b]; u16 f1c; } PSub;
@@ -13,6 +13,24 @@ typedef struct { f32 x, y, z, w; } V3;
 typedef struct { s32 a, b, c; } T3;
 typedef struct { u8 a[4]; u8 b[4]; V3 v; T3 t; } E;
 static __inline V3 *set(V3 *o, const V3 *s) { o->x = s->x; o->y = s->y; o->z = s->z; o->w = 0.0f;  return o; }
+s32 func_008564f4(u8 *arg0);
+
+s32 func_005c283c(s32 arg0, s32 arg1, s32 arg2) {
+    u8 var_r3;
+    u8 *temp_ip;
+
+    var_r3 = 0;
+loop_1:
+    temp_ip = (u8 *) (arg0 + (var_r3 * 0x28));
+    if (((*(s16 *)((u8 *)(temp_ip) + 0x3F6C)) == arg1) && ((*(s32 *)((u8 *)((temp_ip + 0x3C00)) + 0x364)) & 2) && ((*(s16 *)((u8 *)(temp_ip) + 0x3F6E)) == arg2)) {
+        return 1;
+    }
+    var_r3 += 1;
+    if ((u32) var_r3 >= 6U) {
+        return 0;
+    }
+    goto loop_1;
+}
 
 static __inline Pl *get(Mgr *m, u32 i)
 {
@@ -54,4 +72,21 @@ void func_005c299c(void *self, E *o, const E *s)
     set(&o->v, &s->v);
     o->t = s->t;
     o->b[0] = s->b[0]; o->b[1] = s->b[1]; o->b[2] = s->b[2]; o->b[3] = s->b[3];
+}
+
+void func_005c2a18(s32 arg0, u8 *arg1) {
+    u8 temp_r0;
+
+    temp_r0 = (*(u8 *)((u8 *)(arg1) + 8));
+    switch (temp_r0) {
+    case 3:
+    case 4:
+        return;
+    default:
+        (*(u8 *)((u8 *)(arg1) + 8)) = 4U;
+        (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) func_008564f4(arg1);
+        /* fallthrough */
+    case 6:
+        return;
+    }
 }

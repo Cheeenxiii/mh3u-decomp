@@ -1,6 +1,13 @@
 #include "types.h"
 
+f32 rGUI_zeroMemory(s32 arg0, s32 arg1);
 typedef struct Sub { u8 pad[0x36]; u8 f36; } Sub;
+
+void func_0058e158(u8 *arg0) {
+    rGUI_zeroMemory((s32) (arg0 + 0x138), 0xF8);
+    (*(u8 *)((u8 *)(arg0) + 0x161)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x389));
+    (*(u8 *)((u8 *)(arg0) + 0x15E)) = (u8) (*(u8 *)((u8 *)(arg0) + 0x38A));
+}
 
 s32 func_0058e180(u8 *arg0) {
     if ((*(u8 *)((u8 *)(arg0) + 0x134)) == 2) {

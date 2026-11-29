@@ -1,11 +1,5 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 nZone_ShapeInfoBase_DTI;
-
-void nZone_ShapeInfoBase_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&nZone_ShapeInfoBase_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+void nZone_ShapeInfoBase_vf14(u8 *self, void **arg1) {
+    (*(f32 *)((u8 *)(self) + 4)) = (*(f32 (**)(void **))((u8 *)(*arg1) + 0x20))(arg1);
 }
