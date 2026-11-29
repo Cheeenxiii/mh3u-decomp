@@ -53,6 +53,7 @@ nonmatching/getButtonState.c	0	0x0011097C	0x001109DC
 nonmatching/calcStrlen.c	0	0x001114BC	0x001114FC
 nonmatching/calcMatchLength.c	0	0x001114FC	0x00111538
 nonmatching/func_00111e8c.c	0	0x00111E8C	0x00111F04
+nonmatching/convertUtf8ToWide.c	0	0x00132AA0	0x00132B4C
 nonmatching/func_00132ca4.c	0	0x00132CA4	0x00132CC8
 nonmatching/convertItemId.c	0	0x0013352C	0x00133638
 nonmatching/func_00133cfc.c	0	0x00133CFC	0x00133D4C
@@ -185,7 +186,6 @@ nonmatching/uEffect014_vf6.c	0	0x001B16E4	0x001B17E8
 nonmatching/uEffect016_clearParticles.c	0	0x001B3A90	0x001B3B18
 nonmatching/func_001b5180.c	0	0x001B5180	0x001B51EC
 nonmatching/func_001b62e0.c	0	0x001B62E0	0x001B6314
-nonmatching/uEffect018_vf16.c	0	0x001B6318	0x001B6444
 nonmatching/uEffect019_vf16.c	0	0x001BC83C	0x001BC8F0
 nonmatching/uEffect020_vf16.c	0	0x001C07DC	0x001C0890
 nonmatching/uEffect021_vf16.c	0	0x001C27FC	0x001C28B0
@@ -505,7 +505,6 @@ nonmatching/func_00305620.c	0	0x00305620	0x00305688
 nonmatching/setText_00308a38.c	0	0x00308A38	0x00308B20
 nonmatching/func_0030a748.c	0	0x0030A748	0x0030A784
 nonmatching/uMotionCamera_dtor.c	0	0x0030B658	0x0030B6A8
-nonmatching/uSceneCapture_vf12.c	0	0x0030B954	0x0030B974
 nonmatching/release_0030d264.c	0	0x0030D260	0x0030D2CC
 nonmatching/uSimpleEffect_vf27.c	0	0x0030DB84	0x0030DBF4
 nonmatching/uSimpleEffect_dtor.c	0	0x00315C48	0x00315CD0
@@ -666,6 +665,7 @@ nonmatching/cZoneListenerEx_dtor.c	0	0x003B2D44	0x003B2D94
 nonmatching/rGeometry2Group_vf15.c	0	0x003B397C	0x003B39F8
 nonmatching/rMHSoundEmitter_stopAllSounds.c	0	0x003B40AC	0x003B4164
 nonmatching/rMHSoundEmitter_vf11.c	0	0x003B4194	0x003B4280
+nonmatching/func_003b44c4.c	0	0x003B44C4	0x003B4560
 nonmatching/uCnsJointOffset_dtor.c	0	0x003B783C	0x003B7894
 nonmatching/uCnsJointOffset_dtor_003b78a0.c	0	0x003B78A0	0x003B78DC
 nonmatching/func_003b798c.c	0	0x003B798C	0x003B79EC
@@ -680,7 +680,6 @@ nonmatching/uIDLobbyShoCha6_vf54.c	0	0x003C3254	0x003C32D0
 nonmatching/updatePartsState.c	0	0x003C3AEC	0x003C3BAC
 nonmatching/uIDResultCommon_vf58.c	0	0x003C401C	0x003C4078
 nonmatching/uStageAnimation_vf4.c	0	0x003C46D0	0x003C4BA0
-nonmatching/uStageScheduler_vf10.c	0	0x003C54F4	0x003C5634
 nonmatching/findNodeByName.c	0	0x003C5D24	0x003C5D70
 nonmatching/func_003c5f0c.c	0	0x003C5F0C	0x003C5F78
 nonmatching/func_003c6010.c	0	0x003C6010	0x003C6048
@@ -1527,6 +1526,7 @@ nonmatching/uEm041_vf39.c	0	0x007AA294	0x007AA5F8
 nonmatching/func_007ad724.c	0	0x007AD724	0x007AD7E0
 nonmatching/uEm041_vf67.c	0	0x007AD7E8	0x007ADA48
 nonmatching/func_007b194c.c	0	0x007B194C	0x007B1AD4
+nonmatching/uEm041_dtor.c	0	0x007BC780	0x007BC808
 nonmatching/uEm042_vf52.c	0	0x007C2484	0x007C2654
 nonmatching/uEm042_vf46.c	0	0x007C2A14	0x007C2AA4
 nonmatching/func_007c30f0.c	0	0x007C30F0	0x007C3158
@@ -1539,7 +1539,6 @@ nonmatching/func_007dcf40.c	0	0x007DCF3C	0x007DCF7C
 nonmatching/uEm047_setAllPartsVisible.c	0	0x007DF3C0	0x007DF4E4
 nonmatching/uEm047_vf59.c	0	0x007DF4F0	0x007DF538
 nonmatching/func_007e02e8.c	0	0x007E02E4	0x007E033C
-nonmatching/func_007e1388.c	0	0x007E1380	0x007E13B8
 nonmatching/uEm047_vf46.c	0	0x007E15FC	0x007E16BC
 nonmatching/uEm047_vf67.c	0	0x007E1928	0x007E19F4
 nonmatching/func_007e1af8.c	0	0x007E1AE0	0x007E1B54
@@ -1549,16 +1548,13 @@ nonmatching/uEm056_vf67.c	0	0x007F3164	0x007F3288
 nonmatching/func_007f32cc.c	0	0x007F32C8	0x007F3308
 nonmatching/func_007f36d8.c	0	0x007F36D8	0x007F3738
 nonmatching/uEm059_vf49.c	0	0x007F43D0	0x007F4430
-nonmatching/func_007f4438.c	0	0x007F4438	0x007F449C
 nonmatching/func_007f5538.c	0	0x007F5538	0x007F55B4
-nonmatching/func_007f59d8.c	0	0x007F59D8	0x007F5A04
 nonmatching/uEm059_vf51.c	0	0x007F5A08	0x007F5B04
 nonmatching/uEm059_vf39.c	0	0x007F5B08	0x007F5C14
 nonmatching/uEm059_vf79.c	0	0x007F6C60	0x007F6D58
 nonmatching/uEm059_vf64.c	0	0x007F7724	0x007F77B0
 nonmatching/uEm059_vf46.c	0	0x007F7CF8	0x007F7D80
 nonmatching/uEm066_updateHomingPos_007f915c.c	0	0x007F915C	0x007F925C
-nonmatching/func_007faffc.c	0	0x007FAFFC	0x007FB070
 nonmatching/uEm066_vf68.c	0	0x00805604	0x00805684
 nonmatching/func_0080e580.c	0	0x0080E580	0x0080E5B0
 nonmatching/uEm074_vf56.c	0	0x008101A0	0x008101D0
@@ -1653,6 +1649,7 @@ nonmatching/reserve_008679a4.c	0	0x008679A4	0x00867A04
 nonmatching/func_008686f8.c	0	0x008686F8	0x00868744
 nonmatching/uMovie_Player_Decoder_stop.c	0	0x00869BF4	0x00869C70
 nonmatching/func_0086ad14.c	0	0x0086AD14	0x0086ADE8
+nonmatching/uMovie_Player_Decoder_vf1.c	0	0x0086B89C	0x0086B8E0
 nonmatching/func_0086b91c.c	0	0x0086B91C	0x0086B960
 nonmatching/waitEvent_0086b964.c	0	0x0086B964	0x0086B9B8
 nonmatching/destroy_0086ba9c.c	0	0x0086BA98	0x0086BAF8
@@ -1660,7 +1657,6 @@ nonmatching/releaseFile.c	0	0x0086BC58	0x0086BCCC
 nonmatching/func_0086ed48.c	0	0x0086ED48	0x0086EE50
 nonmatching/uStage_MaterialPatAnm_dtor.c	0	0x0086F8EC	0x0086F95C
 nonmatching/uStage_vf9.c	0	0x008706D4	0x00870934
-nonmatching/uStage_vf10.c	0	0x00870B64	0x00870C08
 nonmatching/uCharacter_dtor_00870cdc.c	0	0x00870CD8	0x00870D38
 nonmatching/removeItem_00871264.c	0	0x00871264	0x008712E0
 nonmatching/removeAt_008712e0.c	0	0x008712E0	0x00871340

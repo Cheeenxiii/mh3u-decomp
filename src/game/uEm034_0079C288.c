@@ -1,13 +1,19 @@
-/* name: handleEvent */
-#include "game/uEm034.h"
 #include "types.h"
+#include "game/uEm034.h"
 
+s32 uEnemy_loadEffectSequence(u8 *self);
+/* name: handleEvent */
 extern s32 data_00c1bff8;
-
 void func_008399c8(s32 arg0, s32 arg1);
 void func_0083e044(void *self, s32 i);
 s32 func_008586ec(s32 arg0, s32 arg1, s32 arg2);
 void setFlags_00833fac(s32 arg0, s32 arg1);
+
+void func_0079c288(u8 *self) {
+    if ((*(u8 *)((u8 *)((*(void **)((u8 *)(self) + 0x1A48))) + 3)) == 0x4D) {
+        uEnemy_loadEffectSequence(self);
+    }
+}
 
 void uEm034_vf52(uEm034 *this, s32 arg1, s32 arg2) {
     

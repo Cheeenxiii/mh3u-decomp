@@ -1,11 +1,16 @@
 #include "types.h"
 
-void **MtDTI_allocator(s32 *);
-extern s32 uEm066_Em066JointCallback_DTI;
+void func_00804060(u8 *self) {
+    s32 var_r1;
+    s32 var_r2;
+    u8 *temp_r3;
 
-void uEm066_Em066JointCallback_dtor(s32 arg0) {
-    void **temp_r0;
-
-    temp_r0 = MtDTI_allocator(&uEm066_Em066JointCallback_DTI);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, arg0);
+    var_r1 = 0;
+    var_r2 = 6;
+    do {
+        var_r2 -= 1;
+        temp_r3 = (u8 *) ((*(s32 *)((u8 *)(self) + 4)) + (var_r1 * 2) + 0x1400);
+        var_r1 += 1;
+        (*(s16 *)((u8 *)(temp_r3) + 0xD2)) = 0;
+    } while (var_r2 != 0);
 }
