@@ -1,19 +1,32 @@
 #include "types.h"
 
-typedef struct Allocator Allocator;
-typedef struct AllocatorVtbl {
-    void *slots[11];
-    void (*free)(Allocator *self, void *p);
-} AllocatorVtbl;
-struct Allocator { AllocatorVtbl *vt; };
+void func_0053d15c(void);
+void func_00621278(s32 arg0);
+void func_0062276c(u8 *arg0);
+void sendSyncRequest_0050a8f0(s32 arg0);
+extern s32 data_00ca8d88;
 
-extern void *sLtHID_vf0(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 sLtHID_DTI;
+void sLtHID_shutdown(u8 *arg0) {
+    void **temp_r0;
+    void **temp_r0_2;
 
-void sLtHID_vf1(void *self)
-{
-    void *p = sLtHID_vf0(self);
-    Allocator *a = MtDTI_allocator(&sLtHID_DTI);
-    a->vt->free(a, p);
+    if ((*(s32 *)((u8 *)(arg0) + 0x414)) != 2) {
+        return;
+    }
+    func_0062276c(arg0);
+    temp_r0 = (*(void ***)((u8 *)(arg0) + 0x290));
+    (*(s32 *)((u8 *)(arg0) + 0x3F8)) = 0;
+    if (temp_r0 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
+        (*(void ***)((u8 *)(arg0) + 0x290)) = NULL;
+    }
+    func_0053d15c();
+    temp_r0_2 = (*(void ***)((u8 *)(arg0) + 0x28C));
+    if (temp_r0_2 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0_2) + 4))(temp_r0_2);
+        (*(void ***)((u8 *)(arg0) + 0x28C)) = NULL;
+    }
+    sendSyncRequest_0050a8f0((s32) &data_00ca8d88);
+    func_00621278((s32) arg0);
+    (*(s32 *)((u8 *)(arg0) + 0x414)) = 0;
 }

@@ -5,7 +5,6 @@ nonmatching/func_001001f8.c	0	0x001001F8	0x00100240
 nonmatching/func_001002a4.c	0	0x001002A4	0x00100338
 nonmatching/func_00101788.c	0	0x00101788	0x001017C0
 nonmatching/func_001017c8.c	0	0x001017C8	0x00101844
-nonmatching/func_00101c2c.c	0	0x00101C2C	0x00101D60
 nonmatching/initFsUser.c	0	0x00102090	0x00102114
 nonmatching/func_00102230.c	0	0x00102230	0x00102260
 nonmatching/func_00102ad4.c	0	0x00102AD4	0x00102B44
@@ -1307,7 +1306,6 @@ nonmatching/func_005f9df4.c	0	0x005F9DF4	0x005F9E48
 nonmatching/func_005f9e48.c	0	0x005F9E48	0x005F9EC4
 nonmatching/func_005fe3c4.c	0	0x005FE3C4	0x005FE3F4
 nonmatching/func_005fed58.c	0	0x005FED58	0x005FEDA0
-nonmatching/func_006029e0.c	0	0x006029E0	0x00602A00
 nonmatching/func_006038f4.c	0	0x006038F4	0x00603960
 nonmatching/func_00603968.c	0	0x00603968	0x006039C8
 nonmatching/func_00603d70.c	0	0x00603D70	0x00603D98
@@ -1325,7 +1323,6 @@ nonmatching/func_0060d100.c	0	0x0060D100	0x0060D138
 nonmatching/func_0060d1c8.c	0	0x0060D1C8	0x0060D23C
 nonmatching/updateStep_0060e348.c	0	0x0060E348	0x0060E5E8
 nonmatching/func_0060edb0.c	0	0x0060EDB0	0x0060EDF4
-nonmatching/func_0060f4b8.c	0	0x0060F4B8	0x0060F4E0
 nonmatching/func_0060fac4.c	0	0x0060FAC4	0x0060FB44
 nonmatching/func_006108b8.c	0	0x006108B8	0x00610A54
 nonmatching/func_00611290.c	0	0x00611290	0x006112B0
@@ -1333,7 +1330,6 @@ nonmatching/calcStringLength.c	0	0x006112FC	0x00611360
 nonmatching/func_00611360.c	0	0x00611360	0x006113B4
 nonmatching/func_006118f4.c	0	0x006118EC	0x00611940
 nonmatching/func_0061221c.c	1	0x0061221C	0x0061225C
-nonmatching/func_00616514.c	0	0x00616514	0x00616554
 nonmatching/func_00616558.c	0	0x00616558	0x006165A0
 nonmatching/getInstance_00616b04.c	0	0x00616B04	0x00616B5C
 nonmatching/updateTimers.c	0	0x00616E3C	0x00616EA8
@@ -1354,7 +1350,6 @@ nonmatching/addNode_006225b4.c	0	0x006225B4	0x00622638
 nonmatching/func_00622664.c	1	0x00622664	0x006226D0
 nonmatching/func_00622884.c	0	0x00622884	0x006228E8
 nonmatching/func_00622eec.c	0	0x00622EEC	0x00622F68
-nonmatching/sLtHID_shutdown.c	0	0x00623044	0x006230BC
 nonmatching/func_00623968.c	0	0x00623968	0x006239BC
 nonmatching/func_006239bc.c	0	0x006239BC	0x00623A08
 nonmatching/func_00623a80.c	0	0x00623A78	0x00623AB8
@@ -1412,14 +1407,10 @@ nonmatching/func_006686c0.c	0	0x006686C0	0x0066875C
 nonmatching/func_00668de8.c	0	0x00668DE8	0x00668EE4
 nonmatching/func_00669538.c	0	0x00669538	0x00669584
 nonmatching/func_0066a190.c	0	0x0066A190	0x0066A488
-nonmatching/func_0066a490.c	0	0x0066A490	0x0066A4BC
 nonmatching/func_0066a4c0.c	0	0x0066A4C0	0x0066A534
 nonmatching/func_0066b7d4.c	0	0x0066B7D4	0x0066B85C
-nonmatching/func_0066c330.c	0	0x0066C330	0x0066C3C4
 nonmatching/uAinpc_updateAction_0066ddcc.c	0	0x0066DDCC	0x0066DED4
 nonmatching/getParamValue_0066e748.c	0	0x0066E748	0x0066E790
-nonmatching/func_0066eaec.c	0	0x0066EAEC	0x0066EB20
-nonmatching/isValidWeaponType.c	0	0x0066EEF4	0x0066EF28
 nonmatching/func_0066fc1c.c	0	0x0066FC1C	0x0066FC64
 nonmatching/func_006715d8.c	0	0x006715D8	0x0067161C
 nonmatching/func_00671ab4.c	0	0x00671AB4	0x00671B14
