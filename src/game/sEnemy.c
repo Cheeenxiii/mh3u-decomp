@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 data_00b055a2[];
-u8 func_005bd8cc(s32 unused, s32 i)
-{
-    return data_00b055a2[i];
+typedef int s32;
+extern void *data_00c42554;
+extern s32 func_00a347bc(void *, s32);
+s32 func_005bd81c(void *self, s32 a, s32 b) {
+    return func_00a347bc(data_00c42554, a) == b;
 }

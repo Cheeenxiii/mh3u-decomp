@@ -1,0 +1,87 @@
+/* Not matching yet: equivalent code, a few instructions differ. */
+#include "types.h"
+
+s32 **func_0013c770(s32 **, s32, s32 *, s32, s32, s32);
+s32 **init_0013c4a4(s32 **, s32, s32 *, s32, s32);
+s32 insertNode_00319e20(s32, s32 **);
+extern s32 data_00b4c580;
+extern s32 func_001f2144;
+extern s32 func_001f214c;
+extern s32 func_001f2160;
+extern s32 func_001f2168;
+extern s32 func_001f217c;
+extern s32 func_001f218c;
+extern s32 func_001f219c;
+extern s32 func_001f21a4;
+extern s32 func_001f21b0;
+extern s32 func_001f21c4;
+extern s32 func_001f21d0;
+extern s32 func_001f21e0;
+extern s32 func_001f21ec;
+extern s32 func_001f21f8;
+extern s32 func_001f220c;
+extern s32 func_001f2218;
+extern s32 func_001f222c;
+extern s32 func_001f2238;
+extern s32 func_001f2248;
+
+void uGrassWind_cSwingParameters_vf4(s32 arg0, s32 arg1) {
+    s32 *sp8;
+    s16 spC;
+    s16 spE;
+    s32 sp10;
+    s32 sp14;
+    s32 sp1C;
+    s32 sp24;
+    s32 sp2C;
+    s32 sp38;
+    s32 sp3C;
+
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f2144, 0x19, 4));
+    sp8 = &func_001f214c;
+    spC = 3;
+    spE = 0;
+    sp1C = 0;
+    sp14 = arg0 + 0x49;
+    sp10 = arg0;
+    (*(s32 *)((u8 *)(&sp24) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b4c580) + 0x20));
+    (*(s32 *)((u8 *)(&sp24) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b4c580 + 0x20)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b4c580) + 0x28));
+    (*(s32 *)((u8 *)(&sp2C) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b4c580 + 0x28)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 8)) = 0;
+    sp38 = 0;
+    sp3C = 0;
+    insertNode_00319e20(arg1, &sp8);
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f2168, arg0 + 0x4C, 0, 0));
+    sp8 = &func_001f217c;
+    spC = 3;
+    spE = 0;
+    sp14 = arg0 + 0x48;
+    sp10 = arg0;
+    sp1C = 0;
+    (*(s32 *)((u8 *)(&sp24) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b4c580) + 0x20));
+    (*(s32 *)((u8 *)(&sp24) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b4c580 + 0x20)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b4c580) + 0x28));
+    (*(s32 *)((u8 *)(&sp2C) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b4c580 + 0x28)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 8)) = 0;
+    sp38 = 0;
+    sp3C = 0;
+    insertNode_00319e20(arg1, &sp8);
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f218c, arg0 + 0x60, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f219c, arg0 + 0x9C, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21a4, arg0 + 0x64, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21b0, arg0 + 0x68, 0, 0));
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f2160, 0x1F, 0));
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f21c4, 0x19, 4));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21d0, arg0 + 0x84, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21e0, arg0 + 0x94, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21ec, arg0 + 0x8C, 1, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f21f8, arg0 + 0x7C, 1, 0));
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f2160, 0x1F, 0));
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f220c, 0x19, 4));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f2218, arg0 + 0x88, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f222c, arg0 + 0x98, 0, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f2238, arg0 + 0x90, 1, 0));
+    insertNode_00319e20(arg1, func_0013c770(&sp8, arg0, &func_001f2248, arg0 + 0x80, 1, 0));
+    insertNode_00319e20(arg1, init_0013c4a4(&sp8, arg0, &func_001f2160, 0x1F, 0));
+}
