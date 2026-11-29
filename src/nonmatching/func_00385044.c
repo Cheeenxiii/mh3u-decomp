@@ -1,4 +1,5 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: updateCockpitItems */
 #include "types.h"
 
 s32 func_00323098(void **, s32, s32);
@@ -36,19 +37,19 @@ void func_00385044(u8 *arg0) {
     temp_r5 = (*(void ***)((u8 *)(arg0) + 0x224));
     temp_r0_2 = (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x67, 0x23C);
     if (temp_r5 != NULL) {
-        if (temp_r0_2 != 0) {
-            func_00323098(temp_r5, temp_r0_2, strlen_00105564());
-        } else {
+        if (temp_r0_2 == 0) {
             (*(s32 (**)(void **))((u8 *)(*temp_r5) + 0x5C))(temp_r5);
+        } else {
+            func_00323098(temp_r5, temp_r0_2, strlen_00105564());
         }
     }
     temp_r5_2 = (*(void ***)((u8 *)(arg0) + 0x228));
     temp_r0_3 = (*(s32 (**)(void **, s32, s32))((u8 *)(*data_00c406a0) + 0x8C))(data_00c406a0, 0x67, 0x23D);
     if (temp_r5_2 != NULL) {
-        if (temp_r0_3 != 0) {
-            func_00323098(temp_r5_2, temp_r0_3, strlen_00105564());
-        } else {
+        if (temp_r0_3 == 0) {
             (*(s32 (**)(void **))((u8 *)(*temp_r5_2) + 0x5C))(temp_r5_2);
+        } else {
+            func_00323098(temp_r5_2, temp_r0_3, strlen_00105564());
         }
     }
     temp_r0_4 = (*(s32 *)((u8 *)(arg0) + 0x20C));

@@ -1,0 +1,80 @@
+/* Not matching yet: equivalent code, a few instructions differ. */
+#include "types.h"
+
+s32 **func_0013c7c8(s32 **, s32, s32 *, s32, s32, s32);
+s32 **func_0013c820(s32 **, s32, s32 *, s32, s32, s32);
+s32 **initData(s32 **, s32, s32 *, s32, s32, s32);
+s32 insertNode_00319e20(s32, s32 **);
+extern s32 data_00b02b1c;
+extern s32 func_0015cad0;
+extern s32 func_0015cad8;
+extern s32 func_0015cae0;
+extern s32 func_0015cae8;
+extern s32 func_0015caf0;
+extern s32 func_0015cafc;
+extern s32 func_0015cb08;
+extern s32 func_0015cb14;
+extern s32 func_0015cb20;
+extern s32 func_0015cb2c;
+extern s32 func_0015cb34;
+extern s32 func_0015cb40;
+extern s32 func_0015cb48;
+extern s32 func_0015cb50;
+extern s32 func_0015cb58;
+extern s32 func_0015cb68;
+
+void rQuestData_Emdata_vf4(s32 arg0, s32 arg1) {
+    s32 *sp8;
+    s16 spC;
+    s16 spE;
+    s32 sp10;
+    s32 sp14;
+    s32 sp1C;
+    s32 sp24;
+    s32 sp2C;
+    s32 sp38;
+    s32 sp3C;
+
+    insertNode_00319e20(arg1, func_0013c820(&sp8, arg0, &func_0015cad0, arg0 + 4, 0, 0));
+    insertNode_00319e20(arg1, func_0013c820(&sp8, arg0, &func_0015cad8, arg0 + 8, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cae0, arg0 + 0x10, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cae8, arg0 + 0x11, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015caf0, arg0 + 0x12, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cafc, arg0 + 0x13, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cb08, arg0 + 0x14, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cb14, arg0 + 0x15, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cb20, arg0 + 0x16, 0, 0));
+    insertNode_00319e20(arg1, func_0013c7c8(&sp8, arg0, &func_0015cb2c, arg0 + 0x17, 0, 0));
+    sp14 = arg0 + 0x18;
+    sp8 = &func_0015cb34;
+    spC = 0x14;
+    spE = 0;
+    sp10 = arg0;
+    sp1C = 0;
+    (*(s32 *)((u8 *)(&sp24) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b02b1c) + 0x60));
+    (*(s32 *)((u8 *)(&sp24) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b02b1c + 0x60)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b02b1c) + 0x68));
+    (*(s32 *)((u8 *)(&sp2C) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b02b1c + 0x68)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 8)) = 0;
+    sp38 = 0;
+    sp3C = 0;
+    insertNode_00319e20(arg1, &sp8);
+    insertNode_00319e20(arg1, initData(&sp8, arg0, &func_0015cb40, arg0 + 0x28, 0, 0));
+    insertNode_00319e20(arg1, initData(&sp8, arg0, &func_0015cb48, arg0 + 0x2C, 0, 0));
+    insertNode_00319e20(arg1, initData(&sp8, arg0, &func_0015cb50, arg0 + 0x30, 0, 0));
+    sp14 = arg0 + 0x38;
+    sp8 = &func_0015cb58;
+    spC = 8;
+    spE = 0;
+    sp10 = arg0;
+    sp1C = 0;
+    (*(s32 *)((u8 *)(&sp24) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b02b1c) + 0x40));
+    (*(s32 *)((u8 *)(&sp24) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b02b1c + 0x40)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 0)) = (s32) (*(s32 *)((u8 *)(&data_00b02b1c) + 0x48));
+    (*(s32 *)((u8 *)(&sp2C) + 4)) = (s32) (*(s32 *)((u8 *)((&data_00b02b1c + 0x48)) + 4));
+    (*(s32 *)((u8 *)(&sp2C) + 8)) = 0;
+    sp38 = 0;
+    sp3C = 0;
+    insertNode_00319e20(arg1, &sp8);
+    insertNode_00319e20(arg1, initData(&sp8, arg0, &func_0015cb68, arg0 + 0x3C, 0, 0));
+}

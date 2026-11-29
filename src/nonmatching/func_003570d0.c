@@ -1,51 +1,35 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
-/* name: handleEquipInteraction */
-#include "game/uIDCommonEquip.h"
+/* name: attachEquip */
 #include "types.h"
+#include "game/uIDCommonEquip.h"
 
-extern s32 func_0057e268(u32, void *, s32, u8 *, s32 *);
-extern s32 func_00580784(u32, s32 *, u32);
-extern void func_0057efac(u32, s32 *, u32);
-extern void uIDCommonEquip_initEquip_0034dde0(uIDCommonEquip *);
-extern void uIDCommonEquip_initEquipText(uIDCommonEquip *);
-extern void uIDCommonEquip_setupEquip(uIDCommonEquip *, u32, s32 *, s32, u16 *, u32);
-extern void resetStatus(u32);
-
-void func_003570d0(uIDCommonEquip *this, u32 a1, void *a2, s32 a3, u8 a4)
+void func_003570d0(uIDCommonEquip *self, int param_2, u8 *param_3, int param_4, u8 param_5)
 {
-    s32 stack_30[8];
-    u8 stack_c;
-    u16 stack_14;
-    u16 stack_16;
-    s32 result;
+    u8 local_3c[8];
+    u16 local_34;
+    u16 local_32;
+    int aiStack_30[8];
+    int iVar1;
 
-    stack_c = a4;
-    result = func_0057e268(a1, a2, 0, &stack_c, stack_30);
-    if (result != 1)
-    {
-        stack_14 = 0;
-        if (a3 == 0)
-        {
-            stack_16 = 0;
+    local_3c[0] = param_5;
+    iVar1 = func_0057e268(param_2, param_3, 0, local_3c, aiStack_30);
+    if (iVar1 != 1) {
+        local_34 = 0;
+        if (param_4 == 0) {
+            local_32 = 0;
+        } else {
+            local_32 = 100;
         }
-        else
-        {
-            stack_16 = 100;
-        }
-        result = func_00580784(a1, stack_30, stack_c);
-        if (result != 1 && result != 2)
-        {
-            func_0057efac(a1, stack_30, stack_c);
-            if (a3 == 0)
-            {
-                uIDCommonEquip_initEquip_0034dde0(this);
+        iVar1 = func_00580784(param_2, aiStack_30, (u32)local_3c[0]);
+        if (iVar1 != 1 && iVar1 != 2) {
+            func_0057efac(param_2, aiStack_30, (u32)local_3c[0]);
+            if (param_4 == 0) {
+                uIDCommonEquip_initEquip_0034dde0(self);
+            } else {
+                uIDCommonEquip_initEquipText(self);
             }
-            else
-            {
-                uIDCommonEquip_initEquipText(this);
-            }
-            uIDCommonEquip_setupEquip(this, a1, stack_30, a3, &stack_14, stack_c);
-            resetStatus(a1);
+            uIDCommonEquip_setupEquip(self, param_2, aiStack_30, param_4, &local_34, (u32)local_3c[0]);
+            resetStatus(param_2);
         }
     }
 }
