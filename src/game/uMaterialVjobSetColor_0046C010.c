@@ -26,3 +26,7 @@ void func_0046c03c(u8 *self, s32 arg1) {
         CALL_FPTR(LD(FPTR(FnField4), &data_00ca8bb4, 4))(arg1);
     }
 }
+
+void func_0046c058(u8 *self) {
+
+}

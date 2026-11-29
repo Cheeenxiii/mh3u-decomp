@@ -1,21 +1,15 @@
 #include "types.h"
-#include "ptr.h"
 
-typedef struct Allocator Allocator;
-typedef void FnFree(Allocator *self, void *p);
-typedef struct AllocatorVtbl {
-    P(void) slots[11];
-    FPTR(FnFree) free;
-} AllocatorVtbl;
-struct Allocator { P(AllocatorVtbl) vt; };
+void uID_createProperty(void);
 
-extern void *uID_dtor_005375f0(void *self);
-extern Allocator *MtDTI_allocator(void *key);
-extern u8 uIDLobbyShoShip1_DTI;
+void uIDLobbyShoShip1_createProperty(u8 *self) {
+    uID_createProperty();
+}
 
-void uIDLobbyShoShip1_dtor(void *self)
-{
-    void *p = uID_dtor_005375f0(self);
-    Allocator *a = MtDTI_allocator(&uIDLobbyShoShip1_DTI);
-    CALL_FPTR(a->vt->free)(a, p);
+void func_003d4900(u8 *self) {
+
+}
+
+void func_003d4904(u8 *self) {
+
 }

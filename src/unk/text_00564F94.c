@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct aStaffroll {
     u8 pad0[0x4];
@@ -33,4 +34,20 @@ void func_00564fc4(Obj *self, s32 on)
         self->flags |= 1024;
     else
         self->flags &= ~1024;
+}
+
+void func_00564fdc(void) {
+
+}
+
+u32 func_00564fe0(u8 *arg0) {
+    return (u32) (LD(s32, arg0, 4) & 0x800) >> 0xB;
+}
+
+void func_00564ff0(u8 *self) {
+
+}
+
+void func_00564ff4(u8 *arg0, s32 arg1) {
+    LD(s32, arg0, 4) = (s32) ((arg1 & 7) | (LD(s32, arg0, 4) & ~7));
 }

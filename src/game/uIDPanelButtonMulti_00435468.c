@@ -4,8 +4,9 @@
 s32 func_00976f64(u8 *, u8);
 void func_0051cae8(u8 *);
 void func_00388474(u8 *arg0);
-
 typedef s32 VFn26(u8 *, s32, s32);
+s32 func_00387714(u8 *arg0);
+
 void uIDPanelButtonMulti_vf83(u8 *arg0, u32 arg1) {
     u8 *temp_r0;
     s32 temp_r1;
@@ -32,4 +33,8 @@ void func_004354f0(u8 *self) {
     if (!(LD(s32, self, 0x298) & 1)) {
         func_00388474(self);
     }
+}
+
+void func_00435504(u8 *self) {
+    func_00387714(self);
 }

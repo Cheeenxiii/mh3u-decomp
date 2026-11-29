@@ -1,5 +1,6 @@
 #include "types.h"
 
+void uGeometry2Collider_cNodeGeometryInfo_vf6(u8 *self);
 typedef struct aStaffroll {
     u8 pad0[0x4];
     u32 mRno;
@@ -9,6 +10,9 @@ typedef struct aStaffroll {
     s32 mAreaPt;
 } aStaffroll;
 
+void func_0051a548(u8 *self) {
+    uGeometry2Collider_cNodeGeometryInfo_vf6(self);
+}
 
 u32 uScrollCollisionGeometryGroupModel_vf14(aStaffroll *this)
 {

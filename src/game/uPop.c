@@ -11,6 +11,10 @@ typedef struct Obj { u8 pad0[4]; Fl fl; u8 pad1[0xd5c - 8]; P(Ch) p; } Obj;
 s32 uBaseModel_vf9(u8 *);
 s32 func_009bcfd8(u8 *, u8 *, s32);
 
+void uPop_createProperty(u8 *self) {
+
+}
+
 void func_0054c434(void)
 {
     uBaseModel_vf12();
@@ -60,4 +64,8 @@ void uPop_vf9(u8 *arg0) {
         }
         uBaseModel_vf9(arg0);
     }
+}
+
+void func_0054c51c(u8 *self) {
+
 }

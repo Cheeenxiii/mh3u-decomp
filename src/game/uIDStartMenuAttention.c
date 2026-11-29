@@ -17,6 +17,10 @@ extern void setPositionIfChanged(void *self, V4 *v);
 static __inline void setB14(T *self, s32 off) { if (!off) self->b.b14 = 1; else self->b.b14 = 0; }
 void uIDOptSelectTitle_createProperty(void);
 
+void func_0046b488(u8 *self) {
+
+}
+
 void uIDStartMenuAttention_createProperty(void)
 {
     uID_createProperty();

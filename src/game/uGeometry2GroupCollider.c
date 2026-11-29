@@ -1,12 +1,5 @@
 #include "types.h"
-#include "ptr.h"
 
-extern s32 uGeometry2GroupCollider_DTI;
+void func_0047f494(u8 *self) {
 
-s32 func_0047f4a0(void) {
-    return (LD(s32, &uGeometry2GroupCollider_DTI, 4));
-}
-
-void func_0047f4b0(void)
-{
 }

@@ -16,6 +16,10 @@ extern void setPositionIfChanged(void *self, V4 *v);
 /* the bit-14 clear must sit in its own basic block: an if folded after inlining */
 static __inline void setB14(T *self, s32 off) { if (!off) self->b.b14 = 1; else self->b.b14 = 0; }
 
+void func_003f68ac(u8 *self) {
+
+}
+
 void uIDOptSelectTitle_createProperty(void)
 {
     uID_createProperty();

@@ -18,3 +18,7 @@ s32 func_00564160(u8 *arg0) {
     LD(u32, arg0, 0x3C) = (u32) (LD(u32, arg0, 0x3C) + 1);
     return 0;
 }
+
+void func_005641a4(void) {
+
+}

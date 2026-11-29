@@ -24,3 +24,7 @@ u8 func_0053b630(s32 i)
 {
     return data_00b3aa5c[i];
 }
+
+void func_0053b640(void) {
+
+}

@@ -45,3 +45,7 @@ void *nDraw_VertexBuffer_init(S *self) {
     self->f24 = r;
     return r;
 }
+
+void func_0056deb0(void) {
+
+}

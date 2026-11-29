@@ -876,7 +876,6 @@ nonmatching/cParticleGenerator_update.c	0	0x004063B0	0x004064A0	equivalent
 nonmatching/func_00407020.c	1	0x00407020	0x00407050	equivalent
 nonmatching/func_00407368.c	0	0x00407368	0x004073B0	equivalent
 nonmatching/cParticleGenerator_updateParticle.c	1	0x0040AB64	0x0040ACEC	equivalent
-nonmatching/func_0040b4ac.c	0	0x0040B4AC	0x0040B4F8	equivalent
 nonmatching/func_0040b604.c	1	0x0040B604	0x0040B660	equivalent
 nonmatching/func_0040cf54.c	0	0x0040CF54	0x0040D048	equivalent
 nonmatching/func_0040f240.c	0	0x0040F240	0x0040F280	equivalent
@@ -1217,7 +1216,6 @@ nonmatching/func_005380a8.c	0	0x005380A8	0x005380F0	equivalent
 nonmatching/func_005380f8.c	0	0x005380F8	0x00538140	equivalent
 nonmatching/init_0053affc.c	0	0x0053AFFC	0x0053B02C	equivalent
 nonmatching/func_0053b6e4.c	0	0x0053B6E4	0x0053B754	equivalent
-nonmatching/func_0053cfa4.c	0	0x0053CFA4	0x0053CFE0	equivalent
 nonmatching/func_0053cfe8.c	0	0x0053CFE8	0x0053D010	equivalent
 nonmatching/nYuv_RgbBuffer_matches.c	1	0x0053D294	0x0053D2D4	equivalent
 nonmatching/release_0053fbb8.c	0	0x0053FBB8	0x0053FC0C	untested
@@ -1301,7 +1299,6 @@ nonmatching/nZone_cAllocaterIntermediate_dtor_0058b214.c	0	0x0058B214	0x0058B25C
 nonmatching/func_0058ed98.c	0	0x0058ED98	0x0058EDE4	equivalent
 nonmatching/openSoftwareKeyboard_0058ff30.c	0	0x0058FF30	0x005900C0	equivalent
 nonmatching/func_005904cc.c	0	0x005904CC	0x00590504	equivalent
-nonmatching/func_00590944.c	0	0x00590944	0x00590998	equivalent
 nonmatching/func_005909f4.c	0	0x005909F4	0x00590A3C	equivalent
 nonmatching/func_005931b0.c	0	0x005931B0	0x005931EC	equivalent
 nonmatching/func_00593248.c	0	0x00593248	0x005932AC	equivalent

@@ -3,8 +3,8 @@
 
 s32 func_001056f0(s32 arg0, s32 arg1);
 extern s32 data_00b45cd0;
-
 typedef u8 *VFn5(u8 *);
+
 u8 *findNodeByKey(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 temp_r0_2;
     s32 temp_r1;
@@ -52,4 +52,12 @@ block_10:
         return var_r4;
     }
     return NULL;
+}
+
+void func_003c5e2c(void) {
+
+}
+
+void func_003c5e30(void)
+{
 }

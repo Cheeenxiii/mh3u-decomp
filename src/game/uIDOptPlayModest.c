@@ -1,8 +1,5 @@
 #include "types.h"
 
-extern void uID_createProperty();
+void func_003de5cc(u8 *self) {
 
-void uIDOptPlayModest_createProperty(void)
-{
-    uID_createProperty();
 }

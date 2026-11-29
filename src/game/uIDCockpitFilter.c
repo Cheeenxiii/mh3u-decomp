@@ -2,6 +2,8 @@
 #include "ptr.h"
 
 extern void uID_createProperty();
+void uIDCockpit_vf53(u8 *self);
+void uIDCockpit_vf54(u8 *self);
 
 void uIDCockpitFilter_createProperty(void)
 {
@@ -30,4 +32,12 @@ void uIDCockpitFilter_vf58(u8 *self) {
     LD(s32, self, 0x188) = (s32) (LD(s32, self, 0x188) | 8);
     temp_r0_5 = LDP(void *, self, 0x1F8);
     LD(s32, temp_r0_5, 0xA4) = (s32) (LD(s32, temp_r0_5, 0xA4) | 4);
+}
+
+void func_003cf828(u8 *self) {
+    uIDCockpit_vf53(self);
+}
+
+void func_003cf82c(u8 *self) {
+    uIDCockpit_vf54(self);
 }

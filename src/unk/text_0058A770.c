@@ -9,16 +9,16 @@ struct AllocatorVtbl {
     FPTR(FnAlloc) alloc;
 };
 struct Allocator { P(AllocatorVtbl) vt; };
-
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI nZone_cLayoutElement_DTI;
-
-
 
 void *func_0058a770(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nZone_cLayoutElement_DTI);
     return CALL_FPTR(a->vt->alloc)(a, size, align, nZone_cLayoutElement_DTI.tag);
+}
+
+void func_0058a7a8(void) {
+
 }
