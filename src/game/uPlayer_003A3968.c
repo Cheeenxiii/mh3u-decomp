@@ -12,6 +12,9 @@ void uPlayer_setupFromParam(uPlayer *this, u8 *param) {
     u32 uVar1;
     u32 uVar2;
 
+    if (param == 0) {
+        return;
+    }
     uPlayer_copyUnitParam(this, param);
     func_009192a0(this, (u32 *)(param + 0x28));
     uPlayer_setEmSetRequest(this, param + 0x38);

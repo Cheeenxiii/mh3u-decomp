@@ -16,6 +16,9 @@ static __inline void flush(S *self) {
     }
 }
 void func_0096e068(S *self, f32 v) {
+    if (self->v == v) {
+        return;
+    }
     self->v = v;
     self->dirty = 1;
     flush(self);

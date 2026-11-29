@@ -5,11 +5,11 @@ s32 MtCtrAllocator_vf0();
 extern s32 MtCtrPhysicalAllocator_vftable;
 extern s32 MtCtrStaticHeapAllocator_DTI;
 
-void func_004809bc(u8 *arg0, s32 arg1) {
+void func_004809bc(u8 *arg0) {
     s32 temp_r4;
     void **temp_r0;
 
-    (*(s32 *)((u8 *)(arg0) + 0x4C)) = arg1;
+    (*(s32 *)((u8 *)(arg0) + 0x4C)) = 0;
     (*(s32 **)((u8 *)(arg0) + 0)) = &MtCtrPhysicalAllocator_vftable;
     temp_r4 = MtCtrAllocator_vf0();
     temp_r0 = MtDTI_allocator(&MtCtrStaticHeapAllocator_DTI);

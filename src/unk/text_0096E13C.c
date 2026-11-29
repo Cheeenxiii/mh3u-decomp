@@ -8,7 +8,7 @@ typedef struct {
     void *unk18;
     void *unk1c;
     u8 pad20[0x34 - 0x20];
-    f32 unk34;
+    u32 unk34;
 } S;
 
 extern void lock_0010b740(void *);
@@ -16,8 +16,13 @@ extern void signal(void *);
 
 void func_0096e13c(S *s, f32 f)
 {
-    u8 t; u8 vk0 = 1;
-    s->unk34 = f;
+    u8 vk0;
+    u8 t;
+    if ((f32)s->unk34 == f) {
+        return;
+    }
+    vk0 = 1;
+    s->unk34 = (u32)f;
     s->unk10 = vk0;
     t = s->unk11;
     if (t != 0) {

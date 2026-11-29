@@ -1,6 +1,6 @@
 #include "types.h"
-extern __weak void func_00a3e764(void);
-void func_00968774(void)
+extern __weak void func_00a3e764(s32, s32, s32);
+void func_00968774(s32 a, s32 b)
 {
-    func_00a3e764();
+    func_00a3e764(a, b, 0);
 }

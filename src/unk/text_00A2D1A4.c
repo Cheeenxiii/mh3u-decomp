@@ -1,12 +1,12 @@
 #include "types.h"
 
-u8 *func_0053b5c8();
+u8 *func_0053b5c8(s32, s32);
 extern s32 data_00b71d84;
 
 void init_00a2d1a4(void) {
     u8 *temp_r0;
 
-    temp_r0 = func_0053b5c8();
+    temp_r0 = func_0053b5c8(0x88, 0x10);
     if (temp_r0 == NULL) {
         return;
     }

@@ -1,13 +1,13 @@
 #include "types.h"
 
-s32 func_002fe378();
+s32 func_002fe378(s32, s32);
 u8 *func_009a6318();
 extern s32 uIDDLCPicture_vftable;
 
 void func_00a12d34(void) {
     u8 *temp_r0;
 
-    if (func_002fe378() == 0) {
+    if (func_002fe378(0x210, 0x10) == 0) {
         return;
     }
     temp_r0 = func_009a6318();

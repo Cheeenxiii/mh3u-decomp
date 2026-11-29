@@ -9,7 +9,7 @@ struct OV { void *s[12]; void (*f)(O *, N *); };
 struct O { struct OV *vt; u8 pad[0x30]; L *list; };
 
 void func_002d129c(void **arg0, u8 *arg1) {
-    if (*(s32 *)(arg1 + 0xD0) == (s32)arg0) {
+    if (arg1 != 0 && *(s32 *)(arg1 + 0xD0) == (s32)arg0) {
         *(s8 *)(arg1 + 0x1D) = 3;
         (*(s32 (**)(void **, u8 *))((u8 *)(*arg0) + 0x30))(arg0, arg1);
         *(s32 *)(arg1 + 0x100) = 0;

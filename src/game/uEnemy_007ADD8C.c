@@ -1,12 +1,12 @@
 #include "types.h"
 
-s32 func_0083f5c0(u8 *, s32, s32);
+s32 func_0083f5c0(u8 *, u8 *, s32);
 s32 uEnemy_vf6(u8 *);
 
-void func_007add8c(u8 *arg0, s32 arg1) {
+void func_007add8c(u8 *arg0) {
     u8 *temp_r0;
 
-    func_0083f5c0(arg0, arg1 + 0x20, 0);
+    func_0083f5c0(arg0, arg0 + 0x2020, 0);
     uEnemy_vf6(arg0);
     (*(s32 *)((u8 *)(arg0) + 0x15C)) = 1;
     temp_r0 = (*(void **)((u8 *)(arg0) + 0x2020));
