@@ -1,13 +1,16 @@
 #include "types.h"
 
-void nDraw_VramAllocator_insertTail(void *self, u8 *arg1, u8 *arg2) {
-    u8 *temp_r0;
+s32 nDraw_VramAllocator_popFreeBlock(u8 *arg0) {
+    s32 var_r1;
+    
+    
 
-    (*(void **)((u8 *)(arg1) + 0xC)) = arg2;
-    (*(void **)((u8 *)(arg1) + 8)) = (u8 *) (*(void **)((u8 *)(arg2) + 8));
-    temp_r0 = (*(void **)((u8 *)(arg2) + 8));
-    if (temp_r0 != NULL) {
-        (*(void **)((u8 *)(temp_r0) + 0xC)) = arg1;
+    
+    
+    var_r1 = 0;
+    if (((u32)(*(u32 *)(arg0 + 0x60))) < ((u32)(*(u32 *)(arg0 + 0x5C)))) {
+        var_r1 = *(s32 *)(*(u32 *)(arg0 + 0x64) + ((u32)(*(u32 *)(arg0 + 0x60))) * 4);
+        *(u32 *)(arg0 + 0x60) = ((u32)(*(u32 *)(arg0 + 0x60))) + 1;
     }
-    (*(void **)((u8 *)(arg2) + 8)) = arg1;
+    return var_r1;
 }

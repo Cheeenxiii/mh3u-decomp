@@ -1,0 +1,23 @@
+#include "types.h"
+
+u8 *clearEntry(s32);
+extern s32 data_00beb6b0;
+
+void func_002cecd4(u8 *arg0, s32 arg1) {
+    u8 *temp_r0;
+    u8 *temp_r1;
+    
+
+    if (arg0 == NULL) {
+        return;
+    }
+    temp_r0 = clearEntry(data_00beb6b0);
+    if (temp_r0 != NULL) {
+        temp_r1 = arg0 + 0xD60;
+        
+        *(s32 *)(((u8 *)(temp_r0 + 4)) + 4) = 4; *(s32 *)(((u8 *)(temp_r0 + 4)) + 0) = (s32)temp_r1;
+        *(s8 *)(temp_r0 + 1) = 2;
+        *(s32 *)(temp_r0 + 0x204) = arg1;
+        *(u8 **)(arg0 + 0x1E64) = temp_r0;
+    }
+}

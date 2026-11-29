@@ -166,7 +166,7 @@ nonmatching/callPendingCallback.c:
 unk/text_001085B8.c:
 	.text       start:0x001085B8 end:0x001085DC
 
-nonmatching/nDraw_VramAllocator_popFreeBlock.c:
+engine/nDraw/VramAllocator.c:
 	.text       start:0x00108604 end:0x00108630
 
 nonmatching/func_00108b10.c:
@@ -529,8 +529,8 @@ unk/text_0013F7A8.c:
 unk/text_0013F96C.c:
 	.text       start:0x0013F96C end:0x0013F970
 
-nonmatching/cAIService_dtor_0013fa50.c:
-	.text       start:0x0013FA50 end:0x0013FAAC
+game/cAIService.c:
+	.text       start:0x0013FA50 end:0x0013FAB0
 
 unk/text_0013FAB0.c:
 	.text       start:0x0013FAB0 end:0x0013FAF8
@@ -2110,7 +2110,7 @@ game/uEffect013_001B0F24.c:
 unk/text_001B0F50.c:
 	.text       start:0x001B0F50 end:0x001B0F88
 
-nonmatching/func_001b0f88.c:
+unk/text_001B0F88.c:
 	.text       start:0x001B0F88 end:0x001B0FC4
 
 game/uEffect014.c:
@@ -2179,8 +2179,11 @@ nonmatching/func_001b5180.c:
 game/uEffect018.c:
 	.text       start:0x001B51EC end:0x001B51F0
 
-nonmatching/clearFlag_001b6078.c:
+unk/text_001B6078.c:
 	.text       start:0x001B6078 end:0x001B60FC
+
+unk/text_001B625C.c:
+	.text       start:0x001B625C end:0x001B62E0
 
 nonmatching/func_001b62e0.c:
 	.text       start:0x001B62E0 end:0x001B6314
@@ -2388,9 +2391,6 @@ game/uEffect030.c:
 
 unk/text_001CB3E8.c:
 	.text       start:0x001CB3E8 end:0x001CB418
-
-nonmatching/uEffect030_vf16.c:
-	.text       start:0x001CB418 end:0x001CB49C
 
 unk/text_001CB960.c:
 	.text       start:0x001CB960 end:0x001CB964
@@ -3940,8 +3940,8 @@ game/uIDStudioDL.c:
 unk/text_002804B4.c:
 	.text       start:0x002804B4 end:0x002804F0
 
-nonmatching/func_00280698.c:
-	.text       start:0x00280698 end:0x002806C4
+unk/text_00280698.c:
+	.text       start:0x00280698 end:0x002806CC
 
 game/uPlayerTest.c:
 	.text       start:0x002806CC end:0x002806F8
@@ -4675,8 +4675,8 @@ unk/text_002A2310.c:
 unk/text_002A2330.c:
 	.text       start:0x002A2330 end:0x002A2374
 
-nonmatching/func_002a2374.c:
-	.text       start:0x002A2374 end:0x002A23C0
+unk/text_002A2374.c:
+	.text       start:0x002A2374 end:0x002A23C4
 
 unk/text_002A23C4.c:
 	.text       start:0x002A23C4 end:0x002A23EC
@@ -5473,8 +5473,8 @@ nonmatching/init_002cec28.c:
 game/cBVHCollision_002CEC68.c:
 	.text       start:0x002CEC68 end:0x002CECD4
 
-nonmatching/func_002cecd4.c:
-	.text       start:0x002CECD4 end:0x002CED24
+unk/text_002CECD4.c:
+	.text       start:0x002CECD4 end:0x002CED2C
 
 unk/text_002CEDF8.c:
 	.text       start:0x002CEDF8 end:0x002CEE34
@@ -5581,8 +5581,8 @@ nonmatching/setSpeed.c:
 game/cBVHCollision_002D1B0C.c:
 	.text       start:0x002D1B0C end:0x002D1B70
 
-nonmatching/cBVHCollision_vf38.c:
-	.text       start:0x002D1B70 end:0x002D1BC4
+game/cBVHCollision_002D1B70.c:
+	.text       start:0x002D1B70 end:0x002D1BD0
 
 unk/text_002D1BD0.c:
 	.text       start:0x002D1BD0 end:0x002D1D90
@@ -5839,8 +5839,8 @@ game/rVramLoadList.c:
 unk/text_002DB6BC.c:
 	.text       start:0x002DB6BC end:0x002DB6C0
 
-nonmatching/rVramLoadList_vf15.c:
-	.text       start:0x002DB6C0 end:0x002DB708
+game/rVramLoadList_002DB6C0.c:
+	.text       start:0x002DB6C0 end:0x002DB710
 
 nonmatching/func_002db730.c:
 	.text       start:0x002DB730 end:0x002DB754
@@ -6021,9 +6021,6 @@ unk/text_002E8B80.c:
 
 nonmatching/sLobbyNetwork_sendLobbyMessage_002e8bd0.c:
 	.text       start:0x002E8BD0 end:0x002E8CA0
-
-nonmatching/func_002e8ca4.c:
-	.text       start:0x002E8CA4 end:0x002E8D38
 
 unk/text_002E9018.c:
 	.text       start:0x002E9018 end:0x002E9050
@@ -7342,8 +7339,8 @@ unk/text_003869A4.c:
 unk/text_00386BA8.c:
 	.text       start:0x00386BA8 end:0x00386BDC
 
-nonmatching/init_00386c3c.c:
-	.text       start:0x00386C3C end:0x00386C80
+unk/text_00386C3C.c:
+	.text       start:0x00386C3C end:0x00386C84
 
 game/uIDLobbyShoNew_00386C84.c:
 	.text       start:0x00386C84 end:0x00386CB0
@@ -7711,8 +7708,8 @@ unk/text_003A8EB8.c:
 unk/text_003A9010.c:
 	.text       start:0x003A9010 end:0x003A9094
 
-nonmatching/MtCollisionUtil_MtFuncBase_dtor.c:
-	.text       start:0x003A9094 end:0x003A90E4
+mt/MtCollisionUtil/MtFuncBase.c:
+	.text       start:0x003A9094 end:0x003A90EC
 
 unk/text_003A90EC.c:
 	.text       start:0x003A90EC end:0x003A9104
@@ -8416,8 +8413,8 @@ game/cRemoteProcedure.c:
 unk/text_003C9604.c:
 	.text       start:0x003C9604 end:0x003C9608
 
-nonmatching/setTarget_003c9608.c:
-	.text       start:0x003C9608 end:0x003C9688
+unk/text_003C9608.c:
+	.text       start:0x003C9608 end:0x003C9690
 
 unk/text_003C9690.c:
 	.text       start:0x003C9690 end:0x003C96A4
@@ -9112,6 +9109,9 @@ nonmatching/func_003e52ec.c:
 unk/text_003E5824.c:
 	.text       start:0x003E5824 end:0x003E5828
 
+nonmatching/cGUIInstAnimation_vf11.c:
+	.text       start:0x003E5A64 end:0x003E5AD8
+
 game/cGUIInstAnimation.c:
 	.text       start:0x003E5B38 end:0x003E5B64
 
@@ -9490,6 +9490,9 @@ game/uIDMakeCharacter_003F3E2C.c:
 unk/text_003F3E50.c:
 	.text       start:0x003F3E50 end:0x003F3ECC
 
+nonmatching/uIDLobbyPost_sendLobbyPostData.c:
+	.text       start:0x003F3ECC end:0x003F3FB8
+
 game/uIDMakeAppearance.c:
 	.text       start:0x003F3FB8 end:0x003F3FBC
 
@@ -9775,8 +9778,8 @@ game/sMH3NetworkManager.c:
 unk/text_004155F8.c:
 	.text       start:0x004155F8 end:0x0041561C
 
-nonmatching/changeState_00415914.c:
-	.text       start:0x00415914 end:0x00415978
+unk/text_00415914.c:
+	.text       start:0x00415914 end:0x0041597C
 
 unk/text_00415AC4.c:
 	.text       start:0x00415AC4 end:0x00415AE8
@@ -9794,10 +9797,7 @@ nonmatching/func_00415bfc.c:
 	.text       start:0x00415BFC end:0x00415C50
 
 unk/text_00415C54.c:
-	.text       start:0x00415C54 end:0x00415CF4
-
-nonmatching/func_00415cf4.c:
-	.text       start:0x00415CF4 end:0x00415D34
+	.text       start:0x00415C54 end:0x00415D38
 
 unk/text_00415F7C.c:
 	.text       start:0x00415F7C end:0x00415FB4
@@ -10478,10 +10478,7 @@ game/uMaterialVjobPatAnm_00438098.c:
 	.text       start:0x00438098 end:0x004380C4
 
 unk/text_004380C4.c:
-	.text       start:0x004380C4 end:0x004380FC
-
-nonmatching/func_004380fc.c:
-	.text       start:0x004380FC end:0x00438148
+	.text       start:0x004380C4 end:0x00438148
 
 game/uMaterialVjobTexAnm.c:
 	.text       start:0x00438148 end:0x0043814C
@@ -11191,7 +11188,7 @@ nonmatching/uMaterialVjobSetColor_vf18.c:
 game/uMaterialVjobSetColor_0046C010.c:
 	.text       start:0x0046C010 end:0x0046C03C
 
-engine/nDraw/VramAllocator.c:
+engine/nDraw/VramAllocator_0046C070.c:
 	.text       start:0x0046C070 end:0x0046C090
 
 engine/nDraw/VramAllocator_0046C0A4.c:
@@ -11752,7 +11749,7 @@ unk/text_00493838.c:
 nonmatching/uIDLobbyMyhGalleryUnderBG_vf58.c:
 	.text       start:0x00493868 end:0x00493A80
 
-nonmatching/func_00493a8c.c:
+unk/text_00493A8C.c:
 	.text       start:0x00493A8C end:0x00493AE0
 
 unk/text_00493E48.c:
@@ -12796,8 +12793,8 @@ unk/text_005005D0.c:
 unk/func_00500818.c:
 	.text       start:0x00500818 end:0x00500870
 
-nonmatching/func_00500870.c:
-	.text       start:0x00500870 end:0x005008CC
+unk/text_00500870.c:
+	.text       start:0x00500870 end:0x005008D0
 
 unk/text_00500948.c:
 	.text       start:0x00500948 end:0x005009A4
@@ -14389,8 +14386,8 @@ nonmatching/sPad_dtor_00543960.c:
 unk/text_00543AD0.c:
 	.text       start:0x00543AD0 end:0x00543B08
 
-nonmatching/func_005453b0.c:
-	.text       start:0x005453B0 end:0x00545400
+unk/text_005453B0.c:
+	.text       start:0x005453B0 end:0x00545408
 
 nonmatching/func_0054549c.c:
 	.text       start:0x0054549C end:0x00545504
@@ -14680,8 +14677,8 @@ unk/text_005661B0.c:
 unk/text_00566274.c:
 	.text       start:0x00566274 end:0x005662FC
 
-nonmatching/openStream.c:
-	.text       start:0x005662FC end:0x00566420
+unk/text_005662FC.c:
+	.text       start:0x005662FC end:0x00566424
 
 unk/text_00566424.c:
 	.text       start:0x00566424 end:0x0056645C
@@ -14733,6 +14730,9 @@ unk/text_0056DDEC.c:
 
 unk/text_0056DEC8.c:
 	.text       start:0x0056DEC8 end:0x0056DF4C
+
+unk/text_0056DF4C.c:
+	.text       start:0x0056DF4C end:0x0056E074
 
 unk/text_0056E074.c:
 	.text       start:0x0056E074 end:0x0056E0AC
@@ -14991,6 +14991,9 @@ game/uPlayer_0057E268.c:
 
 unk/text_0057EC44.c:
 	.text       start:0x0057EC44 end:0x0057EC70
+
+game/uPlayer_0057EFAC.c:
+	.text       start:0x0057EFAC end:0x0057F074
 
 unk/text_00580720.c:
 	.text       start:0x00580720 end:0x00580910
@@ -16069,8 +16072,8 @@ unk/text_005D52EC.c:
 nonmatching/func_005d5864.c:
 	.text       start:0x005D5864 end:0x005D58DC
 
-nonmatching/func_005d63c0.c:
-	.text       start:0x005D63C0 end:0x005D640C
+unk/text_005D63C0.c:
+	.text       start:0x005D63C0 end:0x005D6410
 
 unk/text_005D65CC.c:
 	.text       start:0x005D65CC end:0x005D6600
@@ -16288,8 +16291,8 @@ nonmatching/func_005fed58.c:
 unk/text_005FFAA0.c:
 	.text       start:0x005FFAA0 end:0x005FFAAC
 
-nonmatching/func_0060105c.c:
-	.text       start:0x0060105C end:0x006010A8
+unk/text_0060105C.c:
+	.text       start:0x0060105C end:0x006010AC
 
 unk/text_00602264.c:
 	.text       start:0x00602264 end:0x00602274
@@ -16503,6 +16506,9 @@ unk/text_0061D60C.c:
 
 nonmatching/func_0061d654.c:
 	.text       start:0x0061D654 end:0x0061D694
+
+unk/text_0061D69C.c:
+	.text       start:0x0061D69C end:0x0061D6E0
 
 nonmatching/func_0061ecb0.c:
 	.text       start:0x0061ECB0 end:0x0061ED00
@@ -16906,11 +16912,8 @@ unk/text_0063F9AC.c:
 nonmatching/func_0063fb84.c:
 	.text       start:0x0063FB84 end:0x0063FBB4
 
-nonmatching/startTimer.c:
-	.text       start:0x0063FE10 end:0x0063FE78
-
-unk/text_0063FE80.c:
-	.text       start:0x0063FE80 end:0x0063FED0
+unk/text_0063FE10.c:
+	.text       start:0x0063FE10 end:0x0063FED0
 
 nonmatching/func_00640140.c:
 	.text       start:0x00640140 end:0x006401A4
@@ -16954,11 +16957,8 @@ unk/text_00643EC8.c:
 unk/text_006444E8.c:
 	.text       start:0x006444E8 end:0x00644544
 
-nonmatching/func_006446e8.c:
-	.text       start:0x006446E8 end:0x00644724
-
-unk/text_00644728.c:
-	.text       start:0x00644728 end:0x006447E0
+unk/text_006446E8.c:
+	.text       start:0x006446E8 end:0x006447E0
 
 unk/text_00644D04.c:
 	.text       start:0x00644D04 end:0x00644DE4
@@ -16982,10 +16982,7 @@ nonmatching/sStage_releaseSun.c:
 	.text       start:0x00647BE8 end:0x00647C54
 
 unk/text_00648004.c:
-	.text       start:0x00648004 end:0x00648008
-
-nonmatching/startTimer_00648008.c:
-	.text       start:0x00648008 end:0x00648068
+	.text       start:0x00648004 end:0x00648070
 
 unk/text_00648070.c:
 	.text       start:0x00648070 end:0x006480FC
@@ -17350,9 +17347,6 @@ nonmatching/func_0068ea80.c:
 game/uEm034.c:
 	.text       start:0x00690E28 end:0x00691020
 
-nonmatching/func_0069119c.c:
-	.text       start:0x0069119C end:0x00691384
-
 nonmatching/updateDemoSequence_0069322c.c:
 	.text       start:0x0069322C end:0x00693368
 
@@ -17434,6 +17428,9 @@ game/uEm004_006AA9EC.c:
 unk/text_006AABD4.c:
 	.text       start:0x006AABD4 end:0x006AABD8
 
+nonmatching/func_006ad590.c:
+	.text       start:0x006AD590 end:0x006AD62C
+
 nonmatching/func_006ade5c.c:
 	.text       start:0x006ADE5C end:0x006ADF94
 
@@ -17493,6 +17490,9 @@ game/uEm005_006C1E80.c:
 
 unk/text_006C1EF4.c:
 	.text       start:0x006C1EF4 end:0x006C1F2C
+
+nonmatching/uEm006_vf38.c:
+	.text       start:0x006C2D38 end:0x006C2E08
 
 game/uEm006.c:
 	.text       start:0x006C30FC end:0x006C3100
@@ -17745,6 +17745,9 @@ nonmatching/func_00708e7c.c:
 
 nonmatching/func_0070ab94.c:
 	.text       start:0x0070AB94 end:0x0070ACD8
+
+nonmatching/func_0070b748.c:
+	.text       start:0x0070B748 end:0x0070B818
 
 nonmatching/func_0070d1d8.c:
 	.text       start:0x0070D1D8 end:0x0070D314
@@ -18163,9 +18166,6 @@ nonmatching/uEm034_vf52.c:
 game/uEm034_0079C62C.c:
 	.text       start:0x0079C62C end:0x0079C644
 
-nonmatching/func_0079d53c.c:
-	.text       start:0x0079D53C end:0x0079D64C
-
 nonmatching/func_0079dbc0.c:
 	.text       start:0x0079DBC0 end:0x0079DC04
 
@@ -18268,6 +18268,9 @@ game/uEm041_007AC214.c:
 game/uEm041_007AD258.c:
 	.text       start:0x007AD258 end:0x007AD25C
 
+unk/text_007AD360.c:
+	.text       start:0x007AD360 end:0x007AD488
+
 nonmatching/uEm041_vf67.c:
 	.text       start:0x007AD7E8 end:0x007ADA48
 
@@ -18303,6 +18306,9 @@ game/uEm042_007C2DC8.c:
 
 nonmatching/func_007c30f0.c:
 	.text       start:0x007C30F0 end:0x007C3158
+
+nonmatching/func_007c3e60.c:
+	.text       start:0x007C3E60 end:0x007C3FA0
 
 nonmatching/func_007c60e4.c:
 	.text       start:0x007C60E4 end:0x007C61BC
@@ -18637,8 +18643,8 @@ unk/text_0082A06C.c:
 game/uEm025_0082A320.c:
 	.text       start:0x0082A320 end:0x0082A338
 
-nonmatching/func_0082a338.c:
-	.text       start:0x0082A338 end:0x0082A3A8
+unk/text_0082A338.c:
+	.text       start:0x0082A338 end:0x0082A3B0
 
 game/uEnemy_0082A878.c:
 	.text       start:0x0082A878 end:0x0082A8B8
@@ -19789,9 +19795,6 @@ unk/text_0087C540.c:
 unk/text_0087C5C0.c:
 	.text       start:0x0087C5C0 end:0x0087C5EC
 
-nonmatching/rGrass2_vf4.c:
-	.text       start:0x0087C5EC end:0x0087C944
-
 engine/nApplet/ExtraPad_0087D078.c:
 	.text       start:0x0087D078 end:0x0087D0B4
 
@@ -20110,9 +20113,6 @@ nonmatching/func_008952e8.c:
 unk/text_00895310.c:
 	.text       start:0x00895310 end:0x0089537C
 
-nonmatching/func_008953e8.c:
-	.text       start:0x008953E8 end:0x00895488
-
 nonmatching/func_00895594.c:
 	.text       start:0x00895594 end:0x008955D0
 
@@ -20389,11 +20389,8 @@ unk/text_008CBD10.c:
 game/uPlayer_008CC820.c:
 	.text       start:0x008CC820 end:0x008CC8E8
 
-nonmatching/func_008ccab0.c:
-	.text       start:0x008CCAB0 end:0x008CCADC
-
-game/uPlayer_008CCAE0.c:
-	.text       start:0x008CCAE0 end:0x008CCAFC
+game/uPlayer_008CCAB0.c:
+	.text       start:0x008CCAB0 end:0x008CCAFC
 
 unk/text_008CD6D4.c:
 	.text       start:0x008CD6D4 end:0x008CD708
@@ -20830,6 +20827,9 @@ unk/text_00907680.c:
 game/uPlayer_0090772C.c:
 	.text       start:0x0090772C end:0x00907738
 
+nonmatching/func_009077cc.c:
+	.text       start:0x009077CC end:0x00907870
+
 unk/text_00907870.c:
 	.text       start:0x00907870 end:0x009078B8
 
@@ -20887,7 +20887,7 @@ unk/text_009196AC.c:
 nonmatching/func_00919ce4.c:
 	.text       start:0x00919CE4 end:0x00919D14
 
-nonmatching/func_00919d18.c:
+game/uPlayer_00919D18.c:
 	.text       start:0x00919D18 end:0x00919D74
 
 game/uPlayer_0091A280.c:
@@ -21499,8 +21499,8 @@ unk/text_0094B2F0.c:
 unk/text_0094B330.c:
 	.text       start:0x0094B330 end:0x0094B358
 
-nonmatching/func_0094b5c4.c:
-	.text       start:0x0094B5C4 end:0x0094B630
+unk/text_0094B5C4.c:
+	.text       start:0x0094B5C4 end:0x0094B634
 
 engine/nNetwork/Session.c:
 	.text       start:0x0094B87C end:0x0094B8A8
@@ -22087,7 +22087,7 @@ unk/text_0096E068.c:
 unk/text_0096E0C0.c:
 	.text       start:0x0096E0C0 end:0x0096E124
 
-nonmatching/func_0096e13c.c:
+unk/text_0096E13C.c:
 	.text       start:0x0096E13C end:0x0096E194
 
 unk/text_0096E4B4.c:
@@ -22696,9 +22696,6 @@ unk/text_00994ABC.c:
 nonmatching/sSaveData_initSaveData.c:
 	.text       start:0x00994C40 end:0x00994CF4
 
-nonmatching/func_00994df4.c:
-	.text       start:0x00994DF4 end:0x00994E28
-
 nonmatching/sResource_TypeInfo_vf14.c:
 	.text       start:0x00994E28 end:0x00994E70
 
@@ -22801,7 +22798,7 @@ unk/text_00997B58.c:
 unk/text_00997B7C.c:
 	.text       start:0x00997B7C end:0x00997B80
 
-nonmatching/init_00998470.c:
+unk/text_00998470.c:
 	.text       start:0x00998470 end:0x00998498
 
 nonmatching/createInstance_009984dc.c:
@@ -23640,6 +23637,9 @@ unk/text_009F0360.c:
 
 nonmatching/uShell040_vf16.c:
 	.text       start:0x009F1C2C end:0x009F1C68
+
+nonmatching/uShell040_vf9.c:
+	.text       start:0x009F1C68 end:0x009F1CF0
 
 unk/text_009F1CF4.c:
 	.text       start:0x009F1CF4 end:0x009F1CF8
@@ -25135,8 +25135,8 @@ unk/text_00A3E530.c:
 unk/text_00A3E5A0.c:
 	.text       start:0x00A3E5A0 end:0x00A3E5AC
 
-nonmatching/func_00a3e6a0.c:
-	.text       start:0x00A3E6A0 end:0x00A3E724
+unk/text_00A3E6A0.c:
+	.text       start:0x00A3E6A0 end:0x00A3E728
 
 unk/text_00A3E984.c:
 	.text       start:0x00A3E984 end:0x00A3E994
