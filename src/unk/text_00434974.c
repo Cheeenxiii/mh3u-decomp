@@ -1,10 +1,47 @@
 #include "types.h"
 
+void setFlags_00535d70(u8 *self, u8 *arg1, s32 arg2);
 s32 func_003e522c(s32, s32);
 s32 func_00535ef8(u8 *, s32, s32);
 s32 func_00535fa8(u8 *, s32, s32);
 s32 findEntryIndex_00a2dd74(u8 *, s32);
 s32 findItemById_00a2df8c(u8 *, s32);
+
+void setVisible_00434974(u8 *arg0, s32 arg1) {
+    s32 temp_r1_2;
+    s32 temp_r1_4;
+    s32 var_r1;
+    s32 var_r1_2;
+    u8 *temp_r0;
+    u8 *temp_r0_2;
+    u8 *temp_r1;
+    u8 *temp_r1_3;
+
+    temp_r1 = (*(u8 **)((u8 *)(arg0) + 0x34C));
+    if (temp_r1 != NULL) {
+        setFlags_00535d70(arg0, temp_r1, arg1);
+        temp_r0 = (*(u8 **)((u8 *)(arg0) + 0x34C));
+        temp_r1_2 = (*(s32 *)((u8 *)(temp_r0) + 0x70));
+        if (arg1 != 0) {
+            var_r1 = temp_r1_2 | 2;
+        } else {
+            var_r1 = temp_r1_2 & ~2;
+        }
+        (*(s32 *)((u8 *)(temp_r0) + 0x70)) = var_r1;
+    }
+    temp_r1_3 = (*(u8 **)((u8 *)(arg0) + 0x348));
+    if (temp_r1_3 != NULL) {
+        setFlags_00535d70(arg0, temp_r1_3, arg1);
+        temp_r0_2 = (*(u8 **)((u8 *)(arg0) + 0x348));
+        temp_r1_4 = (*(s32 *)((u8 *)(temp_r0_2) + 0x70));
+        if (arg1 != 0) {
+            var_r1_2 = temp_r1_4 | 2;
+        } else {
+            var_r1_2 = temp_r1_4 & ~2;
+        }
+        (*(s32 *)((u8 *)(temp_r0_2) + 0x70)) = var_r1_2;
+    }
+}
 
 void func_004349e0(u8 *arg0) {
     s32 var_r0;

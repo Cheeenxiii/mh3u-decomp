@@ -37,3 +37,7 @@ s8 func_0043e604(u32 arg0, s32 arg1, s32 arg2) {
     }
     return -1;
 }
+
+void func_0043e63c(u8 *arg0, s32 arg1) {
+    (*(s32 *)((u8 *)(arg0) + 0xC)) = (s32) ((0xFFFF & (arg1 * 0x10)) | ((*(s32 *)((u8 *)(arg0) + 0xC)) & ~0xF000 & ~0xFF0));
+}
