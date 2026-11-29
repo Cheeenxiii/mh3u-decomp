@@ -17,5 +17,4 @@ and never downloaded.
 Small library and helper functions whose code is identical in both games were taken from
 [albw-decomp-ai](https://github.com/7akeem0/albw-decomp-ai) (MIT, (c) 2026 albw-decomp-ai contributors;
 licence text in [licenses/albw-decomp-ai.txt](licenses/albw-decomp-ai.txt)), compiled with the same
-armcc build and renamed to this game's symbols. Each such file starts with a 
-line naming its source file.
+armcc build and renamed to this game's symbols. Each such file starts with a `// From albw-decomp-ai` line naming its source file.
