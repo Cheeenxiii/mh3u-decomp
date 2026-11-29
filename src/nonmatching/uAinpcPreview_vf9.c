@@ -1,57 +1,46 @@
 /* Not matching yet: equivalent code, a few instructions differ. */
+/* name: updatePreview */
 #include "types.h"
+#include "game/uAinpcPreview.h"
 
-s32 uAinpcPreview_setupPreview_002e9ff0(u8 *);
-s32 uCharacter_vf9(u8 *);
+void uCharacter_vf9(u8 *arg0);
+void uAinpcPreview_setupPreview_002e9ff0(u8 *);
 
 void uAinpcPreview_vf9(u8 *arg0) {
-    s32 temp_r0_3;
-    s32 temp_r0_7;
-    s32 temp_r1_2;
-    s32 var_r0;
-    s32 var_r5;
-    u8 temp_r0_6;
-    u8 *temp_r0;
-    u8 *temp_r0_2;
-    u8 *temp_r0_4;
-    u8 *temp_r0_5;
     u8 *temp_r1;
-    u8 *temp_r1_3;
-    u8 *temp_r1_4;
+    u8 *temp_r0;
+    s32 var_r5;
+    s32 var_r0;
+    s32 temp_r0_7;
 
-    temp_r0 = arg0 + 0x1400;
-    temp_r1 = (*(void **)((u8 *)(temp_r0) + 0x2CC));
+    temp_r1 = (*(void **)((u8 *)(arg0 + 0x1400) + 0x2CC));
     if (temp_r1 != NULL) {
-        temp_r1_2 = (*(s32 *)((u8 *)(temp_r1) + 4)) & 7;
-        if ((temp_r1_2 != 2) && (temp_r1_2 != 1)) {
-            (*(void **)((u8 *)(temp_r0) + 0x2CC)) = NULL;
+        if (((*(s32 *)((u8 *)(temp_r1) + 4)) & 7) != 2 && ((*(s32 *)((u8 *)(temp_r1) + 4)) & 7) != 1) {
+            (*(void **)((u8 *)(arg0 + 0x1400) + 0x2CC)) = NULL;
         }
     }
-    temp_r1_3 = (*(void **)((u8 *)(arg0) + 0xD5C));
-    temp_r0_2 = (*(void **)((u8 *)(temp_r1_3) + 0xC));
-    if (temp_r0_2 != NULL) {
-        temp_r0_3 = (*(s32 *)((u8 *)(temp_r0_2) + 4)) & 7;
-        if ((temp_r0_3 != 2) && (temp_r0_3 != 1)) {
-            (*(void **)((u8 *)(temp_r1_3) + 0xC)) = NULL;
+    temp_r1 = (*(void **)((u8 *)(arg0) + 0xD5C));
+    temp_r0 = (*(void **)((u8 *)(temp_r1) + 0xC));
+    if (temp_r0 != NULL) {
+        if (((*(s32 *)((u8 *)(temp_r0) + 4)) & 7) != 2 && ((*(s32 *)((u8 *)(temp_r0) + 4)) & 7) != 1) {
+            (*(void **)((u8 *)(temp_r1) + 0xC)) = NULL;
         }
     }
-    temp_r1_4 = (*(void **)((u8 *)(arg0) + 0xD5C));
+    temp_r1 = (*(void **)((u8 *)(arg0) + 0xD5C));
     var_r5 = 1;
-    temp_r0_4 = (*(void **)((u8 *)(temp_r1_4) + 0xC));
-    if ((temp_r0_4 != NULL) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(temp_r0_4) + 0xD5C))) + 1)) == 0)) {
-        var_r5 = 0;
-        (*(s8 *)((u8 *)(temp_r1_4) + 1)) = 0;
+    temp_r0 = (*(void **)((u8 *)(temp_r1) + 0xC));
+    if (temp_r0 != NULL) {
+        if ((*(u8 *)((u8 *)((*(void **)((u8 *)(temp_r0) + 0xD5C))) + 1)) == 0) {
+            var_r5 = 0;
+            (*(s8 *)((u8 *)(temp_r1) + 1)) = 0;
+        }
     }
-    temp_r0_5 = (*(void **)((u8 *)(arg0) + 0xD5C));
-    if ((*(u8 *)((u8 *)(temp_r0_5) + 0)) != 0) {
-        temp_r0_6 = (*(u8 *)((u8 *)(temp_r0_5) + 3));
-        switch (temp_r0_6) {
-        case 1:
-            uCharacter_vf9(arg0);
-            break;
-        case 0:
+    temp_r0 = (*(void **)((u8 *)(arg0) + 0xD5C));
+    if ((*(u8 *)((u8 *)(temp_r0) + 0)) != 0) {
+        if ((*(u8 *)((u8 *)(temp_r0) + 3)) == 0) {
             uAinpcPreview_setupPreview_002e9ff0(arg0);
-            break;
+        } else if ((*(u8 *)((u8 *)(temp_r0) + 3)) == 1) {
+            uCharacter_vf9(arg0);
         }
     }
     if ((*(u8 *)((u8 *)(arg0) + 0x16C9)) & 0x80) {
