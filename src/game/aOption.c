@@ -1,8 +1,8 @@
-#include "types.h"
+// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
+struct FormatState;
+extern struct FormatState aMenu_DTI;
 
-extern int aAppAreaBase_vf6(int param_1, int param_2);
-
-int aOption_vf6(int param_1, int param_2)
+struct FormatState *func_00871c9c(void)
 {
-    return aAppAreaBase_vf6(param_1, param_2) != 0;
+    return &aMenu_DTI;
 }

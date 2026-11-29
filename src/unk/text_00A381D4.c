@@ -1,0 +1,8 @@
+// From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_005648E4.cpp
+typedef struct S0_5648E4 S0_5648E4;
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
+typedef unsigned int u32; typedef int s32; typedef float f32;
+
+struct S0_5648E4;
+struct S0_5648E4 { char pad4[0x4]; u32 m4; };
+u32 func_00a381d4(S0_5648E4* p) { return p->m4; }

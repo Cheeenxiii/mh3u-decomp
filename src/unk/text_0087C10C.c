@@ -1,9 +1,16 @@
+
+
 typedef int s32; typedef unsigned char u8; typedef unsigned int u32; typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { s32 size; f32 (*getTime)(u8 *); V4 (*sample)(u8 *, void *, f32); } Ent;
 typedef struct { u32 type:8; u32 rest:24; u8 p4[8]; void *first; V4 value; void *param; } Track;
 typedef struct { Track *trk; f32 time; u8 *key; } Self;
 extern Ent data_00b3cb88[];
+// From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0068A368.cpp
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
+typedef unsigned int u32; typedef int s32; typedef float f32;
+f32 func_0087c2a0() { return 0.0f; }
+
 V4 updateLerp(Self *self, f32 t) {
     Track *trk = self->trk;
     Ent *e;
@@ -46,3 +53,4 @@ V4 updateLerp(Self *self, f32 t) {
     }
     return e->sample(key, trk->param, 0.0f);
 }
+

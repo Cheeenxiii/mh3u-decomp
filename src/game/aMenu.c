@@ -1,8 +1,8 @@
-#include "types.h"
+// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
+struct FormatState;
+extern struct FormatState aBoot_DTI;
 
-extern void aAppAreaBase_vf7();
-
-void func_0055abb8(void)
+struct FormatState *func_0055aba8(void)
 {
-    aAppAreaBase_vf7();
+    return &aBoot_DTI;
 }

@@ -1,8 +1,8 @@
-#include "types.h"
+// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
+struct FormatState;
+extern struct FormatState aBoot_DTI;
 
-extern void func_0028d924();
-
-void func_0022eb38(void)
+struct FormatState *func_0022e68c(void)
 {
-    func_0028d924();
+    return &aBoot_DTI;
 }

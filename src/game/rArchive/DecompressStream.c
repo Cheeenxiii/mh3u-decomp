@@ -1,9 +1,8 @@
-#include "types.h"
+// From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_0057DCC4.cpp
+typedef struct S0_57DCC4 S0_57DCC4;
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
+typedef unsigned int u32; typedef int s32; typedef float f32;
 
-void inflateEnd(s32 arg0);
-void rArchive_DecompressStream_vf11(u8 *self) {
-    if ((*(u8 *)((u8 *)(self) + 0x3C)) == 0) {
-        inflateEnd((s32) (self + 0x44));
-    }
-    (*(s32 (**)(void *))((u8 *)(*(*(void ***)((u8 *)(self) + 4))) + 0x30))((*(void ***)((u8 *)(self) + 4)));
-}
+struct S0_57DCC4;
+struct S0_57DCC4 { char padC[0xC]; u32 mC; };
+u32 func_0094ef74(S0_57DCC4* p) { return p->mC; }

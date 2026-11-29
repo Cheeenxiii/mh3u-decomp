@@ -1,5 +1,8 @@
 #include "types.h"
 
+// From albw-decomp-ai (MIT, (c) its authors): src/work8/lead/matched_1020/003010C4.c
+struct FormatState;
+extern struct FormatState aBoot_DTI;
 extern void func_0028d924();
 /* name: developStage */
 s32 aAppAreaBase_vf6();
@@ -17,6 +20,11 @@ extern s32 data_00c406f0;
 extern s32 data_00c40738;
 extern s32 data_00c42554;
 extern s32 data_00ca8920;
+
+struct FormatState *func_002cadd8(void)
+{
+    return &aBoot_DTI;
+}
 
 void func_002cade4(void)
 {
