@@ -1,16 +1,25 @@
 #include "types.h"
 
-s64 memcpy_0010ad38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 nNetwork_SimpleQueue_vf19(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *temp_r0;
-    u8 *var_r0;
+void ** MtDTI_allocator(u8 *arg0);
+extern s32 data_00b758f4;
+extern u8 nNetwork_SimpleQueue_DTI;
 
-    temp_r0 = &self[arg3];
-    if (arg4 != 0) {
-        var_r0 = temp_r0 + 0x400 + 0x14C;
-    } else {
-        var_r0 = temp_r0 + 0x4C;
+void nNetwork_SimpleQueue_vf1(u8 *self) {
+    void **temp_r0_3;
+    void **temp_r0;
+    void **temp_r0_2;
+
+    temp_r0 = (*(void ***)((u8 *)(self) + 4));
+    (*(s32 **)((u8 *)(self) + 0)) = &data_00b758f4;
+    if (temp_r0 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0) + 4))(temp_r0);
+        (*(void ***)((u8 *)(self) + 4)) = NULL;
     }
-    memcpy_0010ad38((s32) var_r0, arg1, arg2, arg3);
-    return 1;
+    temp_r0_2 = (*(void ***)((u8 *)(self) + 8));
+    if (temp_r0_2 != NULL) {
+        (*(s32 (**)(void *))((u8 *)(*temp_r0_2) + 4))(temp_r0_2);
+        (*(void ***)((u8 *)(self) + 8)) = NULL;
+    }
+    temp_r0_3 = MtDTI_allocator(&nNetwork_SimpleQueue_DTI);
+    (*(s32 (**)(void **, u8 *))((u8 *)(*temp_r0_3) + 0x2C))(temp_r0_3, self);
 }

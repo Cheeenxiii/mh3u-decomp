@@ -2,8 +2,8 @@
 
 void **MtDTI_allocator(s32 *);
 s32 nYuv_YuvBuffer_release(s32 **);
-extern s32 nYuv_YuvBuffer_vftable;
 extern s32 nYuv_YuvBuffer_DTI;
+extern s32 nYuv_YuvBuffer_vftable;
 
 void nYuv_YuvBuffer_vf1(s32 **arg0) {
     void **temp_r0;
