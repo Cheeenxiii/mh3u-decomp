@@ -1,7 +1,6 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
-void func_0057a154(u8 *arg0);
+void func_0057a154(void);
 void uMultiFilter_dtor_008a3060(s32 **arg0);
 extern s32 data_00b51938;
 
@@ -14,11 +13,11 @@ void uBloomFilter_dtor_002a9770(s32 **arg0) {
     do {
         temp_r5 = (u8 *)arg0 + (var_r4 * 8);
         if ((*(s32 *)(temp_r5 + 0x38)) != 0) {
-            func_0057a154(temp_r5 + 0x38);
+            func_0057a154();
             (*(s32 *)(temp_r5 + 0x38)) = 0;
         }
         if ((*(s32 *)(temp_r5 + 0x3C)) != 0) {
-            func_0057a154(temp_r5 + 0x3C);
+            func_0057a154();
             (*(s32 *)(temp_r5 + 0x3C)) = 0;
         }
         var_r4 += 1;
