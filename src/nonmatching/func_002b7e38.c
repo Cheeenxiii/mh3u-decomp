@@ -1,4 +1,4 @@
-/* Not matching yet: equivalence not tested. */
+/* Not matching yet: equivalent code, a few instructions differ. */
 #include "types.h"
 
 s32 cGUIInst_playSequence(s32, s32, s32);
