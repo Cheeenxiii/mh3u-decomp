@@ -1,7 +1,9 @@
 #include "types.h"
+#include "ptr.h"
 
+typedef s32 VFnE(u8 *);
 void func_0014cc2c(u8 *arg0) {
-    if ((*(u8 *)((u8 *)(arg0) + 4)) != 0) {
-        (*(s32 (**)(u8 *))((u8 *)((*(void **)((u8 *)(arg0) + 0))) + 0x38))(arg0);
+    if (LD(u8, arg0, 4) != 0) {
+        VCALL(arg0, 0xE, VFnE)(arg0);
     }
 }

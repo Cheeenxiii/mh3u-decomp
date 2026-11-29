@@ -1,13 +1,15 @@
 #include "types.h"
+#include "ptr.h"
 
 extern s32 data_00d693f8;
 extern u32 *func_00a2ffd0(u32 id, u32 hash);
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
-typedef struct Obj { void *vt; } Obj;
+typedef struct Obj { P(void) vt; } Obj;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI nDraw_MaterialToon_DTI;
 
@@ -26,10 +28,10 @@ void nDraw_MaterialToon_vf9(u32 *out, u32 param)
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&nDraw_MaterialToon_DTI);
-    return a->vt->alloc(a, size, align, nDraw_MaterialToon_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, nDraw_MaterialToon_DTI.tag);
 }
 extern Obj *initMenuState(void *self, u32 hash);
-extern void *data_00b72898;
+extern P(void) data_00b72898;
 void *nDraw_MaterialToon_createInstance(void)
 {
     Obj *p = opnew(0x108, 0x10);

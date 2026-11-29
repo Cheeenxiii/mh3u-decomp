@@ -1,5 +1,6 @@
 #include "types.h"
+#include "ptr.h"
 
 s8 func_00a017b0(u8 *self) {
-    return (*(s8 *)((u8 *)(self) + 4));
+    return (LD(s8, self, 4));
 }

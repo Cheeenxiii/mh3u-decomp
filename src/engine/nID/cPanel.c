@@ -1,7 +1,9 @@
+#include "ptr.h"
 typedef struct Alloc Alloc;
-struct AllocVt { void *f[11]; void (*free)(Alloc *, void *); };
-struct Alloc { struct AllocVt *vt; };
-typedef struct { void *vt; } Obj;
+typedef void FnFree(Alloc *, void *);
+struct AllocVt { P(void) f[11]; FPTR(FnFree) free; };
+struct Alloc { P(struct AllocVt) vt; };
+typedef struct { P(void) vt; } Obj;
 extern char nID_cPanel_vftable[];
 extern char nID_cPanel_DTI[];
 extern Obj *MtTree_Node_dtor_005abf48(Obj *self);
@@ -14,5 +16,5 @@ void MtTree_Node_dtorDelete(Obj *self)
     self->vt = nID_cPanel_vftable;
     p = MtTree_Node_dtor_005abf48(self);
     a = MtDTI_allocator(nID_cPanel_DTI);
-    a->vt->free(a, p);
+    CALL_FPTR(a->vt->free)(a, p);
 }
