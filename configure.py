@@ -221,12 +221,14 @@ config.libs = [
                 if not line.startswith("#")
             )
         ]
-        # equivalent code not byte-identical yet: compiled and diffed (fuzzy), not linked
+        # code not byte-identical yet: compiled and diffed (fuzzy), not linked. The units that passed
+        # the equivalence test are also counted in the "equivalent" progress category
         + [
             Object(NonMatching, unit, cflags=[*FLAGSETS[int(flagset)], *includes],
-                   **{k: v for k, v in unit_options(unit, _start).items() if k == "progress_category"})
-            for unit, flagset, _start, _end in (
-                line.rstrip("\n").split("\t")[:4]
+                   **{k: v for k, v in unit_options(unit, _start).items() if k == "progress_category"},
+                   **({"extra_progress_categories": ["equivalent"]} if _status == "equivalent" else {}))
+            for unit, flagset, _start, _end, _status in (
+                (line.rstrip("\n").split("\t") + [""])[:5]
                 for line in (open(f"config/{config.version}/nonmatching.tsv")
                              if Path(f"config/{config.version}/nonmatching.tsv").exists() else [])
                 if not line.startswith("#")
@@ -268,6 +270,7 @@ config.progress_categories = [
     ProgressCategory("gl", "DMPGL graphics library"),
     ProgressCategory("static_init", "C++ static initialisers"),
     ProgressCategory("unknown", "Unidentified"),
+    ProgressCategory("equivalent", "Equivalent C, not byte-identical (src/nonmatching)"),
 ]
 
 config.progress_image_title = None  # badges are drawn by tools/common/progress_badges.py

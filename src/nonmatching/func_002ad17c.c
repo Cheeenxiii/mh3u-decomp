@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 extern void *func_000a2dd50(void *a, s32 b, s32 c);

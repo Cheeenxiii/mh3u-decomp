@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 s32 sSaveData_initSaveData_00994d90(s32);

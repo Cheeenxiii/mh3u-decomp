@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 extern f32 func_000a4636(f32);

@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 extern void release_00868748(void);

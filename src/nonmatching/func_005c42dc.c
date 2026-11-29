@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 extern u32 *func_005c42dc_helper(u32 a, u32 b, u32 c);

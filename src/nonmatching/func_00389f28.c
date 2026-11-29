@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 
 void sUserData_setPanelPreset(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

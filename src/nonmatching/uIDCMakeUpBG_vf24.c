@@ -1,4 +1,4 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+/* Not matching yet: equivalence not tested. */
 #include "types.h"
 #include "ptr.h"
 typedef struct { u8 pad[0x1d0]; u32 f1d0; } M;

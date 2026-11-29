@@ -285,9 +285,21 @@ def try_source(text, name, addr, flagsets=(0,), builds=(DEFAULT_BUILD,)):
     return None
 
 
+def load_status():
+    """Status column of nonmatching.tsv: equivalent (passed the differential test against the original
+    code) or untested. A unit without one is untested."""
+    status = {}
+    if (CONFIG / "nonmatching.tsv").exists():
+        for line in open(CONFIG / "nonmatching.tsv"):
+            if not line.startswith("#"):
+                f = line.rstrip("\n").split("\t")
+                status[f[0]] = f[4] if len(f) > 4 and f[4] else "untested"
+    return status
+
+
 def load_nonmatching():
-    """Units whose code is equivalent but not byte-identical yet: compiled and diffed (fuzzy score),
-    not linked (configure.py marks them NonMatching). config/<version>/nonmatching.tsv."""
+    """Units whose code is not byte-identical yet: compiled and diffed (fuzzy score), not linked
+    (configure.py marks them NonMatching). config/<version>/nonmatching.tsv; status: load_status()."""
     units = {}
     if (CONFIG / "nonmatching.tsv").exists():
         for line in open(CONFIG / "nonmatching.tsv"):
@@ -305,10 +317,11 @@ def _write(path, text):
     os.replace(tmp, path)
 
 
-def write_tables(units, nonmatching=None):
+def write_tables(units, nonmatching=None, status=None):
     """units.tsv, nonmatching.tsv (units overlapping a matching one are dropped, file removed) and
-    splits.txt with both."""
+    splits.txt with both. status: {unit: status} of nonmatching.tsv, by default the one on disk."""
     nm = load_nonmatching() if nonmatching is None else nonmatching
+    status = {**load_status(), **(status or {})}
     extra = load_extra_ranges()
     spans = sorted([(s, e) for _, s, e in units.values()] + [(s, e) for s, e, _ in extra_text_spans()])
     starts = [s for s, _ in spans]
@@ -320,9 +333,11 @@ def write_tables(units, nonmatching=None):
     for u in [u for u, (fi, s, e) in nm.items() if overlaps(s, e)]:
         (ROOT / "src" / u).unlink(missing_ok=True)
         del nm[u]
-    for name, table in (("units.tsv", units), ("nonmatching.tsv", nm)):
-        _write(CONFIG / name, "# unit\tflags\tstart\tend\n" + "".join(
-            f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n" for u, (fi, s, e) in sorted(table.items(), key=lambda kv: kv[1][1])))
+    _write(CONFIG / "units.tsv", "# unit\tflags\tstart\tend\n" + "".join(
+        f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\n" for u, (fi, s, e) in sorted(units.items(), key=lambda kv: kv[1][1])))
+    _write(CONFIG / "nonmatching.tsv", "# unit\tflags\tstart\tend\tstatus\n" + "".join(
+        f"{u}\t{fi}\t0x{s:08X}\t0x{e:08X}\t{status.get(u, 'untested')}\n"
+        for u, (fi, s, e) in sorted(nm.items(), key=lambda kv: kv[1][1])))
     order = sorted({**units, **nm}.items(), key=lambda kv: kv[1][1])
     head = (CONFIG / "splits.txt").read_text().split("\n\n")[0].rstrip("\n") + "\n"
     _write(CONFIG / "splits.txt", "\n".join(
@@ -354,6 +369,7 @@ def add_units(new):
 def add_nonmatching(new):
     """new: {addr: (text, flagset, size)} for functions not matched yet: src/nonmatching/<name>.c."""
     units, nm = load_units(), load_nonmatching()
+    status = load_status()
     covered = matched()
     syms = symbols()
     for addr, (text, fi, size) in new.items():
@@ -363,7 +379,8 @@ def add_nonmatching(new):
         (ROOT / "src" / u).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / "src" / u).write_text(text)
         nm[u] = (fi, addr, addr + size)
-    write_tables(units, nm)
+        status[u] = "untested"  # new text: not tested yet
+    write_tables(units, nm, status=status)
 
 
 def sync_symbols(ends, units=None):

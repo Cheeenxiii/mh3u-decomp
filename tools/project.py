@@ -45,6 +45,7 @@ class Object:
             armcc_version   replaces the library's compiler version
             symbol_mappings reproducible objdiff target-to-source symbol mappings
             progress_category replaces the library's progress category
+            extra_progress_categories further categories the unit is counted in
         """
         self.name = name
         self.completed = completed
@@ -123,6 +124,7 @@ class ResolvedObject:
         cflags = obj.options.get("cflags", lib.get("cflags", config.cflags))
         self.cflags: List[str] = list(cflags) + list(obj.options.get("extra_cflags", []))
         self.progress_category = obj.options.get("progress_category", lib.get("progress_category"))
+        self.extra_progress_categories: List[str] = list(obj.options.get("extra_progress_categories", []))
         self.symbol_mappings: Dict[str, str] = dict(obj.options.get("symbol_mappings", {}))
         stem = Path(obj.name).with_suffix(".o")
         self.obj_path = config.out_dir / "src" / stem
@@ -548,6 +550,9 @@ def generate_objdiff_config(
             entry["metadata"]["source_path"] = unix(obj.src_path)
             if obj.progress_category:
                 entry["metadata"]["progress_categories"] = [obj.progress_category]
+            if obj.extra_progress_categories:
+                entry["metadata"]["progress_categories"] = [
+                    *entry["metadata"].get("progress_categories", []), *obj.extra_progress_categories]
             compiler = config.scratch_compilers.get(obj.armcc_version)
             if compiler:
                 entry["scratch"] = {

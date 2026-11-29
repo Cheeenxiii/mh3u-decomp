@@ -10,8 +10,21 @@ It builds the following file:
 
 To set up the repository, see [INSTALL.md](INSTALL.md).
 
-Functions in `src/nonmatching/` are equivalent but do not compile to the same instructions yet. They
-are built and compared (the fuzzy score) but not linked; `code.bin` uses the original code for them.
+Functions are in one of three states:
+
+* **matched**: the C compiles to the original bytes and is linked into `code.bin`;
+* **equivalent**: in `src/nonmatching/`, does not compile to the same instructions yet but passed the
+  equivalence test below;
+* **untested**: in `src/nonmatching/`, a draft whose equivalence has not been checked.
+
+The state of each function in `src/nonmatching/` is in `config/usa/nonmatching.tsv`. These functions are
+built and compared (the fuzzy score) but not linked; `code.bin` uses the original code for them.
+
+Equivalence is checked by randomised differential testing: the original code and the compiled C run in
+an ARM CPU emulator on the same random inputs (registers, stack, a heap of pointers), with the calls to
+other functions stubbed, and their results, calls and memory writes are compared. A second pass repeats
+this with random global data. A function is equivalent when both passes find no difference. This is a
+test, not a proof: random inputs can miss rare paths.
 
 This is a work in progress, still at an early stage.
 
