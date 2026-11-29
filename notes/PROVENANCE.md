@@ -11,3 +11,11 @@ and never downloaded.
 
 `tools/common` is a submodule of [decomp-tools](https://github.com/YggdrasziI/decomp-tools)
 (CC0-1.0). Its `ninja_syntax.py` comes from Ninja (Apache-2.0).
+
+## albw-decomp-ai
+
+Small library and helper functions whose code is identical in both games were taken from
+[albw-decomp-ai](https://github.com/7akeem0/albw-decomp-ai) (MIT, (c) 2026 albw-decomp-ai contributors;
+licence text in [licenses/albw-decomp-ai.txt](licenses/albw-decomp-ai.txt)), compiled with the same
+armcc build and renamed to this game's symbols. Each such file starts with a 
+line naming its source file.
