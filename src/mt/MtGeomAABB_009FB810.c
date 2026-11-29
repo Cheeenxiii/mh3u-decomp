@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 calcAabbIntersection(s32, s32, s32, s32, s32, s32);
 s32 calcRayIntersection_00218418();
@@ -17,7 +18,7 @@ void MtGeomAABB_vf33(u8 *self, u8 *arg1, s32 arg2) {
 }
 
 s32 func_009fb858(u8 *self, u8 *arg1) {
-    if (!(!((*(f32 *)((u8 *)(self) + 0x10)) > (*(f32 *)((u8 *)(arg1) + 0x10))) && !((*(f32 *)((u8 *)(self) + 0x20)) < (*(f32 *)((u8 *)(arg1) + 0))) && !((*(f32 *)((u8 *)(self) + 0x18)) > (*(f32 *)((u8 *)(arg1) + 0x18))) && !((*(f32 *)((u8 *)(self) + 0x28)) < (*(f32 *)((u8 *)(arg1) + 8))) && !((*(f32 *)((u8 *)(self) + 0x14)) > (*(f32 *)((u8 *)(arg1) + 0x14))) && !((*(f32 *)((u8 *)(self) + 0x24)) < (*(f32 *)((u8 *)(arg1) + 4))))) { } else {
+    if (!(!(LD(f32, self, 0x10) > LD(f32, arg1, 0x10)) && !(LD(f32, self, 0x20) < LD(f32, arg1, 0)) && !(LD(f32, self, 0x18) > LD(f32, arg1, 0x18)) && !(LD(f32, self, 0x28) < LD(f32, arg1, 8)) && !(LD(f32, self, 0x14) > LD(f32, arg1, 0x14)) && !(LD(f32, self, 0x24) < LD(f32, arg1, 4)))) { } else {
         return 1;
     }
     return 0;

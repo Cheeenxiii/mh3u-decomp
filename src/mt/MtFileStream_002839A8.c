@@ -1,42 +1,47 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct Sub Sub;
-struct SubVt { void *f[17]; void (*f44)(Sub *self); };
-struct Sub { struct SubVt *vt; };
-typedef struct Obj { u8 pad[0x4]; Sub *sub; } Obj;
+typedef void FnF44(Sub *self);
+struct SubVt { P(void) f[17]; FPTR(FnF44) f44; };
+struct Sub { P(struct SubVt) vt; };
+typedef struct Obj { u8 pad[0x4]; P(Sub) sub; } Obj;
 typedef struct S S;
 typedef struct T T;
-struct TVT { void *f[8]; s32 (*rd)(T *, void *, s32); };
-struct T { struct TVT *vt; };
-struct VT { void *f[6]; s32 (*ok)(S *); };
-struct S { struct VT *vt; T *t; };
+typedef s32 FnRd(T *, void *, s32);
+struct TVT { P(void) f[8]; FPTR(FnRd) rd; };
+struct T { P(struct TVT) vt; };
+typedef s32 FnOk(S *);
+struct VT { P(void) f[6]; FPTR(FnOk) ok; };
+struct S { P(struct VT) vt; P(T) t; };
 
 void func_002839a8(Obj *self)
 {
     Sub *s = self->sub;
     if (s)
-        s->vt->f44(s);
+        CALL_FPTR(s->vt->f44)(s);
 }
 
+typedef s32 VFnD(void **);
 void func_002839c4(u8 *self) {
     void **temp_r0;
 
-    temp_r0 = (*(void ***)((u8 *)(self) + 4));
+    temp_r0 = LDP(void *, self, 4);
     if (temp_r0 != NULL) {
-        (*(s32 (**)(void **))((u8 *)(*temp_r0) + 0x34))(temp_r0);
+        VCALL(temp_r0, 0xD, VFnD)(temp_r0);
     }
 }
 
 void func_002839e0(u8 *self) {
     void **temp_r0;
 
-    temp_r0 = (*(void ***)((u8 *)(self) + 4));
+    temp_r0 = LDP(void *, self, 4);
     if (temp_r0 != NULL) {
-        (*(s32 (**)(void **))((u8 *)(*temp_r0) + 0x48))(temp_r0);
+        VCALL(temp_r0, 0x12, VFnD)(temp_r0);
     }
 }
 
 void MtFileStream_vf13(S *self, void *buf, s32 n)
 {
-    if (self->t && self->vt->ok(self)) self->t->vt->rd(self->t, buf, n);
+    if (self->t && CALL_FPTR(self->vt->ok)(self)) CALL_FPTR(self->t->vt->rd)(self->t, buf, n);
 }

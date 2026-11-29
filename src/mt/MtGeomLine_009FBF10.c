@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 extern u8 data_00d69498[];
 extern s32 moveTowards(void *a, void *b, s32 c, f32 *out);
@@ -10,8 +11,9 @@ void func_0022a304(s32 arg0, s32 arg1);
 int func_009fbfd8(void *self) { return 0; }
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI MtGeomLine_DTI;
@@ -41,10 +43,10 @@ void func_009fbfc8(u8 *self, s32 arg1) {
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&MtGeomLine_DTI);
-    return a->vt->alloc(a, size, align, MtGeomLine_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, MtGeomLine_DTI.tag);
 }
-typedef struct Obj { void *vt; s32 type; s32 f8; u8 pad[0x8]; f32 f14; u8 pad2[0xc]; f32 f24; } Obj;
-extern void *data_00b4cab4;
+typedef struct Obj { P(void) vt; s32 type; s32 f8; u8 pad[0x8]; f32 f14; u8 pad2[0xc]; f32 f24; } Obj;
+extern P(void) data_00b4cab4;
 static __inline void setf(f32 *f, s32 v) { *f = (f32)v; }
 static __inline Obj *ctor(Obj *self)
 {

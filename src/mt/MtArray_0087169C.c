@@ -1,17 +1,19 @@
 #include "types.h"
+#include "ptr.h"
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[11]; void (*free)(Allocator *self, void *p); };
-struct Allocator { AllocatorVtbl *vt; };
-typedef struct Arr { void *vt; u32 count; u32 cap; u8 autoDelete; void **arr; } Arr;
+typedef void FnFree(Allocator *self, void *p);
+struct AllocatorVtbl { P(void) slot[11]; FPTR(FnFree) free; };
+struct Allocator { P(AllocatorVtbl) vt; };
+typedef struct Arr { P(void) vt; u32 count; u32 cap; u8 autoDelete; P(void *) arr; } Arr;
 extern Allocator *MtDTI_allocator(void *key);
 extern u8 MtArray_DTI;
-extern void *data_00b67cf0;
+extern P(void) data_00b67cf0;
 extern void MtArray_release(Arr *self, s32 a);
 static __inline void mfree(Arr *self)
 {
     Allocator *a = MtDTI_allocator(&MtArray_DTI);
-    a->vt->free(a, self->arr);
+    CALL_FPTR(a->vt->free)(a, self->arr);
 }
 static __inline void release2(Arr *self)
 {

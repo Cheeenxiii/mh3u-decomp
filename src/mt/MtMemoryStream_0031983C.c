@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work5/templater/gen/func_005648E4.cpp
 typedef struct S0_5648E4 S0_5648E4;
@@ -13,8 +14,8 @@ struct S0_57DCC4;
 struct S0_57DCC4 { char padC[0xC]; u32 mC; };
 u32 func_00319844(S0_57DCC4* p) { return p->mC; }
 typedef struct {
-    void **vtbl;
-    u8 *data;
+    P(void *) vtbl;
+    P(u8) data;
     u32 pos;
     u32 size;
 } MtMemoryStream;

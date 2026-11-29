@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 #define CL self->pos = self->pos > self->size ? self->size : self->pos
 #define C2 if ((s32)self->size < (s32)off) self->pos = 0; else self->pos = self->size - off
 
@@ -12,8 +13,8 @@ struct S0_57DDD8;
 struct S0_57DDD8 { char pad8[0x8]; u32 m8; };
 u32 func_00319694(S0_57DDD8* p) { return p->m8; }
 typedef struct {
-    void **vtbl;
-    u8 *data;
+    P(void *) vtbl;
+    P(u8) data;
     u32 pos;
     u32 size;
 } MtMemoryStream;
@@ -22,8 +23,8 @@ typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[8]; u32 pos; u32 size; } S;
 
 s32 func_00319644(u8 *self) {
-    if (((*(s32 *)((u8 *)(self) + 0x10)) & 1) && ((*(s32 *)((u8 *)(self) + 4)) != 0)) {
-        if ((*(s32 *)((u8 *)(self) + 0xC)) != 0) {
+    if ((LD(s32, self, 0x10) & 1) && (LD(s32, self, 4) != 0)) {
+        if (LD(s32, self, 0xC) != 0) {
             return 1;
         }
         goto block_6;
@@ -33,7 +34,7 @@ block_6:
 }
 
 s32 func_00319678(u8 *self) {
-    if (((*(s32 *)((u8 *)(self) + 0x10)) & 6) && ((*(s32 *)((u8 *)(self) + 4)) != 0)) {
+    if ((LD(s32, self, 0x10) & 6) && (LD(s32, self, 4) != 0)) {
         return 1;
     }
     return 0;

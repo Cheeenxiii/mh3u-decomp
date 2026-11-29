@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 // From albw-decomp-ai (MIT, (c) its authors): src/work4/agent5/b6/func_001E6948.cpp
 int func_009fc19c(void *self);
@@ -8,8 +9,9 @@ int func_009fc1b4(void *self);
 int func_009fc1bc(void *self);
 typedef struct AllocatorVtbl AllocatorVtbl;
 typedef struct Allocator Allocator;
-struct AllocatorVtbl { void *slot[9]; void *(*alloc)(Allocator *self, u32 size, u32 align, u32 tag); };
-struct Allocator { AllocatorVtbl *vt; };
+typedef void *FnAlloc(Allocator *self, u32 size, u32 align, u32 tag);
+struct AllocatorVtbl { P(void) slot[9]; FPTR(FnAlloc) alloc; };
+struct Allocator { P(AllocatorVtbl) vt; };
 typedef struct MtDTI { u8 pad[0x1c]; u32 tag; } MtDTI;
 extern Allocator *MtDTI_allocator(void *key);
 extern MtDTI MtCollisionUtil_MtFuncPtr32_DTI;
@@ -22,10 +24,10 @@ extern MtDTI MtCollisionUtil_MtFuncPtr32_DTI;
 static void *opnew(u32 size, u32 align)
 {
     Allocator *a = MtDTI_allocator(&MtCollisionUtil_MtFuncPtr32_DTI);
-    return a->vt->alloc(a, size, align, MtCollisionUtil_MtFuncPtr32_DTI.tag);
+    return CALL_FPTR(a->vt->alloc)(a, size, align, MtCollisionUtil_MtFuncPtr32_DTI.tag);
 }
-typedef struct Obj { void *vt; s32 type; } Obj;
-extern void *data_00b6e624;
+typedef struct Obj { P(void) vt; s32 type; } Obj;
+extern P(void) data_00b6e624;
 static __inline Obj *ctor(Obj *self)
 {
     self->type = 0x0;

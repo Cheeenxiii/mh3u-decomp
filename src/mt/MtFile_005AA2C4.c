@@ -1,9 +1,10 @@
 #include "types.h"
+#include "ptr.h"
 
 typedef struct MtFile MtFile;
 struct MtFile {
-    void **vtable;
-    void *field4;
+    P(void *) vtable;
+    P(void) field4;
     u8 field8;
     u8 pad9[3];
     u32 fieldC;
@@ -22,11 +23,11 @@ void MtFile_vf7(MtFile *this)
 
         {
             void *p = this->field4;
-            u32 value = *(u32 *)((u8 *)p + 8);
+            u32 value = LD(u32, p, 8);
 
             if ((value & ~1u) != 0) {
                 func_00105998((void *)(value & ~1u));
-                *(u32 *)((u8 *)p + 8) = 0;
+                LD(u32, p, 8) = 0;
             }
         }
 
@@ -48,7 +49,7 @@ void MtFile_vf7(MtFile *this)
 s32 MtFile_vf11(u8 *self, s32 arg1, s32 arg2) {
     s32 var_r0;
 
-    if (((*(s32 *)((u8 *)(self) + 0x11C)) == 0) || (var_r0 = MtFile_read_005ab394(self, arg1, arg2), (var_r0 < 0))) {
+    if ((LD(s32, self, 0x11C) == 0) || (var_r0 = MtFile_read_005ab394(self, arg1, arg2), (var_r0 < 0))) {
         var_r0 = 0;
     }
     return var_r0;

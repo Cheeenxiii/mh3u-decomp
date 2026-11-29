@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ptr.h"
 
 s32 MtCtrAllocator_vf0(s32);
 void **MtDTI_allocator(s32 *);
@@ -12,6 +13,7 @@ extern s32 data_00d60a40;
 
 
 
+typedef s32 VFnB(void **, s32);
 void MtCollisionMpr_vf9(u8 *arg0) {
     s32 temp_r4_2;
     void **temp_r0;
@@ -24,5 +26,5 @@ void MtCollisionMpr_vf9(u8 *arg0) {
     release_004ea5e0(temp_r4);
     temp_r4_2 = MtCtrAllocator_vf0(release_0010cad4(temp_r4) - 0x4C);
     temp_r0 = MtDTI_allocator(&data_00d60a40);
-    (*(s32 (**)(void **, s32))((u8 *)(*temp_r0) + 0x2C))(temp_r0, temp_r4_2);
+    VCALL(temp_r0, 0xB, VFnB)(temp_r0, temp_r4_2);
 }
