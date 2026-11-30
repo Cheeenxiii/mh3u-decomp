@@ -8,7 +8,7 @@ extern void setMotionType(void *o, s32 v);
 extern void func_002d25e8(s32 v);
 extern void func_003872dc(void *o, s32 v);
 extern void updateBgmVolume(s32 v);
-void uIDMakeCharacter_changeVoiceIndex(S *self, s32 d)
+void uIDStartMenu_changeVoiceIndex(S *self, s32 d)
 {
     s32 old, cur, v;
     void **pg = &data_00beb6d0;

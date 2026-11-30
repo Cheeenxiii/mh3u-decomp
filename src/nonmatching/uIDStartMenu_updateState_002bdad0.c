@@ -11,7 +11,7 @@ void func_0045680c(s32 arg0);
 void func_0045695c(u8 *self);
 void func_00456994(u8 *self);
 void func_00480088(s32 arg0, s32 arg1);
-void uIDMakeCharacter_updateState_002bdad0(u8 *arg0) {
+void uIDStartMenu_updateState_002bdad0(u8 *arg0) {
     s32 temp_r0;
     s32 var_r1;
     u8 *temp_r0_10;

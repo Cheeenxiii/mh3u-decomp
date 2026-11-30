@@ -7,7 +7,7 @@ s32 func_0047ff54();
 s32 func_004846c4();
 s32 func_00564810(s32, s32);
 
-void uIDMakeCharacter_release_002b93c8(u8 *arg0) {
+void uIDStartMenu_release_002b93c8(u8 *arg0) {
     s32 temp_r0;
     s32 temp_r0_3;
     s32 temp_r0_4;

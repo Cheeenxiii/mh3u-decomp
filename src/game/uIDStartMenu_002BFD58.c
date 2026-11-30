@@ -6,7 +6,7 @@ s32 func_00456620();
 s32 func_00564810(s32, s32);
 extern P(u8) data_00c3b978;
 
-void uIDMakeCharacter_release_002bfd58(u8 *arg0) {
+void uIDStartMenu_release_002bfd58(u8 *arg0) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;

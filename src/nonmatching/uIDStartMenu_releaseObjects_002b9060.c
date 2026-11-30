@@ -3,7 +3,7 @@
 #include "ptr.h"
 
 void func_00564810(u8 *self, s32 arg1);
-void uIDMakeCharacter_releaseObjects_002b9060(u8 *arg0, s32 arg1) {
+void uIDStartMenu_releaseObjects_002b9060(u8 *arg0, s32 arg1) {
     u8 *temp_r0;
     u8 *temp_r0_2;
     u8 *temp_r0_3;

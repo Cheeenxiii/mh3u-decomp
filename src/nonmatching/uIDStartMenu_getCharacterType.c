@@ -4,7 +4,7 @@
 s32 func_0058eae4(s32 arg0, s32 arg1);
 extern s32 data_00c3b978;
 
-s32 uIDMakeCharacter_getCharacterType(s32 arg0) {
+s32 uIDStartMenu_getCharacterType(s32 arg0) {
     u32 temp_r0;
 
     temp_r0 = (u32) func_0058eae4(data_00c3b978, 0x10);

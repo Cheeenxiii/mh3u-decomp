@@ -6,7 +6,7 @@ extern void func_003de678(void *o);
 extern void func_003de7e0(void *o);
 extern void func_003de5b0(void *o);
 extern void func_00480088(S *self, s32 n);
-void uIDMakeCharacter_updateState_002bf978(S *self)
+void uIDStartMenu_updateState_002bf978(S *self)
 {
     switch (self->v) {
     case 0:

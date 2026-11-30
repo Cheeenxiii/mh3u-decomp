@@ -6457,31 +6457,31 @@ unk/text_002B82A0.c:
 nonmatching/func_002b8520.c:
 	.text       start:0x002B8520 end:0x002B8564
 
-nonmatching/uIDMakeCharacter_release.c:
+nonmatching/uIDStartMenu_release.c:
 	.text       start:0x002B8B54 end:0x002B8BB0
 
-game/uIDMakeCharacter.c:
+game/uIDStartMenu_002B8BB0.c:
 	.text       start:0x002B8BB0 end:0x002B8C8C
 
 nonmatching/func_002b8c8c.c:
 	.text       start:0x002B8C8C end:0x002B8CA8
 
-game/uIDMakeCharacter_002B8CA8.c:
+game/uIDStartMenu_002B8CA8.c:
 	.text       start:0x002B8CA8 end:0x002B8CD4
 
-game/uIDMakeCharacter_002B9014.c:
+game/uIDStartMenu_002B9014.c:
 	.text       start:0x002B9014 end:0x002B9060
 
-nonmatching/uIDMakeCharacter_releaseObjects_002b9060.c:
+nonmatching/uIDStartMenu_releaseObjects_002b9060.c:
 	.text       start:0x002B9060 end:0x002B90EC
 
 nonmatching/func_002b91f4.c:
 	.text       start:0x002B91F4 end:0x002B9210
 
-nonmatching/uIDMakeCharacter_release_002b93c8.c:
+nonmatching/uIDStartMenu_release_002b93c8.c:
 	.text       start:0x002B93C8 end:0x002B94A0
 
-nonmatching/uIDMakeCharacter_releaseObjects_002b94a0.c:
+nonmatching/uIDStartMenu_releaseObjects_002b94a0.c:
 	.text       start:0x002B94A0 end:0x002B950C
 
 unk/text_002B9C84.c:
@@ -6490,16 +6490,16 @@ unk/text_002B9C84.c:
 game/uIDStartMenu.c:
 	.text       start:0x002B9CF0 end:0x002B9CF4
 
-game/uIDMakeCharacter_002BB58C.c:
+game/uIDStartMenu_002BB58C.c:
 	.text       start:0x002BB58C end:0x002BB5E4
 
-nonmatching/uIDMakeCharacter_release_002bb5e4.c:
+nonmatching/uIDStartMenu_release_002bb5e4.c:
 	.text       start:0x002BB5E4 end:0x002BB65C
 
 nonmatching/func_002bbc0c.c:
 	.text       start:0x002BBC0C end:0x002BBC8C
 
-nonmatching/uIDMakeCharacter_releaseParts.c:
+nonmatching/uIDStartMenu_releaseParts.c:
 	.text       start:0x002BD1C0 end:0x002BD1FC
 
 unk/text_002BD1FC.c:
@@ -6508,7 +6508,7 @@ unk/text_002BD1FC.c:
 nonmatching/func_002bd504.c:
 	.text       start:0x002BD504 end:0x002BD5B8
 
-nonmatching/uIDMakeCharacter_getCharacterType.c:
+nonmatching/uIDStartMenu_getCharacterType.c:
 	.text       start:0x002BD690 end:0x002BD710
 
 unk/text_002BD714.c:
@@ -6517,7 +6517,7 @@ unk/text_002BD714.c:
 unk/text_002BD760.c:
 	.text       start:0x002BD760 end:0x002BD7F4
 
-nonmatching/uIDMakeCharacter_updateState_002bdad0.c:
+nonmatching/uIDStartMenu_updateState_002bdad0.c:
 	.text       start:0x002BDAD0 end:0x002BDBE8
 
 unk/text_002BDBE8.c:
@@ -6532,58 +6532,58 @@ nonmatching/func_002bdf14.c:
 unk/text_002BDF48.c:
 	.text       start:0x002BDF48 end:0x002BE10C
 
-game/uIDMakeCharacter_002BE144.c:
+game/uIDStartMenu_002BE144.c:
 	.text       start:0x002BE144 end:0x002BE250
 
-game/uIDMakeCharacter_002BF110.c:
+game/uIDStartMenu_002BF110.c:
 	.text       start:0x002BF110 end:0x002BF240
 
-game/uIDMakeCharacter_002BF240.c:
+game/uIDStartMenu_002BF240.c:
 	.text       start:0x002BF240 end:0x002BF290
 
-game/uIDMakeCharacter_002BF2BC.c:
+game/uIDStartMenu_002BF2BC.c:
 	.text       start:0x002BF2BC end:0x002BF310
 
 unk/text_002BF310.c:
 	.text       start:0x002BF310 end:0x002BF33C
 
-game/uIDMakeCharacter_002BF368.c:
+game/uIDStartMenu_002BF368.c:
 	.text       start:0x002BF368 end:0x002BF3B8
 
-game/uIDMakeCharacter_002BF3E4.c:
+game/uIDStartMenu_002BF3E4.c:
 	.text       start:0x002BF3E4 end:0x002BF3FC
 
-game/uIDMakeCharacter_002BF3FC.c:
+game/uIDStartMenu_002BF3FC.c:
 	.text       start:0x002BF3FC end:0x002BF500
 
 nonmatching/func_002bf500.c:
 	.text       start:0x002BF500 end:0x002BF5F4
 
-game/uIDMakeCharacter_002BF6D0.c:
+game/uIDStartMenu_002BF6D0.c:
 	.text       start:0x002BF6D0 end:0x002BF6E8
 
-game/uIDMakeCharacter_002BF6E8.c:
+game/uIDStartMenu_002BF6E8.c:
 	.text       start:0x002BF6E8 end:0x002BF774
 
-game/uIDMakeCharacter_002BF774.c:
+game/uIDStartMenu_002BF774.c:
 	.text       start:0x002BF774 end:0x002BF804
 
-game/uIDMakeCharacter_002BF804.c:
+game/uIDStartMenu_002BF804.c:
 	.text       start:0x002BF804 end:0x002BF88C
 
-game/uIDMakeCharacter_002BF88C.c:
+game/uIDStartMenu_002BF88C.c:
 	.text       start:0x002BF88C end:0x002BF8E0
 
-game/uIDMakeCharacter_002BF8E0.c:
+game/uIDStartMenu_002BF8E0.c:
 	.text       start:0x002BF8E0 end:0x002BF910
 
-game/uIDMakeCharacter_002BF910.c:
+game/uIDStartMenu_002BF910.c:
 	.text       start:0x002BF910 end:0x002BF978
 
-game/uIDMakeCharacter_002BF978.c:
+game/uIDStartMenu_002BF978.c:
 	.text       start:0x002BF978 end:0x002BF9E0
 
-game/uIDMakeCharacter_002BF9E0.c:
+game/uIDStartMenu_002BF9E0.c:
 	.text       start:0x002BF9E0 end:0x002BFA60
 
 unk/text_002BFB1C.c:
@@ -6607,10 +6607,10 @@ nonmatching/releaseObjects_002bfc78.c:
 nonmatching/func_002bfcf4.c:
 	.text       start:0x002BFCF4 end:0x002BFD20
 
-nonmatching/uIDMakeCharacter_init.c:
+nonmatching/uIDStartMenu_init.c:
 	.text       start:0x002BFD20 end:0x002BFD58
 
-game/uIDMakeCharacter_002BFD58.c:
+game/uIDStartMenu_002BFD58.c:
 	.text       start:0x002BFD58 end:0x002BFDD0
 
 nonmatching/func_002c0360.c:

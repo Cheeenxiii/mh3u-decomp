@@ -18,7 +18,7 @@ void func_002bf2bc(u8 *arg0) {
     }
 }
 
-void uIDMakeCharacter_toggleFlag(u8 *arg0, s32 arg1) {
+void uIDStartMenu_toggleFlag(u8 *arg0, s32 arg1) {
     s32 temp_r1;
     s32 var_r1;
 

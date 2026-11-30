@@ -9,7 +9,7 @@ s32 func_00484a40(u8 *arg0, s32 arg1, s32 arg2);
 void initDefaultParams_00303834(s32 arg0);
 s32 setWhiteColor();
 
-void uIDMakeCharacter_calcWeaponType(u8 *arg0) {
+void uIDStartMenu_calcWeaponType(u8 *arg0) {
     s32 var_r1;
     u32 temp_r1;
 
