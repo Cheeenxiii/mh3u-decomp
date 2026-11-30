@@ -6460,7 +6460,7 @@ nonmatching/func_002b8520.c:
 nonmatching/uIDStartMenu_release.c:
 	.text       start:0x002B8B54 end:0x002B8BB0
 
-game/uIDStartMenu_002B8BB0.c:
+game/uIDStartMenu.c:
 	.text       start:0x002B8BB0 end:0x002B8C8C
 
 nonmatching/func_002b8c8c.c:
@@ -6487,7 +6487,7 @@ nonmatching/uIDStartMenu_releaseObjects_002b94a0.c:
 unk/text_002B9C84.c:
 	.text       start:0x002B9C84 end:0x002B9CF0
 
-game/uIDStartMenu.c:
+game/uIDStartMenu_002B9CF0.c:
 	.text       start:0x002B9CF0 end:0x002B9CF4
 
 game/uIDStartMenu_002BB58C.c:
@@ -6541,11 +6541,17 @@ game/uIDStartMenu_002BF110.c:
 game/uIDStartMenu_002BF240.c:
 	.text       start:0x002BF240 end:0x002BF290
 
+game/uIDStartMenu_002BF290.c:
+	.text       start:0x002BF290 end:0x002BF2BC
+
 game/uIDStartMenu_002BF2BC.c:
 	.text       start:0x002BF2BC end:0x002BF310
 
 unk/text_002BF310.c:
 	.text       start:0x002BF310 end:0x002BF33C
+
+unk/text_002BF33C.c:
+	.text       start:0x002BF33C end:0x002BF368
 
 game/uIDStartMenu_002BF368.c:
 	.text       start:0x002BF368 end:0x002BF3B8
@@ -11287,7 +11293,7 @@ game/uIDLobbyShoShip1_003D4924.c:
 unk/text_003D4950.c:
 	.text       start:0x003D4950 end:0x003D4988
 
-game/uIDMakeCharacter_003D4988.c:
+game/uIDMakeCharacter.c:
 	.text       start:0x003D4988 end:0x003D4A2C
 
 game/uIDMakeCharacter_003D4A2C.c:
@@ -14907,6 +14913,9 @@ nonmatching/setWhiteColor.c:
 
 game/uIDStartMenuCommonReturn.c:
 	.text       start:0x004843CC end:0x004843D0
+
+game/uIDStartMenu_00484524.c:
+	.text       start:0x00484524 end:0x004845DC
 
 unk/text_004845DC.c:
 	.text       start:0x004845DC end:0x004845E4
