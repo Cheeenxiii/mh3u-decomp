@@ -444,18 +444,23 @@ nonmatching/func_002b6afc.c	0	0x002B6AFC	0x002B6B40	equivalent
 nonmatching/func_002b74d4.c	1	0x002B74D4	0x002B74F4	equivalent
 nonmatching/func_002b7e38.c	0	0x002B7E38	0x002B7E74	equivalent
 nonmatching/func_002b8520.c	0	0x002B8520	0x002B8564	equivalent
+nonmatching/updateSequence.c	0	0x002B8600	0x002B8B54	equivalent
 nonmatching/uIDStartMenu_release.c	0	0x002B8B54	0x002B8BB0	equivalent
 nonmatching/func_002b8c8c.c	1	0x002B8C8C	0x002B8CA8	equivalent
 nonmatching/uIDStartMenu_releaseObjects_002b9060.c	1	0x002B9060	0x002B90EC	equivalent
 nonmatching/func_002b91f4.c	1	0x002B91F4	0x002B9210	equivalent
 nonmatching/uIDStartMenu_release_002b93c8.c	0	0x002B93C8	0x002B94A0	equivalent
 nonmatching/uIDStartMenu_releaseObjects_002b94a0.c	0	0x002B94A0	0x002B950C	equivalent
+nonmatching/createActors.c	0	0x002B9810	0x002B9C80	equivalent
 nonmatching/uIDStartMenu_release_002bb5e4.c	0	0x002BB5E4	0x002BB65C	equivalent
+nonmatching/releaseObjects_002bb65c.c	1	0x002BB65C	0x002BB99C	equivalent
+nonmatching/uIDStartMenu_tryPlaceCharacter.c	1	0x002BBAC0	0x002BBC04	equivalent
 nonmatching/func_002bbc0c.c	1	0x002BBC0C	0x002BBC8C	equivalent
 nonmatching/uIDStartMenu_releaseParts.c	0	0x002BD1C0	0x002BD1FC	equivalent
 nonmatching/func_002bd504.c	1	0x002BD504	0x002BD5B8	equivalent
 nonmatching/uIDStartMenu_getCharacterType.c	1	0x002BD690	0x002BD710	equivalent
 nonmatching/uIDStartMenu_updateState_002bdad0.c	1	0x002BDAD0	0x002BDBE8	equivalent
+nonmatching/uIDStartMenu_checkTouch.c	5	0x002BDC54	0x002BDE1C	equivalent
 nonmatching/func_002bdf14.c	1	0x002BDF14	0x002BDF44	equivalent
 nonmatching/func_002bf500.c	1	0x002BF500	0x002BF5F4	equivalent
 nonmatching/func_002bfc40.c	1	0x002BFC40	0x002BFC5C	equivalent
@@ -463,7 +468,10 @@ nonmatching/func_002bfc5c.c	1	0x002BFC5C	0x002BFC78	equivalent
 nonmatching/releaseObjects_002bfc78.c	0	0x002BFC78	0x002BFCF0	equivalent
 nonmatching/func_002bfcf4.c	0	0x002BFCF4	0x002BFD20	equivalent
 nonmatching/uIDStartMenu_init.c	0	0x002BFD20	0x002BFD58	equivalent
+nonmatching/uIDStartMenu_vf59.c	0	0x002C0080	0x002C0164	equivalent
 nonmatching/func_002c0360.c	0	0x002C0360	0x002C0414	equivalent
+nonmatching/func_002c0414.c	0	0x002C0414	0x002C0534	equivalent
+nonmatching/uIDStartMenu_dtor_002c0590.c	0	0x002C0590	0x002C0E1C	equivalent
 nonmatching/uOrthoCamera_dtor.c	0	0x002C17C8	0x002C17F0	equivalent
 nonmatching/uPlayerEquip_vf16.c	0	0x002C17F8	0x002C1874	equivalent
 nonmatching/uPlayerGuest_vf6.c	0	0x002C2200	0x002C22A4	equivalent
@@ -566,6 +574,7 @@ nonmatching/uGUISubtitles_dtor.c	0	0x002F91F8	0x002F926C	equivalent
 nonmatching/uIDCockpitAxe_vf59.c	0	0x002F92B4	0x002F93E0	equivalent
 nonmatching/func_002fa520.c	0	0x002FA520	0x002FA540	equivalent
 nonmatching/uIDCockpitMap_vf66.c	0	0x002FA8C4	0x002FA948	equivalent
+nonmatching/uIDCockpitMap_updateScreen.c	0	0x002FAF84	0x002FB290	equivalent
 nonmatching/func_002fba90.c	0	0x002FBA90	0x002FBAC0	equivalent
 nonmatching/uIDDLContents_setDLCItem.c	0	0x002FFFE4	0x003000C8	equivalent
 nonmatching/func_0030198c.c	0	0x0030198C	0x00301A30	equivalent
@@ -630,6 +639,7 @@ nonmatching/uEffectEmitter_vf16.c	0	0x0033A8D0	0x0033A950	equivalent
 nonmatching/uEffectEmitter_vf6.c	0	0x0033B3E4	0x0033B438	equivalent
 nonmatching/uGeometry2Base_dtor.c	0	0x0033B92C	0x0033B954	equivalent
 nonmatching/func_00340b08.c	0	0x00340B08	0x00340BA0	equivalent
+nonmatching/uIDCockpitMain_updatePartsVisibility.c	0	0x00341834	0x00341A34	equivalent
 nonmatching/uIDCockpitMain_setupParts_00344df0.c	0	0x00344DF0	0x00344EFC	equivalent
 nonmatching/func_00346458.c	0	0x00346458	0x003465DC	equivalent
 nonmatching/uIDCockpitMain_updateBlink.c	0	0x00346B6C	0x00346D58	equivalent
@@ -991,6 +1001,7 @@ nonmatching/cAIUserProcessReference_dtor.c	0	0x00477AE0	0x00477B74	equivalent
 nonmatching/cParticleGeneratorModel_vf24.c	0	0x00479F38	0x0047A018	equivalent
 nonmatching/uGeometry2GroupCollider_vf12.c	0	0x0047F328	0x0047F370	equivalent
 nonmatching/uIDStartMenuCommonEnter_vf58.c	0	0x0047FE6C	0x0047FF48	equivalent
+nonmatching/func_0048009c.c	0	0x0048009C	0x004804FC	equivalent
 nonmatching/uStagePropertyScheduler_vf6.c	0	0x00480888	0x004808DC	equivalent
 nonmatching/cParticleGeneratorCustom_vf23.c	0	0x00481018	0x0048106C	equivalent
 nonmatching/cParticleGeneratorCustom_vf24.c	0	0x004810B0	0x00481178	equivalent
@@ -1167,6 +1178,7 @@ nonmatching/func_0051d940.c	0	0x0051D940	0x0051D9C0	equivalent
 nonmatching/setState_0051ed50.c	0	0x0051ED50	0x0051EFB0	equivalent
 nonmatching/rAI_TaskPerformanceInfo_LOD_dtor.c	0	0x0051F7BC	0x0051F7E4	equivalent
 nonmatching/sID_vf35.c	0	0x00522A14	0x00522A84	equivalent
+nonmatching/sID_IDStartMenu_vf10.c	0	0x00522FD0	0x005239BC	equivalent
 nonmatching/sID_IDStartMenu_vf8.c	0	0x005239C4	0x00523A34	equivalent
 nonmatching/func_0052472c.c	0	0x0052472C	0x00524774	untested
 nonmatching/func_00524968.c	0	0x00524968	0x00524A50	untested
@@ -1237,6 +1249,7 @@ nonmatching/uFog_dtor.c	0	0x00547F30	0x00547F78	equivalent
 nonmatching/uGUI_vf38.c	0	0x00548F40	0x00548FB8	equivalent
 nonmatching/uGUI_vf49.c	0	0x00549164	0x005491C0	equivalent
 nonmatching/uGUISubtitles_vf34.c	0	0x0054958C	0x005495BC	equivalent
+nonmatching/uGUI_vf24.c	0	0x00549748	0x00549AAC	equivalent
 nonmatching/MtDTI_MtDTI.c	0	0x0054C8B8	0x0054C9C4	equivalent
 nonmatching/func_0054cafc.c	0	0x0054CAF4	0x0054CB5C	equivalent
 nonmatching/func_0054d544.c	0	0x0054D540	0x0054D5A0	untested
@@ -1298,6 +1311,7 @@ nonmatching/nZone_ShapeInfoCapsule_createProperty.c	0	0x0058A9EC	0x0058AB74	equi
 nonmatching/nZone_cAllocaterIntermediate_dtor_0058b214.c	0	0x0058B214	0x0058B25C	equivalent
 nonmatching/func_0058ed98.c	0	0x0058ED98	0x0058EDE4	equivalent
 nonmatching/openSoftwareKeyboard_0058ff30.c	0	0x0058FF30	0x005900C0	equivalent
+nonmatching/showMessage_00590328.c	0	0x00590328	0x005904B8	equivalent
 nonmatching/func_005904cc.c	0	0x005904CC	0x00590504	equivalent
 nonmatching/func_005909f4.c	0	0x005909F4	0x00590A3C	equivalent
 nonmatching/func_005931b0.c	0	0x005931B0	0x005931EC	equivalent

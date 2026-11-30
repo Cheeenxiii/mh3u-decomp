@@ -1,33 +1,14 @@
-/* Not matching yet: equivalent code, a few instructions differ. */
+// the Game Settings rows hidden with the help frame and Back
 #include "types.h"
-#include "ptr.h"
 
-void func_00564810(u8 *self, s32 arg1);
-void uIDStartMenu_release(u8 *arg0, s32 arg1) {
-    u8 *temp_r0;
-    u8 *temp_r0_2;
-    u8 *temp_r0_3;
-    u8 *temp_r0_4;
-    u8 *temp_r0_5;
+void func_00564810(u8 *unit, s32 on);
 
-    temp_r0 = LDP(u8, arg0, 0x17104);
-    if (temp_r0 != NULL) {
-        func_00564810(temp_r0, 0);
-    }
-    temp_r0_2 = LDP(u8, arg0, 0x17108);
-    if (temp_r0_2 != NULL) {
-        func_00564810(temp_r0_2, 0);
-    }
-    temp_r0_3 = LDP(u8, arg0, 0x1710C);
-    if (temp_r0_3 != NULL) {
-        func_00564810(temp_r0_3, 0);
-    }
-    temp_r0_4 = LDP(u8, arg0, 0x170BC);
-    if (temp_r0_4 != NULL) {
-        func_00564810(temp_r0_4, 0);
-    }
-    temp_r0_5 = LDP(u8, arg0, 0x170C0);
-    if (temp_r0_5 != NULL) {
-        func_00564810(temp_r0_5, 0);
-    }
+#define U(o) (*(u8 **)(self + 0x17000 + (o)))
+
+void uIDStartMenu_release(u8 *self) {
+    if (U(0x104)) func_00564810(U(0x104), 0);
+    if (U(0x108)) func_00564810(U(0x108), 0);
+    if (U(0x10C)) func_00564810(U(0x10C), 0);
+    if (U(0xBC)) func_00564810(U(0xBC), 0);
+    if (U(0xC0)) func_00564810(U(0xC0), 0);
 }
