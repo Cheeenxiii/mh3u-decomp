@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void func_002bf6d0(u8 *arg0) {
+void uIDStartMenu_setHighlightRow(u8 *arg0) {
     s32 temp_r1;
 
     temp_r1 = LD(s32, arg0, 0x26C);

@@ -12,7 +12,7 @@ void func_002bf88c(S *self)
     if (self->o0) func_00564810(self->o0, 0);
 }
 
-s32 func_002bf8b8(void *self)
+s32 uIDStartMenu_get3DSetting(void *self)
 {
     s32 k = func_0058eae4(data_00c3b978, 0x1a); s32 r = 0; if (k == 0) r = 1; return r;
 }

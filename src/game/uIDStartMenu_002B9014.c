@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x170bc]; void *fbc, *fc0; u8 pad2[0x28]; void *fe4, *fe
 typedef struct { u8 pad[0x34]; u32 f34; u8 pad2[0x10]; u32 f48; } G;
 extern P(G) data_00c1bcb0;
 
-void uIDStartMenu_releaseObjects(S *self);
+void uIDStartMenu_hideCategories(S *self);
 
 void uIDStartMenu_releaseObjects_002b9014(S *self)
 {

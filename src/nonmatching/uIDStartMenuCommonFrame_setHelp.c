@@ -30,7 +30,7 @@ static s32 help_index(s32 code) {
     return -1;
 }
 
-void func_0048009c(u8 *self, s32 code) {
+void uIDStartMenuCommonFrame_setHelp(u8 *self, s32 code) {
     u8 *root = *(u8 **)(self + 0xF8);
     u8 *inst;
     s32 base;

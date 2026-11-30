@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void func_002bf368(u8 *arg0) {
+void uIDStartMenu_selectCategory(u8 *arg0) {
     s32 var_r1;
     u32 temp_r1;
 

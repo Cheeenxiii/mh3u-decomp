@@ -11,7 +11,7 @@ extern P(Mgr) data_00ca87f8;
 extern P(void) data_00ca8944;
 extern void func_0057a8f8(void *st, void *buf);
 extern void pushElement_00989bfc(void *q, void *st);
-extern void func_0057a154(void *st);
+extern void nDraw_Resource_release(void *st);
 
 void func_00566274(void)
 {
@@ -24,7 +24,7 @@ static __inline void freeBuf(Self *self)
             func_0057a8f8(self->st, self->buf);
             pushElement_00989bfc(data_00ca8944, self->st);
             if (self->st) {
-                func_0057a154(self->st);
+                nDraw_Resource_release(self->st);
                 self->st = 0;
             }
             CALL_FPTR(data_00ca87f8->al->vt->free)(data_00ca87f8->al, self->buf);

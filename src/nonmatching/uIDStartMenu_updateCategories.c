@@ -4,19 +4,19 @@
 void uIDStartMenu_releaseObjects_002b94a0(u8 *self);
 void uIDStartMenu_releaseObjects_002b9014(u8 *self);
 void uIDStartMenu_release_002b8c1c(u8 *self);
-void uIDStartMenu_release(u8 *self);
+void uIDStartMenu_hideGameSettings(u8 *self);
 void uIDStartMenu_releaseParts(u8 *self);
 void func_0047fc34(u8 *self, s32 a);
 void func_004843d0(u8 *self, s32 a);
-void func_00484524(u8 *self);
-void func_002bf368(u8 *self);
-void updateByState_002bdf78(u8 *self);
+void uIDStartMenu_showCategories(u8 *self);
+void uIDStartMenu_selectCategory(u8 *self);
+void uIDStartMenu_highlightCategories(u8 *self);
 void uIDStartMenu_updateMotion(u8 *self);
 void func_003de884(u8 *unit, s32 a);
 s32 func_002a137c(u8 *net);
 s32 func_002a0f54(u8 *net);
 void func_002a26a0(u8 *net);
-void releaseObjects_002bb65c(u8 *self);
+void uIDStartMenu_killOptionUnits(u8 *self);
 void releaseObjects_005271e4(u8 *mgr, s32 a);
 void sID_releaseAll(u8 *mgr, s32 a);
 void removeEntry_0029ee84(u8 *mgr, s32 id, s32 a);
@@ -26,11 +26,11 @@ s32 uIDStartMenu_setTargetPos(u8 *self);
 void func_00484a40(u8 *u);
 void setWhiteColor(u8 *u);
 s32 func_004846cc(u8 *self);
-s32 uIDStartMenu_tryPlaceCharacter(u8 *self);
-s32 uIDStartMenu_checkTouch(u8 *self);
+s32 uIDStartMenu_hitTestCategories(u8 *self);
+s32 uIDStartMenu_getTouchedCategory(u8 *self);
 s32 uIDStartMenu_checkFlag(u8 *self, s32 mask);
 s32 uIDStartMenu_checkMakeCharacterParams(u8 *self);
-void func_002bf33c(u8 *self, s32 dir);
+void uIDStartMenu_moveCategoryCursor(u8 *self, s32 dir);
 void func_00888db4(u8 *out, u8 *mgr, s32 bank, s32 id, s32 a4, s32 a5, f32 f0, f32 f1);
 extern u8 *data_00c1bcc0;
 extern u8 *data_00c1bcb0;
@@ -57,7 +57,7 @@ static void leave(u8 *self) {
         I32(0x208) = 7;
 }
 
-void updateSequence(u8 *self) {
+void uIDStartMenu_updateCategories(u8 *self) {
     u8 *net = data_00c1bcc0;
     u32 pad;
     s32 hit, touched, back;
@@ -70,13 +70,13 @@ void updateSequence(u8 *self) {
         uIDStartMenu_releaseObjects_002b94a0(self);
         uIDStartMenu_releaseObjects_002b9014(self);
         uIDStartMenu_release_002b8c1c(self);
-        uIDStartMenu_release(self);
+        uIDStartMenu_hideGameSettings(self);
         uIDStartMenu_releaseParts(self);
         func_0047fc34(self, 0);
         func_004843d0(self, 0);
-        func_00484524(self);
-        func_002bf368(self);
-        updateByState_002bdf78(self);
+        uIDStartMenu_showCategories(self);
+        uIDStartMenu_selectCategory(self);
+        uIDStartMenu_highlightCategories(self);
         uIDStartMenu_updateMotion(self);
         *(f32 *)(self + 0x214) = 0.0f;
         if (*(u8 *)(self + 0x170A4)) {
@@ -105,7 +105,7 @@ void updateSequence(u8 *self) {
     case 8:
         func_002a26a0(net);
         if (I32(0x21C) == 7)
-            releaseObjects_002bb65c(self);
+            uIDStartMenu_killOptionUnits(self);
         if (*(u8 *)(self + 0x170A4)) {
             s8 lang;
             releaseObjects_005271e4(data_00c406a0, 1);
@@ -146,11 +146,11 @@ void updateSequence(u8 *self) {
     }
     if (*(f32 *)(self + 0x214) != 0.0f)
         return;
-    hit = uIDStartMenu_tryPlaceCharacter(self);
+    hit = uIDStartMenu_hitTestCategories(self);
     if (hit >= 0 && hit <= 3) {
         I32(0x248) = hit;
-        func_002bf368(self);
-        updateByState_002bdf78(self);
+        uIDStartMenu_selectCategory(self);
+        uIDStartMenu_highlightCategories(self);
         I32(0x298) = hit;
         return;
     }
@@ -174,7 +174,7 @@ void updateSequence(u8 *self) {
         back = 2;
     else if (UNIT(0xC0))
         setWhiteColor(UNIT(0xC0));
-    touched = uIDStartMenu_checkTouch(self);
+    touched = uIDStartMenu_getTouchedCategory(self);
     pad = *(u32 *)(data_00c1bcb0 + 0x34);
     if ((pad & 0x10) || touched != -1) {
         switch (I32(0x244)) {
@@ -205,11 +205,11 @@ void updateSequence(u8 *self) {
     }
     if (uIDStartMenu_checkFlag(self, 1)) {
         sound(3);
-        func_002bf33c(self, -1);
+        uIDStartMenu_moveCategoryCursor(self, -1);
     }
     if (uIDStartMenu_checkFlag(self, 2)) {
         sound(3);
-        func_002bf33c(self, 1);
+        uIDStartMenu_moveCategoryCursor(self, 1);
     }
-    updateByState_002bdf78(self);
+    uIDStartMenu_highlightCategories(self);
 }

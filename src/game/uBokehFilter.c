@@ -4,7 +4,7 @@
 #include "game/uBokehFilter.h"
 
 void **MtDTI_allocator(s32 *);
-s32 func_0057a154(u8 *);
+s32 nDraw_Resource_release(u8 *);
 s32 func_0097e030(s32);
 s32 uMultiFilter_dtor_008a3060(u8 *);
 extern s32 data_00b51988;
@@ -19,19 +19,19 @@ void uBokehFilter_dtor(u8 *arg0_in) { u8 * arg0 = arg0_in;
     temp_r1 = LD(s32, arg0, 0x38);
     LDP(s32, arg0, 0) = &data_00b51988;
     if (temp_r1 != 0) {
-        func_0057a154((u8 *)temp_r1);
+        nDraw_Resource_release((u8 *)temp_r1);
         LD(s32, arg0, 0x38) = 0;
     }
     if (LD(s32, arg0, 0x3C) != 0) {
-        func_0057a154((u8 *)(LD(s32, arg0, 0x3C)));
+        nDraw_Resource_release((u8 *)(LD(s32, arg0, 0x3C)));
         LD(s32, arg0, 0x3C) = 0;
     }
     if (LD(s32, arg0, 0x40) != 0) {
-        func_0057a154((u8 *)(LD(s32, arg0, 0x40)));
+        nDraw_Resource_release((u8 *)(LD(s32, arg0, 0x40)));
         LD(s32, arg0, 0x40) = 0;
     }
     if (LD(s32, arg0, 0x44) != 0) {
-        func_0057a154((u8 *)(LD(s32, arg0, 0x44)));
+        nDraw_Resource_release((u8 *)(LD(s32, arg0, 0x44)));
         LD(s32, arg0, 0x44) = 0;
     }
     if (LD(s32, arg0, 0x6C) != 0) {

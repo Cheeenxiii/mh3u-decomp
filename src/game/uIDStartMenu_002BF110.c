@@ -9,7 +9,7 @@ void func_00480088(s32 arg0, s32 arg1);
 s32 func_00484a40();
 s32 setWhiteColor();
 
-void uIDStartMenu_updateState_002bf110(u8 *arg0, s32 arg1) {
+void uIDStartMenu_highlightGameSettings(u8 *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_8;
     s32 var_r1;

@@ -7,7 +7,7 @@ extern s32 data_00ca8804;
 extern s32 data_00ca8944;
 
 typedef s32 VFn1(u8 *);
-void func_0057a154(u8 *arg0) {
+void nDraw_Resource_release(u8 *arg0) {
     s32 temp_r0;
     s32 var_r4;
 

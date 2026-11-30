@@ -6457,10 +6457,10 @@ unk/text_002B82A0.c:
 nonmatching/func_002b8520.c:
 	.text       start:0x002B8520 end:0x002B8564
 
-nonmatching/updateSequence.c:
+nonmatching/uIDStartMenu_updateCategories.c:
 	.text       start:0x002B8600 end:0x002B8B54
 
-nonmatching/uIDStartMenu_release.c:
+nonmatching/uIDStartMenu_hideGameSettings.c:
 	.text       start:0x002B8B54 end:0x002B8BB0
 
 game/uIDStartMenu.c:
@@ -6487,7 +6487,7 @@ nonmatching/uIDStartMenu_release_002b93c8.c:
 nonmatching/uIDStartMenu_releaseObjects_002b94a0.c:
 	.text       start:0x002B94A0 end:0x002B950C
 
-nonmatching/createActors.c:
+nonmatching/uIDStartMenu_createOptionUnits.c:
 	.text       start:0x002B9810 end:0x002B9C80
 
 unk/text_002B9C84.c:
@@ -6502,10 +6502,10 @@ game/uIDStartMenu_002BB58C.c:
 nonmatching/uIDStartMenu_release_002bb5e4.c:
 	.text       start:0x002BB5E4 end:0x002BB65C
 
-nonmatching/releaseObjects_002bb65c.c:
+nonmatching/uIDStartMenu_killOptionUnits.c:
 	.text       start:0x002BB65C end:0x002BB99C
 
-nonmatching/uIDStartMenu_tryPlaceCharacter.c:
+nonmatching/uIDStartMenu_hitTestCategories.c:
 	.text       start:0x002BBAC0 end:0x002BBC04
 
 nonmatching/func_002bbc0c.c:
@@ -6535,7 +6535,7 @@ nonmatching/uIDStartMenu_updateState_002bdad0.c:
 unk/text_002BDBE8.c:
 	.text       start:0x002BDBE8 end:0x002BDC54
 
-nonmatching/uIDStartMenu_checkTouch.c:
+nonmatching/uIDStartMenu_getTouchedCategory.c:
 	.text       start:0x002BDC54 end:0x002BDE1C
 
 unk/text_002BDEFC.c:
@@ -6565,7 +6565,7 @@ game/uIDStartMenu_002BF2BC.c:
 unk/text_002BF310.c:
 	.text       start:0x002BF310 end:0x002BF33C
 
-unk/text_002BF33C.c:
+game/uIDStartMenu_002BF33C.c:
 	.text       start:0x002BF33C end:0x002BF368
 
 game/uIDStartMenu_002BF368.c:
@@ -6640,7 +6640,7 @@ nonmatching/uIDStartMenu_vf59.c:
 nonmatching/func_002c0360.c:
 	.text       start:0x002C0360 end:0x002C0414
 
-nonmatching/func_002c0414.c:
+nonmatching/uIDStartMenu_ctor.c:
 	.text       start:0x002C0414 end:0x002C0534
 
 game/uIDStartMenu_002C0564.c:
@@ -14773,7 +14773,7 @@ unk/text_0048004C.c:
 game/uIDStartMenuCommonFrame.c:
 	.text       start:0x00480084 end:0x00480088
 
-nonmatching/func_0048009c.c:
+nonmatching/uIDStartMenuCommonFrame_setHelp.c:
 	.text       start:0x0048009C end:0x004804FC
 
 game/uIDStartMenuCommonFrame_004804FC.c:
@@ -19054,7 +19054,7 @@ unk/text_00576040.c:
 engine/nDraw/Texture.c:
 	.text       start:0x00576044 end:0x005760BC
 
-nonmatching/func_00577480.c:
+nonmatching/nDraw_Texture_createRenderTarget.c:
 	.text       start:0x00577480 end:0x00577578
 
 unk/text_00577580.c:

@@ -14,7 +14,7 @@ static u32 fcase_of(int i) {
 typedef void Vf(u8 *);
 #define VF(u, n) ((Vf *)(*(u32 **)(u))[n])
 
-void createActors(u8 *self) {
+void uIDStartMenu_createOptionUnits(u8 *self) {
     u8 **slot;
     u8 *u;
     int i;

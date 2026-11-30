@@ -160,7 +160,7 @@ typedef struct sPad {
     P(void) mpGyroReader;       /* 0x21C refl */
     u8 pad_220[0x10];
     u32 mSensorFlags;           /* 0x230 bit1 accelerometer, bit2 gyro, bit3 Circle Pad Pro */
-    u32 f_234;                  /* 0x234 from the HID read */
+    u32 mCppBatteryLevel;       /* 0x234 Circle Pad Pro battery */
     s8 mCppStatus;              /* 0x238 */
     u8 pad_239[7];
 } sPad;

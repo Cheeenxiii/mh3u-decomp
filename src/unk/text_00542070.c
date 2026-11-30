@@ -160,7 +160,7 @@ typedef struct sPad {
     P(void) mpGyroReader;       /* 0x21C refl */
     u8 pad_220[0x10];
     u32 mSensorFlags;           /* 0x230 bit1 accelerometer, bit2 gyro, bit3 Circle Pad Pro */
-    u32 f_234;                  /* 0x234 from the HID read */
+    u32 mCppBatteryLevel;       /* 0x234 Circle Pad Pro battery */
     s8 mCppStatus;              /* 0x238 */
     u8 pad_239[7];
 } sPad;
@@ -316,7 +316,7 @@ static __inline void sMain_Clock_update(sMain_Clock *c) {
 /* HID read result, filled by updateTouchState (0x28 bytes, on the caller's stack). */
 typedef struct sPad_HidWork {
     u8 raw[0x14];        /* 0x00 buttons, circle pad, touch */
-    u8 f_14;             /* 0x14 -> sPad+0x234 */
+    u8 mCppBatteryLevel; /* 0x14 -> sPad+0x234 */
     s8 mCppStatus;       /* 0x15 0 = Circle Pad Pro answered nothing */
     u8 pad_16[2];
     u8 mTouch[8];        /* 0x18 touch panel sample (touch ring) */
@@ -382,7 +382,7 @@ s32 sPad_readHid(sPad *self, sPad_Pad *pad, sPad_HidWork *work) {
         }
         if (updateTouchState(&self->mHid, work)) {
             s8 cppStatus;
-            self->f_234 = work->f_14;
+            self->mCppBatteryLevel = work->mCppBatteryLevel;
             cppStatus = work->mCppStatus;
             self->mCppStatus = cppStatus;
             if (cppStatus == 0 && (self->mSensorFlags & 8) && self->mCppSearch.mBusy) {

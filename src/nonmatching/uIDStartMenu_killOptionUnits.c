@@ -18,7 +18,7 @@ static void kill(u8 **pp) {
     *pp = 0;
 }
 
-void releaseObjects_002bb65c(u8 *self) {
+void uIDStartMenu_killOptionUnits(u8 *self) {
     int i;
     for (i = 0; i < 12; i++)
         kill((u8 **)(self + 0x170E4 + 4 * i));

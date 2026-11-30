@@ -24,7 +24,7 @@ void func_002bdf48(u8 *self)
     }
 }
 
-void updateByState_002bdf78(u8 *arg0, s32 arg1, s32 arg2) {
+void uIDStartMenu_highlightCategories(u8 *arg0, s32 arg1, s32 arg2) {
     s32 temp_r0_13;
     s32 temp_r0_14;
     s32 temp_r0_20;

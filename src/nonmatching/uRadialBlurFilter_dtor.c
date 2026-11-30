@@ -2,7 +2,7 @@
 #include "types.h"
 
 void **MtDTI_allocator(s32 *);
-s32 func_0057a154();
+s32 nDraw_Resource_release();
 s32 func_0097e030();
 s32 uMultiFilter_dtor_008a3060(u8 *);
 extern s32 data_00b5baf8;
@@ -19,7 +19,7 @@ void uRadialBlurFilter_dtor(u8 *arg0) {
     do {
         temp_r6 = arg0 + (var_r4 * 4);
         if ((*(s32 *)((u8 *)(temp_r6) + 0x38)) != 0) {
-            func_0057a154();
+            nDraw_Resource_release();
             (*(s32 *)((u8 *)(temp_r6) + 0x38)) = 0;
         }
         var_r4 += 1;

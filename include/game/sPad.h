@@ -34,7 +34,7 @@ typedef char sPad_HidReader_size_check[sizeof(sPad_HidReader) == 0xB0 ? 1 : -1];
    and by the touch panel reader. */
 typedef struct sPad_HidWork {
     u8 raw[0x14]; /* 0x00 buttons, circle pad */
-    u8 f_14; /* 0x14 copied to sPad+0x234 */
+    u8 mCppBatteryLevel; /* 0x14 Circle Pad Pro battery, copied to sPad+0x234 */
     s8 mCppStatus; /* 0x15 0 = no Circle Pad Pro answer */
     u8 unk_16[0x2];
     u8 mTouch[0x8]; /* 0x18 touch panel sample (read from the touch ring) */
@@ -65,7 +65,8 @@ typedef struct sPad {
     P(void) mpGyroReader; /* 0x21C */
     u8 unk_220[0x10];
     u32 mSensorFlags; /* 0x230 bit 1 accelerometer, bit 2 gyro, bit 3 Circle Pad Pro */
-    u32 f_234; /* 0x234 from the HID read */
+    u32 mCppBatteryLevel; /* 0x234 Circle Pad Pro battery: the start menu's notice
+                                 (updateState_002b9e8c) is message 0x34 when non-zero, 0x35 (battery low) when 0 */
     s8 mCppStatus; /* 0x238 */
     u8 unk_239[0x7];
 } sPad;

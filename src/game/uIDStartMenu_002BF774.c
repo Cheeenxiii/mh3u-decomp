@@ -9,8 +9,8 @@ extern R func_00888db4(void *g, s32 a, s32 b, f32 x, f32 y, s32 c, s32 d);
 typedef struct S { u8 pad[0x26c]; s32 v; } S;
 extern P(void) data_00c3b978;
 extern u8 func_0058eae4(void *g, s32 n);
-extern __weak void func_002bf6d0(S *self);
-void uIDStartMenu_cycleCharacterId(S *self, s32 d)
+extern __weak void uIDStartMenu_setHighlightRow(S *self);
+void uIDStartMenu_moveGameSettingsCursor(S *self, s32 d)
 {
     s32 max = 2;
     u8 k = func_0058eae4(data_00c3b978, 0x1c);
@@ -24,5 +24,5 @@ void uIDStartMenu_cycleCharacterId(S *self, s32 d)
         else if (v < 0) self->v = max;
         SNDZ
     }
-    func_002bf6d0(self);
+    uIDStartMenu_setHighlightRow(self);
 }

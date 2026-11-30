@@ -4,7 +4,7 @@
 u8 *func_009a6318(u8 *self);
 void rGUI_zeroMemory(void *p, u32 n);
 
-u8 *func_002c0414(u8 *p) {
+u8 *uIDStartMenu_ctor(u8 *p) {
     u8 *self = func_009a6318(p);
     u32 i;
     *(u32 *)self = 0x00B52464u;

@@ -6,7 +6,7 @@ s32 func_0056608c(s32, s32, s32, s32, u8 *, s32);
 s32 func_005661b0();
 s32 func_0056d098(u8 *, s32, s32, s32, s32);
 s32 func_00575904(u8 *, s32);
-s32 func_0057a154(s32);
+s32 nDraw_Resource_release(s32);
 s32 initState_005660dc();
 s32 pushElement_00989bfc(s32, s32);
 extern u8 *data_00ca87f8;
@@ -53,7 +53,7 @@ s32 setMode_0057443c(u8 *arg0, u8 arg1, s32 arg2) {
                 func_0056608c(var_r5, (*(s32 *)((u8 *)(arg0) + 0x18)), (*(s32 *)((u8 *)(arg0) + 0x80)), (*(s32 *)((u8 *)(arg0) + 0x14)), arg0, (*(s32 *)((u8 *)(data_00ca87f8) + 0xC)));
                 pushElement_00989bfc(data_00ca8944, var_r5);
                 if (var_r5 != 0) {
-                    func_0057a154(var_r5);
+                    nDraw_Resource_release(var_r5);
                 }
                 (*(s32 *)((u8 *)(arg0) + 0x80)) = 0;
             } else {
@@ -65,7 +65,7 @@ s32 setMode_0057443c(u8 *arg0, u8 arg1, s32 arg2) {
                 func_0056608c(var_r5_2, (*(s32 *)((u8 *)(arg0) + 0x18)), (*(s32 *)((u8 *)(arg0) + 0x80)), (*(s32 *)((u8 *)(arg0) + 0x14)), arg0, 0);
                 pushElement_00989bfc(data_00ca8944, var_r5_2);
                 if (var_r5_2 != 0) {
-                    func_0057a154(var_r5_2);
+                    nDraw_Resource_release(var_r5_2);
                 }
             }
             (*(u32 *)((u8 *)(arg0) + 0x5C)) = (u32) (func_00507828((*(s32 *)((u8 *)(arg0) + 0x18))) >> 3);

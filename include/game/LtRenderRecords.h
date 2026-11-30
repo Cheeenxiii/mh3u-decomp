@@ -233,7 +233,8 @@ typedef struct LtDepthView {          /* nDraw DepthStencilView */
 
 typedef struct LtRenderTarget {
     P(LtColorView) color;             /* +0x00 */
-    P(LtDepthView) depth;             /* +0x04 */
+    P(LtDepthView) depth;             /* +0x04 NULL: sLtRender_bindRenderTarget writes no depth buffer
+                                         registers, the previous target's depth buffer stays bound */
     u32 _08;
     s32 vpX0, vpY0, vpX1, vpY1;       /* +0x0C viewport rectangle (edges; rounded to 4 when applied) */
     u8  _1C[0x2C - 0x1C];

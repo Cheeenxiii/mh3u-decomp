@@ -8,7 +8,7 @@ void func_003f66c0(u8 *unit);
 void func_00468a28(u8 *unit);
 void func_004845dc(u8 *unit); /* falls through: func_004849ec(unit, 0) */
 
-void func_00484524(u8 *self) {
+void uIDStartMenu_showCategories(u8 *self) {
     u8 *b = self + 0x17000;
     u8 *u;
     if ((u = *(u8 **)(b + 0xE4)) != NULL) {

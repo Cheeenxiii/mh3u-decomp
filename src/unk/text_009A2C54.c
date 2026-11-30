@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void func_0057a154(u8 *arg0);
+void nDraw_Resource_release(u8 *arg0);
 void func_0097e030(s32 arg0);
 typedef s32 VFn1D(u8 *);
 void release_009a2c54(u8 *arg0) {
@@ -20,22 +20,22 @@ void release_009a2c54(u8 *arg0) {
     }
     temp_r0_2 = LDP(u8, arg0, 0x150);
     if (temp_r0_2 != NULL) {
-        func_0057a154(temp_r0_2);
+        nDraw_Resource_release(temp_r0_2);
         LDP(u8, arg0, 0x150) = NULL;
     }
     temp_r0_3 = LDP(u8, arg0, 0x154);
     if (temp_r0_3 != NULL) {
-        func_0057a154(temp_r0_3);
+        nDraw_Resource_release(temp_r0_3);
         LDP(u8, arg0, 0x154) = NULL;
     }
     temp_r0_4 = LDP(u8, arg0, 0x158);
     if (temp_r0_4 != NULL) {
-        func_0057a154(temp_r0_4);
+        nDraw_Resource_release(temp_r0_4);
         LDP(u8, arg0, 0x158) = NULL;
     }
     temp_r0_5 = LDP(u8, arg0, 0x15C);
     if (temp_r0_5 != NULL) {
-        func_0057a154(temp_r0_5);
+        nDraw_Resource_release(temp_r0_5);
         LDP(u8, arg0, 0x15C) = NULL;
     }
     LD(s32, arg0, 0x12C) = -1;

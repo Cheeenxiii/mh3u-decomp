@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-void func_0057a154(void);
+void nDraw_Resource_release(void);
 
 void uPlayerEquip_releaseEquipSlots(s32 arg0) {
     u32 var_r4;
@@ -11,7 +11,7 @@ void uPlayerEquip_releaseEquipSlots(s32 arg0) {
     do {
         temp_r5 = (u8 *)arg0 + (var_r4 * 4);
         if (LD(s32, temp_r5, 0x184) != 0) {
-            func_0057a154();
+            nDraw_Resource_release();
             LD(s32, temp_r5, 0x184) = 0;
         }
         var_r4 += 1;

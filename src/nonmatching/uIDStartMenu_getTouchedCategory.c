@@ -7,7 +7,7 @@ void func_0051cae8(s32 *pos);
 s32 cGUIInst_hitTest(u8 *unit, f32 *rect, s32 a, f32 scale);
 u8 *func_00a2dd50(u8 *unit, s32 id, s32 a);
 
-s32 uIDStartMenu_checkTouch(u8 *self) {
+s32 uIDStartMenu_getTouchedCategory(u8 *self) {
     static const u16 offs[] = {0xE4, 0xE8, 0xEC, 0xF0};
     s32 pos[2];
     f32 rect[4];

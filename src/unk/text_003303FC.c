@@ -2,7 +2,7 @@
 #include "ptr.h"
 
 void ** MtDTI_allocator(u8 *arg0);
-void func_0057a154(u8 *arg0);
+void nDraw_Resource_release(u8 *arg0);
 extern s32 data_00b6e1c8;
 extern s32 data_00b6e240;
 extern u8 sLtGpuParticle_DTI;
@@ -21,12 +21,12 @@ void release_003303fc(u8 *arg0) {
     temp_r0 = LDP(u8, arg0, 0x48);
     LDP(s32, arg0, 0) = &data_00b6e1c8;
     if (temp_r0 != NULL) {
-        func_0057a154(temp_r0);
+        nDraw_Resource_release(temp_r0);
         LDP(u8, arg0, 0x48) = NULL;
     }
     temp_r0_2 = LDP(u8, arg0, 0x4C);
     if (temp_r0_2 != NULL) {
-        func_0057a154(temp_r0_2);
+        nDraw_Resource_release(temp_r0_2);
         LDP(u8, arg0, 0x4C) = NULL;
     }
     temp_r0_3 = LDP(void, arg0, 4);

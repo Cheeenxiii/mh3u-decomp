@@ -1,7 +1,7 @@
 #include "types.h"
 #include "ptr.h"
 
-s32 func_0057a154();
+s32 nDraw_Resource_release();
 s32 func_0057a8f8(s32, s32);
 s32 pushElement_00989bfc(s32, s32);
 s32 nDraw_Texture_isLoaded();
@@ -16,7 +16,7 @@ void nDraw_Texture_release_00576044(u8 *arg0) {
         func_0057a8f8(LD(s32, arg0, 0x7C), LD(s32, arg0, 0x40));
         pushElement_00989bfc(data_00ca8944, LD(s32, arg0, 0x7C));
         if (LD(s32, arg0, 0x7C) != 0) {
-            func_0057a154();
+            nDraw_Resource_release();
             LD(s32, arg0, 0x7C) = 0;
         }
         temp_r0 = LDP(void *, data_00ca87f8, 0xC);
